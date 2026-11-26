@@ -136,3 +136,21 @@ crashlytics-build.properties
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# Local editor and agent configuration
+/.vscode/
+/.idea/
+/.codex/
+/.antigravity/
+/.mcp.json
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+*.p12
+*.pfx
+*.pem
+*.key
+credentials.json
+secrets.json
