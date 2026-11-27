@@ -280,6 +280,90 @@ Ninguna. Los archivos exportados se ubicaron limpiamente bajo `Exports/TAREA01/`
 
 ## TAREA 02 · Entrega para revisión de Antigravity
 
-**27 de noviembre de 2026 · Codex · IN_REVIEW.** La rama de entrega parte de `10d5f23`, con la TAREA 01 aprobada. Las comprobaciones de Play Mode registraron los ocho pivotes de Gomita, la selección de 16 mallas alternativas, los rigs Generic y ocho transiciones, y cero materiales rosados y cero errores de consola. Queda pendiente el dictamen de Antigravity.
+**27 de noviembre de 2026 · Codex · APPROVED.** La rama de entrega parte de `10d5f23`, con la TAREA 01 aprobada. Las comprobaciones de Play Mode registraron los ocho pivotes de Gomita, la selección de 16 mallas alternativas, los rigs Generic y ocho transiciones, y cero materiales rosados y cero errores de consola.
 
 Para la auditoría en vivo, abrir `CharacterShowcase.unity` y seguir los controles de la escena. El detalle de resultados incluye los dos polígonos que Unity descartó al importar BMO. [Guía de CharacterShowcase](CHARACTER_SHOWCASE.md) · [Pruebas](TEST_RESULTS.md#tarea-02--27-de-noviembre-de-2026) · [Comparación de ramas](https://github.com/mauricioLinaja/HoraAventura/compare/feature%2Ftarea-01-exportacion-blender...feature%2Ftarea-02-importacion-unity).
+
+---
+
+## TAREA 02 · Informe de Supervisión Técnica (Antigravity)
+
+**Fecha de revisión:** 27 de noviembre de 2026
+**Supervisor:** Antigravity (Senior Unity Technical Director, Software Architect & QA Lead)
+**Desarrollador Principal:** Codex
+**Commit auditado:** `3a91b1a6b53789adbd3e39a0fdfd8be03d25184a` (`feature/tarea-02-importacion-unity`) frente a `10d5f23` (`feature/tarea-01-exportacion-blender`)
+
+### IDENTIFICADOR
+
+TASK_02
+
+### ESTADO
+
+APPROVED
+
+### CAMBIOS REVISADOS
+
+1. **Estructura en `Assets/_HoraAventura/` (1.700 archivos modificados en el commit `3a91b1a`):**
+   - `Assets/_HoraAventura/Art/Characters/`: 54 modelos FBX importados (5 personajes jugables, 32 variantes NPC, bancos de clips y las 16 alternativas con morfos evaluadas).
+   - `Assets/_HoraAventura/Art/Animations/`: 37 `AnimatorController` (`Showcase.controller`) conectando los 561 `AnimationClip`.
+   - `Assets/_HoraAventura/Art/Materials/`: 564 materiales `.mat` adaptados a URP (`563` con shader `Universal Render Pipeline/Lit` GUID `933532a4fcc9baf4fa0491de14d08ed7` y `1` material de partículas URP GUID `0406db5a14f94604a8c57ccfbc9f3b46` para el efecto de transición).
+   - `Assets/_HoraAventura/Art/Textures/`: 14 texturas PNG originales + 8 texturas PNG de emisión reproyectadas al UV principal para `GuardiaFuego` y `LoboFuego`.
+   - `Assets/_HoraAventura/Prefabs/Characters/`: 37 Prefabs organizados (`5` bajo `Jugables/` y `32` bajo `NPC/`).
+   - `Assets/_HoraAventura/Scenes/CharacterShowcase/CharacterShowcase.unity` y `Assets/_HoraAventura/Scripts/Core/CharacterShowcase.cs` (215 líneas).
+2. **Documentación y evidencias (`docs/`):**
+   - `docs/CHARACTER_SHOWCASE.md`, `docs/TEST_RESULTS.md`, `docs/TASK_BOARD.md`, `docs/REVIEW_LOG.md`.
+   - `docs/evidence/tarea02/results.json` (813 líneas), `character-showcase.jpg`, `siluetas-1.jpg` y `siluetas-2.jpg`.
+
+### PRUEBAS REALIZADAS
+
+1. **Auditoría automatizada de integridad de `.meta` en todo `Assets/`:**
+   - Escaneo recursivo de archivos y directorios: **996 elementos no-meta con sus 996 archivos `.meta` correspondientes (`0` faltantes, `0` huérfanos)**.
+2. **Inspección de los 54 importadores `.fbx.meta`:**
+   - Comprobación de `animationType`: **54/54 configurados como `2` (`Generic`)** (`0` forzados a `Humanoid`, `0` en `Legacy`).
+   - Comprobación de `avatarSetup`: `47` con `CreateFromThisModel` (`1`) y `7` bancos de clips (`ReyHelado`, `Canela/normal`, `Hunson/normal`, `Marceline/normal`, `Marceline/corrompida`, `Pinguino/normal`, `Pinguino/corrompida`) con `CopyFromOther` (`2`) apuntando al Avatar Generic de su respectivo `Modelo_Morfos.fbx`.
+3. **Inspección de los 564 materiales `.mat`:**
+   - Verificación de referencias de shader en YAML: **0 materiales con GUID vacío, nulo o shader de error (`Hidden/InternalErrorShader`)**.
+4. **Verificación de corrección de pivotes en los 8 Prefabs de `CiudadanosGomita`:**
+   - Inspección directa de YAML (`Personaje.prefab`) y de `results.json`: el `GameObject` raíz `Personaje` está en `(0, 0, 0)` y la instancia hija `Modelo` aplica la compensación exacta (`m_LocalPosition` opuesta al `rig_world_translation` de Blender y apoyo vertical en `y = 0`), logrando `rigXZ = [0.0, 0.0]` y `yawPivotError = 0.000000 m` al rotar 90°.
+5. **Inspección visual de comparativas de silueta (`siluetas-1.jpg` y `siluetas-2.jpg`) y captura de Play Mode (`character-showcase.jpg`):**
+   - Confirmado el criterio cuantitativo de selección (`IoU >= 0.89` en vistas de `0°`, `45°` y `90°`): se eligió `Modelo_Morfos.fbx` en los 7 personajes donde la malla base preserva la silueta (`ReyHelado` IoU `0.994`, `Canela` `0.941`, `Hunson/normal` `0.890`, `Marceline/normal` `0.951`, `Marceline/corrompida` `0.966`, `Pinguino/normal` `0.977`, `Pinguino/corrompida` `0.912`) y se conservó `Modelo.fbx` evaluado en los 9 restantes donde los modificadores definían la silueta exterior (`Flambo`, `PrincesaFlama`, `LoboFuego`, `CriaturaNieve`, `Hunson/corrompida`, `Pinguino/reggaeton`).
+6. **Ejecución en vivo de Play Mode en Unity Editor (`6000.5.6f1`, puerto `7801`):**
+   - Ejecución desde Antigravity de `unity command editor.playmode start --json`, verificación de `status: playing` en vivo sobre `CharacterShowcase.unity`, inspección del búfer completo de consola con `unity command "console get" --json` y salida limpia con `unity command editor.playmode stop --json`.
+   - Resultado en vivo: **`compilationFailed: false`, `0` errores de runtime o de escena** durante la entrada, ejecución y salida de Play Mode.
+
+### RESULTADOS
+
+- **Correcto (`PASS`):**
+  - Las 4 condiciones técnicas establecidas por Antigravity al aprobar la TAREA 01 fueron cumplidas al 100% con evidencia cuantitativa y visual.
+  - Los 37 actores (`5` personajes jugables + `32` variantes de NPC) cuentan con su Prefab, Avatar Generic, materiales URP sin shaders rotos y reproducción verificada de `Idle` y acción.
+  - Las 8 transiciones de cambio de forma de `Marceline` (`normal` ↔ `murciélago`, `normal` ↔ `corrompida`) y `Hunson` (`normal` ↔ `corrompida`, `normal` ↔ `monstruosa`) funcionan intercambiando limpiamente los rigs con clip de salida, partículas de transición y clip de llegada.
+- **Observaciones menores registradas (`LOW`):**
+  - El aviso de importación de FBX en `BMO_GameMesh` (`A polygon of Mesh 'BMO_GameMesh' ... is self-intersecting and has been discarded`, 2 polígonos descartados de 64.622 triángulos) es inocuo y no produce artefactos visuales ni errores de skinning en `BMO`.
+
+### PROBLEMAS ENCONTRADOS
+
+#### 1. Muchos materiales por Renderer en personajes complejos (`GuardianChicle`, `Marceline`, `Hunson`, `GuardiaBanana`, `GuardiaFuego`)
+- **Severidad:** LOW (Observación de rendimiento para TAREA 06 y TAREA 13)
+- **Archivo afectado:** Prefabs bajo `Assets/_HoraAventura/Prefabs/Characters/NPC/` (`GuardianChicle/corrompida` 141 ranuras, `GuardianChicle/normal` 117, `Marceline/corrompida` 101, `Hunson/monstruosa` 91, `Marceline/normal` 83, `GuardiaBanana/corrompida` 78).
+- **Descripción:** Los modelos provienen de Blender con múltiples sub-mallas y ranuras de material URP Lit. Aunque el SRP Batcher de URP agrupa eficientemente las llamadas que comparten el mismo shader variante (`Universal Render Pipeline/Lit`), instanciar decenas de NPC simultáneos con 70–140 sub-mallas incrementará el número de nodos de renderizado por frame.
+- **Corrección recomendada (para TAREA 06 / TAREA 13):** Mantener el SRP Batcher activo en el `PC_RPAsset` de URP, evitar instanciar más NPC activos simultáneos de los necesarios por encuentro y considerar `AnimatorCullingMode.CullUpdateTransforms` en los NPC que estén fuera del frustum de cámara cuando se integren en los mapas.
+
+### REGRESIONES
+
+Ninguna. `SampleScene.unity`, los paquetes base y las exportaciones de `Exports/TAREA01/` permanecen intactos.
+
+### RESULTADO FINAL
+
+**Aprobado (`APPROVED`).** La importación de personajes, la adaptación de 564 materiales a URP, la resolución de pivotes y morfos, y la escena interactiva `CharacterShowcase` cumplen con un nivel de calidad sobresaliente.
+
+### PRÓXIMA ACCIÓN
+
+1. **Cerrar TAREA 02:** Marcar `TAREA 02` como `DONE` en `docs/TASK_BOARD.md`.
+2. **Iniciar `TAREA 03 — INTEGRACIÓN DE MAPAS`:**
+   - Importar e integrar en Unity los 4 mapas principales desde `Exports/TAREA01/Mapas/`:
+     1. **Reino Dulce** (`Entorno.fbx` + `Colisiones.fbx`).
+     2. **Reino Helado** (`Entorno.fbx`).
+     3. **Reino de Fuego** (`Entorno.fbx`).
+     4. **Nocheosfera** (`Entorno.fbx`).
+   - Configurar materiales URP de los escenarios (incluyendo lava, cristal, nieve y efectos emisivos de corrupción sin materiales rosados).
+   - Configurar y verificar **colisiones transitables** (que ningún jugador caiga a través del suelo ni quede atrapado en geometría), **iluminación por reino**, **puntos de spawn** (para los 5 jugadores y NPC), **portales de viaje entre reinos**, **NavMesh preliminar o superficies caminables** y **carga de escenas** sin errores en consola.
