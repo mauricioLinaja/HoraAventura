@@ -1,0 +1,20 @@
+*.unity text eol=lf
+*.prefab text eol=lf
+*.asset text eol=lf
+*.meta text eol=lf
+*.inputactions text eol=lf
+
+Exports/**/*.fbx filter=lfs diff=lfs merge=lfs -text
+Assets/_HoraAventura/**/*.fbx filter=lfs diff=lfs merge=lfs -text
+Exports/**/*.png filter=lfs diff=lfs merge=lfs -text
+Assets/_HoraAventura/**/*.png filter=lfs diff=lfs merge=lfs -text
+Exports/**/*.tga filter=lfs diff=lfs merge=lfs -text
+Assets/_HoraAventura/**/*.tga filter=lfs diff=lfs merge=lfs -text
+Exports/**/*.exr filter=lfs diff=lfs merge=lfs -text
+Assets/_HoraAventura/**/*.exr filter=lfs diff=lfs merge=lfs -text
+Exports/**/*.wav filter=lfs diff=lfs merge=lfs -text
+Assets/_HoraAventura/**/*.wav filter=lfs diff=lfs merge=lfs -text
+Exports/**/*.mp3 filter=lfs diff=lfs merge=lfs -text
+Assets/_HoraAventura/**/*.mp3 filter=lfs diff=lfs merge=lfs -text
+Exports/**/*.ogg filter=lfs diff=lfs merge=lfs -text
+Assets/_HoraAventura/**/*.ogg filter=lfs diff=lfs merge=lfs -text

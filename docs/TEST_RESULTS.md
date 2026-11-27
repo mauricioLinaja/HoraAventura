@@ -16,3 +16,14 @@
 ## Cobertura pendiente
 
 Las pruebas de jugabilidad, rendimiento, importación de modelos, primera experiencia de jugador, build distribuible y multijugador siguen pendientes de sus respectivos hitos. La escena disponible corresponde al proyecto base y esta tarea no introdujo comportamiento de juego.
+
+## TAREA 01 · 27 de noviembre de 2026
+
+- **Fuentes y archivos.** Se cotejaron SHA-256 de los másteres originales y de los archivos entregados. Las variantes del Guardia Banana se exportaron desde las combinaciones de materiales registradas en el máster.
+- **FBX.** Se leyeron 43 archivos binarios. Se comprobaron escala, eje vertical, coordenadas finitas, normales, rigs y 561 stacks de animación con al menos un canal variable. Los clips de cada color de Gomita cuentan en su propio archivo. La comparación de recuentos de mallas y shape keys queda en el manifiesto.
+- **Morfos.** Las 16 alternativas de malla base se comprobaron por firma FBX, normales, geometría finita, huesos y presencia de morfos. La equivalencia visual entre malla base y evaluada, y los clips faciales en Unity, quedan pendientes.
+- **Reimportación en Blender.** 19 FBX reabiertos. Cinco jugables, cuatro mapas, las colisiones separadas del Reino Dulce y una muestra de variantes de Guardia Banana, Pingüino, Marceline y Hunson. Hunson normal reimportó tanto su modelo como el FBX de clips.
+- **Texturas.** Se verificaron los 14 PNG por firma, dimensiones y CRC de sus bloques. Se identifican por material y por archivo en el manifiesto.
+- **Unity MCP.** El Editor `6000.5.6f1` del checkout `HoraAventura-Revision` respondió a la lectura de la jerarquía tras iniciar. En esta tarea la prueba se limitó a la conexión. Los nuevos archivos se mantuvieron fuera de `Assets/`.
+
+[Manifiesto de la TAREA 01](../Exports/TAREA01/manifest.json).

@@ -19,7 +19,7 @@ Se abrieron 59 archivos candidatos en Blender `5.2.3 LTS` con la ejecución auto
 - **Jake.** `personajesPrincipales/jake/Jake_Master_Rigged.blend`. Un rig y 13 Actions con claves.
 - **BMO.** `personajesPrincipales/BMO/BMO_Animation_Master.blend`. Un rig y 15 Actions con claves. Su guía registra 14 clips de juego. Existe `BMO_Unity_Export.blend` como derivado separado.
 - **Rey Helado.** `personajesPrincipales/iceking/IceKing_Animation_Master.blend`. Un rig y 85 Actions con claves, incluyendo datos auxiliares. Su guía identifica 16 acciones `IK_…` para revisión individual.
-- **Princesa.** `personajesPrincipales/pincess/Princesa_Rig_Animaciones.blend`. Un rig y 12 Actions con claves. El máster y el README la identifican como «Princesa». Se conserva esa denominación hasta confirmar el nombre de juego. **Princesa Flama** está en otro archivo dentro de `PersonajesNPC`.
+- **Dulce Princesa.** `personajesPrincipales/pincess/Princesa_Rig_Animaciones.blend`. Un rig y 12 Actions con claves. Antigravity confirmó la identidad visual en la TAREA 00. Se mantiene el prefijo técnico `Princess_`. **Princesa Flama** está en otro archivo dentro de `PersonajesNPC`.
 
 ## NPC con variante normal y corrompida confirmadas
 
@@ -33,7 +33,7 @@ En los másteres que contienen ambas formas, se conserva el archivo completo y s
 
 ### Reino Helado
 
-- **Pingüino normal / corrompido.** Archivos separados en `PersonajesNPC/reinoHelado/pinguino`. Normal en `pinguinoGounter/06_Pinguino_Normal_ANIMACIONES.blend`, un rig y ocho Actions `IPN_`. También existe `pinguinoGounter/07_Pinguino_Normal_UNITY.blend`. Corrompido en `Penguin_Corrupted/06_Penguin_Corrupted_ANIMACIONES.blend`, escena `PENGUIN_CORRUPTED`, un rig y diez Actions `COR_`. Conservar ambas fuentes. Falta comprobar si comparten esqueleto o pueden reutilizar clips en Unity.
+- **Pingüino normal / corrompido.** Archivos separados en `PersonajesNPC/reinoHelado/pinguino`. Normal en `pinguinoGounter/06_Pinguino_Normal_ANIMACIONES.blend`, un rig de nueve huesos y ocho Actions `IPN_`. También existe `pinguinoGounter/07_Pinguino_Normal_UNITY.blend`. Corrompido en `Penguin_Corrupted/06_Penguin_Corrupted_ANIMACIONES.blend`, escena `PENGUIN_CORRUPTED`, un rig de once huesos y diez Actions `COR_`. El rig de Reggaetón tiene catorce huesos. Se exportan por separado.
 
 ### Reino de Fuego
 

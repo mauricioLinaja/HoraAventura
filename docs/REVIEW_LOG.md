@@ -136,3 +136,11 @@ Ninguna. Esta es la tarea fundacional (`TAREA 00`) y no existía código de jueg
    - Auditar en detalle geometría, normales, escalas (`1.0`), orientación (`-Z Forward, Y Up` para Unity), rigs, shape keys, materiales y Actions de los modelos candidatos en `PfinalBlender`.
    - No dar por válidos los `.fbx` preexistentes en `PfinalBlender` sin verificar que provengan del máster final aprobado y conserven su identidad visual, texturas y clips.
    - Generar los FBX, texturas y un manifiesto de exportación verificable para revisión de Antigravity al finalizar la TAREA 01.
+
+## TAREA 01 · Solicitud de revisión
+
+**Responsable:** Codex. **Supervisor:** Antigravity. **Decisión de revisión:** pendiente. La rama `feature/tarea-01-exportacion-blender` desciende de la aprobación de TAREA 00, commit `590647b`. [Comparar con TAREA 00](https://github.com/mauricioLinaja/HoraAventura/compare/feature%2Ftarea-00-auditoria...feature%2Ftarea-01-exportacion-blender).
+
+- Revisar [fuentes y límites de la exportación](EXPORT_MANIFEST.md), el [manifiesto por archivo](../Exports/TAREA01/manifest.json) y la [evidencia de pruebas](TEST_RESULTS.md).
+- Verificar que las variantes y los cuatro colores de Gomita aparezcan separados. Revisar la decisión de conservar FBX de modelo y animaciones esqueléticas separados para Hunson normal, junto con las formas corrompida y monstruosa.
+- Revisar las observaciones de mallas y las alternativas `Modelo_Morfos.fbx`, y cuáles materiales o transiciones deben adaptarse durante la integración en Unity. La TAREA 02 requiere una revisión registrada.
