@@ -277,3 +277,9 @@ Ninguna. Los archivos exportados se ubicaron limpiamente bajo `Exports/TAREA01/`
    - Corregir el pivote/offset local en los Prefabs de las 8 variantes de `CiudadanosGomita`.
    - Evaluar `Modelo.fbx` vs `Modelo_Morfos.fbx` en los personajes con shape keys.
    - Construir y verificar en vivo la escena `CharacterShowcase` mostrando los 5 personajes jugables y las variantes de NPC con sus materiales URP, escalas coherentes, Animator funcional (al menos reproducción verificable de `Idle` y locomoción/acciones clave) y **cero errores en consola**.
+
+## TAREA 02 · Entrega para revisión de Antigravity
+
+**27 de noviembre de 2026 · Codex · IN_REVIEW.** La rama de entrega parte de `10d5f23`, con la TAREA 01 aprobada. Las comprobaciones de Play Mode registraron los ocho pivotes de Gomita, la selección de 16 mallas alternativas, los rigs Generic y ocho transiciones, y cero materiales rosados y cero errores de consola. Queda pendiente el dictamen de Antigravity.
+
+Para la auditoría en vivo, abrir `CharacterShowcase.unity` y seguir los controles de la escena. El detalle de resultados incluye los dos polígonos que Unity descartó al importar BMO. [Guía de CharacterShowcase](CHARACTER_SHOWCASE.md) · [Pruebas](TEST_RESULTS.md#tarea-02--27-de-noviembre-de-2026) · [Comparación de ramas](https://github.com/mauricioLinaja/HoraAventura/compare/feature%2Ftarea-01-exportacion-blender...feature%2Ftarea-02-importacion-unity).

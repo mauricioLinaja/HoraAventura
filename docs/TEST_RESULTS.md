@@ -27,3 +27,16 @@ Las pruebas de jugabilidad, rendimiento, importación de modelos, primera experi
 - **Unity MCP.** El Editor `6000.5.6f1` del checkout `HoraAventura-Revision` respondió a la lectura de la jerarquía tras iniciar. En esta tarea la prueba se limitó a la conexión. Los nuevos archivos se mantuvieron fuera de `Assets/`.
 
 [Manifiesto de la TAREA 01](../Exports/TAREA01/manifest.json).
+
+## TAREA 02 · 27 de noviembre de 2026
+
+- **Importación.** Unity MCP configuró 54 importadores FBX como Generic. Se verificaron 561 clips en 37 controladores y la integridad SHA-256 de los 68 FBX y PNG copiados desde TAREA 01.
+- **Gomitas.** Los ocho prefabs tienen el apoyo a 0 en el plano del GameObject raíz y el rig centrado en X/Z en reposo. En Play Mode, el desfase horizontal máximo del rig tras un giro de 90° fue 0.000000 m.
+- **Morfos.** 16 comparaciones con muestras a 0°, 45° y 90°. Siete alternativas cumplieron el criterio de silueta y rutas y comparten su Avatar Generic con el FBX de clips. Nueve conservan el modelo evaluado.
+- **Reproducción.** Los cinco jugables y las 32 variantes NPC avanzaron desde el estado de reposo y entraron en la acción esperada. En los 37 casos se observó cambio de transformaciones o pesos de morfos en la acción muestreada.
+- **Transiciones.** Ocho recorridos de Marceline y Hunson conservaron el rig de salida mientras comenzaba su clip, activaron el efecto y cargaron el rig destino.
+- **URP y consola.** 548 materiales del manifiesto convertidos, incluidas las adaptaciones de 26 activos. Se usaron los 14 PNG originales y ocho mapas de emisión derivados. El recorrido comprobó cero ranuras sin material o con shader de error y el Editor registró cero errores y ninguna compilación fallida.
+- **Advertencias.** Unity omitió dos polígonos autointersectados de `BMO_GameMesh` al importar. BMO pasó las pruebas de reposo y acción. El Editor también registró avisos de integración UDP y uno de un recurso URP en caché. Los archivos versionados de `Packages` se conservan.
+- **Cobertura.** El Editor validó el catálogo. Las pruebas de integración de mapas, rendimiento, jugabilidad y multijugador corresponden a tareas posteriores.
+
+[Informe y controles de revisión](CHARACTER_SHOWCASE.md) · [Evidencia de Play Mode](evidence/tarea02/character-showcase.jpg) · [Resultados detallados](evidence/tarea02/results.json).

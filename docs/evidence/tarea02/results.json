@@ -1,0 +1,813 @@
+{
+  "unityVersion": "6000.5.6f1",
+  "scene": "Assets/_HoraAventura/Scenes/CharacterShowcase/CharacterShowcase.unity",
+  "genericFbx": 54,
+  "animationClips": 561,
+  "manifestMaterials": 548,
+  "sourceTextures": 14,
+  "projectedEmissionTextures": [
+    "Assets/_HoraAventura/Art/Textures/Emission/GuardiaFuego/corrompida/guardiafuegocorrompida-fgpecherayespaldac-emision.png",
+    "Assets/_HoraAventura/Art/Textures/Emission/GuardiaFuego/corrompida/guardiafuegocorrompida-fgplacacintura01c-emision.png",
+    "Assets/_HoraAventura/Art/Textures/Emission/GuardiaFuego/corrompida/guardiafuegocorrompida-fgplacacintura05c-emision.png",
+    "Assets/_HoraAventura/Art/Textures/Emission/GuardiaFuego/normal/guardiafuegonormal-fgpecherayespalda-emision.png",
+    "Assets/_HoraAventura/Art/Textures/Emission/GuardiaFuego/normal/guardiafuegonormal-fgplacacintura01-emision.png",
+    "Assets/_HoraAventura/Art/Textures/Emission/GuardiaFuego/normal/guardiafuegonormal-fgplacacintura05-emision.png",
+    "Assets/_HoraAventura/Art/Textures/Emission/LoboFuego/corrompida/lobofuegocorrompida-fwcbodycontinuousskin-emision.png",
+    "Assets/_HoraAventura/Art/Textures/Emission/LoboFuego/normal/lobofuegonormal-fwbodycontinuousskin-emision.png"
+  ],
+  "projectedMaterialSlots": 27,
+  "unmappedMaterialSlots": 0,
+  "consoleErrors": 0,
+  "compilationFailed": false,
+  "restPivots": [
+    {
+      "id": "CiudadanosGomita/amarillo/corrompida",
+      "ground": 0.0,
+      "rigXZ": [
+        0.0,
+        0.0
+      ],
+      "yawPivotError": 0.0
+    },
+    {
+      "id": "CiudadanosGomita/amarillo/normal",
+      "ground": 0.0,
+      "rigXZ": [
+        0.0,
+        0.0
+      ],
+      "yawPivotError": 0.0
+    },
+    {
+      "id": "CiudadanosGomita/azul/corrompida",
+      "ground": 0.0,
+      "rigXZ": [
+        0.0,
+        0.0
+      ],
+      "yawPivotError": 0.0
+    },
+    {
+      "id": "CiudadanosGomita/azul/normal",
+      "ground": 0.0,
+      "rigXZ": [
+        0.0,
+        0.0
+      ],
+      "yawPivotError": 0.0
+    },
+    {
+      "id": "CiudadanosGomita/rojo/corrompida",
+      "ground": 0.0,
+      "rigXZ": [
+        0.0,
+        0.0
+      ],
+      "yawPivotError": 0.0
+    },
+    {
+      "id": "CiudadanosGomita/rojo/normal",
+      "ground": 0.0,
+      "rigXZ": [
+        0.0,
+        0.0
+      ],
+      "yawPivotError": 0.0
+    },
+    {
+      "id": "CiudadanosGomita/verde/corrompida",
+      "ground": 0.0,
+      "rigXZ": [
+        0.0,
+        0.0
+      ],
+      "yawPivotError": 0.0
+    },
+    {
+      "id": "CiudadanosGomita/verde/normal",
+      "ground": 0.0,
+      "rigXZ": [
+        0.0,
+        0.0
+      ],
+      "yawPivotError": 0.0
+    }
+  ],
+  "silhouetteAnglesDegrees": [
+    0,
+    45,
+    90
+  ],
+  "morphComparisons": [
+    {
+      "id": "ReyHelado",
+      "default": "Assets/_HoraAventura/Art/Characters/Jugables/ReyHelado/Modelo.fbx",
+      "morph": "Assets/_HoraAventura/Art/Characters/Jugables/ReyHelado/Modelo_Morfos.fbx",
+      "clips": "Assets/_HoraAventura/Art/Characters/Jugables/ReyHelado/Modelo.fbx",
+      "silhouetteIoU": [
+        0.9937,
+        0.9952,
+        0.9949
+      ],
+      "sourceBones": 31,
+      "morphBones": 31,
+      "missingCurvePaths": [],
+      "compatible": true,
+      "defaultShapes": 14,
+      "morphShapes": 35,
+      "chosen": "Assets/_HoraAventura/Art/Characters/Jugables/ReyHelado/Modelo_Morfos.fbx"
+    },
+    {
+      "id": "Flambo/corrompida",
+      "default": "Assets/_HoraAventura/Art/Characters/NPC/Flambo/corrompida/Modelo.fbx",
+      "morph": "Assets/_HoraAventura/Art/Characters/NPC/Flambo/corrompida/Modelo_Morfos.fbx",
+      "clips": "Assets/_HoraAventura/Art/Characters/NPC/Flambo/corrompida/Modelo.fbx",
+      "silhouetteIoU": [
+        0.6857,
+        0.5684,
+        0.6154
+      ],
+      "sourceBones": 99,
+      "morphBones": 99,
+      "missingCurvePaths": [],
+      "compatible": true,
+      "defaultShapes": 0,
+      "morphShapes": 48,
+      "chosen": "Assets/_HoraAventura/Art/Characters/NPC/Flambo/corrompida/Modelo.fbx"
+    },
+    {
+      "id": "Hunson/normal",
+      "default": "Assets/_HoraAventura/Art/Characters/NPC/Hunson/normal/Modelo.fbx",
+      "morph": "Assets/_HoraAventura/Art/Characters/NPC/Hunson/normal/Modelo_Morfos.fbx",
+      "clips": "Assets/_HoraAventura/Art/Characters/NPC/Hunson/normal/Animaciones.fbx",
+      "silhouetteIoU": [
+        0.9887,
+        0.9064,
+        0.8902
+      ],
+      "sourceBones": 116,
+      "morphBones": 116,
+      "missingCurvePaths": [],
+      "compatible": true,
+      "defaultShapes": 0,
+      "morphShapes": 92,
+      "chosen": "Assets/_HoraAventura/Art/Characters/NPC/Hunson/normal/Modelo_Morfos.fbx"
+    },
+    {
+      "id": "Marceline/corrompida",
+      "default": "Assets/_HoraAventura/Art/Characters/NPC/Marceline/corrompida/Modelo.fbx",
+      "morph": "Assets/_HoraAventura/Art/Characters/NPC/Marceline/corrompida/Modelo_Morfos.fbx",
+      "clips": "Assets/_HoraAventura/Art/Characters/NPC/Marceline/corrompida/Modelo.fbx",
+      "silhouetteIoU": [
+        0.9788,
+        0.9713,
+        0.9659
+      ],
+      "sourceBones": 249,
+      "morphBones": 249,
+      "missingCurvePaths": [],
+      "compatible": true,
+      "defaultShapes": 0,
+      "morphShapes": 125,
+      "chosen": "Assets/_HoraAventura/Art/Characters/NPC/Marceline/corrompida/Modelo_Morfos.fbx"
+    },
+    {
+      "id": "Pinguino/normal",
+      "default": "Assets/_HoraAventura/Art/Characters/NPC/Pinguino/normal/Modelo.fbx",
+      "morph": "Assets/_HoraAventura/Art/Characters/NPC/Pinguino/normal/Modelo_Morfos.fbx",
+      "clips": "Assets/_HoraAventura/Art/Characters/NPC/Pinguino/normal/Modelo.fbx",
+      "silhouetteIoU": [
+        0.9773,
+        0.982,
+        0.9862
+      ],
+      "sourceBones": 9,
+      "morphBones": 9,
+      "missingCurvePaths": [],
+      "compatible": true,
+      "defaultShapes": 0,
+      "morphShapes": 2,
+      "chosen": "Assets/_HoraAventura/Art/Characters/NPC/Pinguino/normal/Modelo_Morfos.fbx"
+    },
+    {
+      "id": "PrincesaFlama/normal",
+      "default": "Assets/_HoraAventura/Art/Characters/NPC/PrincesaFlama/normal/Modelo.fbx",
+      "morph": "Assets/_HoraAventura/Art/Characters/NPC/PrincesaFlama/normal/Modelo_Morfos.fbx",
+      "clips": "Assets/_HoraAventura/Art/Characters/NPC/PrincesaFlama/normal/Modelo.fbx",
+      "silhouetteIoU": [
+        0.5556,
+        0.5558,
+        0.5278
+      ],
+      "sourceBones": 183,
+      "morphBones": 183,
+      "missingCurvePaths": [],
+      "compatible": true,
+      "defaultShapes": 0,
+      "morphShapes": 65,
+      "chosen": "Assets/_HoraAventura/Art/Characters/NPC/PrincesaFlama/normal/Modelo.fbx"
+    },
+    {
+      "id": "Canela/normal",
+      "default": "Assets/_HoraAventura/Art/Characters/NPC/Canela/normal/Modelo.fbx",
+      "morph": "Assets/_HoraAventura/Art/Characters/NPC/Canela/normal/Modelo_Morfos.fbx",
+      "clips": "Assets/_HoraAventura/Art/Characters/NPC/Canela/normal/Modelo.fbx",
+      "silhouetteIoU": [
+        0.9474,
+        0.941,
+        0.9543
+      ],
+      "sourceBones": 38,
+      "morphBones": 38,
+      "missingCurvePaths": [],
+      "compatible": true,
+      "defaultShapes": 0,
+      "morphShapes": 11,
+      "chosen": "Assets/_HoraAventura/Art/Characters/NPC/Canela/normal/Modelo_Morfos.fbx"
+    },
+    {
+      "id": "Flambo/normal",
+      "default": "Assets/_HoraAventura/Art/Characters/NPC/Flambo/normal/Modelo.fbx",
+      "morph": "Assets/_HoraAventura/Art/Characters/NPC/Flambo/normal/Modelo_Morfos.fbx",
+      "clips": "Assets/_HoraAventura/Art/Characters/NPC/Flambo/normal/Modelo.fbx",
+      "silhouetteIoU": [
+        0.8327,
+        0.6099,
+        0.4765
+      ],
+      "sourceBones": 99,
+      "morphBones": 99,
+      "missingCurvePaths": [],
+      "compatible": true,
+      "defaultShapes": 0,
+      "morphShapes": 47,
+      "chosen": "Assets/_HoraAventura/Art/Characters/NPC/Flambo/normal/Modelo.fbx"
+    },
+    {
+      "id": "LoboFuego/corrompida",
+      "default": "Assets/_HoraAventura/Art/Characters/NPC/LoboFuego/corrompida/Modelo.fbx",
+      "morph": "Assets/_HoraAventura/Art/Characters/NPC/LoboFuego/corrompida/Modelo_Morfos.fbx",
+      "clips": "Assets/_HoraAventura/Art/Characters/NPC/LoboFuego/corrompida/Modelo.fbx",
+      "silhouetteIoU": [
+        0.752,
+        0.7823,
+        0.8133
+      ],
+      "sourceBones": 76,
+      "morphBones": 76,
+      "missingCurvePaths": [],
+      "compatible": true,
+      "defaultShapes": 0,
+      "morphShapes": 15,
+      "chosen": "Assets/_HoraAventura/Art/Characters/NPC/LoboFuego/corrompida/Modelo.fbx"
+    },
+    {
+      "id": "Marceline/normal",
+      "default": "Assets/_HoraAventura/Art/Characters/NPC/Marceline/normal/Modelo.fbx",
+      "morph": "Assets/_HoraAventura/Art/Characters/NPC/Marceline/normal/Modelo_Morfos.fbx",
+      "clips": "Assets/_HoraAventura/Art/Characters/NPC/Marceline/normal/Modelo.fbx",
+      "silhouetteIoU": [
+        0.9777,
+        0.9673,
+        0.9509
+      ],
+      "sourceBones": 249,
+      "morphBones": 249,
+      "missingCurvePaths": [],
+      "compatible": true,
+      "defaultShapes": 0,
+      "morphShapes": 125,
+      "chosen": "Assets/_HoraAventura/Art/Characters/NPC/Marceline/normal/Modelo_Morfos.fbx"
+    },
+    {
+      "id": "Pinguino/reggaeton",
+      "default": "Assets/_HoraAventura/Art/Characters/NPC/Pinguino/reggaeton/Modelo.fbx",
+      "morph": "Assets/_HoraAventura/Art/Characters/NPC/Pinguino/reggaeton/Modelo_Morfos.fbx",
+      "clips": "Assets/_HoraAventura/Art/Characters/NPC/Pinguino/reggaeton/Modelo.fbx",
+      "silhouetteIoU": [
+        0.8564,
+        0.9314,
+        0.9309
+      ],
+      "sourceBones": 14,
+      "morphBones": 14,
+      "missingCurvePaths": [],
+      "compatible": true,
+      "defaultShapes": 0,
+      "morphShapes": 2,
+      "chosen": "Assets/_HoraAventura/Art/Characters/NPC/Pinguino/reggaeton/Modelo.fbx"
+    },
+    {
+      "id": "CriaturaNieve/normal",
+      "default": "Assets/_HoraAventura/Art/Characters/NPC/CriaturaNieve/normal/Modelo.fbx",
+      "morph": "Assets/_HoraAventura/Art/Characters/NPC/CriaturaNieve/normal/Modelo_Morfos.fbx",
+      "clips": "Assets/_HoraAventura/Art/Characters/NPC/CriaturaNieve/normal/Modelo.fbx",
+      "silhouetteIoU": [
+        0.8422,
+        0.9173,
+        0.9386
+      ],
+      "sourceBones": 26,
+      "morphBones": 26,
+      "missingCurvePaths": [],
+      "compatible": true,
+      "defaultShapes": 3,
+      "morphShapes": 22,
+      "chosen": "Assets/_HoraAventura/Art/Characters/NPC/CriaturaNieve/normal/Modelo.fbx"
+    },
+    {
+      "id": "Hunson/corrompida",
+      "default": "Assets/_HoraAventura/Art/Characters/NPC/Hunson/corrompida/Modelo.fbx",
+      "morph": "Assets/_HoraAventura/Art/Characters/NPC/Hunson/corrompida/Modelo_Morfos.fbx",
+      "clips": "Assets/_HoraAventura/Art/Characters/NPC/Hunson/corrompida/Modelo.fbx",
+      "silhouetteIoU": [
+        0.9097,
+        0.8736,
+        0.7424
+      ],
+      "sourceBones": 116,
+      "morphBones": 116,
+      "missingCurvePaths": [],
+      "compatible": true,
+      "defaultShapes": 0,
+      "morphShapes": 92,
+      "chosen": "Assets/_HoraAventura/Art/Characters/NPC/Hunson/corrompida/Modelo.fbx"
+    },
+    {
+      "id": "LoboFuego/normal",
+      "default": "Assets/_HoraAventura/Art/Characters/NPC/LoboFuego/normal/Modelo.fbx",
+      "morph": "Assets/_HoraAventura/Art/Characters/NPC/LoboFuego/normal/Modelo_Morfos.fbx",
+      "clips": "Assets/_HoraAventura/Art/Characters/NPC/LoboFuego/normal/Modelo.fbx",
+      "silhouetteIoU": [
+        0.8688,
+        0.6501,
+        0.6239
+      ],
+      "sourceBones": 76,
+      "morphBones": 76,
+      "missingCurvePaths": [],
+      "compatible": true,
+      "defaultShapes": 0,
+      "morphShapes": 15,
+      "chosen": "Assets/_HoraAventura/Art/Characters/NPC/LoboFuego/normal/Modelo.fbx"
+    },
+    {
+      "id": "Pinguino/corrompida",
+      "default": "Assets/_HoraAventura/Art/Characters/NPC/Pinguino/corrompida/Modelo.fbx",
+      "morph": "Assets/_HoraAventura/Art/Characters/NPC/Pinguino/corrompida/Modelo_Morfos.fbx",
+      "clips": "Assets/_HoraAventura/Art/Characters/NPC/Pinguino/corrompida/Modelo.fbx",
+      "silhouetteIoU": [
+        0.9119,
+        0.9349,
+        0.9379
+      ],
+      "sourceBones": 11,
+      "morphBones": 11,
+      "missingCurvePaths": [],
+      "compatible": true,
+      "defaultShapes": 0,
+      "morphShapes": 2,
+      "chosen": "Assets/_HoraAventura/Art/Characters/NPC/Pinguino/corrompida/Modelo_Morfos.fbx"
+    },
+    {
+      "id": "PrincesaFlama/corrompida",
+      "default": "Assets/_HoraAventura/Art/Characters/NPC/PrincesaFlama/corrompida/Modelo.fbx",
+      "morph": "Assets/_HoraAventura/Art/Characters/NPC/PrincesaFlama/corrompida/Modelo_Morfos.fbx",
+      "clips": "Assets/_HoraAventura/Art/Characters/NPC/PrincesaFlama/corrompida/Modelo.fbx",
+      "silhouetteIoU": [
+        0.538,
+        0.5454,
+        0.5501
+      ],
+      "sourceBones": 183,
+      "morphBones": 183,
+      "missingCurvePaths": [],
+      "compatible": true,
+      "defaultShapes": 0,
+      "morphShapes": 65,
+      "chosen": "Assets/_HoraAventura/Art/Characters/NPC/PrincesaFlama/corrompida/Modelo.fbx"
+    }
+  ],
+  "actors": [
+    {
+      "motionObserved": true,
+      "id": "Finn",
+      "idle": "Finn_Idle",
+      "action": "Finn_Walk",
+      "materials": 30,
+      "pink": 0,
+      "pivotError": 0.0,
+      "idleAdvanced": true
+    },
+    {
+      "motionObserved": true,
+      "id": "BMO",
+      "idle": "EXPORT_BMO_Idle",
+      "action": "EXPORT_BMO_Walk",
+      "materials": 13,
+      "pink": 0,
+      "pivotError": 0.0,
+      "idleAdvanced": true
+    },
+    {
+      "motionObserved": true,
+      "id": "DulcePrincesa",
+      "idle": "Princess_Idle",
+      "action": "Princess_Walk",
+      "materials": 30,
+      "pink": 0,
+      "pivotError": 0.0,
+      "idleAdvanced": true
+    },
+    {
+      "motionObserved": true,
+      "id": "Jake",
+      "idle": "Jake_Idle",
+      "action": "Jake_Walk",
+      "materials": 29,
+      "pink": 0,
+      "pivotError": 0.0,
+      "idleAdvanced": true
+    },
+    {
+      "motionObserved": true,
+      "id": "ReyHelado",
+      "idle": "IK_Idle",
+      "action": "IK_Walk",
+      "materials": 22,
+      "pink": 0,
+      "pivotError": 0.0,
+      "idleAdvanced": true
+    },
+    {
+      "motionObserved": true,
+      "id": "Canela/normal",
+      "idle": "CB_Idle",
+      "action": "CB_Walk",
+      "materials": 9,
+      "pink": 0,
+      "pivotError": 0.0,
+      "idleAdvanced": true
+    },
+    {
+      "motionObserved": true,
+      "id": "CiudadanosGomita/amarillo/corrompida",
+      "idle": "GG_Corrupt_Idle",
+      "action": "GG_Corrupt_Walk",
+      "materials": 17,
+      "pink": 0,
+      "pivotError": 0.0,
+      "idleAdvanced": true
+    },
+    {
+      "motionObserved": true,
+      "id": "CiudadanosGomita/amarillo/normal",
+      "idle": "GG_Idle",
+      "action": "GG_Walk",
+      "materials": 11,
+      "pink": 0,
+      "pivotError": 0.0,
+      "idleAdvanced": true
+    },
+    {
+      "motionObserved": true,
+      "id": "CiudadanosGomita/azul/corrompida",
+      "idle": "GG_Corrupt_Idle",
+      "action": "GG_Corrupt_Walk",
+      "materials": 15,
+      "pink": 0,
+      "pivotError": 0.0,
+      "idleAdvanced": true
+    },
+    {
+      "motionObserved": true,
+      "id": "CiudadanosGomita/azul/normal",
+      "idle": "GG_Idle",
+      "action": "GG_Walk",
+      "materials": 9,
+      "pink": 0,
+      "pivotError": 0.0,
+      "idleAdvanced": true
+    },
+    {
+      "motionObserved": true,
+      "id": "CiudadanosGomita/rojo/corrompida",
+      "idle": "GG_Corrupt_Idle",
+      "action": "GG_Corrupt_Walk",
+      "materials": 14,
+      "pink": 0,
+      "pivotError": 0.0,
+      "idleAdvanced": true
+    },
+    {
+      "motionObserved": true,
+      "id": "CiudadanosGomita/rojo/normal",
+      "idle": "GG_Idle",
+      "action": "GG_Walk",
+      "materials": 7,
+      "pink": 0,
+      "pivotError": 0.0,
+      "idleAdvanced": true
+    },
+    {
+      "motionObserved": true,
+      "id": "CiudadanosGomita/verde/corrompida",
+      "idle": "GG_Corrupt_Idle",
+      "action": "GG_Corrupt_Walk",
+      "materials": 17,
+      "pink": 0,
+      "pivotError": 0.0,
+      "idleAdvanced": true
+    },
+    {
+      "motionObserved": true,
+      "id": "CiudadanosGomita/verde/normal",
+      "idle": "GG_Idle",
+      "action": "GG_Walk",
+      "materials": 10,
+      "pink": 0,
+      "pivotError": 0.0,
+      "idleAdvanced": true
+    },
+    {
+      "motionObserved": true,
+      "id": "GuardiaBanana/corrompida",
+      "idle": "BG_Corrupt_Idle",
+      "action": "BG_Corrupt_Walk",
+      "materials": 78,
+      "pink": 0,
+      "pivotError": 0.0,
+      "idleAdvanced": true
+    },
+    {
+      "motionObserved": true,
+      "id": "GuardiaBanana/normal",
+      "idle": "BG_Idle",
+      "action": "BG_Walk",
+      "materials": 35,
+      "pink": 0,
+      "pivotError": 0.0,
+      "idleAdvanced": true
+    },
+    {
+      "motionObserved": true,
+      "id": "GuardianChicle/corrompida",
+      "idle": "GGU_Boss_Idle",
+      "action": "GGU_Boss_Walk",
+      "materials": 141,
+      "pink": 0,
+      "pivotError": 0.0,
+      "idleAdvanced": true
+    },
+    {
+      "motionObserved": true,
+      "id": "GuardianChicle/normal",
+      "idle": "GGU_Idle",
+      "action": "GGU_Walk",
+      "materials": 117,
+      "pink": 0,
+      "pivotError": 0.0,
+      "idleAdvanced": true
+    },
+    {
+      "motionObserved": true,
+      "id": "MayordomoMenta/normal",
+      "idle": "PB_Idle",
+      "action": "PB_Walk",
+      "materials": 53,
+      "pink": 0,
+      "pivotError": 0.0,
+      "idleAdvanced": true
+    },
+    {
+      "motionObserved": true,
+      "id": "CriaturaNieve/normal",
+      "idle": "Idle",
+      "action": "Walk",
+      "materials": 22,
+      "pink": 0,
+      "pivotError": 0.0,
+      "idleAdvanced": true
+    },
+    {
+      "motionObserved": true,
+      "id": "Pinguino/corrompida",
+      "idle": "COR_Idle",
+      "action": "COR_Walk",
+      "materials": 11,
+      "pink": 0,
+      "pivotError": 0.0,
+      "idleAdvanced": true
+    },
+    {
+      "motionObserved": true,
+      "id": "Pinguino/normal",
+      "idle": "IPN_Idle",
+      "action": "IPN_Walk",
+      "materials": 9,
+      "pink": 0,
+      "pivotError": 0.0,
+      "idleAdvanced": true
+    },
+    {
+      "motionObserved": true,
+      "id": "Pinguino/reggaeton",
+      "idle": "REG_Idle",
+      "action": "REG_Walk",
+      "materials": 51,
+      "pink": 0,
+      "pivotError": 0.0,
+      "idleAdvanced": true
+    },
+    {
+      "motionObserved": true,
+      "id": "Flambo/corrompida",
+      "idle": "FL_Corrupt_Idle",
+      "action": "FL_Corrupt_Walk",
+      "materials": 11,
+      "pink": 0,
+      "pivotError": 0.0,
+      "idleAdvanced": true
+    },
+    {
+      "motionObserved": true,
+      "id": "Flambo/normal",
+      "idle": "FL_Idle",
+      "action": "FL_Walk",
+      "materials": 14,
+      "pink": 0,
+      "pivotError": 0.0,
+      "idleAdvanced": true
+    },
+    {
+      "motionObserved": true,
+      "id": "GuardiaFuego/corrompida",
+      "idle": "FG_Corrupt_Idle",
+      "action": "FG_Corrupt_Walk",
+      "materials": 72,
+      "pink": 0,
+      "pivotError": 0.0,
+      "idleAdvanced": true
+    },
+    {
+      "motionObserved": true,
+      "id": "GuardiaFuego/normal",
+      "idle": "FG_Idle",
+      "action": "FG_Walk",
+      "materials": 66,
+      "pink": 0,
+      "pivotError": 0.0,
+      "idleAdvanced": true
+    },
+    {
+      "motionObserved": true,
+      "id": "LoboFuego/corrompida",
+      "idle": "FW_Corrupt_Idle",
+      "action": "FW_Corrupt_Walk",
+      "materials": 29,
+      "pink": 0,
+      "pivotError": 0.0,
+      "idleAdvanced": true
+    },
+    {
+      "motionObserved": true,
+      "id": "LoboFuego/normal",
+      "idle": "FW_Idle",
+      "action": "FW_Walk",
+      "materials": 29,
+      "pink": 0,
+      "pivotError": 0.0,
+      "idleAdvanced": true
+    },
+    {
+      "motionObserved": true,
+      "id": "PrincesaFlama/corrompida",
+      "idle": "FP_Corrupt_Idle",
+      "action": "FP_Corrupt_Walk",
+      "materials": 50,
+      "pink": 0,
+      "pivotError": 0.0,
+      "idleAdvanced": true
+    },
+    {
+      "motionObserved": true,
+      "id": "PrincesaFlama/normal",
+      "idle": "FP_Float_Idle",
+      "action": "FP_Walk",
+      "materials": 52,
+      "pink": 0,
+      "pivotError": 0.0,
+      "idleAdvanced": true
+    },
+    {
+      "motionObserved": true,
+      "id": "Hunson/corrompida",
+      "idle": "HUN_Corrupt_Idle",
+      "action": "HUN_Corrupt_Walk",
+      "materials": 77,
+      "pink": 0,
+      "pivotError": 0.0,
+      "idleAdvanced": true
+    },
+    {
+      "motionObserved": true,
+      "id": "Hunson/monstruosa",
+      "idle": "HUN_Monster_Idle",
+      "action": "HUN_Monster_Attack01",
+      "materials": 91,
+      "pink": 0,
+      "pivotError": 0.0,
+      "idleAdvanced": true
+    },
+    {
+      "motionObserved": true,
+      "id": "Hunson/normal",
+      "idle": "HUN_Float_Idle",
+      "action": "HUN_Walk",
+      "materials": 67,
+      "pink": 0,
+      "pivotError": 0.0,
+      "idleAdvanced": true
+    },
+    {
+      "motionObserved": true,
+      "id": "Marceline/corrompida",
+      "idle": "MAR_Corrupt_Idle",
+      "action": "MAR_Corrupt_Walk",
+      "materials": 101,
+      "pink": 0,
+      "pivotError": 0.0,
+      "idleAdvanced": true
+    },
+    {
+      "motionObserved": true,
+      "id": "Marceline/murcielago",
+      "idle": "MAR_Bat_Idle",
+      "action": "MAR_Bat_Fly",
+      "materials": 23,
+      "pink": 0,
+      "pivotError": 0.0,
+      "idleAdvanced": true
+    },
+    {
+      "motionObserved": true,
+      "id": "Marceline/normal",
+      "idle": "MAR_Float_Idle",
+      "action": "MAR_Walk",
+      "materials": 83,
+      "pink": 0,
+      "pivotError": 0.0,
+      "idleAdvanced": true
+    }
+  ],
+  "transitions": [
+    {
+      "from": "Marceline/normal",
+      "to": "Marceline/murcielago",
+      "swappedRig": true,
+      "vfx": true
+    },
+    {
+      "from": "Marceline/murcielago",
+      "to": "Marceline/normal",
+      "swappedRig": true,
+      "vfx": true
+    },
+    {
+      "from": "Marceline/normal",
+      "to": "Marceline/corrompida",
+      "swappedRig": true,
+      "vfx": true
+    },
+    {
+      "from": "Marceline/corrompida",
+      "to": "Marceline/normal",
+      "swappedRig": true,
+      "vfx": true
+    },
+    {
+      "from": "Hunson/normal",
+      "to": "Hunson/corrompida",
+      "swappedRig": true,
+      "vfx": true
+    },
+    {
+      "from": "Hunson/normal",
+      "to": "Hunson/monstruosa",
+      "swappedRig": true,
+      "vfx": true
+    },
+    {
+      "from": "Hunson/corrompida",
+      "to": "Hunson/normal",
+      "swappedRig": true,
+      "vfx": true
+    },
+    {
+      "from": "Hunson/monstruosa",
+      "to": "Hunson/normal",
+      "swappedRig": true,
+      "vfx": true
+    }
+  ]
+}

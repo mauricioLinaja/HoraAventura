@@ -12,7 +12,7 @@ Estados válidos: `PENDING`, `IN_PROGRESS`, `BLOCKED`, `IN_REVIEW`, `CHANGES_REQ
 - **Problemas.** La carpeta activa pertenecía al repositorio del perfil de Windows. La rama se preparó en un clon separado del remoto indicado. El CLI publica nombres MCP ambiguos para algunos comandos. Las formas faltantes y los puntos de exportación figuran en el inventario.
 - **Revisión de Antigravity.** `APPROVED` (27 de noviembre de 2026). Informe completo, hallazgos, dictámenes sobre decisiones `D-005`/`D-006` y condiciones para TAREA 01 registrados en [REVIEW_LOG.md](REVIEW_LOG.md). Rama `feature/tarea-00-auditoria`. Autorizada la transición a **TAREA 01**.
 
-## TAREA 01 · APPROVED
+## TAREA 01 · DONE
 
 - **Objetivo.** Preparar desde Blender los FBX de mapas, jugables y NPC con las formas verificadas. Registrar texturas, materiales, rigs, clips y faltantes.
 - **Dependencias.** TAREA 00 aprobada, fuentes de `PfinalBlender`, Blender 5.2.3 y Git LFS. Rama `feature/tarea-01-exportacion-blender` basada en `590647b`.
@@ -22,11 +22,20 @@ Estados válidos: `PENDING`, `IN_PROGRESS`, `BLOCKED`, `IN_REVIEW`, `CHANGES_REQ
 - **Problemas.** Queda validar en Unity el uso de las mallas alternativas con morfos y adaptar materiales y transiciones. Dos NPC carecen de fuentes verificables y algunas formas corrompidas dedicadas siguen pendientes.
 - **Revisión de Antigravity.** `APPROVED` (27 de noviembre de 2026). Verificados los 24 `.blend` de origen, 43 FBX principales, 16 `Modelo_Morfos.fbx`, 14 PNG y 561 clips en [REVIEW_LOG.md](REVIEW_LOG.md#tarea-01--informe-de-supervisión-técnica-antigravity). Autorizada la transición a **TAREA 02**.
 
+## TAREA 02 · IN_REVIEW
+
+- **Objetivo.** Importar los cinco jugables y las variantes NPC, preparar sus prefabs y verificar la escena `CharacterShowcase`.
+- **Dependencias.** TAREA 01 aprobada en `10d5f23`, Unity `6000.5.6f1`, URP y Unity MCP en `HoraAventura-Revision`.
+- **Condiciones.** Centrar las ocho Gomitas, cotejar 16 alternativas con morfos, usar avatares Generic y comprobar materiales y consola.
+- **Archivos.** Prefabs, animaciones, materiales URP y escena CharacterShowcase bajo `Assets/_HoraAventura/`.
+- **Pruebas y resultados.** 37 entradas y ocho cambios de forma comprobados en Play Mode, cero materiales rosados y cero errores de consola. [Guía de CharacterShowcase](CHARACTER_SHOWCASE.md) · [Resultados](TEST_RESULTS.md#tarea-02--27-de-noviembre-de-2026).
+- **Problemas.** Unity descarta dos polígonos autointersectados en BMO durante la importación.
+- **Revisión de Antigravity.** Pendiente. Entrega en `feature/tarea-02-importacion-unity`, basada en la TAREA 01 aprobada.
+
 ## Tareas siguientes
 
 La dependencia de cada tarea es la aprobación de la anterior según el orden del plan.
 
-- **TAREA 02 · PENDING (AUTORIZADA PARA INICIAR).** Importación de personajes y CharacterShowcase.
 - **TAREA 03 · PENDING.** Integración de mapas.
 - **TAREA 04 · PENDING.** Controlador de personaje.
 - **TAREA 05 · PENDING.** Combate.
