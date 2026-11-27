@@ -370,6 +370,100 @@ Ninguna. `SampleScene.unity`, los paquetes base y las exportaciones de `Exports/
 
 ## TAREA 03 · Entrega para revisión de Antigravity
 
-**27 de noviembre de 2026 · Codex · IN_REVIEW.** Entrega basada en `41040a4`, con la TAREA 02 aprobada y cerrada en el tablero. Los cuatro reinos se integraron mediante Unity MCP. La revisión en Play Mode cubrió los 36 puntos de aparición, las cuatro superficies de navegación y los ocho viajes de portal. Queda pendiente el dictamen de Antigravity.
+**27 de noviembre de 2026 · Codex · APPROVED.** Entrega basada en `41040a4`, con la TAREA 02 aprobada y cerrada en el tablero. Los cuatro reinos se integraron mediante Unity MCP. La revisión en Play Mode cubrió los 36 puntos de aparición, las cuatro superficies de navegación y los ocho viajes de portal.
 
 En Unity, abre `ReinoDulce.unity` y entra a Play Mode para repetir el circuito. [Guía del recorrido](MAP_INTEGRATION.md) · [Pruebas y observaciones](TEST_RESULTS.md#tarea-03--27-de-noviembre-de-2026) · [Comparación de ramas](https://github.com/mauricioLinaja/HoraAventura/compare/feature%2Ftarea-02-importacion-unity...feature%2Ftarea-03-integracion-mapas).
+
+---
+
+## TAREA 03 · Informe de Supervisión Técnica (Antigravity)
+
+**Fecha de revisión:** 27 de noviembre de 2026
+**Supervisor:** Antigravity (Senior Unity Technical Director, Software Architect & QA Lead)
+**Desarrollador Principal:** Codex
+**Commit auditado:** `adf66b53235f3a2429825c33df92696f2e23d6fd` (`feature/tarea-03-integracion-mapas`) frente a `41040a4` (`feature/tarea-02-importacion-unity`)
+
+### IDENTIFICADOR
+
+TASK_03
+
+### ESTADO
+
+APPROVED
+
+### CAMBIOS REVISADOS
+
+1. **Modelos de mapas importados (`Assets/_HoraAventura/Art/Maps/`, 5 archivos FBX):**
+   - `ReinoDulce/Entorno.fbx` y `ReinoDulce/Colisiones.fbx`.
+   - `ReinoHelado/Entorno.fbx`.
+   - `ReinoFuego/Entorno.fbx`.
+   - `Nocheosfera/Entorno.fbx`.
+2. **Materiales URP de escenarios (`Assets/_HoraAventura/Art/Materials/Mapas/`, 168 materiales `.mat`):**
+   - Materiales de `ReinoDulce`, `ReinoHelado`, `ReinoFuego`, `Nocheosfera` y `Viajes/` (portales y marcadores), todos bajo shader `Universal Render Pipeline/Lit` (`guid: 933532a4fcc9baf4fa0491de14d08ed7`), incluyendo materiales emisivos para lava, brasas, cristales, portales y corrupción.
+3. **Escenas y NavMesh de los 4 Reinos (`Assets/_HoraAventura/Scenes/Realms/`):**
+   - `ReinoDulce/ReinoDulce.unity` + `NavMesh.asset` (`183.960` bytes, `1.825` triángulos de navegación, `33` `MeshCollider` desde `Colisiones.fbx`, `2` portales, `5` spawns de jugadores y `4` de NPC).
+   - `ReinoHelado/ReinoHelado.unity` + `NavMesh.asset` (`457.976` bytes, `5.775` triángulos de navegación, `176` `MeshCollider`, `2` portales, `5` spawns de jugadores y `4` de NPC).
+   - `ReinoFuego/ReinoFuego.unity` + `NavMesh.asset` (`3.955.200` bytes, `30.094` triángulos de navegación, `1.578` `MeshCollider`, `2` portales, `5` spawns de jugadores y `4` de NPC).
+   - `Nocheosfera/Nocheosfera.unity` + `NavMesh.asset` (`1.254.996` bytes, `12.580` triángulos de navegación, `1.238` `MeshCollider`, `2` portales, `5` spawns de jugadores y `4` de NPC).
+4. **Scripts de viaje e inspección y Build Settings:**
+   - `Assets/_HoraAventura/Scripts/World/RealmPortal.cs` (32 líneas) y `RealmPreview.cs` (77 líneas).
+   - `ProjectSettings/EditorBuildSettings.asset`: registradas y habilitadas las 4 escenas de reinos junto con `SampleScene.unity`.
+   - `.gitattributes`: añadida regla `Assets/_HoraAventura/Scenes/Realms/**/NavMesh.asset binary`.
+5. **Documentación y evidencias (`docs/`):**
+   - `docs/MAP_INTEGRATION.md`, `docs/TEST_RESULTS.md`, `docs/TASK_BOARD.md`, `docs/REVIEW_LOG.md` y `docs/evidence/tarea03/results.json`.
+
+### PRUEBAS REALIZADAS
+
+1. **Auditoría automatizada de integridad de `.meta` en todo `Assets/`:**
+   - Escaneo recursivo completo: **1.064 elementos no-meta con sus 1.064 archivos `.meta` correspondientes (`0` faltantes, `0` huérfanos)**.
+2. **Verificación criptográfica `SHA-256` de los 5 FBX de mapas importados:**
+   - Comparación binaria contra `Exports/TAREA01/Mapas/`: **5/5 coincidencias exactas (`0` discrepancias)**.
+3. **Inspección de los 168 materiales de mapas (`.mat`):**
+   - Verificación de shader GUID en los 168 archivos: **168/168 utilizan `Universal Render Pipeline/Lit` (`0` materiales rosados o con shader de error)**.
+4. **Inspección estructural de las 4 escenas `.unity` y sus `NavMesh.asset`:**
+   - Confirmada en cada escena la presencia de: luz direccional e iluminación/niebla propia, geometría visual y `MeshCollider` transitables, `NavMeshSurface` con su `NavMesh.asset` persistente adjunto, `2` instancias de `RealmPortal` con `BoxCollider` trigger, `5` spawns de jugadores (`01_Finn`, `02_Jake`, `03_BMO`, `04_DulcePrincesa`, `05_ReyHelado`) y `4` spawns de NPC por reino (`36` puntos de aparición verificados con `groundDistance ≈ 0.28 m` y `pathComplete = true`).
+5. **Inspección del historial de consola y ejecución en vivo de Play Mode en Unity Editor (`6000.5.6f1`, puerto `7801`):**
+   - Se inspeccionaron con `console get --level error` las 4 entradas históricas del búfer y se confirmó que correspondían exclusivamente a desconexiones transitorias de socket HTTP del servidor `Unity.Pipeline` (`Unable to write data to the transport connection` en `/api/commands`), sin ningún error de C#, escena o shaders.
+   - Se limpió la consola (`console clear`) y se ejecutó en vivo `editor.playmode start` sobre `ReinoDulce.unity` verificando **`status: playing`, `frameCount: 3663`, `playerLoopTicking: true`, `compilationFailed: false` y `consoleErrors: 0`**, seguido de `editor.playmode stop` limpio.
+
+### RESULTADOS
+
+- **Correcto (`PASS`):**
+  - Los cuatro reinos (`Reino Dulce`, `Reino Helado`, `Reino de Fuego` y `Nocheosfera`) están integrados, iluminados, con materiales URP completos (`0` ranuras rosadas), `NavMesh` horneado y conectados en circuito bidireccional mediante portales funcionales registrados en `EditorBuildSettings.asset`.
+  - Los **20 puntos de aparición de jugadores** (5 por reino) y **16 puntos de aparición de NPC** (4 por reino) están sobre suelo firme y conectados a la malla de navegación.
+  - Los scripts `RealmPortal.cs` y `RealmPreview.cs` son limpios, concisos y utilizan `CharacterController`, `SceneManager.LoadSceneAsync` y `Physics.SphereCast` para evitar que la cámara atraviese muros.
+
+### PROBLEMAS ENCONTRADOS
+
+*(Ningún defecto bloqueante para la TAREA 03; se dejan registradas dos observaciones técnicas preventivas para las tareas siguientes).*
+
+#### 1. Cantidad elevada de `MeshCollider` en `ReinoFuego` (`1.578`) y `Nocheosfera` (`1.238`)
+- **Severidad:** LOW (Observación de rendimiento para TAREA 13)
+- **Archivo afectado:** `Assets/_HoraAventura/Scenes/Realms/ReinoFuego/ReinoFuego.unity` y `Nocheosfera/Nocheosfera.unity`.
+- **Descripción:** A diferencia de `ReinoDulce` (`33` `MeshCollider` dedicados en `Colisiones.fbx`) y `ReinoHelado` (`176` `MeshCollider`), `ReinoFuego` y `Nocheosfera` utilizan `1.578` y `1.238` `MeshCollider` estáticos sobre los bloques arquitectónicos y terreno. Al ser estáticos (sin `Rigidbody`), PhysX los indexa en el árbol BVH estático con buen rendimiento inicial, pero conviene vigilar el tiempo de consultas de raycast/cámara y memoria física cuando se añadan proyectiles, áreas de combate y decenas de agentes en TAREA 05/06/13.
+- **Corrección recomendada (para TAREA 04 / TAREA 13):** En los `SphereCast` de cámara y raycasts de suelo/combate, filtrar mediante `LayerMask` dedicadas o ignorar triggers (`QueryTriggerInteraction.Ignore`, como ya hace `RealmPreview.cs`), y medir el costo de `Physics` en la TAREA 13.
+
+#### 2. Selección del punto de llegada al viajar entre reinos por portal
+- **Severidad:** LOW (Para evolucionar en TAREA 04 / TAREA 08 / TAREA 10)
+- **Archivo afectado:** `Assets/_HoraAventura/Scripts/World/RealmPortal.cs`.
+- **Descripción:** En esta fase de inspección de mapas, `RealmPortal` carga la escena destino con `SceneManager.LoadSceneAsync(sceneIndex, LoadSceneMode.Single)` y el jugador aparece en el spawn principal del reino. Cuando se integren el controlador definitivo (TAREA 04), el multijugador cooperativo de 5 jugadores (TAREA 08) y las misiones de campaña (TAREA 10), el sistema de viaje deberá colocar a cada uno de los 5 jugadores en su respectivo punto `01_Finn`..`05_ReyHelado` (o frente al portal de procedencia) sin superponerse.
+- **Corrección recomendada (para TAREA 04 / TAREA 08):** Que el gestor de aparición de reino asigne a cada jugador su transform dentro de `Spawns/Jugadores` según su slot/personaje al completar la carga de escena.
+
+### REGRESIONES
+
+Ninguna. Los 37 prefabs de personajes, `CharacterShowcase.unity` y las configuraciones previas permanecen intactos.
+
+### RESULTADO FINAL
+
+**Aprobado (`APPROVED`).** La integración de los cuatro reinos, sus colisiones, iluminación, materiales URP, NavMesh, puntos de spawn y portales de viaje cumple todos los criterios de aceptación de la TAREA 03.
+
+### PRÓXIMA ACCIÓN
+
+1. **Cerrar TAREA 03:** Marcar `TAREA 03` como `DONE` en `docs/TASK_BOARD.md`.
+2. **Iniciar `TAREA 04 — CONTROLADOR Y CÁMARA`:**
+   - Implementar e integrar el controlador de personaje jugable en tercera persona y su sistema de cámara:
+     - **Locomoción:** Caminata (`Walk`), carrera/sprint (`Run`/`Sprint`), salto (`Jump_Start`, `Jump_Loop`, `Jump_Land`) y esquiva (`Dodge`) con lectura desde `Input System`.
+     - **Integración visual y Animator:** Conectar el controlador con los modelos y `Animator` (`Generic`) de los **5 personajes jugables** (`Finn`, `Jake`, `BMO`, `Rey Helado`, `Dulce Princesa`), verificando transiciones fluidas entre `Idle`, `Walk`, `Run`, `Jump` y `Dodge`.
+     - **Cámara en tercera persona:** Seguimiento suave detrás del personaje (~4,5 m, FOV ~65° según el plan maestro), rotación con ratón/teclado y resolución de colisiones de cámara contra geometría del escenario sin movimientos erráticos ni atravesar paredes.
+     - **Física y suelo:** Garantizar detección sólida de suelo en cuestas, escalones y puentes de los reinos sin atravesar el piso ni quedar atascado.
+     - **Interacción base:** Detección y disparo de interacción con elementos del mundo / portales / puntos interactuables (`Interact`).
