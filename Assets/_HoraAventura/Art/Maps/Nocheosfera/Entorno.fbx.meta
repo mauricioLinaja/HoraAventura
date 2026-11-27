@@ -1,0 +1,464 @@
+fileFormatVersion: 2
+guid: 421b49f1f7a798b4d8d31fa786729eea
+ModelImporter:
+  serializedVersion: 24501
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_NS_AshStone
+    second: {fileID: 2100000, guid: ea28df4fdf3fd4f4ea52a230cc6a9996, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_NS_ColdInlay
+    second: {fileID: 2100000, guid: 67d950f00bab7fc47933056b019ed2a0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_NS_Corruption
+    second: {fileID: 2100000, guid: b42a7026b91d8d844bf4250fe5f102f9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_NS_CrimsonRock
+    second: {fileID: 2100000, guid: 703842b5e12ec90449f1adb864a09cfb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_NS_Crystal
+    second: {fileID: 2100000, guid: e062db7ea0ed63349b812a896b43cfb5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_NS_CrystalRidge
+    second: {fileID: 2100000, guid: 353b8befe0c57344eb78756dd01c76f8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_NS_CrystalTip
+    second: {fileID: 2100000, guid: 7a18aa798ea65904c9db476f4795278f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_NS_DarkStone
+    second: {fileID: 2100000, guid: 4639a22642baa3a4385f657b66f13134, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_NS_DimensionalFog
+    second: {fileID: 2100000, guid: 2b8b8876bd23d974fa87d945f369862c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_NS_IncandescentTrim
+    second: {fileID: 2100000, guid: 909361f198a34ee4d93885530d0cc585, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_NS_PortalCore
+    second: {fileID: 2100000, guid: 069386d13732f2d48b3cd1981a272925, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_NS_PortalPaving
+    second: {fileID: 2100000, guid: 064727f93f6bd2843811edeaa9d6ddfe, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_NS_PulsePale
+    second: {fileID: 2100000, guid: ddcaa84887114e54a90d20f73045c1e8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_NS_PurpleStone
+    second: {fileID: 2100000, guid: e34c6b1bcda47d345adb759fc8800467, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_NS_RuneHot
+    second: {fileID: 2100000, guid: de5db1a0036ae4c41abc01e907316366, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: NS Arista granate
+    second: {fileID: 2100000, guid: ed9697db344b99f41b79b5c1144ef308, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: NS Basalto negro
+    second: {fileID: 2100000, guid: a0d8da856ee31f443947e2c25b923669, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: NS Borde mineral
+    second: {fileID: 2100000, guid: 837bcd559af6e6349b70b998cc963caf, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "NS Bosque _ Se\xF1al malva"
+    second: {fileID: 2100000, guid: ea3a3e7cc6a450148af1c77e468beefa, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: NS Corredor _ Ocre ceniza
+    second: {fileID: 2100000, guid: 6c69480c58141de47a1ff42559c8e3d8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: NS Corredor _ Piedra rosada
+    second: {fileID: 2100000, guid: a1797122ead8a86458fc5731ec8bed67, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: NS Corredor _ Piedra violeta
+    second: {fileID: 2100000, guid: c9bc207af24502147a6bd9ac824be47f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: NS Estrato vino
+    second: {fileID: 2100000, guid: eab031bc118669141b410ad9b8b19279, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: NS Falla _ Brasas
+    second: {fileID: 2100000, guid: 217ce5b6115230445a1ae5bfb28dd185, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "NS Frontera _ Pizarra a\xF1il"
+    second: {fileID: 2100000, guid: e22694946fde32b4aa2587c2519083c5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: NS Luz abisal
+    second: {fileID: 2100000, guid: 72ebf263b3d1c2f4996def93dd147932, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: NS Nivel 01 _ Ceniza malva
+    second: {fileID: 2100000, guid: 6d77729bd220b8941866cee11c50ee1d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: NS Nivel 02 _ Pizarra coral
+    second: {fileID: 2100000, guid: b8afbabc19ccf1149929c70c13df2872, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: NS Nivel 03 _ Basalto rojo
+    second: {fileID: 2100000, guid: c05df7792e645a54889f6969f34510e9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: NS Nivel 04 _ Piedra amatista
+    second: {fileID: 2100000, guid: ca5f9580f46c395439880bd79874a16e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "NS Portal _ Se\xF1al violeta"
+    second: {fileID: 2100000, guid: 5c1c154aadb7b6f4eb51d2651f42cd08, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "NS Roca carm\xEDn"
+    second: {fileID: 2100000, guid: 954e3b571f777694384187ce83b25128, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: NSD_M_Amber
+    second: {fileID: 2100000, guid: 136f892f625f30446b50747c2943fde3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: NSD_M_Basalt
+    second: {fileID: 2100000, guid: 8cff1501a02441b419e5abf8c774269d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: NSD_M_Black_Iron
+    second: {fileID: 2100000, guid: 05557cccbeba7764ca2060432f1eda21, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: NSD_M_Burnished_Bronze
+    second: {fileID: 2100000, guid: 413814ee765aec740ac5a1550b2132b5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: NSD_M_Carved_Rose
+    second: {fileID: 2100000, guid: 2560d9506e0105b45b60f98c14ab0bd7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: NSD_M_Corruption
+    second: {fileID: 2100000, guid: bfb8a2a46dd5f924da8552731d2d6f97, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: NSD_M_Deep_Recess
+    second: {fileID: 2100000, guid: d7a80a4012446b548b023cc3ca7a1814, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: NSD_M_Garnet
+    second: {fileID: 2100000, guid: c669b8709d54bed43877bb9754ec32de, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: NSD_M_Paving
+    second: {fileID: 2100000, guid: f11b09c8d9174bf41b516f96ddb8caec, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: NSD_M_Slate_Violet
+    second: {fileID: 2100000, guid: 8560cb2b7a48b2748b48a5039a3bad67, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: NSK_M_Amber
+    second: {fileID: 2100000, guid: 03baee84bfb10614eb23103f04f50d72, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: NSK_M_Amethyst
+    second: {fileID: 2100000, guid: 83eecea3bb8e74440a782704704b2006, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: NSK_M_Basalt
+    second: {fileID: 2100000, guid: a134266dd5bcdda4097390f6e5aec37e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: NSK_M_Bronze
+    second: {fileID: 2100000, guid: 0c516f3f77c34ff4eb29a47a904f58b1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: NSK_M_Cinder_Red
+    second: {fileID: 2100000, guid: 67e5db596a2995a45b6774d5286d6467, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: NSK_M_Crystal_Base
+    second: {fileID: 2100000, guid: 4c222f6617c798b4a95d3879ebae2829, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: NSK_M_Crystal_Facet
+    second: {fileID: 2100000, guid: 1551f32a361cc6643972784ce66db748, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: NSK_M_Crystal_Hot
+    second: {fileID: 2100000, guid: baf526aeca65e43479b17245f6116d68, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: NSK_M_Crystal_Tip
+    second: {fileID: 2100000, guid: 7cc46b1bde9bd314f901d65bc2b19458, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: NSK_M_Dark_Wood
+    second: {fileID: 2100000, guid: 096f94b43ef80194292a7f5bff49210a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: NSK_M_Garnet
+    second: {fileID: 2100000, guid: 1f296ba8337ae67499b268e885547fa5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: NSK_M_Iron
+    second: {fileID: 2100000, guid: 1571099a6c171db4aa19196ad81e7225, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: NSK_M_Paving
+    second: {fileID: 2100000, guid: 65a1f0d57b808e84eb2ad35e254bd71d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: NSK_M_Rose_Stone
+    second: {fileID: 2100000, guid: 83a2565a6fec5b04080f962d2540db78, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: NSK_M_Slate
+    second: {fileID: 2100000, guid: d254411a583528f489b02776d34ef70a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: NSK_M_Void
+    second: {fileID: 2100000, guid: c947bd5ba884d154b8052a60d832f7ac, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: NSK_M_Wood_Trim
+    second: {fileID: 2100000, guid: 645fce6320b8e344d8ef200c09e9b353, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: NSP_M_AmberWindows
+    second: {fileID: 2100000, guid: d967f0f55e5462949889de7af30629e1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: NSP_M_AmethystRoof
+    second: {fileID: 2100000, guid: b01dc8b75e0918b44b8bbfa9cec8b443, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: NSP_M_BronzedEdges
+    second: {fileID: 2100000, guid: eb3578dacec4faf40a7eab26c0ef91bf, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: NSP_M_Garnet
+    second: {fileID: 2100000, guid: 492d34336387f5b41b2917882a9af52d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: NSP_M_Horn
+    second: {fileID: 2100000, guid: 0d5ee2cbcb78b2244abcd602023505f4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: NSP_M_HornShadow
+    second: {fileID: 2100000, guid: ccc64bdec4f69c74eb23e072f27f8623, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: NSP_M_MagentaCorruption
+    second: {fileID: 2100000, guid: 972a7ad3ee4cdbd478cc880fa013e5cb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: NSP_M_Obsidian
+    second: {fileID: 2100000, guid: 2072d555ec74ad643ae8b5f4a6717a8f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: NSP_M_PlumPaving
+    second: {fileID: 2100000, guid: 11eaa6af170958d4f911600f50b50f0f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: NSP_M_Recess
+    second: {fileID: 2100000, guid: 6eb59641ecc093c4789cee5b13ee580f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: NSP_M_RoseStone
+    second: {fileID: 2100000, guid: 39d4475ef1910dc4e996f7edec8ebbc4, type: 2}
+  materials:
+    materialImportMode: 1
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+    searchTexturesGlobally: 0
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 1
+    importCameras: 0
+    importLights: 0
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    generateMeshLods: 0
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
+    importUVs: -1
+    importVertexColors: 1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+    calculateBlendshapeNormalsDeltaFromImportedNormals: 0
+  referencedClips: []
+  importAnimation: 0
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 2
+  humanoidOversampling: 1
+  avatarSetup: 0
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

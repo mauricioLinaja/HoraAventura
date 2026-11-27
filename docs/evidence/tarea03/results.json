@@ -1,0 +1,285 @@
+{
+  "unity": "6000.5.6f1",
+  "materialRemaps": {
+    "ReinoDulce": 17,
+    "ReinoHelado": 15,
+    "ReinoFuego": 58,
+    "Nocheosfera": 70
+  },
+  "playModeErrors": 0,
+  "editorConsoleHistoricalErrors": 2,
+  "pipelineHistoricalErrorEvents": 4,
+  "compilationFailed": false,
+  "previewInput": {
+    "moved": 2.20764542,
+    "reset": true
+  },
+  "maps": {
+    "ReinoDulce": {
+      "spawns": [
+        {
+          "name": "01_Finn",
+          "groundDistance": 0.28000322,
+          "pathComplete": true
+        },
+        {
+          "name": "02_Jake",
+          "groundDistance": 0.28000322,
+          "pathComplete": true
+        },
+        {
+          "name": "03_BMO",
+          "groundDistance": 0.28000322,
+          "pathComplete": true
+        },
+        {
+          "name": "04_DulcePrincesa",
+          "groundDistance": 0.280003428,
+          "pathComplete": true
+        },
+        {
+          "name": "05_ReyHelado",
+          "groundDistance": 0.280003428,
+          "pathComplete": true
+        },
+        {
+          "name": "GuardiaBanana",
+          "groundDistance": 0.280002534,
+          "pathComplete": true
+        },
+        {
+          "name": "CiudadanosGomita",
+          "groundDistance": 0.280002534,
+          "pathComplete": true
+        },
+        {
+          "name": "Canela",
+          "groundDistance": 0.280003637,
+          "pathComplete": true
+        },
+        {
+          "name": "GuardianChicle",
+          "groundDistance": 0.280003637,
+          "pathComplete": true
+        }
+      ],
+      "pinkSlots": 0,
+      "playerGrounded": true,
+      "agentPathComplete": true,
+      "navTriangles": 1825,
+      "terrainColliders": 33
+    },
+    "ReinoHelado": {
+      "spawns": [
+        {
+          "name": "01_Finn",
+          "groundDistance": 0.280009031,
+          "pathComplete": true
+        },
+        {
+          "name": "02_Jake",
+          "groundDistance": 0.280009031,
+          "pathComplete": true
+        },
+        {
+          "name": "03_BMO",
+          "groundDistance": 0.280009031,
+          "pathComplete": true
+        },
+        {
+          "name": "04_DulcePrincesa",
+          "groundDistance": 0.28001,
+          "pathComplete": true
+        },
+        {
+          "name": "05_ReyHelado",
+          "groundDistance": 0.2800095,
+          "pathComplete": true
+        },
+        {
+          "name": "Pinguino",
+          "groundDistance": 0.280008346,
+          "pathComplete": true
+        },
+        {
+          "name": "CriaturaNieve",
+          "groundDistance": 0.280008316,
+          "pathComplete": true
+        },
+        {
+          "name": "Pinguino_02",
+          "groundDistance": 0.2800095,
+          "pathComplete": true
+        },
+        {
+          "name": "CriaturaNieve_02",
+          "groundDistance": 0.280009985,
+          "pathComplete": true
+        }
+      ],
+      "pinkSlots": 0,
+      "playerGrounded": true,
+      "agentPathComplete": true,
+      "navTriangles": 5775,
+      "terrainColliders": 176
+    },
+    "ReinoFuego": {
+      "spawns": [
+        {
+          "name": "01_Finn",
+          "groundDistance": 0.2799912,
+          "pathComplete": true
+        },
+        {
+          "name": "02_Jake",
+          "groundDistance": 0.279993743,
+          "pathComplete": true
+        },
+        {
+          "name": "03_BMO",
+          "groundDistance": 0.2799981,
+          "pathComplete": true
+        },
+        {
+          "name": "04_DulcePrincesa",
+          "groundDistance": 0.280006737,
+          "pathComplete": true
+        },
+        {
+          "name": "05_ReyHelado",
+          "groundDistance": 0.28000176,
+          "pathComplete": true
+        },
+        {
+          "name": "Flambo",
+          "groundDistance": 0.279993117,
+          "pathComplete": true
+        },
+        {
+          "name": "GuardiaFuego",
+          "groundDistance": 0.279999316,
+          "pathComplete": true
+        },
+        {
+          "name": "PrincesaFlama",
+          "groundDistance": 0.279996336,
+          "pathComplete": true
+        },
+        {
+          "name": "LoboFuego",
+          "groundDistance": 0.28000024,
+          "pathComplete": true
+        }
+      ],
+      "pinkSlots": 0,
+      "playerGrounded": true,
+      "agentPathComplete": true,
+      "navTriangles": 30094,
+      "terrainColliders": 1578
+    },
+    "Nocheosfera": {
+      "spawns": [
+        {
+          "name": "01_Finn",
+          "groundDistance": 0.279996783,
+          "pathComplete": true
+        },
+        {
+          "name": "02_Jake",
+          "groundDistance": 0.279996783,
+          "pathComplete": true
+        },
+        {
+          "name": "03_BMO",
+          "groundDistance": 0.279996783,
+          "pathComplete": true
+        },
+        {
+          "name": "04_DulcePrincesa",
+          "groundDistance": 0.279996783,
+          "pathComplete": true
+        },
+        {
+          "name": "05_ReyHelado",
+          "groundDistance": 0.279996783,
+          "pathComplete": true
+        },
+        {
+          "name": "Marceline",
+          "groundDistance": 0.279992938,
+          "pathComplete": true
+        },
+        {
+          "name": "Hunson",
+          "groundDistance": 0.279992938,
+          "pathComplete": true
+        },
+        {
+          "name": "Encuentro_01",
+          "groundDistance": 0.279995233,
+          "pathComplete": true
+        },
+        {
+          "name": "Encuentro_02",
+          "groundDistance": 0.2799951,
+          "pathComplete": true
+        }
+      ],
+      "pinkSlots": 0,
+      "playerGrounded": true,
+      "agentPathComplete": true,
+      "navTriangles": 12580,
+      "terrainColliders": 1238
+    }
+  },
+  "crossings": [
+    {
+      "from": "ReinoDulce",
+      "to": "ReinoHelado",
+      "pathLength": 12.2065563,
+      "controllerMoves": 41
+    },
+    {
+      "from": "ReinoHelado",
+      "to": "ReinoFuego",
+      "pathLength": 12.2065763,
+      "controllerMoves": 41
+    },
+    {
+      "from": "ReinoFuego",
+      "to": "Nocheosfera",
+      "pathLength": 12.2266054,
+      "controllerMoves": 41
+    },
+    {
+      "from": "Nocheosfera",
+      "to": "ReinoDulce",
+      "pathLength": 12.2468987,
+      "controllerMoves": 41
+    },
+    {
+      "from": "ReinoDulce",
+      "to": "Nocheosfera",
+      "pathLength": 12.2065582,
+      "controllerMoves": 41
+    },
+    {
+      "from": "Nocheosfera",
+      "to": "ReinoFuego",
+      "pathLength": 12.2065687,
+      "controllerMoves": 41
+    },
+    {
+      "from": "ReinoFuego",
+      "to": "ReinoHelado",
+      "pathLength": 12.2120018,
+      "controllerMoves": 41
+    },
+    {
+      "from": "ReinoHelado",
+      "to": "ReinoDulce",
+      "pathLength": 12.2066307,
+      "controllerMoves": 41
+    }
+  ]
+}

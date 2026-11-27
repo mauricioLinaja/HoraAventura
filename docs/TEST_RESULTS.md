@@ -40,3 +40,16 @@ Las pruebas de jugabilidad, rendimiento, importación de modelos, primera experi
 - **Cobertura.** El Editor validó el catálogo. Las pruebas de integración de mapas, rendimiento, jugabilidad y multijugador corresponden a tareas posteriores.
 
 [Informe y controles de revisión](CHARACTER_SHOWCASE.md) · [Evidencia de Play Mode](evidence/tarea02/character-showcase.jpg) · [Resultados detallados](evidence/tarea02/results.json).
+
+## TAREA 03 · 27 de noviembre de 2026
+
+- **Fuentes.** Verificados por SHA-256 los cinco FBX importados frente a `Exports/TAREA01/Mapas/`. Los cuatro entornos remapean 160 materiales a URP Lit. Dos materiales del manifiesto quedan como recursos sin asignación en los FBX.
+- **Colisión y aparición.** En Play Mode, los cuatro CharacterController aterrizaron sobre la geometría. Los 20 puntos de jugador y 16 de NPC tenían suelo, espacio para una cápsula y una ruta de navegación completa al punto inicial.
+- **NavMesh.** Datos horneados persistentes por reino. Las cuatro sondas `NavMeshAgent` calcularon una ruta completa entre dos marcadores NPC.
+- **Viajes.** Ocho entradas físicas al vano con `CharacterController.Move` activaron el trigger, cargaron la escena destino y dejaron un marcador apoyado en suelo sólido. Se completó el circuito en los dos sentidos.
+- **Entrada local.** La sonda de Input System envió W y el marcador se desplazó 2.21 m. Con R volvió al punto de aparición y quedó en suelo.
+- **URP y consola.** Las escenas cargadas registraron cero ranuras con material inválido o shader de error, cero errores de juego durante el recorrido y ninguna compilación fallida. Por separado, la sesión conservó errores históricos de transporte del paquete Unity Pipeline de las importaciones iniciales (cuatro eventos, dos entradas agrupadas).
+- **Advertencias de importación.** Unity avisó de polígonos autointersectados descartados en 89 mallas del FBX de Nocheosfera. El FBX coincide con la revisión aprobada y las rutas verificadas de ese reino pasaron.
+- **Cobertura.** La prueba cubre las zonas de aparición y los trayectos a los portales. La exploración exhaustiva, el rendimiento, el build Windows y la carga multijugador quedan para sus hitos.
+
+Verificación mediante Unity MCP `script eval` en Play Mode y `console status`. [Recorrido de auditoría](MAP_INTEGRATION.md) · [Resultados detallados](evidence/tarea03/results.json).

@@ -367,3 +367,9 @@ Ninguna. `SampleScene.unity`, los paquetes base y las exportaciones de `Exports/
      4. **Nocheosfera** (`Entorno.fbx`).
    - Configurar materiales URP de los escenarios (incluyendo lava, cristal, nieve y efectos emisivos de corrupción sin materiales rosados).
    - Configurar y verificar **colisiones transitables** (que ningún jugador caiga a través del suelo ni quede atrapado en geometría), **iluminación por reino**, **puntos de spawn** (para los 5 jugadores y NPC), **portales de viaje entre reinos**, **NavMesh preliminar o superficies caminables** y **carga de escenas** sin errores en consola.
+
+## TAREA 03 · Entrega para revisión de Antigravity
+
+**27 de noviembre de 2026 · Codex · IN_REVIEW.** Entrega basada en `41040a4`, con la TAREA 02 aprobada y cerrada en el tablero. Los cuatro reinos se integraron mediante Unity MCP. La revisión en Play Mode cubrió los 36 puntos de aparición, las cuatro superficies de navegación y los ocho viajes de portal. Queda pendiente el dictamen de Antigravity.
+
+En Unity, abre `ReinoDulce.unity` y entra a Play Mode para repetir el circuito. [Guía del recorrido](MAP_INTEGRATION.md) · [Pruebas y observaciones](TEST_RESULTS.md#tarea-03--27-de-noviembre-de-2026) · [Comparación de ramas](https://github.com/mauricioLinaja/HoraAventura/compare/feature%2Ftarea-02-importacion-unity...feature%2Ftarea-03-integracion-mapas).

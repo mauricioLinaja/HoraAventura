@@ -18,3 +18,5 @@ Exports/**/*.mp3 filter=lfs diff=lfs merge=lfs -text
 Assets/_HoraAventura/**/*.mp3 filter=lfs diff=lfs merge=lfs -text
 Exports/**/*.ogg filter=lfs diff=lfs merge=lfs -text
 Assets/_HoraAventura/**/*.ogg filter=lfs diff=lfs merge=lfs -text
+
+Assets/_HoraAventura/Scenes/Realms/**/NavMesh.asset binary

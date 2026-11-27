@@ -8,5 +8,17 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
+  - enabled: 1
+    path: Assets/_HoraAventura/Scenes/Realms/ReinoDulce/ReinoDulce.unity
+    guid: 718393723776b7248992e805f2619b02
+  - enabled: 1
+    path: Assets/_HoraAventura/Scenes/Realms/ReinoHelado/ReinoHelado.unity
+    guid: 2fd6137d9c5ca7d47a0b44f4b3b50f6d
+  - enabled: 1
+    path: Assets/_HoraAventura/Scenes/Realms/ReinoFuego/ReinoFuego.unity
+    guid: de006a3ac96af4c43a707ecd4855bde6
+  - enabled: 1
+    path: Assets/_HoraAventura/Scenes/Realms/Nocheosfera/Nocheosfera.unity
+    guid: 791b5399261c30548be9f260acade95f
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

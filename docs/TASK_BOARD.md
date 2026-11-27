@@ -22,7 +22,7 @@ Estados válidos: `PENDING`, `IN_PROGRESS`, `BLOCKED`, `IN_REVIEW`, `CHANGES_REQ
 - **Problemas.** Queda validar en Unity el uso de las mallas alternativas con morfos y adaptar materiales y transiciones. Dos NPC carecen de fuentes verificables y algunas formas corrompidas dedicadas siguen pendientes.
 - **Revisión de Antigravity.** `APPROVED` (27 de noviembre de 2026). Verificados los 24 `.blend` de origen, 43 FBX principales, 16 `Modelo_Morfos.fbx`, 14 PNG y 561 clips en [REVIEW_LOG.md](REVIEW_LOG.md#tarea-01--informe-de-supervisión-técnica-antigravity). Autorizada la transición a **TAREA 02**.
 
-## TAREA 02 · APPROVED
+## TAREA 02 · DONE
 
 - **Objetivo.** Importar los cinco jugables y las variantes NPC, preparar sus prefabs y verificar la escena `CharacterShowcase`.
 - **Dependencias.** TAREA 01 aprobada en `10d5f23`, Unity `6000.5.6f1`, URP y Unity MCP en `HoraAventura-Revision`.
@@ -32,11 +32,19 @@ Estados válidos: `PENDING`, `IN_PROGRESS`, `BLOCKED`, `IN_REVIEW`, `CHANGES_REQ
 - **Problemas.** Unity descarta dos polígonos autointersectados en BMO durante la importación.
 - **Revisión de Antigravity.** `APPROVED` (27 de noviembre de 2026). Verificados los 996 `.meta`, 54 importadores Generic, 564 materiales URP, 37 Prefabs, pivotes de Gomitas, comparativa de morfos y Play Mode en vivo en [REVIEW_LOG.md](REVIEW_LOG.md#tarea-02--informe-de-supervisión-técnica-antigravity). Autorizada la transición a **TAREA 03**.
 
+## TAREA 03 · IN_REVIEW
+
+- **Objetivo.** Integrar Reino Dulce, Reino Helado, Reino de Fuego y Nocheosfera.
+- **Dependencias.** TAREA 02 aprobada en `41040a4`, exportaciones de TAREA 01, Unity `6000.5.6f1`, URP, AI Navigation y Unity MCP.
+- **Archivos.** Cuatro escenas con geometría, materiales, iluminación, colisiones, NavMesh y puntos de aparición. Los destinos se registran en la lista de escenas de compilación.
+- **Pruebas y resultados.** 36 spawns y ocho viajes verificados en Play Mode. [Recorrido](MAP_INTEGRATION.md) · [Pruebas](TEST_RESULTS.md#tarea-03--27-de-noviembre-de-2026).
+- **Problemas.** Unity descarta polígonos autointersectados al importar Nocheosfera.
+- **Revisión de Antigravity.** Pendiente en `feature/tarea-03-integracion-mapas`.
+
 ## Tareas siguientes
 
 La dependencia de cada tarea es la aprobación de la anterior según el orden del plan.
 
-- **TAREA 03 · PENDING (AUTORIZADA PARA INICIAR).** Integración de mapas.
 - **TAREA 04 · PENDING.** Controlador de personaje.
 - **TAREA 05 · PENDING.** Combate.
 - **TAREA 06 · PENDING.** NPC.

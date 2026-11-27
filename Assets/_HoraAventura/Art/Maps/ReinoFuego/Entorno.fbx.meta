@@ -1,0 +1,404 @@
+fileFormatVersion: 2
+guid: fed3f25ad2dae66439e2235b606f00cf
+ModelImporter:
+  serializedVersion: 24501
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Arena _ plataforma.001
+    second: {fileID: 2100000, guid: 4bde35efc1c9f2245aacb7f85873d01d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Atalaya _ repisa.001
+    second: {fileID: 2100000, guid: 443dfdd9bcfe1dd41b3e2bd1d601e868, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Basalto _ estrato.001
+    second: {fileID: 2100000, guid: ecc00607fd5ee484788e3e08207052e8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Basalto _ pizarra.001
+    second: {fileID: 2100000, guid: 1e7332c72284c6748bcb97069f468f92, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Basalto _ sombra.001
+    second: {fileID: 2100000, guid: 233f1843ecbf2cb45a43ace8e5288774, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FKC _ 02 Escoria rojiza
+    second: {fileID: 2100000, guid: f1c77b441be385640a88b6fc87de1b77, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "FKC _ 03 Sillar carm\xEDn"
+    second: {fileID: 2100000, guid: 0ec4a4a9673e33041beb8957e45cab3d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FKC _ 04 Piedra terracota
+    second: {fileID: 2100000, guid: 04ff1d4d75bfd594ca384e7aebd25d05, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FKC _ 05 Cornisa de cobre
+    second: {fileID: 2100000, guid: 2fdc856ab60c8ba40b1b8081ed32c1de, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "FKC _ 06 Oro \xEDgneo"
+    second: {fileID: 2100000, guid: 39d3bdc447e8c5c4a9a393eff91a3284, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "FKC _ 10 Pavimento volc\xE1nico"
+    second: {fileID: 2100000, guid: c9bc4487144537843baa172ffc092031, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FKC _ 11 Piedra rosada
+    second: {fileID: 2100000, guid: 107cefb8eafa9be4db1c85fe5330e5fd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FKC _ 13 Brasas
+    second: {fileID: 2100000, guid: f23474edbf4f23042ab6144cf9aedd18, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FKC _ 14 Hierro quemado
+    second: {fileID: 2100000, guid: ca3a5e152b485114eaa3f406432e007e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Ash
+    second: {fileID: 2100000, guid: c3a432afebc2da24daec4150b105f647, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Ash_Terrain.004
+    second: {fileID: 2100000, guid: 9ee4f34b1737e324ab7e251894677800, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Basalt
+    second: {fileID: 2100000, guid: 2c0f4083351c6aa49947199a07c90204, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Basalt_Terrain.004
+    second: {fileID: 2100000, guid: 0074e9c04c5ff9e4aab261fb372728c5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_FK5_Arena_Dust
+    second: {fileID: 2100000, guid: d3bfaf8ba9afb1742b4f2bf206f3f17b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_FKA_Ash
+    second: {fileID: 2100000, guid: 1cf117f873830004dbb2dfe4b5a191ff, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_FKA_Basalt
+    second: {fileID: 2100000, guid: 33baa881d25de0a4cbca8a5280777c09, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_FKA_Cloth
+    second: {fileID: 2100000, guid: dab10de30796d4d40b99215ee9e23d25, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_FKA_Copper
+    second: {fileID: 2100000, guid: c7061e31a53239241b9ba09865894684, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_FKA_Core
+    second: {fileID: 2100000, guid: 4ed8043a80e5a5342b95cab17046b2bf, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_FKA_Crystal
+    second: {fileID: 2100000, guid: a4c1d341290f4d241bb8b2f7ea4cb075, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_FKA_Ember
+    second: {fileID: 2100000, guid: ad5552296365e404bb6094371d59f246, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_FKA_Flame
+    second: {fileID: 2100000, guid: 720f63b7f91d31f4b9ecd86ae9c9c6a6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_FKA_Glint
+    second: {fileID: 2100000, guid: 7a2f4242cbb85b349bc15dd0906a6c71, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_FKA_Gold
+    second: {fileID: 2100000, guid: fa1cddbdd02741345aa316fd8d99d524, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_FKA_Iron
+    second: {fileID: 2100000, guid: 5af67b0a866f77f4691e1bb8a805fa02, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_FKA_Obsidian
+    second: {fileID: 2100000, guid: 820281e6fa22fbc49a443d324d60b75b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_FKA_Paving
+    second: {fileID: 2100000, guid: 5e512deccfc4c42468dd744a5b09eb5b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_FKA_Plank
+    second: {fileID: 2100000, guid: a0bcc6aa63599054fb4d7070df8cb1d9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_FKA_Plaster
+    second: {fileID: 2100000, guid: df5d1a396ac93404eb3d10db7b10c674, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_FKA_Saffron
+    second: {fileID: 2100000, guid: eb7cc0c3757e79c41bac0f542c20638d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_FKA_Scoria
+    second: {fileID: 2100000, guid: 17e9e683846f4084d9c6a57d85cb8cf0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_FKA_Terracotta
+    second: {fileID: 2100000, guid: 78a1bc3c45db8c54db496feffc9415f6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_FKA_Violet
+    second: {fileID: 2100000, guid: 4e0ecee00db182d47b719a12c0878d46, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_FKA_Wood
+    second: {fileID: 2100000, guid: b8d2790e6a389314f877815392c9508f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_FKV_Smoke
+    second: {fileID: 2100000, guid: a8fec261c89462b43839a570b93c6089, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_FKV_Steam
+    second: {fileID: 2100000, guid: 2eb02f3da7f248740ba21e57767a9fa9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Fire_Orange
+    second: {fileID: 2100000, guid: da34dc9ae1adfa94ab01ff3fb45a970b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Fire_Red
+    second: {fileID: 2100000, guid: ba95a5431addf43419c076fbb1ab3068, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Fire_Yellow
+    second: {fileID: 2100000, guid: 0ffaa2ca16f15714b931284197585d9b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Hot_Metal
+    second: {fileID: 2100000, guid: cd50ead2d6b2b134f8a4e55ef37c0f98, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Lava_Core
+    second: {fileID: 2100000, guid: 6e843a9fb36f95743af23cbe0954f1fd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Lava_Dark
+    second: {fileID: 2100000, guid: 2a05ac68f46ef0e47878e3098352c6b0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Lava_Surface
+    second: {fileID: 2100000, guid: ba072f7015430394e80a7c1393a14a01, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Obsidian
+    second: {fileID: 2100000, guid: cf0538cbb28aa734c841e36c75389e44, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Obsidian_Terrain.004
+    second: {fileID: 2100000, guid: 9d34c79711a42b14abb9704e91c7fe14, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Volcanic_Brick
+    second: {fileID: 2100000, guid: 6de3392ee5c922c4ea682c013f12bfc1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Volcanic_Brick_Terrain.004
+    second: {fileID: 2100000, guid: 3e501ba2dd3ce354199f53b2cbfb2fe9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Volcanic_Rock
+    second: {fileID: 2100000, guid: fc0b82d800ef8574fb6ebeab3d608dbb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Volcanic_Rock_Terrain.004
+    second: {fileID: 2100000, guid: 57acba4d105df754c8e42eace2e3e446, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Palacio _ plataforma.001
+    second: {fileID: 2100000, guid: 7b64da9e7a9e8e04bb2ea40e733fa493, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Plaza _ explanada.001
+    second: {fileID: 2100000, guid: 5f90d2c5b96c3064dad99537fae706e3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Puente _ estructura.001
+    second: {fileID: 2100000, guid: b8341ad62fe591e4383f52a2b6cce601, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Puente _ tablero.001
+    second: {fileID: 2100000, guid: 84329d9c75d6ae5429468f7deea5d9d4, type: 2}
+  materials:
+    materialImportMode: 1
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+    searchTexturesGlobally: 0
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 1
+    importCameras: 0
+    importLights: 0
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    generateMeshLods: 0
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
+    importUVs: -1
+    importVertexColors: 1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+    calculateBlendshapeNormalsDeltaFromImportedNormals: 0
+  referencedClips: []
+  importAnimation: 0
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 2
+  humanoidOversampling: 1
+  avatarSetup: 0
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
