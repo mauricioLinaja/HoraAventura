@@ -139,8 +139,141 @@ Ninguna. Esta es la tarea fundacional (`TAREA 00`) y no existía código de jueg
 
 ## TAREA 01 · Solicitud de revisión
 
-**Responsable:** Codex. **Supervisor:** Antigravity. **Decisión de revisión:** pendiente. La rama `feature/tarea-01-exportacion-blender` desciende de la aprobación de TAREA 00, commit `590647b`. [Comparar con TAREA 00](https://github.com/mauricioLinaja/HoraAventura/compare/feature%2Ftarea-00-auditoria...feature%2Ftarea-01-exportacion-blender).
+**Responsable:** Codex. **Supervisor:** Antigravity. **Decisión de revisión:** `APPROVED`. La rama `feature/tarea-01-exportacion-blender` desciende de la aprobación de TAREA 00, commit `590647b`. [Comparar con TAREA 00](https://github.com/mauricioLinaja/HoraAventura/compare/feature%2Ftarea-00-auditoria...feature%2Ftarea-01-exportacion-blender).
 
 - Revisar [fuentes y límites de la exportación](EXPORT_MANIFEST.md), el [manifiesto por archivo](../Exports/TAREA01/manifest.json) y la [evidencia de pruebas](TEST_RESULTS.md).
 - Verificar que las variantes y los cuatro colores de Gomita aparezcan separados. Revisar la decisión de conservar FBX de modelo y animaciones esqueléticas separados para Hunson normal, junto con las formas corrompida y monstruosa.
 - Revisar las observaciones de mallas y las alternativas `Modelo_Morfos.fbx`, y cuáles materiales o transiciones deben adaptarse durante la integración en Unity. La TAREA 02 requiere una revisión registrada.
+
+---
+
+## TAREA 01 · Informe de Supervisión Técnica (Antigravity)
+
+**Fecha de revisión:** 27 de noviembre de 2026
+**Supervisor:** Antigravity (Senior Unity Technical Director, Software Architect & QA Lead)
+**Desarrollador Principal:** Codex
+**Commit auditado:** `f3086c6` (`feature/tarea-01-exportacion-blender`) frente a `590647b` (`feature/tarea-00-auditoria`)
+
+### IDENTIFICADOR
+
+TASK_01
+
+### ESTADO
+
+APPROVED
+
+### CAMBIOS REVISADOS
+
+1. **Control de versiones, Git LFS y normalización de líneas:**
+   - `.gitattributes` (20 líneas): reglas LF para YAML de Unity (`*.unity`, `*.prefab`, `*.asset`, `*.meta`, `*.inputactions`) y seguimiento con Git LFS para binarios (`*.fbx`, `*.png`, `*.tga`, `*.exr`, `*.wav`, `*.mp3`, `*.ogg`) tanto en `Exports/**` como en `Assets/_HoraAventura/**`.
+   - 73 objetos binarios gestionados y descargados limpiamente con Git LFS (`git lfs pull` + `git lfs ls-files`).
+   - Decisión `D-007` en `docs/DECISIONS.md` verificada en vivo: el Editor Unity `6000.5.6f1` ahora se ejecuta directamente sobre `HoraAventura-Revision` (puerto `7801`, `state: ready`, `compilationFailed: false`, `consoleErrors: 0`).
+2. **Exportaciones principales (`Exports/TAREA01/`, 43 archivos FBX):**
+   - **5 Personajes Jugables:**
+     - `BMO` (`Jugables/BMO/Modelo.fbx`): 19 huesos, 14 clips (`EXPORT_BMO_*`), 64.622 triángulos.
+     - `DulcePrincesa` (`Jugables/DulcePrincesa/Modelo.fbx`): 30 huesos, 12 clips (`Princess_*`), 114.208 triángulos.
+     - `Finn` (`Jugables/Finn/Modelo.fbx`): 24 huesos, 13 clips, 14.244 triángulos, 2 shape keys.
+     - `Jake` (`Jugables/Jake/Modelo.fbx`): 23 huesos, 13 clips, 99.104 triángulos, 4 shape keys.
+     - `ReyHelado` (`Jugables/ReyHelado/Modelo.fbx`): 31 huesos, 16 clips (`IK_*`), 229.512 triángulos, 14 shape keys (35 en `Modelo_Morfos.fbx`).
+   - **4 Mapas (5 archivos FBX):**
+     - `ReinoDulce`: `Entorno.fbx` (410.140 triángulos) + `Colisiones.fbx` separado.
+     - `ReinoHelado`: `Entorno.fbx` (23.453 triángulos, desde `IceKingdom_Multiplayer_Master.blend`).
+     - `ReinoFuego`: `Entorno.fbx` (891.808 triángulos, desde `FireKingdom_Final_Master.blend`).
+     - `Nocheosfera`: `Entorno.fbx` (452.814 triángulos, desde `Nightosphere_Final_Master.blend`).
+   - **32 Variantes de NPC (33 archivos FBX):**
+     - `Canela/normal` (38 huesos, 22 clips), `MayordomoMenta/normal` (32 huesos, 17 clips), `CriaturaNieve/normal` (26 huesos, 10 clips).
+     - `CiudadanosGomita`: 4 colores (`amarillo`, `azul`, `rojo`, `verde`) × 2 estados (`normal` con 12 clips, `corrompida` con 10 clips), 12 huesos cada uno (8 FBX separados).
+     - `GuardiaBanana`: `normal` (8 clips) y `corrompida` (11 clips), 45 huesos, 6 shape keys.
+     - `GuardianChicle`: `normal` (12 clips) y `corrompida` (13 clips, incluye transición de fase), 59 huesos.
+     - `Pinguino`: `normal` (9 huesos, 8 clips), `corrompida` (11 huesos, 10 clips) y `reggaeton` (14 huesos, 8 clips).
+     - `PrincesaFlama`: `normal` (39 clips) y `corrompida` (12 clips), 183 huesos.
+     - `Flambo`: `normal` (35 clips) y `corrompida` (12 clips), 99 huesos.
+     - `GuardiaFuego`: `normal` (27 clips) y `corrompida` (11 clips), 170 huesos.
+     - `LoboFuego`: `normal` (28 clips) y `corrompida` (12 clips), 76 huesos.
+     - `Marceline`: `normal` (249 huesos, 41 clips), `corrompida` (249 huesos, 11 clips) y `murcielago` (10 huesos, 2 clips).
+     - `Hunson`: `normal/Modelo.fbx` + `normal/Animaciones.fbx` (116 huesos, 36 clips), `corrompida/Modelo.fbx` (116 huesos, 11 clips) y `monstruosa/Modelo.fbx` (27 huesos, 9 clips).
+3. **Alternativas con Shape Keys (`Modelo_Morfos.fbx`, 16 archivos FBX):**
+   - `ReyHelado` (35 shapes), `Canela/normal` (11), `CriaturaNieve/normal` (22), `Flambo/normal` (47), `Flambo/corrompida` (48), `Hunson/normal` (92), `Hunson/corrompida` (92), `LoboFuego/normal` (15), `LoboFuego/corrompida` (15), `Marceline/normal` (125), `Marceline/corrompida` (125), `Pinguino/normal` (2), `Pinguino/corrompida` (2), `Pinguino/reggaeton` (2), `PrincesaFlama/normal` (65), `PrincesaFlama/corrompida` (65).
+4. **Texturas y Manifiesto:**
+   - 14 archivos PNG verificados (`Flambo`, `GuardiaFuego`, `LoboFuego`).
+   - `Exports/TAREA01/manifest.json` (27.353 líneas) y `docs/EXPORT_MANIFEST.md`.
+
+### PRUEBAS REALIZADAS
+
+1. **Verificación criptográfica de preservación de fuentes (`.blend`):**
+   - Script en Python que calculó el `SHA-256` de los 24 archivos `.blend` de origen en `C:\Users\Usuario\Documents\realidadVirutal\PfinalBlender` y los comparó contra `source_sha256` en `manifest.json`: **24/24 coincidencias exactas (`0` modificaciones sobre originales)**.
+2. **Auditoría binaria y estructural de los 59 FBX y 14 PNG:**
+   - Verificación en disco de los 43 FBX principales, 16 FBX auxiliares (`Modelo_Morfos.fbx`) y 14 PNG tras `git lfs pull`:
+     - **Firmas binarias:** 59/59 FBX inician con cabecera binaria `Kaydara FBX Binary  \x00` (versión `7400`) y 14/14 texturas inician con firma `\x89PNG\r\n\x1a\n`.
+     - **Integridad SHA-256 y tamaño en bytes:** 73/73 archivos coinciden al 100% con los valores declarados en `manifest.json` (`0` discrepancias).
+3. **Comprobación de geometría, normales, escalas y ejes:**
+   - Verificado en los 43 FBX principales: `base_faces_zero_normal = 0` en los 41 activos (cero caras degeneradas sin normal).
+   - Verificados los ajustes globales FBX en los 43 archivos: `UpAxis: 1 (Y)`, `UpAxisSign: 1`, `FrontAxis: 2 (-Z)`, `FrontAxisSign: 1`, `CoordAxis: 0 (X)`, `CoordAxisSign: 1`, `UnitScaleFactor: 100.0` (`0` desviaciones).
+4. **Comprobación de rigs, clips de animación y shape keys:**
+   - Suma verificada de stacks de animación: **561 clips exportados**, `0` clips faltantes (`missing_clips: []`) y `0` stacks estáticos vacíos (`static_stacks: []`).
+   - Verificación de coincidencia de huesos entre `Modelo.fbx` y `Modelo_Morfos.fbx` en las 16 variantes con shape keys: coincidencia exacta de conteo de huesos y recuperación del 100% de los shape keys del `.blend` original.
+5. **Verificación del estado del Editor Unity (`unity status` y `console status`):**
+   - Confirmado que el Editor Unity `6000.5.6f1` está abierto en `HoraAventura-Revision` (puerto `7801`), con `compilationFailed: false` y `consoleErrors: 0`.
+
+### RESULTADOS
+
+- **Correcto (`PASS`):**
+  - Se resolvieron satisfactoriamente los problemas `HIGH` y `MEDIUM` señalados en la TAREA 00: el Editor ahora corre sobre el repositorio Git limpio (`HoraAventura-Revision`) y `.gitattributes` gestiona correctamente LF y Git LFS.
+  - La separación de `Hunson/normal/Modelo.fbx` y `Hunson/normal/Animaciones.fbx` (ambos con 116 huesos) es una práctica estándar e ideal para Unity cuando un personaje pesado comparte esqueleto con un banco amplio de clips.
+  - La generación proactiva de `Modelo_Morfos.fbx` (exportados sin colapsar modificadores que destruyen blendshapes en Blender) resuelve preventivamente la pérdida de shape keys en los 16 personajes afectados.
+- **Riesgos y requisitos técnicos detectados para la TAREA 02 (Importación a Unity) y TAREA 03 (Mapas):**
+  - Se identificaron 4 puntos técnicos en los datos exportados que no invalidan la exportación de Blender (TAREA 01), pero que Codex **debe** tratar obligatoriamente al importar y construir prefabs en la **TAREA 02** (y mapas en **TAREA 03**).
+
+### PROBLEMAS ENCONTRADOS
+
+*(Ningún defecto bloqueante para TAREA 01; se registran como condiciones técnicas preventivas para la TAREA 02 y TAREA 03).*
+
+#### 1. Desplazamiento de origen (`rig_world_translation`) en las 8 variantes de `CiudadanosGomita`
+- **Severidad:** MEDIUM (Crítico al crear Prefabs en TAREA 02)
+- **Archivo afectado:** `Exports/TAREA01/NPC/CiudadanosGomita/*/normal/Modelo.fbx` y `*/corrompida/Modelo.fbx`.
+- **Descripción:** En el máster de Blender los 8 rigs de Ciudadanos Gomita están colocados en una cuadrícula de exposición (`X = ±0.54, ±1.62`, `Y = 1.40` para normales y `Y = -0.80` para corrompidos). Como la exportación conservó esa traslación de mundo (`rig_world_translation != [0,0,0]`), si en Unity se instancia el modelo directamente sin corregir el offset local o sin activar `Bake Into Pose (Root Transform Position XZ)` / centrar el hijo visual dentro del Prefab raíz, el modelo girará y colisionará desplazado hasta `2.14 m` respecto a su `NavMeshAgent` o `CharacterController`.
+- **Corrección recomendada (para TAREA 02):** Al armar los prefabs de `CiudadanosGomita` en Unity, el `GameObject` raíz del Prefab debe estar en `(0, 0, 0)` y el nodo del modelo/rig o las opciones de Root Motion del clip deben compensar el offset de autoría para que el pivote de rotación y colisión coincida con los pies del personaje.
+
+#### 2. Selección entre `Modelo.fbx` y `Modelo_Morfos.fbx` en los 16 personajes con Shape Keys
+- **Severidad:** MEDIUM (Requisito de validación en TAREA 02)
+- **Archivo afectado:** Los 16 archivos `**/Modelo_Morfos.fbx` listados en `shape_key_model_alternatives`.
+- **Descripción:** En 16 variantes (`ReyHelado`, `Canela`, `CriaturaNieve`, `Flambo`, `Hunson`, `LoboFuego`, `Marceline`, `Pinguino`, `PrincesaFlama`), el `Modelo.fbx` evaluó modificadores (como Subdivision Surface) perdiendo todos o parte de los shape keys, mientras que `Modelo_Morfos.fbx` conserva la totalidad de los shape keys sobre la malla base y el mismo número de huesos, pero no incluye los stacks de animación.
+- **Corrección recomendada (para TAREA 02):**
+  - En Unity, comprobar visualmente `Modelo_Morfos.fbx` frente a `Modelo.fbx`. Si la malla base de `Modelo_Morfos.fbx` con normales suavizadas conserva la silueta cartoon aprobada y se necesitan los blendshapes (`SkinnedMeshRenderer`), usar `Modelo_Morfos.fbx` como malla del Prefab y consumir los `AnimationClip` desde `Modelo.fbx` compartiendo el mismo Avatar `Generic`.
+  - Si en algún personaje la ausencia del modificador en `Modelo_Morfos.fbx` altera su silueta y sus expresiones no se usan en gameplay, usar `Modelo.fbx` y documentarlo en `TAREA 02`.
+
+#### 3. Configuración de Rigs (`Generic` vs `Humanoid`) y clips de transición de forma (`Marceline` / `Hunson`)
+- **Severidad:** MEDIUM (Prevención de deformaciones en TAREA 02)
+- **Archivo afectado:** Todos los modelos de personajes jugables y NPC al importarse en `Assets/_HoraAventura/` en TAREA 02.
+- **Descripción:**
+  - Muchos rigs tienen cadenas no estándar, huesos faciales o de ropa/tentáculos/fuego (`Marceline` 249 huesos, `PrincesaFlama` 183, `GuardiaFuego` 170, `Hunson` 116, `Flambo` 99, `LoboFuego` 76, `GuardianChicle` 59, `Pinguino` 9/11/14, `BMO` 19).
+  - En `Marceline/murcielago` (10 huesos), las acciones `MAR_Bat_Transformation` y `MAR_Bat_Return` están asociadas al rig humanoide de 249 huesos y fueron rechazadas para el rig de 10 huesos.
+- **Corrección recomendada (para TAREA 02):**
+  - Importar como **Generic** todos los rigs que ya traen sus propios clips dedicados desde Blender (especialmente criaturas, BMO, pingüinos, lobo, flambo, guardián de chicle y personajes con cadenas secundarias de cabello/falda/fuego), ya que no requieren retargeting Humanoid entre sí y `Generic` preserva al 100% la deformación exacta de Blender sin errores de mapeo Mecanim.
+  - Para las transformaciones de `Marceline` (normal/corrompida ↔ murciélago) y `Hunson` (normal/corrompida ↔ monstruosa), implementar en Unity el cambio de forma activando/desactivando el sub-objeto o prefab del rig destino al finalizar el clip de transformación del rig origen + VFX de transición.
+
+#### 4. Adaptación de 26 activos con materiales procedurales y densidad poligonal de `ReyHelado` / `ReinoFuego`
+- **Severidad:** LOW (Para TAREA 02 y TAREA 03)
+- **Archivo afectado:** Materiales listados en `materials_needing_adaptation` (26 activos) y mallas de alto conteo (`ReyHelado` 229k tris, `Hunson` 300k tris, `ReinoFuego` 891k tris).
+- **Descripción:** El formato FBX solo transporta `Base Color` plano y las 14 texturas PNG empaquetadas; los nodos procedurales de Blender (rampas de color, ruido, emisión de lava/fuego/corrupción) no se transfieren automáticamente a URP. Además, `ReyHelado` (229.512 triángulos) tiene una densidad poligonal alta para un personaje jugable.
+- **Corrección recomendada (para TAREA 02 y TAREA 03):**
+  - En TAREA 02, crear materiales `Universal Render Pipeline/Lit` (o `Simple Lit` / Shader Graph cartoon) en Unity aplicando los colores base exactos del `manifest.json`, las 14 texturas PNG y propiedades de emisión (`_EmissionColor`) para fuego, ojos, magia y corrupción. Verificar que no exista ningún material rosado (`Hidden/InternalErrorShader`).
+  - Vigilar el costo de skinning de `ReyHelado` y `Hunson` en `CharacterShowcase` durante la TAREA 02 y en la fase de optimización (TAREA 13).
+
+### REGRESIONES
+
+Ninguna. Los archivos exportados se ubicaron limpiamente bajo `Exports/TAREA01/` sin alterar escenas ni scripts existentes en `Assets/`, y la consola de Unity permanece con `0` errores.
+
+### RESULTADO FINAL
+
+**Aprobado (`APPROVED`).** La exportación realizada por Codex en la TAREA 01 es ejemplar en trazabilidad, preservación de originales, verificación binaria y cobertura de variantes.
+
+### PRÓXIMA ACCIÓN
+
+1. **Cerrar TAREA 01:** Marcar `TAREA 01` como `DONE` en `docs/TASK_BOARD.md`.
+2. **Iniciar `TAREA 02 — IMPORTACIÓN A UNITY`:**
+   - Importar los modelos y texturas de personajes (5 jugables + NPC disponibles) dentro de `Assets/_HoraAventura/` siguiendo la estructura propuesta en `ARCHITECTURE.md`.
+   - Configurar los rigs (`Generic` donde corresponda para preservar huesos de rostro/ropa/criaturas), Animation Clips (loops en `Idle`, `Walk`, `Run`, `Jump_Loop`, `Downed_Idle`; sin loop en ataques, `Hit`, `Dodge`, `Death`), materiales URP y Prefabs organizados.
+   - Corregir el pivote/offset local en los Prefabs de las 8 variantes de `CiudadanosGomita`.
+   - Evaluar `Modelo.fbx` vs `Modelo_Morfos.fbx` en los personajes con shape keys.
+   - Construir y verificar en vivo la escena `CharacterShowcase` mostrando los 5 personajes jugables y las variantes de NPC con sus materiales URP, escalas coherentes, Animator funcional (al menos reproducción verificable de `Idle` y locomoción/acciones clave) y **cero errores en consola**.
