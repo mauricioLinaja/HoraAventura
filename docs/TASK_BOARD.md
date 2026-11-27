@@ -2,7 +2,7 @@
 
 Estados válidos: `PENDING`, `IN_PROGRESS`, `BLOCKED`, `IN_REVIEW`, `CHANGES_REQUESTED`, `APPROVED` y `DONE`. `DONE` requiere pruebas documentadas y revisión aprobada. Cada registro desarrollado incluye objetivo, dependencias, archivos, implementación, pruebas, resultados, problemas y revisión.
 
-## TAREA 00 · IN_REVIEW
+## TAREA 00 · APPROVED
 
 - **Objetivo.** Auditar Unity, Git, GitHub y Blender, proponer arquitectura y preparar una revisión reproducible.
 - **Dependencias.** Editor del proyecto, fuentes Blender, copia de recuperación, acceso al remoto y Unity MCP.
@@ -10,13 +10,13 @@ Estados válidos: `PENDING`, `IN_PROGRESS`, `BLOCKED`, `IN_REVIEW`, `CHANGES_REQ
 - **Implementación.** Inspección de la escena, paquetes, scripts y consola, inventario de fuentes Blender, propuestas de arquitectura y expediente de revisión.
 - **Pruebas y resultados.** [TEST_RESULTS.md](TEST_RESULTS.md). Se verificaron la lectura MCP, el arranque y la salida de Play Mode y la integridad de los archivos. El Test Framework carece de suites de juego que ejecutar.
 - **Problemas.** La carpeta activa pertenecía al repositorio del perfil de Windows. La rama se preparó en un clon separado del remoto indicado. El CLI publica nombres MCP ambiguos para algunos comandos. Las formas faltantes y los puntos de exportación figuran en el inventario.
-- **Revisión de Antigravity.** Pendiente. Punto de entrada en [REVIEW_LOG.md](REVIEW_LOG.md). Rama `feature/tarea-00-auditoria`.
+- **Revisión de Antigravity.** `APPROVED` (27 de noviembre de 2026). Informe completo, hallazgos, dictámenes sobre decisiones `D-005`/`D-006` y condiciones para TAREA 01 registrados en [REVIEW_LOG.md](REVIEW_LOG.md). Rama `feature/tarea-00-auditoria`. Autorizada la transición a **TAREA 01**.
 
 ## Tareas siguientes
 
 La dependencia de cada tarea es la aprobación de la anterior según el orden del plan.
 
-- **TAREA 01 · PENDING.** Exportación Blender → Unity.
+- **TAREA 01 · PENDING (AUTORIZADA PARA INICIAR).** Exportación Blender → Unity.
 - **TAREA 02 · PENDING.** Importación de personajes y CharacterShowcase.
 - **TAREA 03 · PENDING.** Integración de mapas.
 - **TAREA 04 · PENDING.** Controlador de personaje.
