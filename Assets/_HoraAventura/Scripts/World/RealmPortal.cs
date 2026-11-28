@@ -4,7 +4,7 @@ using UnityEngine.SceneManagement;
 namespace HoraAventura
 {
     [RequireComponent(typeof(BoxCollider))]
-    public sealed class RealmPortal : MonoBehaviour
+    public sealed class RealmPortal : WorldInteractable
     {
         [SerializeField] private string destinationScene;
         [SerializeField] private string destinationName;
@@ -13,10 +13,13 @@ namespace HoraAventura
 
         public string DestinationScene => destinationScene;
         public string DestinationName => destinationName;
+        public override string InteractionLabel => $"Viajar a {destinationName}";
 
-        private void OnTriggerEnter(Collider other)
+        private void OnTriggerEnter(Collider other) => Interact(other.transform.root.gameObject);
+
+        public override void Interact(GameObject actor)
         {
-            if ((loading != null && !loading.isDone) || !other.transform.root.CompareTag("Player"))
+            if ((loading != null && !loading.isDone) || !actor.CompareTag("Player"))
                 return;
 
             var sceneIndex = SceneUtility.GetBuildIndexByScenePath(destinationScene);

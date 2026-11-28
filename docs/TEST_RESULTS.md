@@ -53,3 +53,14 @@ Las pruebas de jugabilidad, rendimiento, importación de modelos, primera experi
 - **Cobertura.** La prueba cubre las zonas de aparición y los trayectos a los portales. La exploración exhaustiva, el rendimiento, el build Windows y la carga multijugador quedan para sus hitos.
 
 Verificación mediante Unity MCP `script eval` en Play Mode y `console status`. [Recorrido de auditoría](MAP_INTEGRATION.md) · [Resultados detallados](evidence/tarea03/results.json).
+
+## TAREA 04 · 27 de noviembre de 2026
+
+- **Cinco jugables.** Se verificaron Avatar Generic, reposo, caminata, carrera, salto, aterrizaje y esquiva con eventos de teclado de Input System. El salto sostenido se ejecutó una vez. Jake, BMO y Rey Helado reprodujeron las tres fases. Finn usó su clip único y Dulce Princesa la inclinación provisional.
+- **Física.** Un escalón de prueba elevó al jugador 0.27 m y una pendiente de prueba 0.85 m. Se recorrieron 31.45 m sobre el puente central del Reino Dulce, con su collider identificado. Se corrigió la orientación de las caras de colisión de los siete tableros de Reino Dulce y se volvió a hornear su NavMesh.
+- **Cámara.** Se observó rotación de 45.0° por teclado y 26.3° por ratón. Un muro de prueba redujo la distancia a 1.44 m. Tras retirarlo, la distancia aumentó gradualmente hasta 4.49 m.
+- **Interacción y viaje.** El portal ignoró la tecla E fuera de alcance. Jake viajó a Reino Helado por interacción y completó el circuito de los cuatro reinos por trigger. Cada llegada conservó la selección y usó el spawn de Jake.
+- **Consola.** La pasada final mediante Unity MCP en Play Mode terminó con cero errores del Editor y sin fallo de compilación. Se corrigió una referencia a los controles que se perdía al guardar las primeras escenas.
+- **Cobertura.** Las comprobaciones utilizaron el Editor y sondas de Input System. La pasada completa de locomoción, cámara y viajes se ejecutó antes de corregir los puentes. Después se comprobó el cruce del puente y sus siete colliders. Las repeticiones encadenadas en la misma sesión perdieron algunos eventos del teclado virtual. El mando físico, un ejecutable Windows y las rutas de todo el terreno quedan pendientes de sus verificaciones.
+
+[Controles de auditoría](PLAYER_CONTROLLER.md) · [Resultados detallados](evidence/tarea04/results.json).

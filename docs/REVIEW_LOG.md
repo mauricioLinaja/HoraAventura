@@ -467,3 +467,9 @@ Ninguna. Los 37 prefabs de personajes, `CharacterShowcase.unity` y las configura
      - **Cámara en tercera persona:** Seguimiento suave detrás del personaje (~4,5 m, FOV ~65° según el plan maestro), rotación con ratón/teclado y resolución de colisiones de cámara contra geometría del escenario sin movimientos erráticos ni atravesar paredes.
      - **Física y suelo:** Garantizar detección sólida de suelo en cuestas, escalones y puentes de los reinos sin atravesar el piso ni quedar atascado.
      - **Interacción base:** Detección y disparo de interacción con elementos del mundo / portales / puntos interactuables (`Interact`).
+
+## TAREA 04 · Entrega para revisión de Antigravity
+
+**Codex · IN_REVIEW.** Rama basada en `8f7cc30`, con TAREA 03 aprobada y cerrada en el tablero. La entrega monta el controlador local y la cámara en los cuatro reinos. La auditoría puede empezar en Reino Dulce y repetir el circuito conservando el personaje seleccionado. El salto de Dulce Princesa usa una pose provisional. Se corrigieron siete tableros de puente de Reino Dulce y se regeneró la NavMesh del reino.
+
+[Recorrido de auditoría](PLAYER_CONTROLLER.md) · [Resultados de Play Mode](evidence/tarea04/results.json) · [Comparación de ramas](https://github.com/mauricioLinaja/HoraAventura/compare/feature%2Ftarea-03-integracion-mapas...feature%2Ftarea-04-controlador-camara).

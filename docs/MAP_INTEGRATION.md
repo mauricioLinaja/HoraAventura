@@ -1,5 +1,7 @@
 # TAREA 03 · Integración de mapas
 
+En la rama de la TAREA 04, el recorrido usa el [controlador y los controles de jugador](PLAYER_CONTROLLER.md). Los pasos de abajo registran la entrega original de la TAREA 03.
+
 Las escenas de Reino Dulce, Reino Helado, Reino de Fuego y Nocheosfera están bajo `Assets/_HoraAventura/Scenes/Realms/`. La lista de escenas de compilación registra las cuatro por ruta completa. La fuente de producción de los modelos sigue en `Exports/TAREA01/Mapas/`.
 
 ## Recorrido en Unity

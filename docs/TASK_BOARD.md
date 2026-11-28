@@ -32,7 +32,7 @@ Estados válidos: `PENDING`, `IN_PROGRESS`, `BLOCKED`, `IN_REVIEW`, `CHANGES_REQ
 - **Problemas.** Unity descarta dos polígonos autointersectados en BMO durante la importación.
 - **Revisión de Antigravity.** `APPROVED` (27 de noviembre de 2026). Verificados los 996 `.meta`, 54 importadores Generic, 564 materiales URP, 37 Prefabs, pivotes de Gomitas, comparativa de morfos y Play Mode en vivo en [REVIEW_LOG.md](REVIEW_LOG.md#tarea-02--informe-de-supervisión-técnica-antigravity). Autorizada la transición a **TAREA 03**.
 
-## TAREA 03 · APPROVED
+## TAREA 03 · DONE
 
 - **Objetivo.** Integrar Reino Dulce, Reino Helado, Reino de Fuego y Nocheosfera.
 - **Dependencias.** TAREA 02 aprobada en `41040a4`, exportaciones de TAREA 01, Unity `6000.5.6f1`, URP, AI Navigation y Unity MCP.
@@ -41,11 +41,19 @@ Estados válidos: `PENDING`, `IN_PROGRESS`, `BLOCKED`, `IN_REVIEW`, `CHANGES_REQ
 - **Problemas.** Unity descarta polígonos autointersectados al importar Nocheosfera.
 - **Revisión de Antigravity.** `APPROVED` (27 de noviembre de 2026). Verificados los 1.064 `.meta`, 5 FBX de mapas, 168 materiales URP, 4 escenas y NavMesh, 36 spawns, 8 cruces de portal y Play Mode en vivo en [REVIEW_LOG.md](REVIEW_LOG.md#tarea-03--informe-de-supervisión-técnica-antigravity). Autorizada la transición a **TAREA 04**.
 
+## TAREA 04 · IN_REVIEW
+
+- **Objetivo.** Locomoción y cámara en tercera persona con interacción base.
+- **Dependencias.** TAREA 03 aprobada en `8f7cc30`, prefabs Generic, Input System y Unity MCP.
+- **Implementación.** Controlador de jugador y cámara en los cuatro reinos, cinco controladores Animator y portales con interacción y spawn por personaje.
+- **Pruebas.** Cinco jugables, colisión en pendientes y escalones de prueba, puente central, cámara contra un muro y viajes entre reinos. [Guía y pruebas](PLAYER_CONTROLLER.md).
+- **Observación.** Dulce Princesa tiene una pose provisional de salto hasta disponer del clip de origen.
+- **Revisión de Antigravity.** Pendiente en `feature/tarea-04-controlador-camara`.
+
 ## Tareas siguientes
 
 La dependencia de cada tarea es la aprobación de la anterior según el orden del plan.
 
-- **TAREA 04 · PENDING (AUTORIZADA PARA INICIAR).** Controlador de personaje.
 - **TAREA 05 · PENDING.** Combate.
 - **TAREA 06 · PENDING.** NPC.
 - **TAREA 07 · PENDING.** Misiones.

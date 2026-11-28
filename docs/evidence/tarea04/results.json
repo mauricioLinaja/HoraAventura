@@ -1,0 +1,136 @@
+{
+  "actors": [
+    {
+      "id": "Finn",
+      "idle": "Finn_Idle",
+      "walk": "Finn_Walk",
+      "run": "Finn_Run",
+      "dodge": "Finn_Dodge",
+      "walkMetersPerSec": 3.59256721,
+      "runMetersPerSec": 7.141164,
+      "jumpHeightMeters": 1.26671374,
+      "jumpStates": [
+        "Idle",
+        "JumpStart"
+      ],
+      "jumpLeanDegrees": 0.0,
+      "dodgeMeters": 2.57600021
+    },
+    {
+      "id": "Jake",
+      "idle": "Jake_Idle",
+      "walk": "Jake_Walk",
+      "run": "Jake_Run",
+      "dodge": "Jake_Dodge",
+      "walkMetersPerSec": 3.22273231,
+      "runMetersPerSec": 6.381734,
+      "jumpHeightMeters": 1.26389992,
+      "jumpStates": [
+        "Idle",
+        "JumpStart",
+        "JumpAir",
+        "JumpLand"
+      ],
+      "jumpLeanDegrees": 0.0,
+      "dodgeMeters": 2.57600021
+    },
+    {
+      "id": "BMO",
+      "idle": "EXPORT_BMO_Idle",
+      "walk": "EXPORT_BMO_Walk",
+      "run": "EXPORT_BMO_Run",
+      "dodge": "EXPORT_BMO_Dodge",
+      "walkMetersPerSec": 3.196589,
+      "runMetersPerSec": 6.50238,
+      "jumpHeightMeters": 1.25013435,
+      "jumpStates": [
+        "Idle",
+        "JumpStart",
+        "JumpAir",
+        "JumpLand"
+      ],
+      "jumpLeanDegrees": 0.0,
+      "dodgeMeters": 2.57600021
+    },
+    {
+      "id": "DulcePrincesa",
+      "idle": "Princess_Idle",
+      "walk": "Princess_Walk",
+      "run": "Princess_Run",
+      "dodge": "Princess_Dodge",
+      "walkMetersPerSec": 3.36263013,
+      "runMetersPerSec": 8.03023,
+      "jumpHeightMeters": 1.23590183,
+      "jumpStates": [
+        "Idle",
+        "JumpStart"
+      ],
+      "jumpLeanDegrees": 18.9999828,
+      "dodgeMeters": 2.57600021
+    },
+    {
+      "id": "ReyHelado",
+      "idle": "IK_Idle",
+      "walk": "IK_Walk",
+      "run": "IK_Run",
+      "dodge": "IK_Dodge",
+      "walkMetersPerSec": 3.441734,
+      "runMetersPerSec": 6.800715,
+      "jumpHeightMeters": 1.31007564,
+      "jumpStates": [
+        "Idle",
+        "JumpStart",
+        "JumpAir",
+        "JumpLand"
+      ],
+      "jumpLeanDegrees": 0.0,
+      "dodgeMeters": 2.57600021
+    }
+  ],
+  "travel": [
+    {
+      "from": "ReinoDulce",
+      "to": "ReinoHelado",
+      "activation": "Interact",
+      "character": "Jake"
+    },
+    {
+      "from": "ReinoHelado",
+      "to": "ReinoFuego",
+      "activation": "Trigger",
+      "character": "Jake"
+    },
+    {
+      "from": "ReinoFuego",
+      "to": "Nocheosfera",
+      "activation": "Trigger",
+      "character": "Jake"
+    },
+    {
+      "from": "Nocheosfera",
+      "to": "ReinoDulce",
+      "activation": "Trigger",
+      "character": "Jake"
+    }
+  ],
+  "camera": {
+    "keyboardYawDegrees": 45.0058441,
+    "mouseYawDegrees": 26.3480682,
+    "blockedMeters": 1.44324362,
+    "recoveryMeters": 2.250556,
+    "freeMeters": 4.486073,
+    "fov": 65.0
+  },
+  "geometry": {
+    "stepHeightMeters": 0.269999981,
+    "rampRiseMeters": 0.8451189,
+    "bridgeRunMeters": 31.4487686,
+    "bridgeColliderConfirmed": true,
+    "bridgeLowestY": 0.04000719
+  },
+  "repairedBridges": {
+    "bridges": 7,
+    "navTriangles": 1866
+  },
+  "consoleErrors": 0
+}

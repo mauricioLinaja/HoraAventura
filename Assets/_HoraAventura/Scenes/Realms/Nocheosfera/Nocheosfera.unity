@@ -15983,7 +15983,7 @@ GameObject:
   - component: {fileID: 400936731}
   - component: {fileID: 400936730}
   - component: {fileID: 400936729}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: "Portal \xB7 Reino de Fuego"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -24297,6 +24297,37 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -4310307152596954447, guid: 421b49f1f7a798b4d8d31fa786729eea, type: 3}
+--- !u!1 &1014477887
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1014477888}
+  m_Layer: 0
+  m_Name: "Presentaci\xF3n"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1014477888
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1014477887}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1279051039}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!64 &1015228505
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -27227,96 +27258,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 5059559867428987554, guid: 421b49f1f7a798b4d8d31fa786729eea, type: 3}
---- !u!1 &1237702639
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1237702640}
-  - component: {fileID: 1237702642}
-  - component: {fileID: 1237702641}
-  m_Layer: 2
-  m_Name: Marcador
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1237702640
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1237702639}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.9, z: 0}
-  m_LocalScale: {x: 0.63, y: 0.83, z: 0.63}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1279051039}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!23 &1237702641
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1237702639}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 79633f59ceac7a04e9a0f854bca66807, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 1
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_MaskInteraction: 0
-  m_AdditionalVertexStreams: {fileID: 0}
---- !u!33 &1237702642
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1237702639}
-  m_Mesh: {fileID: 10208, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!64 &1243253190
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -27855,33 +27796,15 @@ GameObject:
   m_Component:
   - component: {fileID: 1279051039}
   - component: {fileID: 1279051038}
-  - component: {fileID: 1279051037}
+  - component: {fileID: 1279051041}
+  - component: {fileID: 1279051040}
   m_Layer: 2
-  m_Name: "Recorrido local de revisi\xF3n"
+  m_Name: Jugador local
   m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1279051037
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1279051036}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ca24bbfd7e92cfb4191653b3f2c3dde7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HoraAventura.RealmPreview
-  realmName: Nocheosfera
-  spawn: {fileID: 191055839}
-  followCamera: {fileID: 1957996626}
-  portals:
-  - {fileID: 400936729}
-  - {fileID: 2016709148}
-  voidHeight: -45
 --- !u!143 &1279051038
 CharacterController:
   m_ObjectHideFlags: 0
@@ -27920,9 +27843,78 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1237702640}
+  - {fileID: 1014477888}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1279051040
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1279051036}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e742758c0a1bf344e826a013c4aee469, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HoraAventura.RealmPlayer
+  realmName: Nocheosfera
+  characters:
+  - label: Finn
+    spawn: {fileID: 191055839}
+    prefab: {fileID: 89007009284553078, guid: 8f109188d1b25b2458551d8dbbd654ac, type: 3}
+    controller: {fileID: 9100000, guid: 25a1f969b53f4e54892b099989ec59d5, type: 2}
+    splitJump: 0
+    proceduralJump: 0
+  - label: Jake
+    spawn: {fileID: 1402849837}
+    prefab: {fileID: 724111226409228839, guid: 28ec4b8015a2ca242acafaba5718b89b, type: 3}
+    controller: {fileID: 9100000, guid: d8598486ce216064e9385eaaab967f30, type: 2}
+    splitJump: 1
+    proceduralJump: 0
+  - label: BMO
+    spawn: {fileID: 264877481}
+    prefab: {fileID: 4294767646685446766, guid: ad4c5bf57f1d7f8489556690ad8fe522, type: 3}
+    controller: {fileID: 9100000, guid: 8657f32e05718644a894999a7d1ea6e5, type: 2}
+    splitJump: 1
+    proceduralJump: 0
+  - label: Dulce Princesa
+    spawn: {fileID: 1125340240}
+    prefab: {fileID: 5941158971869470260, guid: f3b84235f64b0b840bbbe16fb4fe4b1e, type: 3}
+    controller: {fileID: 9100000, guid: d204f82b35c5fe04f9a19463fc4edd60, type: 2}
+    splitJump: 0
+    proceduralJump: 1
+  - label: Rey Helado
+    spawn: {fileID: 1420474293}
+    prefab: {fileID: 2566050644723788087, guid: 9ab70208dd53c4d459a129a0fada9e7e, type: 3}
+    controller: {fileID: 9100000, guid: 3c0294dbfc80d8d4caba7aa05997540d, type: 2}
+    splitJump: 1
+    proceduralJump: 0
+  presentation: {fileID: 1014477888}
+  orbitCamera: {fileID: 1957996629}
+  controls: {fileID: 0}
+  portals:
+  - {fileID: 400936729}
+  - {fileID: 2016709148}
+  interactionMask:
+    serializedVersion: 2
+    m_Bits: 64
+  visibilityMask:
+    serializedVersion: 2
+    m_Bits: 1
+  voidHeight: -45
+--- !u!114 &1279051041
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1279051036}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fa64b0e67c353f46bfa451bfd3147c2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HoraAventura.PlayerMotor
 --- !u!64 &1281981646
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -36988,8 +36980,9 @@ GameObject:
   - component: {fileID: 1957996628}
   - component: {fileID: 1957996626}
   - component: {fileID: 1957996627}
+  - component: {fileID: 1957996629}
   m_Layer: 0
-  m_Name: "C\xE1mara de inspecci\xF3n"
+  m_Name: "C\xE1mara en tercera persona"
   m_TagString: MainCamera
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -37028,7 +37021,7 @@ Camera:
     height: 1
   near clip plane: 0.08
   far clip plane: 1200
-  field of view: 60
+  field of view: 65
   orthographic: 0
   orthographic size: 5
   m_Depth: 0
@@ -37069,6 +37062,24 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1957996629
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1957996625}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0990b4143532fda4aa86f08d2ae39e0c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HoraAventura.ThirdPersonCamera
+  target: {fileID: 1279051039}
+  obstructionMask:
+    serializedVersion: 2
+    m_Bits: 1
+  distance: 4.5
+  collisionRadius: 0.25
 --- !u!64 &1959688213
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -37675,7 +37686,7 @@ GameObject:
   - component: {fileID: 2016709150}
   - component: {fileID: 2016709149}
   - component: {fileID: 2016709148}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: "Portal \xB7 Reino Dulce"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
