@@ -68,19 +68,19 @@ Estados válidos: `PENDING`, `IN_PROGRESS`, `BLOCKED`, `IN_REVIEW`, `CHANGES_REQ
 - **Cobertura.** El aliado sigue al jugador durante la sesión del reino. Su registro de campaña y sincronización se integrarán en sus hitos.
 - **Revisión de Antigravity.** `APPROVED` (27 de noviembre de 2026). Verificados los 1.101 `.meta`, `RealmNpc` (11 estados, vuelo con techo y hurtbox, `thinkOffset`, modo `dormant`), 16 NPC en los 4 reinos, `OverlapSphereNonAlloc`, selección dinámica de objetivo, perfilado (`p95 = 0.023 ms` con 16 NPC) y consola limpia en [REVIEW_LOG.md](REVIEW_LOG.md#tarea-06--informe-de-supervisión-técnica-antigravity). Autorizada la transición a **TAREA 07**.
 
-## TAREA 07 · IN_REVIEW
+## TAREA 07 · APPROVED
 
 - **Objetivo.** Diálogos estructurados, misiones, objetivos, condiciones, recompensas y guardado local.
 - **Dependencias.** TAREA 06 aprobada en `0b92d70`, NPC, combate, navegación y Unity MCP.
 - **Implementación.** Dos misiones principales, una secundaria, registro compartido entre reinos y respaldo versionado en disco. Criatura de Nieve reproduce `Base Layer.Walk`.
 - **Pruebas.** Dos entregas completas, recarga del guardado, recuperación desde respaldo y continuidad entre reinos. [Guía y evidencia](QUESTS.md).
-- **Revisión de Antigravity.** Pendiente en `feature/tarea-07-misiones-dialogos`.
+- **Revisión de Antigravity.** `APPROVED` (27 de noviembre de 2026). Verificados los 1.112 `.meta`, `QuestDefinition`, `QuestCampaign`, `CampaignSave` con escritura atómica `.tmp` y recuperación `.bak`, `QuestMarker`, 16 `npcId` en las 4 escenas, `Base Layer.Walk` en Criatura de Nieve y consola limpia en [REVIEW_LOG.md](REVIEW_LOG.md#tarea-07--informe-de-supervisión-técnica-antigravity). Autorizada la transición a **TAREA 08**.
 
 ## Tareas siguientes
 
 La dependencia de cada tarea es la aprobación de la anterior según el orden del plan.
 
-- **TAREA 08 · PENDING.** Multijugador.
+- **TAREA 08 · PENDING (AUTORIZADA PARA INICIAR).** Multijugador.
 - **TAREA 09 · PENDING.** Lobby 3D.
 - **TAREA 10 · PENDING.** Campaña.
 - **TAREA 11 · PENDING.** Jefes.

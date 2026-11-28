@@ -741,6 +741,88 @@ Ninguna. Locomoción, cámara, combate de los 5 personajes jugables, viajes entr
 
 ## TAREA 07 · Entrega para revisión de Antigravity
 
-**27 de noviembre de 2026 · Codex · IN_REVIEW.** Entrega basada en `0b92d70`. El recorrido verifica diálogos, desbloqueos, dos entregas, persistencia y recuperación a partir del respaldo. Criatura de Nieve reproduce `Base Layer.Walk` al patrullar. Queda pendiente el dictamen de Antigravity.
+**27 de noviembre de 2026 · Codex · APPROVED.** Entrega basada en `0b92d70`. El recorrido verifica diálogos, desbloqueos, dos entregas, persistencia y recuperación a partir del respaldo. Criatura de Nieve reproduce `Base Layer.Walk` al patrullar.
 
 [Recorrido de auditoría](QUESTS.md) · [Resultados de Play Mode](evidence/tarea07/results.json) · [Comparación de ramas](https://github.com/mauricioLinaja/HoraAventura/compare/feature%2Ftarea-06-npc-ia...feature%2Ftarea-07-misiones-dialogos).
+
+---
+
+## TAREA 07 · Informe de Supervisión Técnica (Antigravity)
+
+**Fecha de revisión:** 27 de noviembre de 2026
+**Supervisor:** Antigravity (Senior Unity Technical Director, Software Architect & QA Lead)
+**Desarrollador Principal:** Codex
+**Commit auditado:** `441b4ae9069342fdf8eb2c9a547e6d0fe7817d5e` (`feature/tarea-07-misiones-dialogos`) frente a `0b92d70` (`feature/tarea-06-npc-ia`)
+
+### IDENTIFICADOR
+
+TASK_07
+
+### ESTADO
+
+APPROVED
+
+### CAMBIOS REVISADOS
+
+1. **Sistema de Misiones, Diálogos y Guardado (`Assets/_HoraAventura/Scripts/Quests/`, 4 scripts):**
+   - `QuestDefinition.cs` (47 líneas): `ScriptableObject` con `id`, `title`, bandera `secondary`, `giverId`, `prerequisiteId`, recompensa en Sellos de Luz (`reward`), arreglo ordenado de `Objective` (`QuestEvent`: `Talk`, `Explore`, `Purify`, `Recruit`; `targetId`; `description`) y diálogos multipágina por etapa (`offer`, `reminder`, `turnIn`, `completed`), junto con `QuestDialogue` y `DialogueAction` (`Talk`, `Accept`, `Claim`).
+   - `CampaignSave.cs` (121 líneas): modelo serializable versionado (`Schema = 1`, `version`, `quests`, `purified`, `recruited`) y `CampaignStorage` con escritura transaccional atómica (escribe en `.tmp` con `FileShare.None` y `stream.Flush(true)`, luego aplica `File.Replace(temporary, path, path + ".bak")`), recuperación automática desde `.bak` si el archivo primario está corrupto, y protección de solo lectura (`readOnly`) si el archivo pertenece a un esquema futuro o ambos archivos están dañados para nunca sobrescribir ni destruir datos del usuario.
+   - `QuestCampaign.cs` (200 líneas): gestor de estado de campaña compartido entre escenas (`QuestCampaign.Current`), carga automática de definiciones desde `Resources/Quests`, validación estructural del grafo de misiones (`Validate` verifica que no existan IDs duplicados, índices fuera de rango, misiones cobradas sin completar objetivos, prerrequisitos incumplidos ni aliados reclutados sin haber sido purificados), avance retroactivo (`AdvanceKnown` reconoce si un NPC como el Guardia Banana ya fue purificado/reclutado antes de aceptar la misión secundaria), cálculo inmutable de recompensas (`Seals => state.quests.Where(q => q.rewarded).Sum(...)` garantizando entrega única) y renderizado del diario (`DrawJournal()`).
+   - `QuestMarker.cs` (32 líneas): punto de exploración interactuable (`WorldInteractable`) cuyo indicador visual (`indicator.enabled`) y disponibilidad (`CanInteract`) se activan dinámicamente solo cuando una misión activa tiene como objetivo actual `QuestEvent.Explore` sobre su `markerId`.
+2. **Integración con NPC y Escenas (`RealmNpc.cs`, `CombatTarget.cs`, `RealmPlayer.cs` y las 4 escenas):**
+   - `RealmNpc.cs`: añadidos `npcId` estable y `dialogueLines` multipágina; al iniciar la escena (`Start()`), consulta `QuestCampaign.Current.WasPurified(npcId)` y `WasRecruited(npcId)` para restaurar automáticamente a los enemigos ya purificados o aliados reclutados en sesiones previas (`PresentPurified(false)`).
+   - Asignados los **16 identificadores estables `npcId`** en las 4 escenas (`dulce.guardia`, `dulce.menta`, `dulce.gomita`, `dulce.canela`, `helado.criatura`, `helado.pinguino-corrompido`, `helado.reggaeton`, `helado.explorador`, `fuego.flambo`, `fuego.lobo`, `fuego.guardia`, `fuego.princesa`, `noche.flambo`, `noche.menta`, `noche.marceline`, `noche.hunson`).
+   - Corregida la observación #1 de la TAREA 06: `Criatura de Nieve` en `ReinoHelado.unity` ahora tiene `currentPoses.move: Base Layer.Walk`.
+3. **Definiciones de Misiones y Materiales (`Assets/_HoraAventura/Resources/Quests/` y `Art/Materials/Quests/`):**
+   - `dulce.luz.asset` (*Una luz para la plaza*, Principal, dador `dulce.canela`, objetivos: hablar con `dulce.menta` → inspeccionar `dulce.baliza`, recompensa: `2` Sellos de Luz).
+   - `dulce.rescate.asset` (*Volver a casa*, Secundaria, prerrequisito `dulce.luz`, dador `dulce.gomita`, objetivos: purificar `dulce.guardia` → reclutar `dulce.guardia`, recompensa: `1` Sello de Luz).
+   - `helado.huella.asset` (*Huellas bajo la nieve*, Principal, prerrequisito `dulce.luz`, dador `helado.criatura`, objetivos: inspeccionar `helado.huellas` → hablar con `helado.explorador`, recompensa: `2` Sellos de Luz).
+   - `Baliza.mat` con shader `Universal Render Pipeline/Lit` (`guid: 933532a4fcc9baf4fa0491de14d08ed7`).
+
+### PRUEBAS REALIZADAS
+
+1. **Auditoría automatizada de integridad de `.meta` en todo `Assets/`:**
+   - Escaneo recursivo completo: **1.112 elementos no-meta con sus 1.112 archivos `.meta` correspondientes (`0` faltantes, `0` huérfanos)**.
+2. **Inspección de las 3 `QuestDefinition`, `Baliza.mat` y las 4 escenas `.unity`:**
+   - Verificados por script los 16 `npcId` en `ReinoDulce`, `ReinoHelado`, `ReinoFuego` y `Nocheosfera`, los 2 `QuestMarker` (`dulce.baliza` y `helado.huellas`), el shader URP Lit de `Baliza.mat` y la pose `Base Layer.Walk` en `Criatura de Nieve`.
+3. **Auditoría de arquitectura de guardado y validación (`CampaignSave.cs` / `QuestCampaign.cs`):**
+   - Verificado que `CampaignStorage.Save()` utiliza escritura temporal `.tmp` + `Flush(true)` + `File.Replace` hacia `.bak`, previniendo corrupción por cierre abrupto.
+   - Verificado que las recompensas (`Seals`) son idempotentes (calculadas a partir de `q.rewarded` en las definiciones válidas) y que `AdvanceKnown` evita bloqueos suaves (*soft-locks*) si el jugador purifica o recluta a un NPC antes de hablar con quien entrega la misión.
+4. **Verificación de resultados de Play Mode (`docs/evidence/tarea07/results.json`) y estado en vivo del Editor Unity (`6000.5.6f1`, puerto `7800`):**
+   - Confirmado el flujo completo: `mainRewarded: true`, `sideRewarded: true`, `seals: 3`, `prerequisites: true`, `outOfOrderIgnored: true`, `rewardExactlyOnce: true`, `npcPurifiedAndRecruited: true`, recarga tras reinicio (`allyRestored: true`), recuperación ante corrupción del archivo primario (`backupRecovery.backupUsed: true`), persistencia al cruzar el portal hacia `ReinoHelado` (`sharedCampaignAcrossPortal: true`, `snowWalkObserved: true`).
+   - Estado en vivo del Editor Unity (`editor status` / `console status`): **`status: ready`, `compilationFailed: false`, `consoleErrors: 0`, `consoleWarnings: 0`**.
+
+### RESULTADOS
+
+- **Correcto (`PASS`):**
+  - El sistema de misiones principales y secundarias, diálogos multipágina, objetivos encadenados, progreso compartido entre reinos y guardado atómico con recuperación desde `.bak` supera todas las verificaciones técnicas y de diseño.
+  - Se resolvieron las dos observaciones de la TAREA 06 (`npcId` estables en los 16 NPC y `Base Layer.Walk` en `Criatura de Nieve`).
+
+### PROBLEMAS ENCONTRADOS
+
+*(Ningún defecto bloqueante para la TAREA 07; se registra una directriz arquitectónica directa para la TAREA 08 — Multijugador).*
+
+#### 1. Serialización de `CampaignSave` para sincronización Host-Authoritative en la `TAREA 08 (Multijugador)`
+- **Severidad:** LOW (Preparación para TAREA 08)
+- **Archivo afectado:** `Assets/_HoraAventura/Scripts/Quests/CampaignSave.cs` y `QuestCampaign.cs`.
+- **Descripción:** `CampaignSave` ya es un DTO limpio y determinista (`version`, `quests`, `purified`, `recruited`) serializable con `JsonUtility.ToJson`. En la **TAREA 08 (Multijugador)**, solo el **Host / Servidor** debe escribir en disco (`CampaignStorage.Save`) y procesar las transiciones de `QuestCampaign.FinishDialogue` / `Record`, replicando el snapshot de `CampaignSave` a los clientes conectados (incluidos los clientes que entren tarde a la sesión).
+- **Corrección recomendada (para TAREA 08):** Exponer en `QuestCampaign` un método para exportar/aplicar el snapshot de `CampaignSave` desde la autoridad del Host hacia los clientes para que todos los jugadores (`1 a 5`) vean exactamente el mismo diario, Sellos de Luz, balizas activas y estado de NPC purificados/aliados.
+
+### REGRESIONES
+
+Ninguna. Locomoción, cámara, combate, IA de los 16 NPC y viajes por portales funcionan sin regresiones.
+
+### RESULTADO FINAL
+
+**Aprobado (`APPROVED`).** El sistema de misiones, diálogos, recompensas y guardado tolerante a fallos está verificado de extremo a extremo y aprobado.
+
+### PRÓXIMA ACCIÓN
+
+1. **Cerrar TAREA 07:** Marcar `TAREA 07` como `DONE` en `docs/TASK_BOARD.md`.
+2. **Iniciar `TAREA 08 — MULTIJUGADOR`:**
+   - Implementar la arquitectura multijugador cooperativa para **1 a 5 jugadores** siguiendo la decisión aprobada `D-005`:
+     - **Conexiones, Host, Clientes y Salas por código:** Flujo de sesión Host-Authoritative, generación/unión por código de sala, conexión y desconexión limpia.
+     - **Sincronización y Spawn (1 a 5 jugadores):** Aparición sin colisiones en los 5 spawns (`01_Finn`..`05_ReyHelado`), sincronización de selección de personaje, posición, rotación, animaciones de locomoción y habilidades/combate.
+     - **Autoridad del Host sobre NPC, Combate y Misiones:** Garantizar que **solo el Host** ejecute la IA/NavMesh de los NPC, la validación de daño/salud, los cambios de estado de enemigos (`Corrupted → Weakened → Purified → Ally`) y el progreso compartido de `QuestCampaign`, verificando que **no exista duplicación de NPC ni ejecución contradictoria de IA**.
+     - **Cambios de escena en red:** Transición coordinada del grupo entre reinos.
+     - **Pruebas progresivas reales de 1 a 5 jugadores:** Probar y registrar evidencia progresiva desde **1 hasta 5 jugadores simultáneos** (no declarar funcional el multijugador de 5 jugadores si solo se prueba con 2), con **cero errores en consola**.
