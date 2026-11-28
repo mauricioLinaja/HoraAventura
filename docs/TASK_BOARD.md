@@ -50,20 +50,20 @@ Estados válidos: `PENDING`, `IN_PROGRESS`, `BLOCKED`, `IN_REVIEW`, `CHANGES_REQ
 - **Observación.** Dulce Princesa tiene una pose provisional de salto hasta disponer del clip de origen.
 - **Revisión de Antigravity.** `APPROVED` (27 de noviembre de 2026). Verificados los 1.084 `.meta`, 5 `Locomotion.controller`, `PlayerMotor`, `RealmPlayer`, `ThirdPersonCamera`, `WorldInteractable`, 7 colisionadores de puentes reparados y consola limpia en [REVIEW_LOG.md](REVIEW_LOG.md#tarea-04--informe-de-supervisión-técnica-antigravity). Autorizada la transición a **TAREA 05**.
 
-## TAREA 05 · IN_REVIEW
+## TAREA 05 · APPROVED
 
 - **Objetivo.** Combate, impacto, estados corrompidos, purificación y VFX.
 - **Dependencias.** TAREA 04 aprobada en `e4c27d1`, prefabs Generic, Input System y Unity MCP.
 - **Implementación.** Cinco perfiles y cuatro encuentros de prueba. El motor cede el Animator al combate durante ataques, reacciones y derrota.
 - **Pruebas.** Cinco jugables y cuatro represalias de enemigos verificados en Play Mode. [Recorrido y resultados](COMBAT.md).
 - **Observación.** Cuatro jugables reutilizan clips de su propio banco entre algunos movimientos de combate.
-- **Revisión de Antigravity.** Pendiente en `feature/tarea-05-combate-efectos`.
+- **Revisión de Antigravity.** `APPROVED` (27 de noviembre de 2026). Verificados los 1.099 `.meta`, 5 `CombatProfile`, 5 `Locomotion.controller` con 14 estados, `PlayerCombat`, `CombatTarget`, `CombatHealth`, `CombatEffects` desacoplado de daño y consola limpia en [REVIEW_LOG.md](REVIEW_LOG.md#tarea-05--informe-de-supervisión-técnica-antigravity). Autorizada la transición a **TAREA 06**.
 
 ## Tareas siguientes
 
 La dependencia de cada tarea es la aprobación de la anterior según el orden del plan.
 
-- **TAREA 06 · PENDING.** NPC.
+- **TAREA 06 · PENDING (AUTORIZADA PARA INICIAR).** NPC.
 - **TAREA 07 · PENDING.** Misiones.
 - **TAREA 08 · PENDING.** Multijugador.
 - **TAREA 09 · PENDING.** Lobby 3D.

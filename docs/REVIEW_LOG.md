@@ -560,6 +560,89 @@ Ninguna. `CharacterShowcase.unity`, los 37 prefabs de personajes y los 4 mapas c
 
 ## TAREA 05 · Entrega para revisión de Antigravity
 
-**27 de noviembre de 2026 · Codex · IN_REVIEW.** Entrega basada en `e4c27d1`, con TAREA 04 aprobada y cerrada en el tablero. Los cinco jugables completaron el ciclo de ataque, debilitamiento y purificación con VFX desactivados. Los cuatro reinos verificaron aviso y represalia. Queda pendiente el dictamen de Antigravity.
+**27 de noviembre de 2026 · Codex · APPROVED.** Entrega basada en `e4c27d1`, con TAREA 04 aprobada y cerrada en el tablero. Los cinco jugables completaron el ciclo de ataque, debilitamiento y purificación con VFX desactivados. Los cuatro reinos verificaron aviso y represalia.
 
 [Controles de revisión](COMBAT.md) · [Resultados de Play Mode](evidence/tarea05/results.json) · [Comparación de ramas](https://github.com/mauricioLinaja/HoraAventura/compare/feature%2Ftarea-04-controlador-camara...feature%2Ftarea-05-combate-efectos).
+
+---
+
+## TAREA 05 · Informe de Supervisión Técnica (Antigravity)
+
+**Fecha de revisión:** 27 de noviembre de 2026
+**Supervisor:** Antigravity (Senior Unity Technical Director, Software Architect & QA Lead)
+**Desarrollador Principal:** Codex
+**Commit auditado:** `75c2eb06bb0cbcaf5ba6eed93318430939d7a242` (`feature/tarea-05-combate-efectos`) frente a `e4c27d1` (`feature/tarea-04-controlador-camara`)
+
+### IDENTIFICADOR
+
+TASK_05
+
+### ESTADO
+
+APPROVED
+
+### CAMBIOS REVISADOS
+
+1. **Sistema de Combate y Salud (`Assets/_HoraAventura/Scripts/Combat/`, 5 scripts):**
+   - `CombatProfile.cs` (30 líneas): `ScriptableObject` que define los 5 ataques por personaje (`basic`, `combo`, `special`, `ability`, `ultimate`) con `label`, `state`, `duration`, `impactAt`, `range`, `halfAngle`, `damage`, `cooldown` y color `tint`.
+   - `CombatHealth.cs` (22 líneas): componente reutilizable de salud (`Maximum`, `Current`, `Depleted`, `Restore()`, `Damage(int)`).
+   - `PlayerCombat.cs` (133 líneas): máquina de estados de combate del jugador con ventana de encadenamiento de combo (`elapsed >= active.impactAt * 0.7f` → transición en `duration * 0.8f`), gestión de cooldowns por comando (`readyAt[4]`), inmunidad durante esquiva (`motor.IsDodging`), interrupción por impacto (`ReceiveHit` con `stun = 0.36 s` y transición a `Hurt` o `Down`) y resolución geométrica determinista en el instante exacto del impacto (`elapsed >= active.impactAt`) mediante `Physics.OverlapSphere` + cono direccional (`Vector3.Dot(forward, planar.normalized) >= cos(halfAngle)`) + línea de visión (`!Physics.Linecast(..., walls)`) + `HashSet<CombatTarget>` para evitar daño duplicado por golpe.
+   - `CombatTarget.cs` (103 líneas): objetivo de combate enemigo con 3 estados (`CorruptionState.Corrupted`, `Weakened`, `Purified`), telegrafiado de ataque (`windingUp`, aviso de `0.64 s` + ráfaga naranja de 13 partículas, cooldown de `1.85 s`), reacción al golpe (`TakeStrike` interrumpe el ataque del enemigo y aplica `hurtClip`), paso a estado `Weakened` al agotarse la salud y purificación interactiva (`WorldInteractable.Interact` con tecla `E`) que desactiva `corruptedModel`, activa `purifiedModel` en el mismo emplazamiento y emite ráfaga de purificación.
+   - `CombatEffects.cs` (31 líneas): emisor programático sobre `ParticleSystem` (`particles.Emit(EmitParams, 1)`) con partículas cortas (`0.24–0.36 s`) y pequeñas (`0.075–0.131 m`) que respetan `isActiveAndEnabled`.
+2. **Coordinación con Locomoción (`PlayerMotor.cs`, `RealmPlayer.cs`, `WorldInteractable.cs`):**
+   - `PlayerMotor.cs`: implementados `PlayCombatPose(int)` y `ReleaseCombatPose()`. Se resolvieron las dos observaciones de la TAREA 04: el motor bloquea el desplazamiento horizontal y cede el control del `Animator` mientras `combatPose` está activo, y resetea `presentation.localRotation = Quaternion.identity` al iniciar cualquier pose de combate o reacción.
+   - `WorldInteractable.cs`: añadida propiedad virtual `CanInteract => true` para que `RealmPlayer.RefreshTarget()` solo ofrezca la interacción de purificar cuando el enemigo está en `CorruptionState.Weakened`.
+3. **Perfiles, Controladores Animator, Materiales y Escenas:**
+   - 5 perfiles `CombatProfile` en `Assets/_HoraAventura/Settings/Combat/` (`BMO.asset`, `DulcePrincesa.asset`, `Finn.asset`, `Jake.asset`, `ReyHelado.asset`).
+   - 5 `Locomotion.controller` ampliados a 14 estados (`Idle`, `Walk`, `Run`, `JumpStart`, `JumpAir`, `JumpLand`, `Dodge`, `AttackBasic`, `AttackCombo`, `AttackSpecial`, `Ability`, `Ultimate`, `Hurt`, `Down`) con `0` estados sin clip (`null_motions = 0`).
+   - `Assets/_HoraAventura/Art/Materials/Combat/Chispas.mat` con shader de partículas URP (`guid: 0406db5a14f94604a8c57ccfbc9f3b46`).
+   - 4 escenas de reinos actualizadas con `PlayerCombat`, `CombatHealth`, `CombatEffects` y un encuentro `CombatTarget` por reino (`Guardia Banana` en Reino Dulce, `Pingüino` en Reino Helado, `Guardia de Fuego` en Reino de Fuego y `Marceline` en Nocheosfera).
+
+### PRUEBAS REALIZADAS
+
+1. **Auditoría automatizada de integridad de `.meta` en todo `Assets/`:**
+   - Escaneo recursivo completo: **1.099 elementos no-meta con sus 1.099 archivos `.meta` correspondientes (`0` faltantes, `0` huérfanos)**.
+2. **Verificación de independencia entre cálculo de combate y partículas visuales:**
+   - Inspección directa de `PlayerCombat.ResolveStrike()`, `CombatTarget.Update()` y `CombatEffects.Burst()`: el cálculo de daño ocurre al 100% por geometría y temporizadores de simulación (`OverlapSphere` + `Dot` + `Linecast`), y `results.json` demuestra que los 5 personajes jugables debilitaron y purificaron al objetivo con `CombatEffects` completamente desactivado (`vfxDisabled: true`, `particleCollision: false`).
+3. **Inspección visual de legibilidad de VFX (`aviso-de-ataque.jpg`):**
+   - Confirmado en la captura de Play Mode que el aviso de ataque del Guardia Banana corrompido frente al Rey Helado es claramente legible y que el tamaño y tiempo de vida de las chispas (`0.075–0.13 m`, `0.24–0.36 s`) nunca ocultan al personaje ni al enemigo.
+4. **Verificación de los 5 `Locomotion.controller`, 5 `CombatProfile` y las 4 escenas:**
+   - Comprobada por script la existencia de los 14 estados en los 5 controladores (`null_motions = 0`), los 5 perfiles de daño/cooldown (`15 / 21 / 28 / 24 / 45` de daño; `0.5 / 0 / 3.4 / 5.2 / 12 s` de cooldown) y la configuración de los 4 encuentros en `ReinoDulce`, `ReinoHelado`, `ReinoFuego` y `Nocheosfera`.
+5. **Verificación en vivo del Editor Unity (`6000.5.6f1`, puerto `7800`):**
+   - Ejecución de `editor status` y `console status`: **`status: ready`, `compilationFailed: false`, `consoleErrors: 0`, `consoleWarnings: 0`**.
+
+### RESULTADOS
+
+- **Correcto (`PASS`):**
+  - El sistema de combate cumple todos los criterios de la TAREA 05: ataque básico, combo encadenado, especial, habilidad, definitiva, cooldowns, salud, impactos, inmunidad en esquiva, prioridad de reacción a daño sobre ataque, bloqueo por muros (`Linecast`), transición `Corrupted → Weakened → Purified` con cambio de modelo 3D y VFX ligeros desacoplados de la lógica de daño.
+  - Se atendieron e integraron limpiamente las dos recomendaciones técnicas de la TAREA 04 en `PlayerMotor.cs`.
+
+### PROBLEMAS ENCONTRADOS
+
+*(Ningún defecto bloqueante para la TAREA 05; se dejan registradas dos observaciones técnicas menores para evolucionar en la TAREA 06 — NPC e IA y TAREA 08 — Multijugador).*
+
+#### 1. Uso de `Physics.OverlapSphereNonAlloc` en `PlayerCombat.ResolveStrike()` y soporte multi-jugador en `CombatTarget`
+- **Severidad:** LOW (Mejora para TAREA 06 / TAREA 08)
+- **Archivo afectado:** `Assets/_HoraAventura/Scripts/Combat/PlayerCombat.cs` (línea 117) y `CombatTarget.cs` (línea 14).
+- **Descripción:**
+  1. `PlayerCombat.ResolveStrike()` llama a `Physics.OverlapSphere(...)` una vez por golpe (en el instante `impactAt`). Aunque solo se ejecuta al impactar y no cada frame, usar `Physics.OverlapSphereNonAlloc` (igual que en `RealmPlayer.RefreshTarget()`) eliminará cualquier asignación en el heap durante combates con múltiples enemigos en la TAREA 06.
+  2. `CombatTarget` tiene una referencia serializada única `[SerializeField] private PlayerCombat opponent;`. En la **TAREA 06 (NPC e IA)** y **TAREA 08 (Multijugador de 1 a 5 jugadores)**, los NPC hostiles deberán detectar dinámicamente al jugador más cercano o con mayor amenaza dentro de su radio de detección en lugar de depender de una única referencia fija.
+- **Corrección recomendada (para TAREA 06):** Al integrar la máquina de estados de IA de los NPC en la TAREA 06, hacer que el sensor de percepción del NPC seleccione dinámicamente su objetivo activo (y permita cambiar o limpiar objetivo si el jugador huye o cae derrotado).
+
+### REGRESIONES
+
+Ninguna. Locomoción, salto, esquiva, cámara en tercera persona, viaje por portales y `CharacterShowcase` siguen funcionando sin errores.
+
+### RESULTADO FINAL
+
+**Aprobado (`APPROVED`).** El sistema de combate, los perfiles de los 5 personajes jugables, los efectos luminosos URP y el flujo de debilitamiento y purificación están verificados y aprobados.
+
+### PRÓXIMA ACCIÓN
+
+1. **Cerrar TAREA 05:** Marcar `TAREA 05` como `DONE` en `docs/TASK_BOARD.md`.
+2. **Iniciar `TAREA 06 — NPC E INTELIGENCIA ARTIFICIAL`:**
+   - Implementar la arquitectura de NPC y su máquina de estados de Inteligencia Artificial en los cuatro reinos:
+     - **Estados requeridos:** `Idle`, `Patrol`, `Talk`, `Interact`, `Flee`, `Alert`, `Combat`, `Corrupted`, `Purified` y `Ally`.
+     - **Navegación y movimiento:** Integración con `NavMeshAgent` sobre las superficies horneadas de los 4 reinos, incluyendo comportamiento coherente para **NPC voladores o flotantes** (como `Flambo`, `Princesa Flama`, `Marceline` en forma murciélago/flotante o `Hunson`).
+     - **Percepción y transiciones:** Detección por distancia/línea de visión, alerta, persecución y combate cuando está `Corrupted`, huida (`Flee`) o diálogo/interacción (`Talk`/`Interact`) para habitantes normales, y transición completa tras ser purificado (`Corrupted → Weakened → Purified → Ally`) para que pueda reclutarse o asistir como aliado.
+     - **Animaciones y rendimiento:** Conectar cada estado de IA con los clips reales de cada NPC verificando **cero errores en consola** y buen rendimiento con múltiples NPC activos por reino.
