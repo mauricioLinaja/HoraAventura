@@ -33,6 +33,8 @@ namespace HoraAventura
         private InputActionAsset localControls;
         private InputAction move, mouse, orbit, aim, sprint, jump, dodge, interact, reset;
         private InputAction[] select;
+        private InputAction basic, special, ability, ultimate;
+        private PlayerCombat combat;
         private readonly Collider[] nearby = new Collider[12];
         private WorldInteractable target;
         private float nextTargetRefresh;
@@ -43,6 +45,7 @@ namespace HoraAventura
         private void Awake()
         {
             motor = GetComponent<PlayerMotor>();
+            combat = GetComponent<PlayerCombat>();
             var controls = Resources.Load<InputActionAsset>("RealmControls");
             if (!controls)
             {
@@ -62,6 +65,10 @@ namespace HoraAventura
             dodge = map.FindAction("Dodge");
             interact = map.FindAction("Interact");
             reset = map.FindAction("Reset");
+            basic = map.FindAction("Basic");
+            special = map.FindAction("Special");
+            ability = map.FindAction("Ability");
+            ultimate = map.FindAction("Ultimate");
             select = new InputAction[characters.Length];
             for (int i = 0; i < select.Length; i++)
                 select[i] = map.FindAction($"Character{i + 1}");
@@ -89,7 +96,16 @@ namespace HoraAventura
             motor.Step(move.ReadValue<Vector2>(), orbitCamera.Yaw, sprint.IsPressed(),
                 jump.WasPressedThisFrame(), dodge.WasPressedThisFrame(), Time.deltaTime);
 
-            if (interact.WasPressedThisFrame())
+            if (combat)
+            {
+                combat.Tick(Time.deltaTime);
+                if (basic.WasPressedThisFrame()) combat.TryCommand(CombatCommand.Basic);
+                else if (special.WasPressedThisFrame()) combat.TryCommand(CombatCommand.Special);
+                else if (ability.WasPressedThisFrame()) combat.TryCommand(CombatCommand.Ability);
+                else if (ultimate.WasPressedThisFrame()) combat.TryCommand(CombatCommand.Ultimate);
+            }
+
+            if (interact.WasPressedThisFrame() && (!combat || !combat.Health.Depleted))
             {
                 RefreshTarget();
                 if (target) target.Interact(gameObject);
@@ -120,6 +136,7 @@ namespace HoraAventura
             var entry = characters[chosen];
             presentation.localRotation = Quaternion.identity;
             motor.Place(entry.spawn, animator, presentation, entry.splitJump, entry.proceduralJump);
+            if (combat) combat.Equip(chosen);
             orbitCamera.Snap(entry.spawn.eulerAngles.y);
             target = null;
             nextTargetRefresh = 0f;
@@ -137,7 +154,7 @@ namespace HoraAventura
             {
                 var collider = nearby[i];
                 var candidate = collider.GetComponentInParent<WorldInteractable>();
-                if (!candidate || !candidate.isActiveAndEnabled) continue;
+                if (!candidate || !candidate.isActiveAndEnabled || !candidate.CanInteract) continue;
                 var point = collider.ClosestPoint(origin);
                 float distance = (point - origin).sqrMagnitude;
                 if (distance >= best || Physics.Linecast(origin, point, visibilityMask, QueryTriggerInteraction.Ignore)) continue;
@@ -148,7 +165,7 @@ namespace HoraAventura
 
         private void OnGUI()
         {
-            GUILayout.BeginArea(new Rect(16, 16, 365, 170), GUI.skin.box);
+            GUILayout.BeginArea(new Rect(16, 16, 390, combat ? 206 : 170), GUI.skin.box);
             GUILayout.Label($"{realmName} · {characters[chosen].label}");
             GUILayout.Label("WASD mover  ·  Mayús correr  ·  Espacio saltar  ·  Ctrl esquivar");
             GUILayout.Label("Ratón derecho + mover / flechas cámara  ·  1–5 personaje  ·  R volver");
@@ -159,6 +176,12 @@ namespace HoraAventura
                 float bearing = Mathf.Atan2(local.x, local.z) * Mathf.Rad2Deg;
                 string direction = Mathf.Abs(bearing) < 35f ? "↑" : Mathf.Abs(bearing) > 145f ? "↓" : bearing < 0f ? "←" : "→";
                 GUILayout.Label($"{direction} {portal.DestinationName} · {new Vector2(delta.x, delta.z).magnitude:0} m");
+            }
+            if (combat)
+            {
+                GUILayout.Label($"Salud {combat.Health.Current}/{combat.Health.Maximum} · {combat.Action}");
+                GUILayout.Label($"Clic izq. básico/ combo · Q especial {combat.Remaining(CombatCommand.Special):0.0}");
+                GUILayout.Label($"F habilidad {combat.Remaining(CombatCommand.Ability):0.0} · G definitiva {combat.Remaining(CombatCommand.Ultimate):0.0}");
             }
             if (target) GUILayout.Label($"E / X (mando) · {target.InteractionLabel}");
             GUILayout.EndArea();

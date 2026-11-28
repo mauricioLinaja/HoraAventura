@@ -557,3 +557,9 @@ Ninguna. `CharacterShowcase.unity`, los 37 prefabs de personajes y los 4 mapas c
      - **Tiempos de recarga (`Cooldowns`)**, integración con **esquiva (`Dodge`)**, **salud (`Health`)**, detección de **impactos (`Hit`)** y reacciones de daño/derrota.
      - **Estados de enemigos y mecánica de Purificación:** transición verificable desde estado corrompido (`Corrupted`) hasta purificado (`Purified`) cuando se cumpla la condición de combate/purificación.
      - **Efectos visuales (`VFX`) luminosos:** asegurar que los efectos acompañen los ataques, impactos y purificación **sin ocultar constantemente al jugador** y garantizando que **el cálculo de daño/impacto sea determinista (basado en volúmenes/distancias/tiempo de simulación) y NO dependa de las colisiones de partículas visuales**.
+
+## TAREA 05 · Entrega para revisión de Antigravity
+
+**27 de noviembre de 2026 · Codex · IN_REVIEW.** Entrega basada en `e4c27d1`, con TAREA 04 aprobada y cerrada en el tablero. Los cinco jugables completaron el ciclo de ataque, debilitamiento y purificación con VFX desactivados. Los cuatro reinos verificaron aviso y represalia. Queda pendiente el dictamen de Antigravity.
+
+[Controles de revisión](COMBAT.md) · [Resultados de Play Mode](evidence/tarea05/results.json) · [Comparación de ramas](https://github.com/mauricioLinaja/HoraAventura/compare/feature%2Ftarea-04-controlador-camara...feature%2Ftarea-05-combate-efectos).

@@ -64,3 +64,13 @@ Verificación mediante Unity MCP `script eval` en Play Mode y `console status`. 
 - **Cobertura.** Las comprobaciones utilizaron el Editor y sondas de Input System. La pasada completa de locomoción, cámara y viajes se ejecutó antes de corregir los puentes. Después se comprobó el cruce del puente y sus siete colliders. Las repeticiones encadenadas en la misma sesión perdieron algunos eventos del teclado virtual. El mando físico, un ejecutable Windows y las rutas de todo el terreno quedan pendientes de sus verificaciones.
 
 [Controles de auditoría](PLAYER_CONTROLLER.md) · [Resultados detallados](evidence/tarea04/results.json).
+
+## TAREA 05 · 27 de noviembre de 2026
+
+- **Cinco jugables.** En Play Mode se comprobó el básico, el remate del combo, el especial, la habilidad y la definitiva, con sus estados de Animator. Los cinco completaron la purificación mediante E con los VFX desactivados. El intento de repetir el especial durante el cooldown fue rechazado.
+- **Colisión y prioridad.** Un muro bloqueó el daño. El movimiento no interrumpió el básico. La reacción a daño anuló un ataque antes de su impacto. La esquiva evitó daño, la derrota bloqueó ataques y R restauró salud.
+- **Cuatro reinos.** Se comprobó el ataque de represalia desde el escenario en cada reino. El aviso creó 13 chispas en movimiento antes de que el jugador perdiera 12 puntos. El sistema nativo de colisión de partículas estaba apagado.
+- **Presentación.** La captura de Reino Dulce permite ver al personaje, al adversario y el aviso al mismo tiempo. Se revisó ese encuadre en Play Mode. La consola final registró cero errores y ninguna compilación fallida.
+- **Cobertura.** El básico y la purificación se probaron con eventos de ratón y teclado. Las demás acciones de combate se comprobaron por la misma API que usa el lector de entrada local. Quedan pendientes la prueba manual de mando físico, el build Windows y el multijugador.
+
+[Recorrido de auditoría](COMBAT.md) · [Resultados detallados](evidence/tarea05/results.json) · [Captura del aviso](evidence/tarea05/aviso-de-ataque.jpg).

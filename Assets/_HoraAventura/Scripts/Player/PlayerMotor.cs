@@ -27,6 +27,26 @@ namespace HoraAventura
         private float airborneTime;
         private float landTime;
         private int state;
+        private bool combatPose;
+        public bool OnGround => grounded;
+        public bool IsDodging => dodgeTime > 0f;
+
+        public void PlayCombatPose(int combatState)
+        {
+            combatPose = true;
+            velocity = Vector3.zero;
+            dodgeTime = 0f;
+            presentation.localRotation = Quaternion.identity;
+            animator.CrossFadeInFixedTime(combatState, .045f);
+        }
+
+        public void ReleaseCombatPose()
+        {
+            if (!combatPose) return;
+            combatPose = false;
+            state = -1;
+        }
+
 
         public void Place(Transform spawn, Animator modelAnimator, Transform visual, bool hasJumpPhases, bool useProceduralJump)
         {
@@ -43,6 +63,7 @@ namespace HoraAventura
             velocity = Vector3.zero;
             verticalSpeed = 0f;
             dodgeTime = dodgeCooldown = airborneTime = landTime = 0f;
+            combatPose = false;
             state = Idle;
             animator.Play(state);
         }
@@ -52,6 +73,11 @@ namespace HoraAventura
             var desired = Quaternion.AngleAxis(cameraYaw, Vector3.up) *
                 new Vector3(move.x, 0f, move.y);
             desired = Vector3.ClampMagnitude(desired, 1f);
+            if (combatPose)
+            {
+                desired = Vector3.zero;
+                jump = dodge = false;
+            }
             bool hasDirection = desired.sqrMagnitude > .01f;
             dodgeCooldown = Mathf.Max(0f, dodgeCooldown - dt);
             landTime = Mathf.Max(0f, landTime - dt);
@@ -108,13 +134,13 @@ namespace HoraAventura
                 ? (splitJump && airborneTime >= .14f ? JumpAir : JumpStart)
                 : landTime > 0f && splitJump ? JumpLand
                 : velocity.sqrMagnitude < .05f ? Idle : sprint && hasDirection ? Run : Walk;
-            if (next != state)
+            if (!combatPose && next != state)
             {
                 state = next;
                 animator.CrossFadeInFixedTime(state, state == Dodge ? .035f : .085f);
             }
 
-            if (proceduralJump)
+            if (proceduralJump && !combatPose)
             {
                 float pitch = !grounded ? Mathf.Clamp(-verticalSpeed * 3.1f, -19f, 19f) : 0f;
                 presentation.localRotation = Quaternion.RotateTowards(

@@ -41,7 +41,7 @@ Estados válidos: `PENDING`, `IN_PROGRESS`, `BLOCKED`, `IN_REVIEW`, `CHANGES_REQ
 - **Problemas.** Unity descarta polígonos autointersectados al importar Nocheosfera.
 - **Revisión de Antigravity.** `APPROVED` (27 de noviembre de 2026). Verificados los 1.064 `.meta`, 5 FBX de mapas, 168 materiales URP, 4 escenas y NavMesh, 36 spawns, 8 cruces de portal y Play Mode en vivo en [REVIEW_LOG.md](REVIEW_LOG.md#tarea-03--informe-de-supervisión-técnica-antigravity). Autorizada la transición a **TAREA 04**.
 
-## TAREA 04 · APPROVED
+## TAREA 04 · DONE
 
 - **Objetivo.** Locomoción y cámara en tercera persona con interacción base.
 - **Dependencias.** TAREA 03 aprobada en `8f7cc30`, prefabs Generic, Input System y Unity MCP.
@@ -50,11 +50,19 @@ Estados válidos: `PENDING`, `IN_PROGRESS`, `BLOCKED`, `IN_REVIEW`, `CHANGES_REQ
 - **Observación.** Dulce Princesa tiene una pose provisional de salto hasta disponer del clip de origen.
 - **Revisión de Antigravity.** `APPROVED` (27 de noviembre de 2026). Verificados los 1.084 `.meta`, 5 `Locomotion.controller`, `PlayerMotor`, `RealmPlayer`, `ThirdPersonCamera`, `WorldInteractable`, 7 colisionadores de puentes reparados y consola limpia en [REVIEW_LOG.md](REVIEW_LOG.md#tarea-04--informe-de-supervisión-técnica-antigravity). Autorizada la transición a **TAREA 05**.
 
+## TAREA 05 · IN_REVIEW
+
+- **Objetivo.** Combate, impacto, estados corrompidos, purificación y VFX.
+- **Dependencias.** TAREA 04 aprobada en `e4c27d1`, prefabs Generic, Input System y Unity MCP.
+- **Implementación.** Cinco perfiles y cuatro encuentros de prueba. El motor cede el Animator al combate durante ataques, reacciones y derrota.
+- **Pruebas.** Cinco jugables y cuatro represalias de enemigos verificados en Play Mode. [Recorrido y resultados](COMBAT.md).
+- **Observación.** Cuatro jugables reutilizan clips de su propio banco entre algunos movimientos de combate.
+- **Revisión de Antigravity.** Pendiente en `feature/tarea-05-combate-efectos`.
+
 ## Tareas siguientes
 
 La dependencia de cada tarea es la aprobación de la anterior según el orden del plan.
 
-- **TAREA 05 · PENDING (AUTORIZADA PARA INICIAR).** Combate.
 - **TAREA 06 · PENDING.** NPC.
 - **TAREA 07 · PENDING.** Misiones.
 - **TAREA 08 · PENDING.** Multijugador.

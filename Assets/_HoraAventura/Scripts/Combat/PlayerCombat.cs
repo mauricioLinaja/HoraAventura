@@ -1,0 +1,133 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace HoraAventura
+{
+    [RequireComponent(typeof(PlayerMotor), typeof(CombatHealth))]
+    public sealed class PlayerCombat : MonoBehaviour
+    {
+        [SerializeField] private CombatProfile[] profiles;
+        [SerializeField] private CombatEffects effects;
+        [SerializeField] private LayerMask targetMask;
+        [SerializeField] private LayerMask walls = 1;
+        private static readonly int Hit = Animator.StringToHash("Base Layer.Hurt");
+        private static readonly int Down = Animator.StringToHash("Base Layer.Down");
+        private readonly float[] readyAt = new float[4];
+        private readonly HashSet<CombatTarget> hitTargets = new HashSet<CombatTarget>();
+        private PlayerMotor motor;
+        private CombatProfile profile;
+        private CombatProfile.Strike active;
+        private bool striking, impacted, chainFirst, buffered;
+        private float elapsed, stun;
+        public CombatHealth Health { get; private set; }
+        public bool Locked => Health.Depleted || stun > 0f || striking;
+        public string Action => striking ? active.label : Health.Depleted ? "Fuera de combate" : stun > 0f ? "Impacto" : "";
+        public float Remaining(CombatCommand command) => Mathf.Max(0f, readyAt[(int)command] - Time.time);
+
+        public void Equip(int index)
+        {
+            motor = GetComponent<PlayerMotor>();
+            Health = GetComponent<CombatHealth>();
+            profile = profiles[index];
+            Health.Restore();
+            System.Array.Clear(readyAt, 0, readyAt.Length);
+            striking = buffered = false;
+            stun = 0f;
+            motor.ReleaseCombatPose();
+        }
+
+        public void Tick(float dt)
+        {
+            if (Health.Depleted) return;
+            if (stun > 0f)
+            {
+                stun -= dt;
+                if (stun <= 0f) motor.ReleaseCombatPose();
+                return;
+            }
+            if (!striking) return;
+            elapsed += dt;
+            if (!impacted && elapsed >= active.impactAt)
+            {
+                impacted = true;
+                ResolveStrike();
+            }
+            if (buffered && elapsed >= active.duration * .8f)
+            {
+                Begin(profile.combo, false);
+                return;
+            }
+            if (elapsed >= active.duration)
+            {
+                striking = buffered = false;
+                motor.ReleaseCombatPose();
+            }
+        }
+
+        public bool TryCommand(CombatCommand command)
+        {
+            if (Health.Depleted || stun > 0f || motor.IsDodging || !motor.OnGround) return false;
+            if (striking)
+            {
+                if (command != CombatCommand.Basic || !chainFirst || buffered || elapsed < active.impactAt * .7f)
+                    return false;
+                buffered = true;
+                return true;
+            }
+            if (Remaining(command) > 0f) return false;
+
+            var strike = command switch
+            {
+                CombatCommand.Special => profile.special,
+                CombatCommand.Ability => profile.ability,
+                CombatCommand.Ultimate => profile.ultimate,
+                _ => profile.basic
+            };
+            readyAt[(int)command] = Time.time + strike.cooldown;
+            Begin(strike, command == CombatCommand.Basic);
+            return true;
+        }
+
+        public bool ReceiveHit(int amount)
+        {
+            if (motor.IsDodging || !Health.Damage(amount)) return false;
+            striking = buffered = false;
+            stun = .36f;
+            motor.PlayCombatPose(Health.Depleted ? Down : Hit);
+            effects.Burst(transform.position + Vector3.up * .75f, new Color(1f, .5f, .32f), 7);
+            return true;
+        }
+
+        private void Begin(CombatProfile.Strike strike, bool canChain)
+        {
+            active = strike;
+            elapsed = 0f;
+            striking = true;
+            impacted = buffered = false;
+            chainFirst = canChain;
+            motor.PlayCombatPose(Animator.StringToHash("Base Layer." + strike.state));
+        }
+
+        private void ResolveStrike()
+        {
+            var origin = transform.position + Vector3.up * .8f;
+            var forward = transform.forward;
+            hitTargets.Clear();
+            float dotLimit = Mathf.Cos(active.halfAngle * Mathf.Deg2Rad);
+            foreach (var hurtbox in Physics.OverlapSphere(origin, active.range, targetMask, QueryTriggerInteraction.Collide))
+            {
+                var enemy = hurtbox.GetComponentInParent<CombatTarget>();
+                if (!enemy || !hitTargets.Add(enemy)) continue;
+                var aim = enemy.transform.position + Vector3.up * .8f;
+                var offset = aim - origin;
+                var planar = Vector3.ProjectOnPlane(offset, Vector3.up);
+                if (offset.sqrMagnitude > active.range * active.range ||
+                    (planar.sqrMagnitude > .001f && Vector3.Dot(forward, planar.normalized) < dotLimit) ||
+                    Physics.Linecast(origin, aim, walls, QueryTriggerInteraction.Ignore))
+                    continue;
+                enemy.TakeStrike(active.damage, profile.tint);
+            }
+            effects.Burst(origin + forward * Mathf.Min(active.range * .44f, 1.65f), profile.tint, 11);
+        }
+    }
+}

@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c207f4df72112945af9a9c91973968c, type: 3}
+  m_Name: Jake
+  m_EditorClassIdentifier: Assembly-CSharp::HoraAventura.CombatProfile
+  basic:
+    label: "Golpe el\xE1stico"
+    state: AttackBasic
+    duration: 0.47
+    impactAt: 0.21
+    range: 3.1
+    halfAngle: 60
+    damage: 15
+    cooldown: 0.5
+  combo:
+    label: "Remate el\xE1stico"
+    state: AttackCombo
+    duration: 0.57
+    impactAt: 0.27
+    range: 3.35
+    halfAngle: 85
+    damage: 21
+    cooldown: 0
+  special:
+    label: "Barrido el\xE1stico"
+    state: AttackSpecial
+    duration: 0.78
+    impactAt: 0.36
+    range: 3.75
+    halfAngle: 100
+    damage: 28
+    cooldown: 3.4
+  ability:
+    label: "Alcance el\xE1stico"
+    state: Ability
+    duration: 0.69
+    impactAt: 0.33
+    range: 4.55
+    halfAngle: 42
+    damage: 24
+    cooldown: 5.2
+  ultimate:
+    label: Onda expansiva
+    state: Ultimate
+    duration: 0.97
+    impactAt: 0.55
+    range: 4.8999996
+    halfAngle: 180
+    damage: 45
+    cooldown: 12
+  tint: {r: 1, g: 0.74, b: 0.2, a: 1}

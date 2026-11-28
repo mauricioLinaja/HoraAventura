@@ -1,0 +1,22 @@
+using UnityEngine;
+
+namespace HoraAventura
+{
+    public sealed class CombatHealth : MonoBehaviour
+    {
+        [SerializeField, Min(1)] private int maximum = 100;
+        public int Maximum => maximum;
+        public int Current { get; private set; }
+        public bool Depleted => Current == 0;
+
+        private void Awake() => Restore();
+        public void Restore() => Current = maximum;
+
+        public bool Damage(int amount)
+        {
+            if (amount <= 0 || Depleted) return false;
+            Current = Mathf.Max(0, Current - amount);
+            return true;
+        }
+    }
+}

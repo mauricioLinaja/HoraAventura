@@ -1,0 +1,99 @@
+{
+  "actors": [
+    {
+      "actor": "Finn",
+      "basicDamage": 15,
+      "comboDamage": 21,
+      "specialDamage": 28,
+      "abilityDamage": 24,
+      "ultimateWeakened": true,
+      "purified": true,
+      "vfxDisabled": true,
+      "locomotionLock": true
+    },
+    {
+      "actor": "Jake",
+      "basicDamage": 15,
+      "comboDamage": 21,
+      "specialDamage": 28,
+      "abilityDamage": 24,
+      "ultimateWeakened": true,
+      "purified": true,
+      "vfxDisabled": true,
+      "locomotionLock": true
+    },
+    {
+      "actor": "BMO",
+      "basicDamage": 15,
+      "comboDamage": 21,
+      "specialDamage": 28,
+      "abilityDamage": 24,
+      "ultimateWeakened": true,
+      "purified": true,
+      "vfxDisabled": true,
+      "locomotionLock": true
+    },
+    {
+      "actor": "DulcePrincesa",
+      "basicDamage": 15,
+      "comboDamage": 21,
+      "specialDamage": 28,
+      "abilityDamage": 24,
+      "ultimateWeakened": true,
+      "purified": true,
+      "vfxDisabled": true,
+      "locomotionLock": true
+    },
+    {
+      "actor": "ReyHelado",
+      "basicDamage": 15,
+      "comboDamage": 21,
+      "specialDamage": 28,
+      "abilityDamage": 24,
+      "ultimateWeakened": true,
+      "purified": true,
+      "vfxDisabled": true,
+      "locomotionLock": true
+    }
+  ],
+  "wallsBlockHits": true,
+  "hitPreemptsAttack": true,
+  "dodgeAvoidsDamage": true,
+  "defeatBlocksAttacks": true,
+  "respawnRestoresHealth": true,
+  "encounters": [
+    {
+      "realm": "ReinoDulce",
+      "enemy": "Guardia Banana · encuentro de combate",
+      "hitDamage": 12,
+      "telegraphParticles": 13,
+      "particleCollision": false,
+      "visualMovement": true
+    },
+    {
+      "realm": "ReinoHelado",
+      "enemy": "Pingüino · encuentro de combate",
+      "hitDamage": 12,
+      "telegraphParticles": 13,
+      "particleCollision": false,
+      "visualMovement": true
+    },
+    {
+      "realm": "ReinoFuego",
+      "enemy": "Guardia de Fuego · encuentro de combate",
+      "hitDamage": 12,
+      "telegraphParticles": 13,
+      "particleCollision": false,
+      "visualMovement": true
+    },
+    {
+      "realm": "Nocheosfera",
+      "enemy": "Marceline · encuentro de combate",
+      "hitDamage": 12,
+      "telegraphParticles": 13,
+      "particleCollision": false,
+      "visualMovement": true
+    }
+  ],
+  "consoleErrors": 0
+}
