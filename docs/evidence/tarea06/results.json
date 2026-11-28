@@ -1,0 +1,71 @@
+{
+  "maps": [
+    {
+      "realm": "ReinoDulce",
+      "actors": 4,
+      "navAgents": 4,
+      "hovering": 0,
+      "playingGeneric": 4,
+      "patrolMoved": true
+    },
+    {
+      "realm": "ReinoHelado",
+      "actors": 4,
+      "navAgents": 4,
+      "hovering": 0,
+      "playingGeneric": 4,
+      "patrolMoved": true
+    },
+    {
+      "realm": "ReinoFuego",
+      "actors": 4,
+      "navAgents": 4,
+      "hovering": 2,
+      "playingGeneric": 4,
+      "patrolMoved": true
+    },
+    {
+      "realm": "Nocheosfera",
+      "actors": 4,
+      "navAgents": 4,
+      "hovering": 3,
+      "playingGeneric": 4,
+      "patrolMoved": true
+    }
+  ],
+  "idle": true,
+  "talk": true,
+  "interact": true,
+  "fleeMoved": true,
+  "blockedLineOfSight": true,
+  "alert": true,
+  "combatDamage": 12,
+  "playerBasicDamage": 15,
+  "dynamicRetarget": true,
+  "skipsDefeated": true,
+  "leashReturns": true,
+  "weakened": true,
+  "purified": true,
+  "allyFollowed": true,
+  "performance": {
+    "baseline": {
+      "npcs": 4,
+      "frames": 180,
+      "decisionCalls": 29,
+      "framesWithDecisions": 29,
+      "decisionP50Ms": 0.0,
+      "decisionP95Ms": 0.011,
+      "decisionMaxMs": 0.0582
+    },
+    "stress": {
+      "npcs": 16,
+      "frames": 180,
+      "decisionCalls": 125,
+      "framesWithDecisions": 50,
+      "decisionP50Ms": 0.0,
+      "decisionP95Ms": 0.0229,
+      "decisionMaxMs": 0.2122
+    }
+  },
+  "consoleErrors": 0
+}

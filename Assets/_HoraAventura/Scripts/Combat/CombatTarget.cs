@@ -5,23 +5,23 @@ namespace HoraAventura
     public enum CorruptionState { Corrupted, Weakened, Purified }
 
     [RequireComponent(typeof(CombatHealth))]
-    public sealed class CombatTarget : WorldInteractable
+    public sealed class CombatTarget : MonoBehaviour
     {
-        [SerializeField] private string creatureName;
         [SerializeField] private GameObject corruptedModel;
         [SerializeField] private GameObject purifiedModel;
         [SerializeField] private CombatEffects effects;
-        [SerializeField] private PlayerCombat opponent;
         [SerializeField] private AnimationClip attackClip;
-        [SerializeField] private AnimationClip idleClip;
         [SerializeField] private AnimationClip hurtClip;
         private Animator animator;
-        private float attackAt, readyAt, restorePoseAt;
-        private bool windingUp;
+        private float attackAt, readyAt, poseUntil;
+        private PlayerCombat windupTarget;
+
         public CombatHealth Health { get; private set; }
         public CorruptionState State { get; private set; }
-        public override bool CanInteract => State == CorruptionState.Weakened;
-        public override string InteractionLabel => "Purificar " + creatureName;
+        public bool WindingUp => windupTarget;
+        public bool HoldsPose => Time.time < poseUntil;
+        public Animator PurifiedAnimator => purifiedModel.GetComponentInChildren<Animator>();
+        public Vector3 AimPoint => corruptedModel.transform.position + Vector3.up * .8f;
 
         private void Awake()
         {
@@ -29,75 +29,61 @@ namespace HoraAventura
             animator = corruptedModel.GetComponentInChildren<Animator>();
         }
 
-        private void Update()
+        public bool InRange(PlayerCombat target) => target && target.Health && !target.Health.Depleted &&
+            (target.transform.position - transform.position).sqrMagnitude <= 2.35f * 2.35f &&
+            !Physics.Linecast(AimPoint, target.transform.position + Vector3.up * .8f, 1, QueryTriggerInteraction.Ignore);
+
+        public void TickAttack(PlayerCombat target)
         {
-            if (State != CorruptionState.Corrupted || opponent.Health == null || opponent.Health.Depleted) return;
-            var offset = opponent.transform.position - transform.position;
-            if (windingUp && Time.time >= attackAt)
+            if (State != CorruptionState.Corrupted) return;
+            if (windupTarget)
             {
-                windingUp = false;
-                if (CanReach(offset)) opponent.ReceiveHit(12);
+                if (Time.time < attackAt) return;
+                if (target == windupTarget && InRange(target)) target.ReceiveHit(12);
+                windupTarget = null;
             }
-            if (Time.time < readyAt || !CanReach(offset)) return;
-            var planar = Vector3.ProjectOnPlane(offset, Vector3.up);
-            if (planar.sqrMagnitude > .01f) transform.rotation = Quaternion.LookRotation(planar);
-            windingUp = true;
+            if (Time.time < readyAt || !InRange(target)) return;
+            var direction = Vector3.ProjectOnPlane(target.transform.position - transform.position, Vector3.up);
+            if (direction.sqrMagnitude > .01f) transform.rotation = Quaternion.LookRotation(direction);
+            windupTarget = target;
             attackAt = Time.time + .64f;
             readyAt = Time.time + 1.85f;
-            animator.CrossFadeInFixedTime(attackClip.name, .09f);
-            restorePoseAt = attackAt + .23f;
+            poseUntil = attackAt + .23f;
+            Play(attackClip, .09f);
             effects.Burst(transform.position + Vector3.up * .32f, new Color(1f, .64f, .26f), 13);
         }
 
-        private void LateUpdate()
-        {
-            if (State != CorruptionState.Corrupted || restorePoseAt == 0f || Time.time < restorePoseAt) return;
-            restorePoseAt = 0f;
-            animator.CrossFadeInFixedTime(idleClip.name, .10f);
-        }
-
-        private bool CanReach(Vector3 offset) => offset.sqrMagnitude <= 2.35f * 2.35f &&
-            !Physics.Linecast(transform.position + Vector3.up * .8f, opponent.transform.position + Vector3.up * .8f, 1, QueryTriggerInteraction.Ignore);
+        public void CancelAttack() => windupTarget = null;
 
         public void TakeStrike(int damage, Color tint)
         {
             if (State != CorruptionState.Corrupted || !Health.Damage(damage)) return;
-            windingUp = false;
+            CancelAttack();
             readyAt = Time.time + 1.25f;
-            effects.Burst(transform.position + Vector3.up * .72f, tint, 8);
-            if (!Health.Depleted)
+            effects.Burst(AimPoint, tint, 8);
+            if (Health.Depleted)
             {
-                animator.CrossFadeInFixedTime(hurtClip ? hurtClip.name : idleClip.name, .06f);
-                restorePoseAt = Time.time + .32f;
+                State = CorruptionState.Weakened;
+                poseUntil = 0f;
                 return;
             }
-            State = CorruptionState.Weakened;
-            animator.speed = 0f;
+
+            Play(hurtClip, .06f);
+            poseUntil = Time.time + .32f;
         }
 
-        public override void Interact(GameObject actor)
+        public void Purify()
         {
-            if (!CanInteract || !actor.CompareTag("Player") ||
-                (actor.transform.position - transform.position).sqrMagnitude > 3.15f * 3.15f)
-                return;
+            if (State != CorruptionState.Weakened) return;
             State = CorruptionState.Purified;
             corruptedModel.SetActive(false);
             purifiedModel.SetActive(true);
-            effects.Burst(transform.position + Vector3.up * .8f, new Color(.47f, 1f, .82f), 19);
+            effects.Burst(purifiedModel.transform.position + Vector3.up * .8f, new Color(.47f, 1f, .82f), 19);
         }
 
-        private void OnGUI()
+        private void Play(AnimationClip clip, float fade)
         {
-            if ((opponent.transform.position - transform.position).sqrMagnitude > 9f * 9f) return;
-            GUILayout.BeginArea(new Rect(16, 235, 345, 66), GUI.skin.box);
-            string status = State switch
-            {
-                CorruptionState.Purified => "Purificado",
-                CorruptionState.Weakened => "Debilitado · E para purificar",
-                _ => windingUp ? "Prepara un ataque" : $"Corrompido · {Health.Current}/{Health.Maximum}"
-            };
-            GUILayout.Label($"{creatureName} · {status}");
-            GUILayout.EndArea();
+            if (clip) animator.CrossFadeInFixedTime(Animator.StringToHash("Base Layer." + clip.name), fade);
         }
     }
 }

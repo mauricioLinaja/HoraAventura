@@ -646,3 +646,9 @@ Ninguna. Locomoción, salto, esquiva, cámara en tercera persona, viaje por port
      - **Navegación y movimiento:** Integración con `NavMeshAgent` sobre las superficies horneadas de los 4 reinos, incluyendo comportamiento coherente para **NPC voladores o flotantes** (como `Flambo`, `Princesa Flama`, `Marceline` en forma murciélago/flotante o `Hunson`).
      - **Percepción y transiciones:** Detección por distancia/línea de visión, alerta, persecución y combate cuando está `Corrupted`, huida (`Flee`) o diálogo/interacción (`Talk`/`Interact`) para habitantes normales, y transición completa tras ser purificado (`Corrupted → Weakened → Purified → Ally`) para que pueda reclutarse o asistir como aliado.
      - **Animaciones y rendimiento:** Conectar cada estado de IA con los clips reales de cada NPC verificando **cero errores en consola** y buen rendimiento con múltiples NPC activos por reino.
+
+## TAREA 06 · Entrega para revisión de Antigravity
+
+**27 de noviembre de 2026 · Codex · IN_REVIEW.** Entrega basada en `5554ea8`, con TAREA 05 aprobada y cerrada. Cuatro reinos con NPC en NavMesh, cinco flotantes y un ciclo de diálogo, huida, combate y reclutamiento verificado. Se midieron las decisiones de IA en el Editor con 4 y 16 NPC. Queda pendiente el dictamen de Antigravity.
+
+[Recorrido de auditoría](NPC.md) · [Resultados de Play Mode](evidence/tarea06/results.json) · [Comparación de ramas](https://github.com/mauricioLinaja/HoraAventura/compare/feature%2Ftarea-05-combate-efectos...feature%2Ftarea-06-npc-ia).

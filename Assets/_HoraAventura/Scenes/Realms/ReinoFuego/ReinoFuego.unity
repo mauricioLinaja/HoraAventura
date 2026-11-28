@@ -6231,6 +6231,38 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 5615246462914313839, guid: fed3f25ad2dae66439e2235b606f00cf, type: 3}
+--- !u!1 &79227781
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 79227782}
+  m_Layer: 0
+  m_Name: "Presentaci\xF3n NPC"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &79227782
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 79227781}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 236696249}
+  m_Father: {fileID: 1097241413}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!64 &81072602
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -6563,6 +6595,38 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 584329355310695217, guid: fed3f25ad2dae66439e2235b606f00cf, type: 3}
+--- !u!1 &94878404
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 94878405}
+  m_Layer: 0
+  m_Name: "Presentaci\xF3n NPC"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &94878405
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 94878404}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 664092673}
+  m_Father: {fileID: 999697239}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!64 &95965128
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -21988,6 +22052,77 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 5615246462914313839, guid: fed3f25ad2dae66439e2235b606f00cf, type: 3}
+--- !u!1001 &236696248
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 79227782}
+    m_Modifications:
+    - target: {fileID: 1910554487643203406, guid: 2143b0765e86a5444bc09058c6797d78, type: 3}
+      propertyPath: m_CullingMode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1955225865917296332, guid: 2143b0765e86a5444bc09058c6797d78, type: 3}
+      propertyPath: m_Name
+      value: Personaje
+      objectReference: {fileID: 0}
+    - target: {fileID: 4669158050059140207, guid: 2143b0765e86a5444bc09058c6797d78, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4669158050059140207, guid: 2143b0765e86a5444bc09058c6797d78, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4669158050059140207, guid: 2143b0765e86a5444bc09058c6797d78, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4669158050059140207, guid: 2143b0765e86a5444bc09058c6797d78, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4669158050059140207, guid: 2143b0765e86a5444bc09058c6797d78, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4669158050059140207, guid: 2143b0765e86a5444bc09058c6797d78, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4669158050059140207, guid: 2143b0765e86a5444bc09058c6797d78, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4669158050059140207, guid: 2143b0765e86a5444bc09058c6797d78, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4669158050059140207, guid: 2143b0765e86a5444bc09058c6797d78, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4669158050059140207, guid: 2143b0765e86a5444bc09058c6797d78, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 2143b0765e86a5444bc09058c6797d78, type: 3}
+--- !u!4 &236696249 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4669158050059140207, guid: 2143b0765e86a5444bc09058c6797d78, type: 3}
+  m_PrefabInstance: {fileID: 236696248}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &236696250 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 1910554487643203406, guid: 2143b0765e86a5444bc09058c6797d78, type: 3}
+  m_PrefabInstance: {fileID: 236696248}
+  m_PrefabAsset: {fileID: 0}
 --- !u!64 &238139423
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -28407,6 +28542,77 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 4316114332156762314, guid: fed3f25ad2dae66439e2235b606f00cf, type: 3}
+--- !u!1001 &664092672
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 94878405}
+    m_Modifications:
+    - target: {fileID: 2547509538790598814, guid: e4a27545cd8b97b4993799c7c86f32e8, type: 3}
+      propertyPath: m_Name
+      value: Personaje
+      objectReference: {fileID: 0}
+    - target: {fileID: 6320275240707843675, guid: e4a27545cd8b97b4993799c7c86f32e8, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6320275240707843675, guid: e4a27545cd8b97b4993799c7c86f32e8, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6320275240707843675, guid: e4a27545cd8b97b4993799c7c86f32e8, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6320275240707843675, guid: e4a27545cd8b97b4993799c7c86f32e8, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6320275240707843675, guid: e4a27545cd8b97b4993799c7c86f32e8, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6320275240707843675, guid: e4a27545cd8b97b4993799c7c86f32e8, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6320275240707843675, guid: e4a27545cd8b97b4993799c7c86f32e8, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6320275240707843675, guid: e4a27545cd8b97b4993799c7c86f32e8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6320275240707843675, guid: e4a27545cd8b97b4993799c7c86f32e8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6320275240707843675, guid: e4a27545cd8b97b4993799c7c86f32e8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8967643993800510620, guid: e4a27545cd8b97b4993799c7c86f32e8, type: 3}
+      propertyPath: m_CullingMode
+      value: 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: e4a27545cd8b97b4993799c7c86f32e8, type: 3}
+--- !u!4 &664092673 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6320275240707843675, guid: e4a27545cd8b97b4993799c7c86f32e8, type: 3}
+  m_PrefabInstance: {fileID: 664092672}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &664092674 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 8967643993800510620, guid: e4a27545cd8b97b4993799c7c86f32e8, type: 3}
+  m_PrefabInstance: {fileID: 664092672}
+  m_PrefabAsset: {fileID: 0}
 --- !u!64 &665537772
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -31977,6 +32183,38 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 5615246462914313839, guid: fed3f25ad2dae66439e2235b606f00cf, type: 3}
+--- !u!1 &856279569
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 856279570}
+  m_Layer: 0
+  m_Name: "Presentaci\xF3n NPC"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &856279570
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 856279569}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2009484214}
+  m_Father: {fileID: 1882123063}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!64 &857806850
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -34223,6 +34461,130 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 6206941924260623523, guid: fed3f25ad2dae66439e2235b606f00cf, type: 3}
+--- !u!1 &999697238
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 999697239}
+  - component: {fileID: 999697242}
+  - component: {fileID: 999697241}
+  - component: {fileID: 999697240}
+  m_Layer: 6
+  m_Name: Flambo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &999697239
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 999697238}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -3.3999994, y: 52.071724, z: 69.79996}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 94878405}
+  m_Father: {fileID: 1466244516}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &999697240
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 999697238}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f2e48380dfa5664fb6663952a5678a3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HoraAventura.RealmNpc
+  displayName: Flambo
+  speech: Me mantengo sobre el camino para evitar la lava.
+  visual: {fileID: 94878405}
+  animator: {fileID: 664092674}
+  currentPoses:
+    idle: Base Layer.FL_Idle
+    move: Base Layer.FL_Walk
+    talk: Base Layer.FL_Talk
+    interact: Base Layer.FL_Interact
+    flee: Base Layer.FL_Walk
+    alert: Base Layer.FL_Combat_Alert
+    weakened: Base Layer.FL_Defeated
+  purifiedPoses:
+    idle: 
+    move: 
+    talk: 
+    interact: 
+    flee: 
+    alert: 
+    weakened: 
+  patrol:
+  - {x: -6.3999996, y: 52.04104, z: 70.999954}
+  - {x: -2.199999, y: 52.186172, z: 67.19995}
+  hoverHeight: 0.62
+  worldMask:
+    serializedVersion: 2
+    m_Bits: 1
+  perceptionRadius: 8
+  thinkInterval: 0.221
+  thinkOffset: 0.049
+  encounter: {fileID: 0}
+  localThreat: {fileID: 1201961478}
+--- !u!195 &999697241
+NavMeshAgent:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 999697238}
+  m_Enabled: 1
+  m_AgentTypeID: 0
+  m_Radius: 0.46
+  m_Speed: 3.5
+  m_Acceleration: 8
+  avoidancePriority: 47
+  m_AngularSpeed: 450
+  m_StoppingDistance: 0.2
+  m_AutoTraverseOffMeshLink: 1
+  m_AutoBraking: 1
+  m_AutoRepath: 1
+  m_Height: 1.8
+  m_BaseOffset: 0
+  m_WalkableMask: 4294967295
+  m_ObstacleAvoidanceType: 1
+--- !u!136 &999697242
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 999697238}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.5
+  m_Height: 1.8
+  m_Direction: 1
+  m_Center: {x: 0, y: 0.9, z: 0}
 --- !u!64 &1001938284
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -36060,6 +36422,130 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 1993283733347609320, guid: fed3f25ad2dae66439e2235b606f00cf, type: 3}
+--- !u!1 &1097241412
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1097241413}
+  - component: {fileID: 1097241416}
+  - component: {fileID: 1097241415}
+  - component: {fileID: 1097241414}
+  m_Layer: 6
+  m_Name: Lobo de Fuego
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1097241413
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1097241412}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 4.1, y: 51.656597, z: 78.19995}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 79227782}
+  m_Father: {fileID: 1466244516}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1097241414
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1097241412}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f2e48380dfa5664fb6663952a5678a3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HoraAventura.RealmNpc
+  displayName: Lobo de Fuego
+  speech: "Las rocas de aqu\xED son peligrosas. Sigue la ruta marcada."
+  visual: {fileID: 79227782}
+  animator: {fileID: 236696250}
+  currentPoses:
+    idle: Base Layer.FW_Idle
+    move: Base Layer.FW_Walk
+    talk: Base Layer.FW_Idle
+    interact: Base Layer.FW_Idle
+    flee: Base Layer.FW_Run
+    alert: Base Layer.FW_CombatAlert
+    weakened: Base Layer.FW_Defeated
+  purifiedPoses:
+    idle: 
+    move: 
+    talk: 
+    interact: 
+    flee: 
+    alert: 
+    weakened: 
+  patrol:
+  - {x: 7.1, y: 51.887333, z: 79.39994}
+  - {x: 3.5999997, y: 51.19122, z: 80.79994}
+  hoverHeight: 0
+  worldMask:
+    serializedVersion: 2
+    m_Bits: 1
+  perceptionRadius: 8
+  thinkInterval: 0.263
+  thinkOffset: 0.147
+  encounter: {fileID: 0}
+  localThreat: {fileID: 1201961478}
+--- !u!195 &1097241415
+NavMeshAgent:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1097241412}
+  m_Enabled: 1
+  m_AgentTypeID: 0
+  m_Radius: 0.46
+  m_Speed: 3.5
+  m_Acceleration: 8
+  avoidancePriority: 63
+  m_AngularSpeed: 450
+  m_StoppingDistance: 0.2
+  m_AutoTraverseOffMeshLink: 1
+  m_AutoBraking: 1
+  m_AutoRepath: 1
+  m_Height: 1.8
+  m_BaseOffset: 0
+  m_WalkableMask: 4294967295
+  m_ObstacleAvoidanceType: 1
+--- !u!136 &1097241416
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1097241412}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.5
+  m_Height: 1.8
+  m_Direction: 1
+  m_Center: {x: 0, y: 0.9, z: 0}
 --- !u!64 &1097839428
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -37900,6 +38386,8 @@ GameObject:
   - component: {fileID: 1201961476}
   - component: {fileID: 1201961475}
   - component: {fileID: 1201961474}
+  - component: {fileID: 1201961479}
+  - component: {fileID: 1201961478}
   m_Layer: 6
   m_Name: "Guardia de Fuego \xB7 encuentro de combate"
   m_TagString: Untagged
@@ -37919,13 +38407,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09e581c6a9217254d925273b261212de, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HoraAventura.CombatTarget
-  creatureName: Guardia de Fuego
   corruptedModel: {fileID: 2146895524}
   purifiedModel: {fileID: 1267073886}
   effects: {fileID: 40525560}
-  opponent: {fileID: 739312192}
   attackClip: {fileID: -165658625388057757, guid: fd8ba415a991c9044aab091c407df7d8, type: 3}
-  idleClip: {fileID: 4597462576229914658, guid: fd8ba415a991c9044aab091c407df7d8, type: 3}
   hurtClip: {fileID: 9172731227472499015, guid: fd8ba415a991c9044aab091c407df7d8, type: 3}
 --- !u!114 &1201961475
 MonoBehaviour:
@@ -37959,7 +38444,7 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.55
+  m_Radius: 0.5
   m_Height: 1.8
   m_Direction: 1
   m_Center: {x: 0, y: 0.9, z: 0}
@@ -37971,15 +38456,78 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1201961473}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0.000000036853724, z: 0, w: 1}
-  m_LocalPosition: {x: -0.00000009126961, y: 52.217625, z: 64.999954}
+  m_LocalRotation: {x: -0, y: 0.000000036853724, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 52.35902, z: 64.999954}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 2146895525}
-  - {fileID: 1267073887}
-  m_Father: {fileID: 0}
+  - {fileID: 1291734569}
+  m_Father: {fileID: 1466244516}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1201961478
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1201961473}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f2e48380dfa5664fb6663952a5678a3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HoraAventura.RealmNpc
+  displayName: Guardia de Fuego
+  speech: 
+  visual: {fileID: 1291734569}
+  animator: {fileID: 2146895526}
+  currentPoses:
+    idle: Base Layer.FG_Corrupt_Idle
+    move: Base Layer.FG_Corrupt_Walk
+    talk: Base Layer.FG_Corrupt_Idle
+    interact: Base Layer.FG_Corrupt_Idle
+    flee: Base Layer.FG_Corrupt_Run
+    alert: Base Layer.FG_Corrupt_Alert
+    weakened: Base Layer.FG_Corrupt_Defeated
+  purifiedPoses:
+    idle: Base Layer.FG_Idle
+    move: Base Layer.FG_Walk
+    talk: Base Layer.FG_Talk
+    interact: Base Layer.FG_Talk
+    flee: Base Layer.FG_Run
+    alert: Base Layer.FG_Alert
+    weakened: Base Layer.FG_Defeated
+  patrol: []
+  hoverHeight: 0
+  worldMask:
+    serializedVersion: 2
+    m_Bits: 1
+  perceptionRadius: 6.9
+  thinkInterval: 0.2
+  thinkOffset: 0
+  encounter: {fileID: 1201961474}
+  localThreat: {fileID: 0}
+--- !u!195 &1201961479
+NavMeshAgent:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1201961473}
+  m_Enabled: 1
+  m_AgentTypeID: 0
+  m_Radius: 0.46
+  m_Speed: 3.5
+  m_Acceleration: 8
+  avoidancePriority: 39
+  m_AngularSpeed: 450
+  m_StoppingDistance: 0.2
+  m_AutoTraverseOffMeshLink: 1
+  m_AutoBraking: 1
+  m_AutoRepath: 1
+  m_Height: 1.8
+  m_BaseOffset: 0
+  m_WalkableMask: 4294967295
+  m_ObstacleAvoidanceType: 1
 --- !u!64 &1202783362
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -39042,7 +39590,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 1201961477}
+    m_TransformParent: {fileID: 1291734569}
     m_Modifications:
     - target: {fileID: 170349254098828021, guid: ab63b48e7ccc4274dbd77543ed339582, type: 3}
       propertyPath: m_Name
@@ -39091,6 +39639,10 @@ PrefabInstance:
     - target: {fileID: 6638025659960784476, guid: ab63b48e7ccc4274dbd77543ed339582, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8530279763516675464, guid: ab63b48e7ccc4274dbd77543ed339582, type: 3}
+      propertyPath: m_CullingMode
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -39525,6 +40077,39 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 5776988472041830058, guid: fed3f25ad2dae66439e2235b606f00cf, type: 3}
+--- !u!1 &1291734568
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1291734569}
+  m_Layer: 0
+  m_Name: "Presentaci\xF3n NPC"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1291734569
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1291734568}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2146895525}
+  - {fileID: 1267073887}
+  m_Father: {fileID: 1201961477}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!64 &1292503657
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -43147,6 +43732,41 @@ MonoBehaviour:
     m_Bits: 1
   distance: 4.5
   collisionRadius: 0.25
+--- !u!1 &1466244515
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1466244516}
+  m_Layer: 0
+  m_Name: NPC del reino
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1466244516
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1466244515}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1201961477}
+  - {fileID: 999697239}
+  - {fileID: 1882123063}
+  - {fileID: 1097241413}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!64 &1468690278
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -49961,6 +50581,130 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -827477338022030204, guid: fed3f25ad2dae66439e2235b606f00cf, type: 3}
+--- !u!1 &1882123062
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1882123063}
+  - component: {fileID: 1882123066}
+  - component: {fileID: 1882123065}
+  - component: {fileID: 1882123064}
+  m_Layer: 6
+  m_Name: Princesa Flama
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1882123063
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1882123062}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 4.1, y: 52.199898, z: 70.19995}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 856279570}
+  m_Father: {fileID: 1466244516}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1882123064
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1882123062}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f2e48380dfa5664fb6663952a5678a3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HoraAventura.RealmNpc
+  displayName: Princesa Flama
+  speech: "Si las brasas se acercan, al\xE9jate de las orillas del cauce."
+  visual: {fileID: 856279570}
+  animator: {fileID: 2009484215}
+  currentPoses:
+    idle: Base Layer.FP_Float_Idle
+    move: Base Layer.FP_Walk
+    talk: Base Layer.FP_Talk
+    interact: Base Layer.FP_Interact
+    flee: Base Layer.FP_Walk
+    alert: Base Layer.FP_Combat_Alert
+    weakened: Base Layer.FP_Defeated
+  purifiedPoses:
+    idle: 
+    move: 
+    talk: 
+    interact: 
+    flee: 
+    alert: 
+    weakened: 
+  patrol:
+  - {x: 7.1, y: 52.24996, z: 71.39994}
+  - {x: 5.3, y: 52.338356, z: 67.599945}
+  hoverHeight: 0.44
+  worldMask:
+    serializedVersion: 2
+    m_Bits: 1
+  perceptionRadius: 8
+  thinkInterval: 0.242
+  thinkOffset: 0.098
+  encounter: {fileID: 0}
+  localThreat: {fileID: 1201961478}
+--- !u!195 &1882123065
+NavMeshAgent:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1882123062}
+  m_Enabled: 1
+  m_AgentTypeID: 0
+  m_Radius: 0.46
+  m_Speed: 3.5
+  m_Acceleration: 8
+  avoidancePriority: 55
+  m_AngularSpeed: 450
+  m_StoppingDistance: 0.2
+  m_AutoTraverseOffMeshLink: 1
+  m_AutoBraking: 1
+  m_AutoRepath: 1
+  m_Height: 1.8
+  m_BaseOffset: 0
+  m_WalkableMask: 4294967295
+  m_ObstacleAvoidanceType: 1
+--- !u!136 &1882123066
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1882123062}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.5
+  m_Height: 1.8
+  m_Direction: 1
+  m_Center: {x: 0, y: 0.9, z: 0}
 --- !u!64 &1884966677
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -52430,6 +53174,77 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -203539873452897745, guid: fed3f25ad2dae66439e2235b606f00cf, type: 3}
+--- !u!1001 &2009484213
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 856279570}
+    m_Modifications:
+    - target: {fileID: 17579092698097782, guid: bc3623d827213e34b97111070c6386c0, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 17579092698097782, guid: bc3623d827213e34b97111070c6386c0, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 17579092698097782, guid: bc3623d827213e34b97111070c6386c0, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 17579092698097782, guid: bc3623d827213e34b97111070c6386c0, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 17579092698097782, guid: bc3623d827213e34b97111070c6386c0, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 17579092698097782, guid: bc3623d827213e34b97111070c6386c0, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 17579092698097782, guid: bc3623d827213e34b97111070c6386c0, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 17579092698097782, guid: bc3623d827213e34b97111070c6386c0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 17579092698097782, guid: bc3623d827213e34b97111070c6386c0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 17579092698097782, guid: bc3623d827213e34b97111070c6386c0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2126266902347299737, guid: bc3623d827213e34b97111070c6386c0, type: 3}
+      propertyPath: m_Name
+      value: Personaje
+      objectReference: {fileID: 0}
+    - target: {fileID: 5194275165276125896, guid: bc3623d827213e34b97111070c6386c0, type: 3}
+      propertyPath: m_CullingMode
+      value: 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: bc3623d827213e34b97111070c6386c0, type: 3}
+--- !u!4 &2009484214 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 17579092698097782, guid: bc3623d827213e34b97111070c6386c0, type: 3}
+  m_PrefabInstance: {fileID: 2009484213}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &2009484215 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5194275165276125896, guid: bc3623d827213e34b97111070c6386c0, type: 3}
+  m_PrefabInstance: {fileID: 2009484213}
+  m_PrefabAsset: {fileID: 0}
 --- !u!64 &2013412262
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -54816,7 +55631,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 1201961477}
+    m_TransformParent: {fileID: 1291734569}
     m_Modifications:
     - target: {fileID: 1137678244937947358, guid: 87c74ec47eaa0fa4786b7d60239e55f4, type: 3}
       propertyPath: m_Name
@@ -54862,6 +55677,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7739727200563347031, guid: 87c74ec47eaa0fa4786b7d60239e55f4, type: 3}
+      propertyPath: m_CullingMode
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -54875,6 +55694,11 @@ GameObject:
 --- !u!4 &2146895525 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7540175586690153599, guid: 87c74ec47eaa0fa4786b7d60239e55f4, type: 3}
+  m_PrefabInstance: {fileID: 2146895523}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &2146895526 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 7739727200563347031, guid: 87c74ec47eaa0fa4786b7d60239e55f4, type: 3}
   m_PrefabInstance: {fileID: 2146895523}
   m_PrefabAsset: {fileID: 0}
 --- !u!64 &2147247714
@@ -54933,4 +55757,4 @@ SceneRoots:
   - {fileID: 739312189}
   - {fileID: 66677724}
   - {fileID: 40525563}
-  - {fileID: 1201961477}
+  - {fileID: 1466244516}

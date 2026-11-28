@@ -14,6 +14,16 @@ namespace HoraAventura
         private static readonly int Down = Animator.StringToHash("Base Layer.Down");
         private readonly float[] readyAt = new float[4];
         private readonly HashSet<CombatTarget> hitTargets = new HashSet<CombatTarget>();
+        private static readonly List<PlayerCombat> activePlayers = new List<PlayerCombat>(5);
+        private Collider[] strikeHits = new Collider[16];
+        public static IReadOnlyList<PlayerCombat> ActivePlayers => activePlayers;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ClearPlayers() => activePlayers.Clear();
+
+        private void OnEnable() => activePlayers.Add(this);
+        private void OnDisable() => activePlayers.Remove(this);
+
         private PlayerMotor motor;
         private CombatProfile profile;
         private CombatProfile.Strike active;
@@ -114,11 +124,19 @@ namespace HoraAventura
             var forward = transform.forward;
             hitTargets.Clear();
             float dotLimit = Mathf.Cos(active.halfAngle * Mathf.Deg2Rad);
-            foreach (var hurtbox in Physics.OverlapSphere(origin, active.range, targetMask, QueryTriggerInteraction.Collide))
+            int count = Physics.OverlapSphereNonAlloc(origin, active.range, strikeHits, targetMask, QueryTriggerInteraction.Collide);
+            while (count == strikeHits.Length)
             {
+                System.Array.Resize(ref strikeHits, strikeHits.Length * 2);
+                count = Physics.OverlapSphereNonAlloc(origin, active.range, strikeHits, targetMask, QueryTriggerInteraction.Collide);
+            }
+            for (int i = 0; i < count; i++)
+            {
+                var hurtbox = strikeHits[i];
+                strikeHits[i] = null;
                 var enemy = hurtbox.GetComponentInParent<CombatTarget>();
                 if (!enemy || !hitTargets.Add(enemy)) continue;
-                var aim = enemy.transform.position + Vector3.up * .8f;
+                var aim = enemy.AimPoint;
                 var offset = aim - origin;
                 var planar = Vector3.ProjectOnPlane(offset, Vector3.up);
                 if (offset.sqrMagnitude > active.range * active.range ||

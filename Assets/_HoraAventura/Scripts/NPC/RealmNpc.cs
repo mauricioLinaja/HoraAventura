@@ -1,0 +1,407 @@
+using System;
+using UnityEngine;
+using UnityEngine.AI;
+using Unity.Profiling;
+
+namespace HoraAventura
+{
+    public enum NpcState { Idle, Patrol, Talk, Interact, Flee, Alert, Combat, Corrupted, Weakened, Purified, Ally }
+
+    [RequireComponent(typeof(NavMeshAgent), typeof(CapsuleCollider))]
+    public sealed class RealmNpc : WorldInteractable
+    {
+        [Serializable]
+        private struct Poses
+        {
+            public string idle, move, talk, interact, flee, alert, weakened;
+        }
+
+        [SerializeField] private string displayName;
+        [SerializeField, TextArea] private string speech;
+        [SerializeField] private Transform visual;
+        [SerializeField] private Animator animator;
+        [SerializeField] private Poses currentPoses, purifiedPoses;
+        [SerializeField] private Vector3[] patrol;
+        [SerializeField] private float hoverHeight;
+        [SerializeField] private LayerMask worldMask = 1;
+        [SerializeField] private float perceptionRadius = 8f;
+        [SerializeField] private float thinkInterval = .23f;
+        [SerializeField] private float thinkOffset;
+        [SerializeField] private CombatTarget encounter;
+        [SerializeField] private RealmNpc localThreat;
+
+        private static readonly ProfilerMarker Decisions = new ProfilerMarker("HoraAventura.NPC.Decisions");
+        private NavMeshPath route;
+        private NavMeshAgent agent;
+        private CapsuleCollider hurtbox;
+        private Vector3 home, lastGoal, baseCenter;
+        private PlayerCombat target, conversation, leader;
+        private int waypoint, pose;
+        private float nextThink, holdUntil, nextRoute, hover, groundLimit;
+        private bool hasGoal, dormant, usesPurifiedPoses;
+
+        public NpcState State { get; private set; }
+        public PlayerCombat Target => target;
+        public float Hover => hover;
+
+        public override bool CanInteract => State == NpcState.Weakened || State == NpcState.Purified ||
+            (!encounter && (State == NpcState.Idle || State == NpcState.Patrol || State == NpcState.Talk));
+        public override string InteractionLabel => State switch
+        {
+            NpcState.Weakened => "Purificar " + displayName,
+            NpcState.Purified => "Reclutar " + displayName,
+            NpcState.Talk => "Confirmar",
+            _ => "Hablar con " + displayName
+        };
+
+        private void Start()
+        {
+            route = new NavMeshPath();
+            agent = GetComponent<NavMeshAgent>();
+            hurtbox = GetComponent<CapsuleCollider>();
+            baseCenter = hurtbox.center;
+            home = transform.position;
+            SetState(encounter ? NpcState.Corrupted : NpcState.Idle);
+            holdUntil = Time.time + .85f;
+            nextThink = Time.time + thinkOffset;
+        }
+
+        private void Update()
+        {
+            if (Time.time >= nextThink)
+            {
+                using (Decisions.Auto()) Decide();
+                nextThink = Time.time + (dormant ? .75f : thinkInterval);
+            }
+
+            if (State == NpcState.Combat && target) encounter.TickAttack(target);
+            if (dormant && hover < .015f) return;
+            UpdateHover();
+            Animate();
+        }
+
+        private void Decide()
+        {
+            var viewer = FindNearest(32f, false);
+            dormant = !viewer;
+            if (dormant && State != NpcState.Ally && State != NpcState.Purified && State != NpcState.Weakened)
+            {
+                target = conversation = null;
+                if (encounter) encounter.CancelAttack();
+                SetState(encounter ? NpcState.Corrupted : NpcState.Idle, .35f);
+                Halt();
+                return;
+            }
+
+            if (encounter)
+            {
+                if (encounter.State == CorruptionState.Corrupted)
+                {
+                    ThinkHostile();
+                    return;
+                }
+                if (encounter.State == CorruptionState.Weakened)
+                {
+                    SetState(NpcState.Weakened);
+                    target = null;
+                    Halt();
+                    return;
+                }
+            }
+
+            if (State == NpcState.Purified) return;
+            if (State == NpcState.Ally)
+            {
+                if (!Living(leader)) leader = FindNearest(32f, false);
+                if (leader && (leader.transform.position - transform.position).sqrMagnitude > 3.1f * 3.1f)
+                    Go(leader.transform.position, 3.65f, 2.6f);
+                else Halt();
+                return;
+            }
+
+            Vector3 danger = localThreat ? localThreat.transform.position - transform.position : Vector3.zero;
+            if (localThreat && (localThreat.State == NpcState.Combat || localThreat.State == NpcState.Alert)
+                && danger.sqrMagnitude < 7.5f * 7.5f)
+            {
+                conversation = null;
+                SetState(NpcState.Flee, 1.25f);
+                holdUntil = Time.time + 1.25f;
+                Flee(danger);
+                return;
+            }
+            if (State == NpcState.Flee && Time.time < holdUntil) return;
+            if (State == NpcState.Talk || State == NpcState.Interact)
+            {
+                if (Living(conversation) && WithinInteraction(conversation.gameObject) && Time.time < holdUntil)
+                {
+                    Face(conversation.transform.position);
+                    return;
+                }
+                conversation = null;
+            }
+            Patrol(false);
+        }
+
+        private void ThinkHostile()
+        {
+            var found = FindNearest(perceptionRadius, true);
+            if (found != target)
+            {
+                target = found;
+                encounter.CancelAttack();
+            }
+
+            if (!target || (target.transform.position - home).sqrMagnitude > 17f * 17f)
+            {
+                target = null;
+                encounter.CancelAttack();
+                Patrol(true);
+                return;
+            }
+            if (State != NpcState.Alert && State != NpcState.Combat)
+            {
+                SetState(NpcState.Alert, .52f);
+                Halt();
+            }
+            if (State == NpcState.Alert)
+            {
+                Face(target.transform.position);
+                if (Time.time < holdUntil) return;
+                SetState(NpcState.Combat);
+            }
+
+            if (encounter.InRange(target) || encounter.HoldsPose || encounter.WindingUp)
+            {
+                Halt();
+                if (!encounter.WindingUp) Face(target.transform.position);
+            }
+            else Go(target.transform.position, 3.35f, 1.70f);
+        }
+
+        private void Patrol(bool corrupted)
+        {
+            if (corrupted)
+            {
+                SetState(NpcState.Corrupted);
+                if ((home - transform.position).sqrMagnitude > .75f * .75f)
+                {
+                    Go(home, 1.75f, .25f);
+                    return;
+                }
+                Halt();
+                return;
+            }
+
+            if (State != NpcState.Idle && State != NpcState.Patrol) SetState(NpcState.Idle, .75f);
+            if (State == NpcState.Idle)
+            {
+                Halt();
+                if (patrol.Length == 0 || Time.time < holdUntil) return;
+                SetState(NpcState.Patrol);
+            }
+            if ((patrol[waypoint] - transform.position).sqrMagnitude <= .45f * .45f)
+            {
+                waypoint = (waypoint + 1) % patrol.Length;
+                SetState(NpcState.Idle, .8f);
+                Halt();
+                return;
+            }
+            Go(patrol[waypoint], 1.55f, .18f);
+        }
+
+        private void Flee(Vector3 danger)
+        {
+            if (Time.time < nextRoute || !agent.isOnNavMesh) return;
+            var away = Vector3.ProjectOnPlane(-danger, Vector3.up).normalized;
+            if (away.sqrMagnitude < .01f) away = -transform.forward;
+            for (int i = 0; i < 3; i++)
+            {
+                var turn = Quaternion.AngleAxis(i == 0 ? 0f : i == 1 ? -65f : 65f, Vector3.up);
+                var point = transform.position + turn * away * 5f;
+                if (!NavMesh.SamplePosition(point, out var hit, 1.1f, agent.areaMask) ||
+                    !agent.CalculatePath(hit.position, route) || route.status != NavMeshPathStatus.PathComplete)
+                    continue;
+                agent.speed = 3.2f;
+                agent.stoppingDistance = .24f;
+                agent.isStopped = false;
+                agent.SetPath(route);
+                hasGoal = true;
+                nextRoute = Time.time + .62f;
+                return;
+            }
+            Halt();
+            nextRoute = Time.time + .62f;
+        }
+
+        private void Go(Vector3 point, float speed, float arrival)
+        {
+            if (!agent.isOnNavMesh) return;
+            agent.speed = speed;
+            agent.stoppingDistance = arrival;
+            if (hasGoal && ((point - lastGoal).sqrMagnitude < .6f * .6f || Time.time < nextRoute)) return;
+
+            nextRoute = Time.time + .48f;
+            if (!NavMesh.SamplePosition(point, out var hit, 1.3f, agent.areaMask) ||
+                !agent.CalculatePath(hit.position, route) || route.status != NavMeshPathStatus.PathComplete)
+            {
+                Halt();
+                return;
+            }
+
+            agent.isStopped = false;
+            hasGoal = agent.SetPath(route);
+            lastGoal = point;
+        }
+
+        private void Halt()
+        {
+            if (!hasGoal) return;
+            if (agent.isOnNavMesh)
+            {
+                agent.isStopped = true;
+                agent.ResetPath();
+            }
+            hasGoal = false;
+            nextRoute = 0f;
+        }
+
+        private PlayerCombat FindNearest(float radius, bool testSight)
+        {
+            PlayerCombat result = null;
+            float best = radius * radius;
+            var players = PlayerCombat.ActivePlayers;
+            for (int i = 0; i < players.Count; i++)
+            {
+                var player = players[i];
+                if (!Living(player)) continue;
+                float distance = (player.transform.position - transform.position).sqrMagnitude;
+                if (distance >= best || (testSight && !CanSee(player.transform.position))) continue;
+                best = distance;
+                result = player;
+            }
+            return result;
+        }
+
+        private static bool Living(PlayerCombat player) => player && player.isActiveAndEnabled && player.Health && !player.Health.Depleted;
+        private bool CanSee(Vector3 point) => !Physics.Linecast(transform.position + Vector3.up * (1.05f + hover),
+            point + Vector3.up * 1.05f, worldMask, QueryTriggerInteraction.Ignore);
+        private bool WithinInteraction(GameObject player) =>
+            (player.transform.position - transform.position).sqrMagnitude < 3.45f * 3.45f && CanSee(player.transform.position);
+
+        public override void Interact(GameObject actor)
+        {
+            if (!CanInteract || !WithinInteraction(actor) || !actor.TryGetComponent<PlayerCombat>(out var player) || !Living(player)) return;
+            Halt();
+            Face(player.transform.position);
+            switch (State)
+            {
+                case NpcState.Weakened:
+                    encounter.Purify();
+                    animator = encounter.PurifiedAnimator;
+                    usesPurifiedPoses = true;
+                    pose = 0;
+                    SetState(NpcState.Purified);
+                    break;
+                case NpcState.Purified:
+                    leader = player;
+                    SetState(NpcState.Ally);
+                    break;
+                case NpcState.Talk:
+                    if (conversation == player) SetState(NpcState.Interact, 1.4f);
+                    break;
+                default:
+                    conversation = player;
+                    SetState(NpcState.Talk, 12f);
+                    break;
+            }
+        }
+
+        private void SetState(NpcState next, float hold = 0f)
+        {
+            if (State == next) return;
+            State = next;
+            holdUntil = Time.time + hold;
+            hasGoal = hasGoal && next == NpcState.Patrol;
+            if (!hasGoal && agent.isOnNavMesh && agent.hasPath)
+            {
+                agent.isStopped = true;
+                agent.ResetPath();
+            }
+            nextRoute = 0f;
+        }
+
+        private void Face(Vector3 position)
+        {
+            var direction = Vector3.ProjectOnPlane(position - transform.position, Vector3.up);
+            if (direction.sqrMagnitude > .01f) transform.rotation = Quaternion.LookRotation(direction);
+        }
+
+        private void UpdateHover()
+        {
+            if (hoverHeight <= 0f) return;
+            float targetHeight = dormant ? 0f : Mathf.Min(groundLimit, hoverHeight + .12f * Mathf.Sin(Time.time * 3.2f + home.x));
+            hover = Mathf.MoveTowards(hover, targetHeight, 2.8f * Time.deltaTime);
+            visual.localPosition = Vector3.up * hover;
+            hurtbox.center = baseCenter + Vector3.up * hover;
+        }
+
+        private void LateUpdate()
+        {
+            if (hoverHeight <= 0f || dormant || Time.time < nextClearance) return;
+            nextClearance = Time.time + .19f;
+            groundLimit = hoverHeight + .12f;
+            var origin = transform.position + Vector3.up * 1.35f;
+            if (Physics.SphereCast(origin, .32f, Vector3.up, out var hit, groundLimit, worldMask, QueryTriggerInteraction.Ignore))
+                groundLimit = Mathf.Max(0f, hit.distance - .10f);
+        }
+        private float nextClearance;
+
+        private void Animate()
+        {
+            if (encounter && encounter.HoldsPose)
+            {
+                pose = 0;
+                return;
+            }
+
+            var set = usesPurifiedPoses ? purifiedPoses : currentPoses;
+            bool moving = agent.velocity.sqrMagnitude > .0225f;
+            string name = State switch
+            {
+                NpcState.Talk => set.talk,
+                NpcState.Interact => set.interact,
+                NpcState.Alert => set.alert,
+                NpcState.Flee when moving => set.flee,
+                NpcState.Weakened => set.weakened,
+                _ => moving ? set.move : set.idle
+            };
+
+            int hash = Animator.StringToHash(name);
+            if (hash == pose) return;
+            pose = hash;
+            animator.CrossFadeInFixedTime(hash, .10f);
+        }
+
+        private void OnGUI()
+        {
+            if (Event.current.type != EventType.Repaint && Event.current.type != EventType.Layout) return;
+            var players = PlayerCombat.ActivePlayers;
+            if (players.Count == 0 || !Living(players[0])) return;
+            bool talking = State == NpcState.Talk || State == NpcState.Interact;
+            if (!talking && (!encounter || (players[0].transform.position - transform.position).sqrMagnitude > 9f * 9f)) return;
+            if (talking && conversation != players[0]) return;
+            GUILayout.BeginArea(new Rect(16, talking ? 319 : 235, 380, 72), GUI.skin.box);
+            string text = talking ? (State == NpcState.Interact ? "Conversación completada" : speech) : State switch
+            {
+                NpcState.Weakened => "Debilitado · E para purificar",
+                NpcState.Purified => "Purificado · E para reclutar",
+                NpcState.Ally => "Aliado · siguiendo",
+                NpcState.Alert => "En alerta",
+                NpcState.Combat when encounter.WindingUp => "Prepara un ataque",
+                _ => $"Corrompido · {encounter.Health.Current}/{encounter.Health.Maximum}"
+            };
+            GUILayout.Label(displayName + " · " + text);
+            GUILayout.EndArea();
+        }
+    }
+}

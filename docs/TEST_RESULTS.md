@@ -74,3 +74,14 @@ Verificación mediante Unity MCP `script eval` en Play Mode y `console status`. 
 - **Cobertura.** El básico y la purificación se probaron con eventos de ratón y teclado. Las demás acciones de combate se comprobaron por la misma API que usa el lector de entrada local. Quedan pendientes la prueba manual de mando físico, el build Windows y el multijugador.
 
 [Recorrido de auditoría](COMBAT.md) · [Resultados detallados](evidence/tarea05/results.json) · [Captura del aviso](evidence/tarea05/aviso-de-ataque.jpg).
+
+## TAREA 06 · 27 de noviembre de 2026
+
+- **Navegación y animación.** 16 NPC sobre la NavMesh, con patrulla en los cuatro reinos y clips Generic activos. Cinco NPC variaron su altura sin abandonar el corredor navegable.
+- **Interacción e IA.** En Reino Dulce, E abrió el diálogo y otra pulsación confirmó la interacción. Un residente se alejó por NavMesh ante la amenaza. Un muro bloqueó la detección. Al retirar el muro, el guardia entró en alerta, persiguió y causó 12 puntos de daño.
+- **Selección dinámica.** El guardia cambió a un segundo personaje de prueba más cercano, ignoró al derrotado y volvió a su puesto cuando el objetivo restante salió de alcance. El golpe básico del jugador causó 15 puntos de daño en el collider.
+- **Purificación y aliado.** Tras debilitar al guardia, E cambió su forma y una segunda interacción lo reclutó. El aliado recorrió más de un metro por NavMesh al seguir al jugador.
+- **Rendimiento.** En Reino Dulce se registraron dos ventanas de 180 cuadros del Editor. El p95 de `HoraAventura.NPC.Decisions` fue 0.011 ms con 4 NPC y 0.023 ms con 16. El marcador mide las decisiones de IA. El coste de renderizado, navegación nativa, animación total y un ejecutable Windows requieren sus propias mediciones.
+- **Consola.** Cero errores en la pasada final de Play Mode mediante Unity MCP y ninguna compilación fallida. La prueba con dos personajes fue local al Editor. El mando físico, la sincronización de aliados y la persistencia entre reinos quedan para sus hitos.
+
+[Recorrido de auditoría](NPC.md) · [Resultados detallados](evidence/tarea06/results.json).
