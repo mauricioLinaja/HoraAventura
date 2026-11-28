@@ -649,6 +649,92 @@ Ninguna. Locomoción, salto, esquiva, cámara en tercera persona, viaje por port
 
 ## TAREA 06 · Entrega para revisión de Antigravity
 
-**27 de noviembre de 2026 · Codex · IN_REVIEW.** Entrega basada en `5554ea8`, con TAREA 05 aprobada y cerrada. Cuatro reinos con NPC en NavMesh, cinco flotantes y un ciclo de diálogo, huida, combate y reclutamiento verificado. Se midieron las decisiones de IA en el Editor con 4 y 16 NPC. Queda pendiente el dictamen de Antigravity.
+**27 de noviembre de 2026 · Codex · APPROVED.** Entrega basada en `5554ea8`, con TAREA 05 aprobada y cerrada. Cuatro reinos con NPC en NavMesh, cinco flotantes y un ciclo de diálogo, huida, combate y reclutamiento verificado. Se midieron las decisiones de IA en el Editor con 4 y 16 NPC.
 
 [Recorrido de auditoría](NPC.md) · [Resultados de Play Mode](evidence/tarea06/results.json) · [Comparación de ramas](https://github.com/mauricioLinaja/HoraAventura/compare/feature%2Ftarea-05-combate-efectos...feature%2Ftarea-06-npc-ia).
+
+---
+
+## TAREA 06 · Informe de Supervisión Técnica (Antigravity)
+
+**Fecha de revisión:** 27 de noviembre de 2026
+**Supervisor:** Antigravity (Senior Unity Technical Director, Software Architect & QA Lead)
+**Desarrollador Principal:** Codex
+**Commit auditado:** `b4e10219471f42be4ddfe7334c5f5468fa8b7a27` (`feature/tarea-06-npc-ia`) frente a `5554ea8` (`feature/tarea-05-combate-efectos`)
+
+### IDENTIFICADOR
+
+TASK_06
+
+### ESTADO
+
+APPROVED
+
+### CAMBIOS REVISADOS
+
+1. **Sistema de Inteligencia Artificial y Navegación de NPC (`Assets/_HoraAventura/Scripts/NPC/RealmNpc.cs`, 407 líneas):**
+   - **Máquina de estados completa (`NpcState`):** `Idle`, `Patrol`, `Talk`, `Interact`, `Flee`, `Alert`, `Combat`, `Corrupted`, `Weakened`, `Purified` y `Ally`.
+   - **Navegación sobre `NavMesh`:** Cálculo explícito de rutas completas (`NavMesh.SamplePosition` + `agent.CalculatePath(hit.position, route)` + `route.status == NavMeshPathStatus.PathComplete`) para patrullas de 2 puntos, persecución de combate (`speed = 3.35 m/s`), retorno a puesto (`leash` a `17 m` desde `home`), huida de residentes (`Flee` probando 3 ángulos `0° / -65° / +65°` a `5 m` de la amenaza local) y seguimiento de aliados (`Ally` siguiendo a `leader` a `3.65 m/s` cuando la distancia supera `3.1 m`).
+   - **Comportamiento de NPC voladores / flotantes:** Oscilación vertical suave (`hoverHeight + 0.12f * sin(Time.time * 3.2f + home.x)`) desplazando el nodo visual (`visual.localPosition`) y el centro del `CapsuleCollider` (`hurtbox.center`) para que los golpes del jugador acierten a la altura real del cuerpo flotante, más verificación superior de techo cada `0.19 s` mediante `Physics.SphereCast(..., Vector3.up)` para evitar atravesar arcos o techos bajos.
+   - **Escalado y rendimiento de IA:** Intervalo de decisión escalonado por NPC (`thinkInterval = 0.23 s` con `thinkOffset` de `0 / 0.049 / 0.098 / 0.147 s`), modo latente (`dormant` con intervalo `0.75 s` y suspensión de patrulla/hover cuando no hay jugadores a menos de `32 m`) e instrumentación con `ProfilerMarker("HoraAventura.NPC.Decisions")`.
+2. **Actualizaciones de Combate y Percepción Multi-Jugador (`PlayerCombat.cs` y `CombatTarget.cs`):**
+   - Se resolvieron al 100% las dos recomendaciones técnicas de la TAREA 05:
+     1. `PlayerCombat.ResolveStrike()` ahora utiliza `Physics.OverlapSphereNonAlloc` con buffer redimensionable (`strikeHits`) y apunta a `enemy.AimPoint` (que sigue la posición real del modelo, incluidos los NPC flotantes).
+     2. `PlayerCombat` mantiene el registro estático `ActivePlayers` (`IReadOnlyList<PlayerCombat>`) sin `FindObjectsByType` por frame, y `RealmNpc.FindNearest(radius, testSight)` selecciona dinámicamente al jugador vivo y visible más cercano (`!Physics.Linecast`), cambiando de objetivo si otro jugador se acerca más o si el actual cae derrotado.
+3. **Integración en las 4 Escenas de Reinos (`16` NPC configurados en `Assets/_HoraAventura/Scenes/Realms/`):**
+   - **Reino Dulce (4 NPC):** `Guardia Banana` (hostil corrompido → purificable → reclutable), `Mayordomo Menta`, `Gomita verde`, `Canela`.
+   - **Reino Helado (4 NPC):** `Pingüino corrompido` (hostil corrompido → purificable → reclutable), `Criatura de Nieve`, `Pingüino reggaetón`, `Pingüino explorador`.
+   - **Reino de Fuego (4 NPC):** `Guardia de Fuego` (hostil corrompido → purificable → reclutable), `Flambo` (`hover = 0.62 m`), `Princesa Flama` (`hover = 0.44 m`), `Lobo de Fuego`.
+   - **Nocheosfera (4 NPC):** `Marceline corrompida` (hostil corrompida, `hover = 0.54 m` → purificable → reclutable), `Flambo viajero` (`hover = 0.62 m`), `Hunson` (`hover = 0.68 m`), `Mayordomo Menta`.
+
+### PRUEBAS REALIZADAS
+
+1. **Auditoría automatizada de integridad de `.meta` en todo `Assets/`:**
+   - Escaneo recursivo completo: **1.101 elementos no-meta con sus 1.101 archivos `.meta` correspondientes (`0` faltantes, `0` huérfanos)**.
+2. **Inspección automatizada de las 16 instancias de `RealmNpc` en las 4 escenas `.unity`:**
+   - Verificados por script los 16 bloques YAML de `RealmNpc`: nombres, referencias `encounter` (4 hostiles, 1 por reino), referencias `localThreat` (12 residentes vinculados a la amenaza de su reino para activar `Flee`), alturas de vuelo (`5` NPC flotantes: `Flambo` `0.62 m`, `Princesa Flama` `0.44 m`, `Flambo viajero` `0.62 m`, `Marceline corrompida` `0.54 m`, `Hunson` `0.68 m`), desfases `thinkOffset` y estados de animación `currentPoses` / `purifiedPoses`.
+3. **Revisión de métricas de Play Mode y perfilado (`docs/evidence/tarea06/results.json`):**
+   - Verificadas todas las transiciones: `idle`, `patrolMoved`, `talk`, `interact`, `fleeMoved`, `blockedLineOfSight`, `alert`, `combatDamage: 12`, `playerBasicDamage: 15`, `dynamicRetarget: true`, `skipsDefeated: true`, `leashReturns: true`, `weakened: true`, `purified: true`, `allyFollowed: true`.
+   - Verificado el costo de CPU de `HoraAventura.NPC.Decisions`: **`p95 = 0.011 ms` con 4 NPC** y **`p95 = 0.0229 ms` (`max = 0.2122 ms`) con 16 NPC**.
+4. **Verificación en vivo del Editor Unity (`6000.5.6f1`, puerto `7800`):**
+   - Ejecución de `editor status` y `console status`: **`status: ready`, `compilationFailed: false`, `consoleErrors: 0`, `consoleWarnings: 0`**.
+
+### RESULTADOS
+
+- **Correcto (`PASS`):**
+  - La máquina de estados de IA cubre los 11 estados del ciclo de vida del NPC (`Idle`, `Patrol`, `Talk`, `Interact`, `Flee`, `Alert`, `Combat`, `Corrupted`, `Weakened`, `Purified`, `Ally`), navega sobre los `NavMesh` horneados de los 4 reinos, gestiona el vuelo estacionario con ajuste de hurtbox y colisión de techo, y permite purificar y reclutar aliados.
+  - Excelente disciplina de rendimiento: cero asignaciones por frame en consultas físicas, reutilización de `NavMeshPath`, lista estática `ActivePlayers` y escalonamiento temporal (`thinkOffset`).
+
+### PROBLEMAS ENCONTRADOS
+
+*(Ningún defecto bloqueante para la TAREA 06; se dejan registradas dos observaciones menores para la TAREA 07 — Misiones y Diálogos y TAREA 08 — Multijugador).*
+
+#### 1. Clip de locomoción `Walk` disponible en `Criatura de Nieve` (`ReinoHelado.unity`)
+- **Severidad:** LOW
+- **Archivo afectado:** `Assets/_HoraAventura/Scenes/Realms/ReinoHelado/ReinoHelado.unity` (`RealmNpc` de `Criatura de Nieve`).
+- **Descripción:** En `ReinoHelado.unity`, la instancia de `Criatura de Nieve` tiene configurado `currentPoses.idle: Base Layer.Idle` y `currentPoses.move: Base Layer.Idle`, aunque su `Showcase.controller` (`Assets/_HoraAventura/Art/Animations/NPC/CriaturaNieve/normal/Showcase.controller`) sí dispone del estado `Base Layer.Walk`.
+- **Corrección recomendada (para TAREA 07 / TAREA 10):** Actualizar `currentPoses.move` de `Criatura de Nieve` en `ReinoHelado.unity` a `Base Layer.Walk` cuando se edite la escena en la integración de misiones.
+
+#### 2. Eventos de interacción, diálogo, purificación y reclutamiento para el sistema de Misiones (`TAREA 07`)
+- **Severidad:** LOW (Preparación arquitectónica para TAREA 07)
+- **Archivo afectado:** `Assets/_HoraAventura/Scripts/NPC/RealmNpc.cs`.
+- **Descripción:** Actualmente `RealmNpc.Interact()` cambia el estado interno del NPC (`Talk → Interact`, `Weakened → Purified`, `Purified → Ally`). En la **TAREA 07 (Misiones y Diálogos)**, el gestor de misiones necesitará escuchar cuándo un jugador habla con un NPC específico, completa un diálogo, purifica a un enemigo corrompido o recluta a un aliado, y también mostrar diálogos estructurados por etapa de misión.
+- **Corrección recomendada (para TAREA 07):** Añadir un identificador estable de NPC (`npcId`) y eventos C# o notificaciones hacia el sistema de misiones al completar diálogo (`Talk`/`Interact`), purificación (`Purified`) y reclutamiento (`Ally`), manteniendo un registro de progreso compartido y serializable para guardado.
+
+### REGRESIONES
+
+Ninguna. Locomoción, cámara, combate de los 5 personajes jugables, viajes entre reinos y `CharacterShowcase` funcionan sin regresiones.
+
+### RESULTADO FINAL
+
+**Aprobado (`APPROVED`).** La implementación de NPC, Inteligencia Artificial, navegación en `NavMesh`, soporte de NPC flotantes, huida, percepción dinámica, purificación y reclutamiento de aliados cumple todos los criterios de calidad de la TAREA 06.
+
+### PRÓXIMA ACCIÓN
+
+1. **Cerrar TAREA 06:** Marcar `TAREA 06` como `DONE` en `docs/TASK_BOARD.md`.
+2. **Iniciar `TAREA 07 — MISIONES Y DIÁLOGOS`:**
+   - Implementar el sistema de misiones y diálogos estructurados en español:
+     - **Interacción con NPC y Diálogos:** Conversaciones con NPC que presenten contexto, entreguen misiones, actualicen estado de objetivos y otorguen recompensas.
+     - **Misiones principales y secundarias:** Definición clara de condiciones, objetivos encadenados (hablar, explorar/interactuar, combatir/purificar, rescatar/reclutar) y recompensas verificables.
+     - **Progreso compartido y Guardado:** Estado de misiones diseñado con identificadores estables para progreso compartido (listo para sincronización en TAREA 08) y **persistencia en disco (guardado y carga/recuperación real del progreso)**.
+     - **Prueba de extremo a extremo:** Reproducir y documentar una misión completa desde su inicio con el NPC hasta la entrega de la recompensa y su persistencia en guardado, verificando **cero errores en consola** (y asignando `Base Layer.Walk` en `currentPoses.move` de `Criatura de Nieve`).

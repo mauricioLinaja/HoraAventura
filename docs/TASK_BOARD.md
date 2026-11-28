@@ -59,20 +59,20 @@ Estados válidos: `PENDING`, `IN_PROGRESS`, `BLOCKED`, `IN_REVIEW`, `CHANGES_REQ
 - **Observación.** Cuatro jugables reutilizan clips de su propio banco entre algunos movimientos de combate.
 - **Revisión de Antigravity.** `APPROVED` (27 de noviembre de 2026). Verificados los 1.099 `.meta`, 5 `CombatProfile`, 5 `Locomotion.controller` con 14 estados, `PlayerCombat`, `CombatTarget`, `CombatHealth`, `CombatEffects` desacoplado de daño y consola limpia en [REVIEW_LOG.md](REVIEW_LOG.md#tarea-05--informe-de-supervisión-técnica-antigravity). Autorizada la transición a **TAREA 06**.
 
-## TAREA 06 · IN_REVIEW
+## TAREA 06 · APPROVED
 
 - **Objetivo.** Estados, navegación, detección y reclutamiento de NPC.
 - **Dependencias.** TAREA 05 aprobada en `5554ea8`, Animators Generic y AI Navigation 2.0.14.
 - **Implementación.** 16 NPC en cuatro reinos, cinco con desplazamiento flotante. Diálogo local, huida, persecución, purificación y seguimiento de aliados.
 - **Pruebas.** Play Mode en los cuatro reinos y perfilado de decisiones con 4 y 16 NPC. [Recorrido y pruebas](NPC.md).
 - **Cobertura.** El aliado sigue al jugador durante la sesión del reino. Su registro de campaña y sincronización se integrarán en sus hitos.
-- **Revisión de Antigravity.** Pendiente en `feature/tarea-06-npc-ia`.
+- **Revisión de Antigravity.** `APPROVED` (27 de noviembre de 2026). Verificados los 1.101 `.meta`, `RealmNpc` (11 estados, vuelo con techo y hurtbox, `thinkOffset`, modo `dormant`), 16 NPC en los 4 reinos, `OverlapSphereNonAlloc`, selección dinámica de objetivo, perfilado (`p95 = 0.023 ms` con 16 NPC) y consola limpia en [REVIEW_LOG.md](REVIEW_LOG.md#tarea-06--informe-de-supervisión-técnica-antigravity). Autorizada la transición a **TAREA 07**.
 
 ## Tareas siguientes
 
 La dependencia de cada tarea es la aprobación de la anterior según el orden del plan.
 
-- **TAREA 07 · PENDING.** Misiones.
+- **TAREA 07 · PENDING (AUTORIZADA PARA INICIAR).** Misiones.
 - **TAREA 08 · PENDING.** Multijugador.
 - **TAREA 09 · PENDING.** Lobby 3D.
 - **TAREA 10 · PENDING.** Campaña.
