@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b37df110d1e499a4884c436bb7e84a9d, type: 3}
+  m_Name: helado.huella
+  m_EditorClassIdentifier: Assembly-CSharp::HoraAventura.QuestDefinition
+  id: helado.huella
+  title: Huellas bajo la nieve
+  secondary: 0
+  giverId: helado.criatura
+  prerequisiteId: dulce.luz
+  reward: 2
+  objectives:
+  - eventType: 1
+    targetId: helado.huellas
+    description: Inspecciona el rastro helado de la explanada.
+  - eventType: 0
+    targetId: helado.explorador
+    description: "Compara el rastro con el Ping\xFCino explorador."
+  offer:
+  - Anoche vi movimiento cerca del hielo. Hay marcas en la explanada.
+  - "Revisa el rastro y pregunta al Ping\xFCino explorador."
+  reminder:
+  - Criatura de Nieve vigila la explanada del Reino Helado. Consulta el diario.
+  turnIn:
+  - "Tu informe confirma que alguien cruz\xF3 la explanada."
+  - Guarda estos dos sellos para lo que venga.
+  completed:
+  - El sendero ya tiene una ruta segura marcada.

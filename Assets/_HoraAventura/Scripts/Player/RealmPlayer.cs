@@ -185,6 +185,7 @@ namespace HoraAventura
             }
             if (target) GUILayout.Label($"E / X (mando) · {target.InteractionLabel}");
             GUILayout.EndArea();
+            QuestCampaign.Current.DrawJournal();
         }
     }
 }

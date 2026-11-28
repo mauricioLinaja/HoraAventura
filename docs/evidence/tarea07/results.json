@@ -1,0 +1,31 @@
+{
+  "flow": {
+    "mainRewarded": true,
+    "sideRewarded": true,
+    "seals": 3,
+    "prerequisites": true,
+    "outOfOrderIgnored": true,
+    "rewardExactlyOnce": true,
+    "npcPurifiedAndRecruited": true,
+    "schema": 1
+  },
+  "reload": {
+    "backupUsed": false,
+    "mainRewarded": true,
+    "allyRestored": true,
+    "seals": 3
+  },
+  "backupRecovery": {
+    "backupUsed": true,
+    "mainRewarded": true,
+    "allyRestored": true,
+    "seals": 3
+  },
+  "crossRealm": {
+    "scene": "ReinoHelado",
+    "seals": 3,
+    "sharedCampaignAcrossPortal": true,
+    "snowWalkObserved": true
+  },
+  "consoleErrors": 0
+}

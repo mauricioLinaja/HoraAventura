@@ -2081,6 +2081,9 @@ MonoBehaviour:
   thinkOffset: 0.098
   encounter: {fileID: 0}
   localThreat: {fileID: 1511429812}
+  npcId: noche.flambo
+  dialogueLines:
+  - Recorro el sendero flotando cerca del suelo.
 --- !u!195 &155816584
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -26233,6 +26236,9 @@ MonoBehaviour:
   thinkOffset: 0.147
   encounter: {fileID: 0}
   localThreat: {fileID: 1511429812}
+  npcId: noche.menta
+  dialogueLines:
+  - Los portales nos mantienen cerca de la ruta de regreso.
 --- !u!195 &789652691
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -36580,6 +36586,8 @@ MonoBehaviour:
   thinkOffset: 0
   encounter: {fileID: 1511429808}
   localThreat: {fileID: 0}
+  npcId: noche.marceline
+  dialogueLines: []
 --- !u!195 &1511429813
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -42438,6 +42446,9 @@ MonoBehaviour:
   thinkOffset: 0.049
   encounter: {fileID: 0}
   localThreat: {fileID: 1511429812}
+  npcId: noche.hunson
+  dialogueLines:
+  - "La niebla enga\xF1a. Busca caminos entre las mesetas."
 --- !u!195 &1915954846
 NavMeshAgent:
   m_ObjectHideFlags: 0

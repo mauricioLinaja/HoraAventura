@@ -30,6 +30,13 @@ namespace HoraAventura
         [SerializeField] private CombatTarget encounter;
         [SerializeField] private RealmNpc localThreat;
 
+        [SerializeField] private string npcId;
+        [SerializeField, TextArea] private string[] dialogueLines;
+        private QuestDialogue dialogue;
+        private int line;
+        public string NpcId => npcId;
+        public int DialogueLine => line;
+
         private static readonly ProfilerMarker Decisions = new ProfilerMarker("HoraAventura.NPC.Decisions");
         private NavMeshPath route;
         private NavMeshAgent agent;
@@ -50,7 +57,8 @@ namespace HoraAventura
         {
             NpcState.Weakened => "Purificar " + displayName,
             NpcState.Purified => "Reclutar " + displayName,
-            NpcState.Talk => "Confirmar",
+            NpcState.Talk => dialogue != null && line == dialogue.Lines.Length - 1 ?
+                (dialogue.Action == DialogueAction.Accept ? "Aceptar misión" : dialogue.Action == DialogueAction.Claim ? "Recibir recompensa" : "Confirmar") : "Continuar",
             _ => "Hablar con " + displayName
         };
 
@@ -62,6 +70,11 @@ namespace HoraAventura
             baseCenter = hurtbox.center;
             home = transform.position;
             SetState(encounter ? NpcState.Corrupted : NpcState.Idle);
+            if (encounter && !string.IsNullOrEmpty(npcId) && QuestCampaign.Current.WasPurified(npcId))
+            {
+                PresentPurified(false);
+                if (QuestCampaign.Current.WasRecruited(npcId)) SetState(NpcState.Ally);
+            }
             holdUntil = Time.time + .85f;
             nextThink = Time.time + thinkOffset;
         }
@@ -296,24 +309,35 @@ namespace HoraAventura
             switch (State)
             {
                 case NpcState.Weakened:
-                    encounter.Purify();
-                    animator = encounter.PurifiedAnimator;
-                    usesPurifiedPoses = true;
-                    pose = 0;
-                    SetState(NpcState.Purified);
+                    if (QuestCampaign.Current.Record(QuestEvent.Purify, npcId)) PresentPurified(true);
                     break;
                 case NpcState.Purified:
+                    if (!QuestCampaign.Current.Record(QuestEvent.Recruit, npcId)) break;
                     leader = player;
                     SetState(NpcState.Ally);
                     break;
                 case NpcState.Talk:
-                    if (conversation == player) SetState(NpcState.Interact, 1.4f);
+                    if (conversation != player || dialogue == null) break;
+                    if (line + 1 < dialogue.Lines.Length) ++line;
+                    else if (QuestCampaign.Current.FinishDialogue(npcId, dialogue)) SetState(NpcState.Interact, 1.4f);
+                    holdUntil = Time.time + (State == NpcState.Talk ? 24f : 1.4f);
                     break;
                 default:
                     conversation = player;
-                    SetState(NpcState.Talk, 12f);
+                    dialogue = QuestCampaign.Current.DialogueFor(npcId, dialogueLines?.Length > 0 ? dialogueLines : new[] { speech });
+                    line = 0;
+                    SetState(NpcState.Talk, 24f);
                     break;
             }
+        }
+
+        private void PresentPurified(bool showEffects)
+        {
+            encounter.Purify(showEffects);
+            animator = encounter.PurifiedAnimator;
+            usesPurifiedPoses = true;
+            pose = 0;
+            SetState(NpcState.Purified);
         }
 
         private void SetState(NpcState next, float hold = 0f)
@@ -391,7 +415,7 @@ namespace HoraAventura
             if (!talking && (!encounter || (players[0].transform.position - transform.position).sqrMagnitude > 9f * 9f)) return;
             if (talking && conversation != players[0]) return;
             GUILayout.BeginArea(new Rect(16, talking ? 319 : 235, 380, 72), GUI.skin.box);
-            string text = talking ? (State == NpcState.Interact ? "Conversación completada" : speech) : State switch
+            string text = talking ? (State == NpcState.Interact ? "Conversación completada" : dialogue?.Lines[line] ?? speech) : State switch
             {
                 NpcState.Weakened => "Debilitado · E para purificar",
                 NpcState.Purified => "Purificado · E para reclutar",
@@ -401,6 +425,7 @@ namespace HoraAventura
                 _ => $"Corrompido · {encounter.Health.Current}/{encounter.Health.Maximum}"
             };
             GUILayout.Label(displayName + " · " + text);
+            if (State == NpcState.Talk && dialogue != null) GUILayout.Label($"E · {InteractionLabel}  ({line + 1}/{dialogue.Lines.Length})");
             GUILayout.EndArea();
         }
     }

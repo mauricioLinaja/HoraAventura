@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b37df110d1e499a4884c436bb7e84a9d, type: 3}
+  m_Name: dulce.luz
+  m_EditorClassIdentifier: Assembly-CSharp::HoraAventura.QuestDefinition
+  id: dulce.luz
+  title: Una luz para la plaza
+  secondary: 0
+  giverId: dulce.canela
+  prerequisiteId: 
+  reward: 2
+  objectives:
+  - eventType: 0
+    targetId: dulce.menta
+    description: Habla con Mayordomo Menta.
+  - eventType: 1
+    targetId: dulce.baliza
+    description: Inspecciona la baliza de la plaza.
+  offer:
+  - "La luz de la plaza se apag\xF3 con la Fractura."
+  - "Habla con Mayordomo Menta y luego revisa la baliza. Yo te espero aqu\xED."
+  reminder:
+  - "Canela coordina la reparaci\xF3n en Reino Dulce. El diario indica el siguiente
+    paso."
+  turnIn:
+  - "Con tu informe ya sabemos por d\xF3nde empezar la reparaci\xF3n."
+  - Estos dos sellos reconocen tu ayuda.
+  completed:
+  - Gracias por ayudar a recuperar la luz de la plaza.

@@ -738,3 +738,9 @@ Ninguna. Locomoción, cámara, combate de los 5 personajes jugables, viajes entr
      - **Misiones principales y secundarias:** Definición clara de condiciones, objetivos encadenados (hablar, explorar/interactuar, combatir/purificar, rescatar/reclutar) y recompensas verificables.
      - **Progreso compartido y Guardado:** Estado de misiones diseñado con identificadores estables para progreso compartido (listo para sincronización en TAREA 08) y **persistencia en disco (guardado y carga/recuperación real del progreso)**.
      - **Prueba de extremo a extremo:** Reproducir y documentar una misión completa desde su inicio con el NPC hasta la entrega de la recompensa y su persistencia en guardado, verificando **cero errores en consola** (y asignando `Base Layer.Walk` en `currentPoses.move` de `Criatura de Nieve`).
+
+## TAREA 07 · Entrega para revisión de Antigravity
+
+**27 de noviembre de 2026 · Codex · IN_REVIEW.** Entrega basada en `0b92d70`. El recorrido verifica diálogos, desbloqueos, dos entregas, persistencia y recuperación a partir del respaldo. Criatura de Nieve reproduce `Base Layer.Walk` al patrullar. Queda pendiente el dictamen de Antigravity.
+
+[Recorrido de auditoría](QUESTS.md) · [Resultados de Play Mode](evidence/tarea07/results.json) · [Comparación de ramas](https://github.com/mauricioLinaja/HoraAventura/compare/feature%2Ftarea-06-npc-ia...feature%2Ftarea-07-misiones-dialogos).

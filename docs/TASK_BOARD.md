@@ -59,7 +59,7 @@ Estados válidos: `PENDING`, `IN_PROGRESS`, `BLOCKED`, `IN_REVIEW`, `CHANGES_REQ
 - **Observación.** Cuatro jugables reutilizan clips de su propio banco entre algunos movimientos de combate.
 - **Revisión de Antigravity.** `APPROVED` (27 de noviembre de 2026). Verificados los 1.099 `.meta`, 5 `CombatProfile`, 5 `Locomotion.controller` con 14 estados, `PlayerCombat`, `CombatTarget`, `CombatHealth`, `CombatEffects` desacoplado de daño y consola limpia en [REVIEW_LOG.md](REVIEW_LOG.md#tarea-05--informe-de-supervisión-técnica-antigravity). Autorizada la transición a **TAREA 06**.
 
-## TAREA 06 · APPROVED
+## TAREA 06 · DONE
 
 - **Objetivo.** Estados, navegación, detección y reclutamiento de NPC.
 - **Dependencias.** TAREA 05 aprobada en `5554ea8`, Animators Generic y AI Navigation 2.0.14.
@@ -68,11 +68,18 @@ Estados válidos: `PENDING`, `IN_PROGRESS`, `BLOCKED`, `IN_REVIEW`, `CHANGES_REQ
 - **Cobertura.** El aliado sigue al jugador durante la sesión del reino. Su registro de campaña y sincronización se integrarán en sus hitos.
 - **Revisión de Antigravity.** `APPROVED` (27 de noviembre de 2026). Verificados los 1.101 `.meta`, `RealmNpc` (11 estados, vuelo con techo y hurtbox, `thinkOffset`, modo `dormant`), 16 NPC en los 4 reinos, `OverlapSphereNonAlloc`, selección dinámica de objetivo, perfilado (`p95 = 0.023 ms` con 16 NPC) y consola limpia en [REVIEW_LOG.md](REVIEW_LOG.md#tarea-06--informe-de-supervisión-técnica-antigravity). Autorizada la transición a **TAREA 07**.
 
+## TAREA 07 · IN_REVIEW
+
+- **Objetivo.** Diálogos estructurados, misiones, objetivos, condiciones, recompensas y guardado local.
+- **Dependencias.** TAREA 06 aprobada en `0b92d70`, NPC, combate, navegación y Unity MCP.
+- **Implementación.** Dos misiones principales, una secundaria, registro compartido entre reinos y respaldo versionado en disco. Criatura de Nieve reproduce `Base Layer.Walk`.
+- **Pruebas.** Dos entregas completas, recarga del guardado, recuperación desde respaldo y continuidad entre reinos. [Guía y evidencia](QUESTS.md).
+- **Revisión de Antigravity.** Pendiente en `feature/tarea-07-misiones-dialogos`.
+
 ## Tareas siguientes
 
 La dependencia de cada tarea es la aprobación de la anterior según el orden del plan.
 
-- **TAREA 07 · PENDING (AUTORIZADA PARA INICIAR).** Misiones.
 - **TAREA 08 · PENDING.** Multijugador.
 - **TAREA 09 · PENDING.** Lobby 3D.
 - **TAREA 10 · PENDING.** Campaña.

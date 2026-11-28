@@ -85,3 +85,14 @@ Verificación mediante Unity MCP `script eval` en Play Mode y `console status`. 
 - **Consola.** Cero errores en la pasada final de Play Mode mediante Unity MCP y ninguna compilación fallida. La prueba con dos personajes fue local al Editor. El mando físico, la sincronización de aliados y la persistencia entre reinos quedan para sus hitos.
 
 [Recorrido de auditoría](NPC.md) · [Resultados detallados](evidence/tarea06/results.json).
+
+## TAREA 07 · 27 de noviembre de 2026
+
+- **Misión principal de extremo a extremo.** En Reino Dulce, la conversación de dos líneas con Canela inicia `Una luz para la plaza`. La baliza se mantiene inactiva hasta confirmar el diálogo de Mayordomo Menta. Al devolver el informe, Canela entrega dos sellos. Repetir el diálogo de entrega conserva el saldo.
+- **Condiciones y secundaria.** Volver a casa y Huellas bajo la nieve empiezan bloqueadas. La primera entrega las habilita. La secundaria de Gomita verde registra el rescate y reclutamiento del Guardia Banana y entrega un sello adicional.
+- **Persistencia.** Se salió de Play Mode y volvió a entrar. Se cargaron las dos entregas, tres sellos y la forma aliada reclutada. Se dañó después el archivo principal de prueba, se reinició Play Mode y se recuperó la versión previa desde el respaldo. Confirmar la recompensa pendiente reparó el archivo principal y conservó la copia válida.
+- **Registro compartido y patrulla.** Se viajó por un portal al Reino Helado con el mismo registro de campaña y tres sellos. Se observó a Criatura de Nieve desplazarse en `Patrol` y reproducir `Base Layer.Walk`.
+- **Alcance de prueba.** Se utilizó Unity MCP con un guardado aislado. La sonda intentó E y, si la selección local no enfocó el NPC esperado, invocó la misma interacción de proximidad desde MCP. El debilitamiento del guardia se provocó mediante el receptor de daño de combate para concentrar la prueba en el flujo de misión. Se comprobó el desbloqueo de Huellas bajo la nieve. La red, el mando y el ejecutable Windows quedan para sus hitos.
+- **Consola.** Cero errores del Editor y ninguna compilación fallida en la comprobación final.
+
+[Guía de auditoría](QUESTS.md) · [Resultados detallados](evidence/tarea07/results.json).

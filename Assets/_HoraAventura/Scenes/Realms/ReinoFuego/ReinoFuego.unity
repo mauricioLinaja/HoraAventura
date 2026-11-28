@@ -34540,6 +34540,9 @@ MonoBehaviour:
   thinkOffset: 0.049
   encounter: {fileID: 0}
   localThreat: {fileID: 1201961478}
+  npcId: fuego.flambo
+  dialogueLines:
+  - Me mantengo sobre el camino para evitar la lava.
 --- !u!195 &999697241
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -36501,6 +36504,9 @@ MonoBehaviour:
   thinkOffset: 0.147
   encounter: {fileID: 0}
   localThreat: {fileID: 1201961478}
+  npcId: fuego.lobo
+  dialogueLines:
+  - "Las rocas de aqu\xED son peligrosas. Sigue la ruta marcada."
 --- !u!195 &1097241415
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -38506,6 +38512,8 @@ MonoBehaviour:
   thinkOffset: 0
   encounter: {fileID: 1201961474}
   localThreat: {fileID: 0}
+  npcId: fuego.guardia
+  dialogueLines: []
 --- !u!195 &1201961479
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -50660,6 +50668,9 @@ MonoBehaviour:
   thinkOffset: 0.098
   encounter: {fileID: 0}
   localThreat: {fileID: 1201961478}
+  npcId: fuego.princesa
+  dialogueLines:
+  - "Si las brasas se acercan, al\xE9jate de las orillas del cauce."
 --- !u!195 &1882123065
 NavMeshAgent:
   m_ObjectHideFlags: 0

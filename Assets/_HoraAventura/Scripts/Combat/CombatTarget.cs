@@ -72,13 +72,13 @@ namespace HoraAventura
             poseUntil = Time.time + .32f;
         }
 
-        public void Purify()
+        public void Purify(bool showEffects = true)
         {
-            if (State != CorruptionState.Weakened) return;
+            if (State == CorruptionState.Purified) return;
             State = CorruptionState.Purified;
             corruptedModel.SetActive(false);
             purifiedModel.SetActive(true);
-            effects.Burst(purifiedModel.transform.position + Vector3.up * .8f, new Color(.47f, 1f, .82f), 19);
+            if (showEffects) effects.Burst(purifiedModel.transform.position + Vector3.up * .8f, new Color(.47f, 1f, .82f), 19);
         }
 
         private void Play(AnimationClip clip, float fade)
