@@ -470,6 +470,90 @@ Ninguna. Los 37 prefabs de personajes, `CharacterShowcase.unity` y las configura
 
 ## TAREA 04 · Entrega para revisión de Antigravity
 
-**Codex · IN_REVIEW.** Rama basada en `8f7cc30`, con TAREA 03 aprobada y cerrada en el tablero. La entrega monta el controlador local y la cámara en los cuatro reinos. La auditoría puede empezar en Reino Dulce y repetir el circuito conservando el personaje seleccionado. El salto de Dulce Princesa usa una pose provisional. Se corrigieron siete tableros de puente de Reino Dulce y se regeneró la NavMesh del reino.
+**Codex · APPROVED.** Rama basada en `8f7cc30`, con TAREA 03 aprobada y cerrada en el tablero. La entrega monta el controlador local y la cámara en los cuatro reinos. La auditoría puede empezar en Reino Dulce y repetir el circuito conservando el personaje seleccionado. El salto de Dulce Princesa usa una pose provisional. Se corrigieron siete tableros de puente de Reino Dulce y se regeneró la NavMesh del reino.
 
 [Recorrido de auditoría](PLAYER_CONTROLLER.md) · [Resultados de Play Mode](evidence/tarea04/results.json) · [Comparación de ramas](https://github.com/mauricioLinaja/HoraAventura/compare/feature%2Ftarea-03-integracion-mapas...feature%2Ftarea-04-controlador-camara).
+
+---
+
+## TAREA 04 · Informe de Supervisión Técnica (Antigravity)
+
+**Fecha de revisión:** 27 de noviembre de 2026
+**Supervisor:** Antigravity (Senior Unity Technical Director, Software Architect & QA Lead)
+**Desarrollador Principal:** Codex
+**Commit auditado:** `7ea25275621d8be3afaf53fe63e9cf4e7b3c3428` (`feature/tarea-04-controlador-camara`) frente a `8f7cc30` (`feature/tarea-03-integracion-mapas`)
+
+### IDENTIFICADOR
+
+TASK_04
+
+### ESTADO
+
+APPROVED
+
+### CAMBIOS REVISADOS
+
+1. **Scripts de Locomoción, Cámara e Interacción (`Assets/_HoraAventura/Scripts/`):**
+   - `Player/PlayerMotor.cs` (125 líneas): controlador cinemático sobre `CharacterController` con gravedad (`-22 m/s²`), caminata (`3.1 m/s`), sprint (`6.2 m/s`), salto (`verticalSpeed = sqrt(2 * 22 * 1.35)`), esquiva (`9.2 m/s`, duración `0.28 s`, cooldown `0.56 s`), rotación suave (`720°/s` normal, `1440°/s` en esquiva), transiciones `CrossFadeInFixedTime` (`Idle`, `Walk`, `Run`, `JumpStart`, `JumpAir`, `JumpLand`, `Dodge`), soporte para salto de 3 fases (`splitJump`) e inclinación procedural (`proceduralJump`) para modelos sin clip de salto dedicado.
+   - `Player/RealmPlayer.cs` (167 líneas): gestión de los 5 personajes jugables, persistencia de selección entre cambios de escena (`static int chosen`), aparición en el punto individual de cada personaje (`entry.spawn`), lectura de `InputActionAsset` (`Resources/RealmControls.inputactions`), escaneo no alocador (`Physics.OverlapSphereNonAlloc` con buffer de 12 colliders cada `0.12 s` + `Physics.Linecast` de visibilidad) para detectar el `WorldInteractable` más cercano en la capa `WorldInteraction` (capa 6).
+   - `Player/ThirdPersonCamera.cs` (71 líneas): cámara orbital en tercera persona a `4.5 m` y FOV `65°`, amortiguación de yaw/pitch (`Mathf.SmoothDampAngle` / `Mathf.SmoothDamp`), pivote vertical suavizado (`+1.38 m`), prevención de penetración con `Physics.CheckSphere` y `Physics.SphereCast` (`collisionRadius = 0.25 m`, `QueryTriggerInteraction.Ignore`), acercamiento instantáneo ante obstáculo y recuperación suave (`0.20 s`) al despejarse.
+   - `World/WorldInteractable.cs` (10 líneas) y `World/RealmPortal.cs` (35 líneas): abstracción limpia de objetos interactuables; `RealmPortal` hereda de `WorldInteractable`, permitiendo viajar tanto con la tecla `E` / botón de mando como cruzando el trigger.
+2. **Controladores de Animación (`Assets/_HoraAventura/Art/Animations/Jugables/*/Locomotion.controller`, 5 archivos):**
+   - `BMO`, `DulcePrincesa`, `Finn`, `Jake` y `ReyHelado` con los 7 estados (`Idle`, `Walk`, `Run`, `JumpStart`, `JumpAir`, `JumpLand`, `Dodge`) y `0` estados sin clip asignado (`null_motions = 0`).
+3. **Colisiones de Puentes y Escenas (`Assets/_HoraAventura/Art/Maps/ReinoDulce/BridgeColliders/` y `Scenes/Realms/`):**
+   - 7 mallas de colisión reparadas (`CK_COL_Bridge_00.asset` a `CK_COL_Bridge_06.asset`) para corregir la orientación de caras de los tableros de puentes en `ReinoDulce`, junto con el re-horneado de `ReinoDulce/NavMesh.asset` (`1.866` triángulos).
+   - Integración de `RealmPlayer`, `PlayerMotor` y `ThirdPersonCamera` en las 4 escenas (`ReinoDulce.unity`, `ReinoHelado.unity`, `ReinoFuego.unity`, `Nocheosfera.unity`), y adición de la capa `6: WorldInteraction` en `ProjectSettings/TagManager.asset`.
+
+### PRUEBAS REALIZADAS
+
+1. **Auditoría automatizada de integridad de `.meta` en todo `Assets/`:**
+   - Escaneo recursivo completo: **1.084 elementos no-meta con sus 1.084 archivos `.meta` correspondientes (`0` faltantes, `0` huérfanos)**.
+2. **Verificación estructural de los 5 `Locomotion.controller` y de las 4 escenas `.unity`:**
+   - Comprobada por script la presencia de los 7 estados de locomoción y referencias válidas a `m_Motion` en los 5 controladores.
+   - Comprobada en las 4 escenas la configuración de cámara (`field of view: 65`, `distance: 4.5`) y las 5 entradas de personajes (`Finn`, `Jake`, `BMO`, `Dulce Princesa`, `Rey Helado`) vinculadas a sus respectivos spawns `01_Finn`..`05_ReyHelado`.
+3. **Revisión de código C# y arquitectura (prevención de GC, física y red futura):**
+   - `RealmPlayer.RefreshTarget()` usa `Physics.OverlapSphereNonAlloc` con un arreglo preasignado (`Collider[12]`) y un intervalo de `0.12 s`, evitando asignaciones de basura (`GC Alloc`) por frame.
+   - `PlayerMotor.Step(...)` está completamente desacoplado de `InputSystem`: recibe parámetros puros (`Vector2 move, float cameraYaw, bool sprint, bool jump, bool dodge, float dt`), lo cual facilita directamente la futura integración de autoridad y predicción/replicación en la **TAREA 08 (Multijugador)**.
+   - Se verificó que la observación #2 de la TAREA 03 (aterrizar en el spawn específico del personaje elegido al viajar por portal) quedó resuelta mediante `chosen` + `entry.spawn`.
+4. **Verificación en vivo en Unity Editor (`6000.5.6f1`, puerto `7800`) y análisis de métricas de Play Mode (`results.json`):**
+   - Estado de consola y compilación en vivo (`console status` / `editor.playmode start`): **`compilationFailed: false`, `consoleErrors: 0`, `consoleWarnings: 0`**.
+   - Verificadas las métricas de locomoción de los 5 personajes (`walk: 3.19–3.59 m/s`, `run: 6.38–8.03 m/s`, `jumpHeight: 1.23–1.31 m`, `dodge: 2.576 m`), colisión en escalón (`0.27 m`), rampa (`0.845 m`), cruce completo del puente central reparado (`31.45 m`, `bridgeLowestY = 0.04 m`), amortiguación de cámara (`1.44 m` bloqueada → `2.25 m` → `4.49 m` libre) y circuito de viaje en los 4 reinos por interacción (`E`) y por trigger.
+
+### RESULTADOS
+
+- **Correcto (`PASS`):**
+  - El controlador en tercera persona, la cámara orbital con prevención de colisiones, los 5 `Locomotion.controller`, el sistema `WorldInteractable` y la reparación de los 7 puentes de `ReinoDulce` cumplen con todos los requisitos técnicos y funcionales de la TAREA 04.
+  - La arquitectura separada entre `RealmPlayer` (input/cámara/interacción local) y `PlayerMotor` (simulación física y estados de animación) sigue exactamente las mejores prácticas exigidas en `ARCHITECTURE.md`.
+
+### PROBLEMAS ENCONTRADOS
+
+*(Ningún defecto bloqueante para la TAREA 04; se dejan registradas dos observaciones técnicas de cara a la TAREA 05 — Combate).*
+
+#### 1. Coordinación de prioridad de estados en `Animator` al añadir Combate (`TAREA 05`)
+- **Severidad:** LOW (Requisito de diseño para TAREA 05)
+- **Archivo afectado:** `Assets/_HoraAventura/Scripts/Player/PlayerMotor.cs` y `Locomotion.controller`.
+- **Descripción:** Actualmente `PlayerMotor.Step` evalúa y ejecuta `animator.CrossFadeInFixedTime(state, ...)` cada vez que cambia el estado de locomoción (`Idle`, `Walk`, `Run`, `Jump*`, `Dodge`), y para `DulcePrincesa` inclina `presentation.localRotation` durante el salto (`proceduralJump`). En la **TAREA 05 (Combate)** se añadirán estados de ataque básico, ataque especial, combos, impacto (`Hit`), caída/derrota (`Downed`/`Death`) y purificación.
+- **Corrección recomendada (para TAREA 05):** Asegurar que cuando el componente de combate esté ejecutando una animación de ataque, habilidad o reacción a daño (`Hit`/`Death`), `PlayerMotor` respete el bloqueo/prioridad de animación (o ceda el control del `Animator` mientras dura la acción de combate) para que `Idle`/`Walk` no interrumpan prematuramente el `CrossFade` de los ataques.
+
+#### 2. Reseteo de inclinación procedural (`presentation.localRotation`) al aterrizar o cambiar de estado
+- **Severidad:** LOW
+- **Archivo afectado:** `Assets/_HoraAventura/Scripts/Player/PlayerMotor.cs` (líneas 117–122).
+- **Descripción:** Cuando `proceduralJump` es `true` (`DulcePrincesa`), `presentation.localRotation` vuelve hacia `Quaternion.Euler(0, 0, 0)` a `170°/s` mientras está en suelo. Funciona muy bien en locomoción y ya se resetea a `Quaternion.identity` en `Place()`, pero conviene mantener ese reseteo explícito si un ataque o esquiva cancela un salto en la TAREA 05.
+
+### REGRESIONES
+
+Ninguna. `CharacterShowcase.unity`, los 37 prefabs de personajes y los 4 mapas con sus `NavMesh` funcionan sin regresiones.
+
+### RESULTADO FINAL
+
+**Aprobado (`APPROVED`).** La implementación del controlador de personaje, la cámara en tercera persona con colisión amortiguada, la interacción con el mundo y la corrección de los colisionadores de puentes en Reino Dulce están verificadas y aprobadas.
+
+### PRÓXIMA ACCIÓN
+
+1. **Cerrar TAREA 04:** Marcar `TAREA 04` como `DONE` en `docs/TASK_BOARD.md`.
+2. **Iniciar `TAREA 05 — COMBATE Y EFECTOS`:**
+   - Implementar el sistema de combate 3D para los **5 personajes jugables** y objetivos/enemigos corrompidos de prueba en los reinos:
+     - **Ataque básico, ataque especial, combos y habilidades** con sus respectivos `AnimationClip` de los 5 personajes jugables (`Finn`, `Jake`, `BMO`, `Dulce Princesa`, `Rey Helado`).
+     - **Tiempos de recarga (`Cooldowns`)**, integración con **esquiva (`Dodge`)**, **salud (`Health`)**, detección de **impactos (`Hit`)** y reacciones de daño/derrota.
+     - **Estados de enemigos y mecánica de Purificación:** transición verificable desde estado corrompido (`Corrupted`) hasta purificado (`Purified`) cuando se cumpla la condición de combate/purificación.
+     - **Efectos visuales (`VFX`) luminosos:** asegurar que los efectos acompañen los ataques, impactos y purificación **sin ocultar constantemente al jugador** y garantizando que **el cálculo de daño/impacto sea determinista (basado en volúmenes/distancias/tiempo de simulación) y NO dependa de las colisiones de partículas visuales**.

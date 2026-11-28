@@ -41,20 +41,20 @@ Estados válidos: `PENDING`, `IN_PROGRESS`, `BLOCKED`, `IN_REVIEW`, `CHANGES_REQ
 - **Problemas.** Unity descarta polígonos autointersectados al importar Nocheosfera.
 - **Revisión de Antigravity.** `APPROVED` (27 de noviembre de 2026). Verificados los 1.064 `.meta`, 5 FBX de mapas, 168 materiales URP, 4 escenas y NavMesh, 36 spawns, 8 cruces de portal y Play Mode en vivo en [REVIEW_LOG.md](REVIEW_LOG.md#tarea-03--informe-de-supervisión-técnica-antigravity). Autorizada la transición a **TAREA 04**.
 
-## TAREA 04 · IN_REVIEW
+## TAREA 04 · APPROVED
 
 - **Objetivo.** Locomoción y cámara en tercera persona con interacción base.
 - **Dependencias.** TAREA 03 aprobada en `8f7cc30`, prefabs Generic, Input System y Unity MCP.
 - **Implementación.** Controlador de jugador y cámara en los cuatro reinos, cinco controladores Animator y portales con interacción y spawn por personaje.
 - **Pruebas.** Cinco jugables, colisión en pendientes y escalones de prueba, puente central, cámara contra un muro y viajes entre reinos. [Guía y pruebas](PLAYER_CONTROLLER.md).
 - **Observación.** Dulce Princesa tiene una pose provisional de salto hasta disponer del clip de origen.
-- **Revisión de Antigravity.** Pendiente en `feature/tarea-04-controlador-camara`.
+- **Revisión de Antigravity.** `APPROVED` (27 de noviembre de 2026). Verificados los 1.084 `.meta`, 5 `Locomotion.controller`, `PlayerMotor`, `RealmPlayer`, `ThirdPersonCamera`, `WorldInteractable`, 7 colisionadores de puentes reparados y consola limpia en [REVIEW_LOG.md](REVIEW_LOG.md#tarea-04--informe-de-supervisión-técnica-antigravity). Autorizada la transición a **TAREA 05**.
 
 ## Tareas siguientes
 
 La dependencia de cada tarea es la aprobación de la anterior según el orden del plan.
 
-- **TAREA 05 · PENDING.** Combate.
+- **TAREA 05 · PENDING (AUTORIZADA PARA INICIAR).** Combate.
 - **TAREA 06 · PENDING.** NPC.
 - **TAREA 07 · PENDING.** Misiones.
 - **TAREA 08 · PENDING.** Multijugador.
