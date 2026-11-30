@@ -11,10 +11,11 @@ namespace HoraAventura
 
         private void Awake() => Restore();
         public void Restore() => Current = maximum;
+        internal void ApplyReplica(int current) => Current = Mathf.Clamp(current, 0, maximum);
 
         public bool Damage(int amount)
         {
-            if (amount <= 0 || Depleted) return false;
+            if (!RealmSession.HasAuthority || amount <= 0 || Depleted) return false;
             Current = Mathf.Max(0, Current - amount);
             return true;
         }

@@ -19,6 +19,12 @@ namespace HoraAventura
 
         public override void Interact(GameObject actor)
         {
+            if (!RealmSession.HasAuthority) return;
+            if (RealmSession.InRoom)
+            {
+                RealmSession.Current.Travel(actor, this);
+                return;
+            }
             if ((loading != null && !loading.isDone) || !actor.CompareTag("Player"))
                 return;
 

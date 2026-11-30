@@ -36,6 +36,56 @@ namespace HoraAventura
         private int line;
         public string NpcId => npcId;
         public int DialogueLine => line;
+        internal DialogueFrame DialogueFor(PlayerCombat actor)
+        {
+            if (actor != conversation || !dialogueVisible) return null;
+            return new DialogueFrame
+            {
+                speaker = displayName,
+                line = State == NpcState.Interact ? "Conversación completada" : dialogue?.Lines[line] ?? speech,
+                prompt = State == NpcState.Talk ? InteractionLabel : ""
+            };
+        }
+        private bool dialogueVisible => State == NpcState.Talk || State == NpcState.Interact;
+        private bool replicatedWindup;
+        private uint replicaFrames;
+        private MotionFrame replicaMotion;
+        private int replicaPose;
+
+        internal NpcFrame CaptureFrame()
+        {
+            var frame = new NpcFrame
+            {
+                id = npcId,
+                health = encounter ? encounter.Health.Current : 0,
+                state = (int)State,
+                windup = encounter && encounter.WindingUp,
+                motion = new MotionFrame { position = transform.position, yaw = transform.eulerAngles.y, pitch = hover }
+            };
+            RealmAnimation.Capture(animator, ref frame.motion);
+            return frame;
+        }
+
+        internal void ApplyFrame(NpcFrame frame)
+        {
+            if (RealmSession.HasAuthority) return;
+            State = (NpcState)frame.state;
+            replicatedWindup = frame.windup;
+            replicaMotion = frame.motion;
+            if (replicaFrames++ == 0) transform.SetPositionAndRotation(frame.motion.position, Quaternion.Euler(0,frame.motion.yaw,0));
+            if (encounter)
+            {
+                bool purified = State == NpcState.Purified || State == NpcState.Ally;
+                encounter.ApplyReplica(frame, purified);
+                if (purified && !usesPurifiedPoses)
+                {
+                    animator = encounter.PurifiedAnimator;
+                    usesPurifiedPoses = true;
+                    replicaPose = 0;
+                }
+            }
+            RealmAnimation.Apply(animator, frame.motion, ref replicaPose);
+        }
 
         private static readonly ProfilerMarker Decisions = new ProfilerMarker("HoraAventura.NPC.Decisions");
         private NavMeshPath route;
@@ -69,6 +119,11 @@ namespace HoraAventura
             hurtbox = GetComponent<CapsuleCollider>();
             baseCenter = hurtbox.center;
             home = transform.position;
+            if (!RealmSession.HasAuthority)
+            {
+                agent.enabled = false;
+                return;
+            }
             SetState(encounter ? NpcState.Corrupted : NpcState.Idle);
             if (encounter && !string.IsNullOrEmpty(npcId) && QuestCampaign.Current.WasPurified(npcId))
             {
@@ -81,6 +136,17 @@ namespace HoraAventura
 
         private void Update()
         {
+            if (!RealmSession.HasAuthority)
+            {
+                if (replicaFrames == 0) return;
+                float blend = 1f - Mathf.Exp(-18f * Time.deltaTime);
+                transform.position = Vector3.Lerp(transform.position, replicaMotion.position, blend);
+                transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.Euler(0, replicaMotion.yaw, 0), blend);
+                hover = Mathf.Lerp(hover, replicaMotion.pitch, blend);
+                visual.localPosition = Vector3.up * hover;
+                hurtbox.center = baseCenter + Vector3.up * hover;
+                return;
+            }
             if (Time.time >= nextThink)
             {
                 using (Decisions.Auto()) Decide();
@@ -303,7 +369,7 @@ namespace HoraAventura
 
         public override void Interact(GameObject actor)
         {
-            if (!CanInteract || !WithinInteraction(actor) || !actor.TryGetComponent<PlayerCombat>(out var player) || !Living(player)) return;
+            if (!RealmSession.HasAuthority || !CanInteract || !WithinInteraction(actor) || !actor.TryGetComponent<PlayerCombat>(out var player) || !Living(player)) return;
             Halt();
             Face(player.transform.position);
             switch (State)
@@ -371,7 +437,7 @@ namespace HoraAventura
 
         private void LateUpdate()
         {
-            if (hoverHeight <= 0f || dormant || Time.time < nextClearance) return;
+            if (!RealmSession.HasAuthority || hoverHeight <= 0f || dormant || Time.time < nextClearance) return;
             nextClearance = Time.time + .19f;
             groundLimit = hoverHeight + .12f;
             var origin = transform.position + Vector3.up * 1.35f;
@@ -409,11 +475,11 @@ namespace HoraAventura
         private void OnGUI()
         {
             if (Event.current.type != EventType.Repaint && Event.current.type != EventType.Layout) return;
-            var players = PlayerCombat.ActivePlayers;
-            if (players.Count == 0 || !Living(players[0])) return;
-            bool talking = State == NpcState.Talk || State == NpcState.Interact;
-            if (!talking && (!encounter || (players[0].transform.position - transform.position).sqrMagnitude > 9f * 9f)) return;
-            if (talking && conversation != players[0]) return;
+            var player = RealmSession.InRoom ? RealmSession.LocalActor : PlayerCombat.ActivePlayers.Count > 0 ? PlayerCombat.ActivePlayers[0] : null;
+            if (!player) return;
+            bool talking = dialogueVisible && !RealmSession.InRoom;
+            if (!talking && (!encounter || (player.transform.position - transform.position).sqrMagnitude > 9f * 9f)) return;
+            if (talking && conversation != player) return;
             GUILayout.BeginArea(new Rect(16, talking ? 319 : 235, 380, 72), GUI.skin.box);
             string text = talking ? (State == NpcState.Interact ? "Conversación completada" : dialogue?.Lines[line] ?? speech) : State switch
             {
@@ -421,7 +487,7 @@ namespace HoraAventura
                 NpcState.Purified => "Purificado · E para reclutar",
                 NpcState.Ally => "Aliado · siguiendo",
                 NpcState.Alert => "En alerta",
-                NpcState.Combat when encounter.WindingUp => "Prepara un ataque",
+                NpcState.Combat when encounter.WindingUp || replicatedWindup => "Prepara un ataque",
                 _ => $"Corrompido · {encounter.Health.Current}/{encounter.Health.Maximum}"
             };
             GUILayout.Label(displayName + " · " + text);

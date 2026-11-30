@@ -96,3 +96,13 @@ Verificación mediante Unity MCP `script eval` en Play Mode y `console status`. 
 - **Consola.** Cero errores del Editor y ninguna compilación fallida en la comprobación final.
 
 [Guía de auditoría](QUESTS.md) · [Resultados detallados](evidence/tarea07/results.json).
+
+## TAREA 08 · 30 de noviembre de 2026
+
+- **Conexiones y plazas.** Un ejecutable de desarrollo Windows alojó la partida. Cuatro procesos independientes se conectaron uno por uno por código, primero por loopback y luego por Unity Relay. Se comprobaron 1, 2, 3, 4 y 5 jugadores simultáneos, personajes asignados sin duplicados y separación entre puntos de aparición.
+- **Componentes autoritativos.** Cada instancia mostró cuatro NPC sin duplicados. Los cuatro agentes NavMesh estaban activos en el Host y ninguno en los clientes. Se observó el movimiento del cliente y su pose desde otra instancia, el cooldown del especial, el daño del NPC y la sincronización de sus estados de debilitado, purificado y aliado.
+- **Misiones y viaje.** Un cliente inició la misión de Canela y el grupo recibió el diario actualizado. Los cinco viajaron de Reino Dulce a Reino Helado, Reino de Fuego y Nocheosfera. Se liberó una plaza tras una desconexión y un nuevo cliente ingresó directamente al reino en curso con la misión activa. Cada proceso usó una ruta de guardado aislada y solo el Host escribió el progreso.
+- **Salida y reintento.** Al salir el Host regresaron todos a la escena de conexión. Una prueba separada en Relay solicitó salir durante el alta de sala y después verificó que era posible abrir y cerrar otra sala.
+- **Compilación y alcance.** El build de desarrollo Windows terminó con cero errores. Se revisaron seis logs de jugadores por transporte, más la prueba de cancelación, sin errores de ejecución detectados. El SDK de Unity Services informó un aviso del Editor de compilación sobre vínculo o sesión. Los procesos de prueba corrieron sin gráficos en el mismo equipo. Para validar presentación visual y condiciones de redes distintas queda la pasada manual.
+
+[Evidencia de los dos transportes](evidence/tarea08/results.json) · [Guía para reproducir la partida](MULTIPLAYER.md).

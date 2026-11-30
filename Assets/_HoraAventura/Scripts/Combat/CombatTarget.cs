@@ -35,7 +35,7 @@ namespace HoraAventura
 
         public void TickAttack(PlayerCombat target)
         {
-            if (State != CorruptionState.Corrupted) return;
+            if (!RealmSession.HasAuthority || State != CorruptionState.Corrupted) return;
             if (windupTarget)
             {
                 if (Time.time < attackAt) return;
@@ -57,7 +57,7 @@ namespace HoraAventura
 
         public void TakeStrike(int damage, Color tint)
         {
-            if (State != CorruptionState.Corrupted || !Health.Damage(damage)) return;
+            if (!RealmSession.HasAuthority || State != CorruptionState.Corrupted || !Health.Damage(damage)) return;
             CancelAttack();
             readyAt = Time.time + 1.25f;
             effects.Burst(AimPoint, tint, 8);
@@ -74,11 +74,26 @@ namespace HoraAventura
 
         public void Purify(bool showEffects = true)
         {
-            if (State == CorruptionState.Purified) return;
+            if (!RealmSession.HasAuthority || State == CorruptionState.Purified) return;
             State = CorruptionState.Purified;
             corruptedModel.SetActive(false);
             purifiedModel.SetActive(true);
             if (showEffects) effects.Burst(purifiedModel.transform.position + Vector3.up * .8f, new Color(.47f, 1f, .82f), 19);
+        }
+
+        internal void ApplyReplica(NpcFrame frame, bool purified)
+        {
+            var next = purified ? CorruptionState.Purified : (NpcState)frame.state == NpcState.Weakened
+                ? CorruptionState.Weakened : CorruptionState.Corrupted;
+            if (next != State)
+            {
+                bool rescued = next == CorruptionState.Purified;
+                corruptedModel.SetActive(!rescued);
+                purifiedModel.SetActive(rescued);
+                if (rescued) effects.Burst(purifiedModel.transform.position + Vector3.up * .8f, Color.cyan, 19);
+            }
+            State = next;
+            Health.ApplyReplica(frame.health);
         }
 
         private void Play(AnimationClip clip, float fade)

@@ -38,7 +38,7 @@ namespace HoraAventura
         public CampaignStorage()
         {
             path = Path.Combine(Application.persistentDataPath, "campaign", "progress.json");
-#if UNITY_EDITOR
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
             string testPath = Environment.GetEnvironmentVariable("HORA_AVENTURA_QUEST_TEST_SAVE");
             if (!string.IsNullOrWhiteSpace(testPath)) path = testPath;
 #endif

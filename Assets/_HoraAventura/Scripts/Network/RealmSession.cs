@@ -1,0 +1,639 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Net;
+using System.Net.NetworkInformation;
+using System.Net.Sockets;
+using System.Security.Cryptography;
+using System.Threading.Tasks;
+using Unity.Collections;
+using Unity.Netcode;
+using Unity.Netcode.Transports.UTP;
+using Unity.Services.Authentication;
+using Unity.Services.Core;
+using Unity.Services.Multiplayer;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+namespace HoraAventura
+{
+    public sealed class RealmSession : MonoBehaviour
+    {
+        public const string RoomScene = "SalaMultijugador";
+        public const string FirstRealm = "ReinoDulce";
+        public const int Capacity = 5;
+        public static RealmSession Current { get; private set; }
+        public static bool InRoom => Current && (Current.starting || Current.internetConnecting || Current.manager.IsListening);
+        public static bool HasAuthority => !InRoom || Current.manager.IsServer;
+        public static PlayerCombat LocalActor => Current && Current.local ? Current.local.Combat : null;
+
+        private const string InputMessage = "hora.input.1";
+        private const string FrameMessage = "hora.realm.1";
+        private const string CampaignMessage = "hora.campaign.1";
+        private const string DialogueMessage = "hora.dialogue.1";
+        private readonly Dictionary<ulong, Peer> peers = new Dictionary<ulong, Peer>(Capacity);
+        private readonly Dictionary<int, RealmPlayer> models = new Dictionary<int, RealmPlayer>(Capacity);
+        private readonly Dictionary<string, RealmNpc> npcs = new Dictionary<string, RealmNpc>(4);
+        private static readonly string[] CharacterLabels = { "Finn", "Jake", "BMO", "Dulce Princesa", "Rey Helado" };
+
+        private sealed class Peer
+        {
+            public int slot;
+            public RealmInput input;
+            public float heard;
+            public string campaign;
+            public string dialogue;
+            public uint sequence;
+            public uint edgeSequence;
+        }
+
+        private RealmNpc[] orderedNpcs = Array.Empty<RealmNpc>();
+        private RealmPlayer template, local;
+        private NetworkManager manager;
+        private UnityTransport transport;
+        private ISession internet;
+        private bool starting, changing, closing, lan;
+        private bool internetConnecting, leaveAfterConnect;
+        private byte[] secret;
+        private int prefer, realm = -1;
+        private float sendAt, sceneRequestAt;
+        private uint sequence, received, inputSequence;
+        private RealmInput pending;
+        private DialogueFrame dialogue;
+        private string joinCode = "";
+        public string RoomCode { get; private set; } = "";
+        public string StatusText { get; private set; } = "";
+        public int PlayerCount => models.Count;
+        public bool IsHost => manager && manager.IsHost;
+
+        private void Awake()
+        {
+            if (Current && Current != this)
+            {
+                Destroy(gameObject);
+                return;
+            }
+
+            Current = this;
+            DontDestroyOnLoad(gameObject);
+            Application.runInBackground = true;
+            transport = gameObject.AddComponent<UnityTransport>();
+            manager = gameObject.AddComponent<NetworkManager>();
+            manager.NetworkConfig = new NetworkConfig
+            {
+                NetworkTransport = transport,
+                ConnectionApproval = true,
+                EnableSceneManagement = true,
+                TickRate = 30,
+                PlayerPrefab = null,
+                ProtocolVersion = 1
+            };
+            manager.ConnectionApprovalCallback += Approve;
+            manager.OnServerStarted += RegisterServer;
+            manager.OnClientStarted += RegisterClient;
+            manager.OnClientDisconnectCallback += Disconnected;
+            SceneManager.sceneLoaded += SceneLoaded;
+        }
+
+        private void OnDestroy()
+        {
+            if (Current != this) return;
+            SceneManager.sceneLoaded -= SceneLoaded;
+            Current = null;
+        }
+
+        public bool OpenLan(string address, ushort port, int preference = 0)
+        {
+            if (InRoom || closing || !IPAddress.TryParse(address, out var ip) || !IsPrivate(ip) || port == 0) return false;
+            var bytes = new byte[14];
+            Buffer.BlockCopy(ip.GetAddressBytes(), 0, bytes, 0, 4);
+            bytes[4] = (byte)(port >> 8);
+            bytes[5] = (byte)port;
+            secret = new byte[8];
+            using (var random = RandomNumberGenerator.Create()) random.GetBytes(secret);
+            Buffer.BlockCopy(secret, 0, bytes, 6, 8);
+            RoomCode = "L-" + Convert.ToBase64String(bytes).TrimEnd('=').Replace('+', '-').Replace('/', '_');
+            lan = true;
+            Prepare(preference);
+            transport.SetConnectionData(address, port, address);
+            if (manager.StartHost()) return true;
+            Failed("No se pudo abrir la sala local.");
+            return false;
+        }
+
+        public bool JoinLan(string code, int preference = 0)
+        {
+            if (InRoom || closing || code?.Length != 21 || !code.StartsWith("L-", StringComparison.Ordinal)) return false;
+            byte[] data;
+            try { data = Convert.FromBase64String(code.Substring(2).Replace('-', '+').Replace('_', '/') + "="); }
+            catch (FormatException) { return false; }
+            if (data.Length != 14) return false;
+            var address = new IPAddress(new byte[] { data[0], data[1], data[2], data[3] });
+            ushort port = (ushort)((data[4] << 8) | data[5]);
+            if (!IsPrivate(address) || port == 0) return false;
+            lan = true;
+            Prepare(preference);
+            var ticket = new byte[9];
+            ticket[0] = (byte)prefer;
+            Buffer.BlockCopy(data, 6, ticket, 1, 8);
+            manager.NetworkConfig.ConnectionData = ticket;
+            transport.SetConnectionData(address.ToString(), port);
+            if (manager.StartClient()) return true;
+            Failed("No se pudo conectar a la sala local.");
+            return false;
+        }
+
+        public Task OpenInternet() => ConnectInternet(null);
+
+        public Task JoinInternet(string code) => string.IsNullOrWhiteSpace(code)
+            ? Task.CompletedTask : ConnectInternet(code.Trim().ToUpperInvariant());
+
+        private async Task ConnectInternet(string code)
+        {
+            if (InRoom || closing || !CloudReady()) return;
+            lan = false;
+            internetConnecting = true;
+            Prepare(prefer);
+            string error = null;
+            try
+            {
+                await Authenticate();
+                internet = code == null
+                    ? await MultiplayerService.Instance.CreateSessionAsync(
+                        new SessionOptions { MaxPlayers = Capacity, IsPrivate = true }.WithRelayNetwork())
+                    : await MultiplayerService.Instance.JoinSessionByCodeAsync(code);
+                RoomCode = internet.Code;
+            }
+            catch (Exception e)
+            {
+                string action = code == null ? "crear la sala en Internet" : "acceder a la sala";
+                error = "No se pudo " + action + " (" + e.GetType().Name + ").";
+            }
+            finally
+            {
+                internetConnecting = false;
+            }
+
+            if (!leaveAfterConnect && error == null) return;
+            leaveAfterConnect = false;
+            await Leave();
+            if (error != null) StatusText = error;
+        }
+
+        private bool CloudReady()
+        {
+            if (!string.IsNullOrEmpty(Application.cloudProjectId)) return true;
+            StatusText = "Vincula Hora Aventura a Unity Cloud para abrir salas por Internet.";
+            return false;
+        }
+
+        private static async Task Authenticate()
+        {
+            await UnityServices.InitializeAsync();
+            if (!AuthenticationService.Instance.IsSignedIn) await AuthenticationService.Instance.SignInAnonymouslyAsync();
+        }
+
+        private void Prepare(int preference)
+        {
+            prefer = Mathf.Clamp(preference, 0, Capacity - 1);
+            StatusText = "Conectando…";
+            manager.NetworkConfig.ConnectionData = new[] { (byte)prefer };
+            starting = true;
+            changing = false;
+            sequence = received = inputSequence = 0;
+            QuestCampaign.BeginSession();
+        }
+
+        private void Approve(NetworkManager.ConnectionApprovalRequest request, NetworkManager.ConnectionApprovalResponse response)
+        {
+            bool host = request.ClientNetworkId == NetworkManager.ServerClientId;
+            int wanted = host ? prefer : request.Payload.Length > 0 ? request.Payload[0] : 0;
+            bool proof = host || !lan || request.Payload.Length == 9 && secret != null &&
+                CryptographicOperations.FixedTimeEquals(new ReadOnlySpan<byte>(request.Payload, 1, 8), secret);
+            var slot = AvailableSlot(wanted);
+            response.Approved = proof && slot >= 0 && !closing;
+            response.CreatePlayerObject = false;
+            if (response.Approved) peers[request.ClientNetworkId] = new Peer { slot = slot };
+            else response.Reason = !proof ? "Código incorrecto." : "Sala llena o cerrada.";
+        }
+
+        private int AvailableSlot(int preferred)
+        {
+            if (preferred >= 0 && preferred < Capacity && peers.Values.All(p => p.slot != preferred)) return preferred;
+            for (int i = 0; i < Capacity; i++) if (peers.Values.All(p => p.slot != i)) return i;
+            return -1;
+        }
+
+        private void RegisterServer()
+        {
+            starting = false;
+            QuestCampaign.BeginSession();
+            if (!peers.ContainsKey(NetworkManager.ServerClientId)) peers.Add(NetworkManager.ServerClientId, new Peer { slot = AvailableSlot(prefer) });
+            manager.SceneManager.SetClientSynchronizationMode(LoadSceneMode.Single);
+            manager.SceneManager.OnLoadEventCompleted += (_, _, _, _) => changing = false;
+            manager.CustomMessagingManager.RegisterNamedMessageHandler(InputMessage, ReceiveInput);
+            sceneRequestAt = Time.unscaledTime + .15f;
+            changing = true;
+            StatusText = "Sala abierta";
+        }
+
+        private void RegisterClient()
+        {
+            starting = false;
+            if (manager.IsServer) return;
+            manager.CustomMessagingManager.RegisterNamedMessageHandler(FrameMessage, ReceiveWorld);
+            manager.CustomMessagingManager.RegisterNamedMessageHandler(CampaignMessage, ReceiveCampaign);
+            manager.CustomMessagingManager.RegisterNamedMessageHandler(DialogueMessage, ReceiveDialogue);
+        }
+
+        private async void Disconnected(ulong id)
+        {
+            if (manager.IsServer)
+            {
+                if (peers.Remove(id, out var peer) && models.Remove(peer.slot, out var actor)) Destroy(actor.gameObject);
+                return;
+            }
+            if (id != manager.LocalClientId && manager.IsConnectedClient || closing) return;
+            var reason = manager.DisconnectReason;
+            await Leave();
+            StatusText = string.IsNullOrEmpty(reason) ? "El Host cerró la sala o se perdió la conexión." : reason;
+        }
+
+        public async Task Leave()
+        {
+            if (closing) return;
+            if (internetConnecting)
+            {
+                leaveAfterConnect = true;
+                StatusText = "Cerrando la conexión…";
+                return;
+            }
+            closing = true;
+            if (internet != null)
+            {
+                var session = internet;
+                internet = null;
+                try { await session.LeaveAsync(); }
+                catch (Exception) { StatusText = "Se cerró la conexión local."; }
+            }
+            if (manager.IsListening) manager.Shutdown();
+            while (manager.ShutdownInProgress) await Task.Yield();
+            starting = changing = false;
+            peers.Clear();
+            models.Clear();
+            npcs.Clear();
+            RoomCode = "";
+            local = null;
+            QuestCampaign.BeginSession();
+            if (SceneManager.GetActiveScene().name != RoomScene) SceneManager.LoadScene(RoomScene);
+            closing = false;
+        }
+
+        private void Failed(string reason)
+        {
+            starting = changing = false;
+            peers.Clear();
+            RoomCode = "";
+            StatusText = reason;
+        }
+
+        private void SceneLoaded(Scene scene, LoadSceneMode mode)
+        {
+            if (!InRoom) return;
+            realm = scene.buildIndex;
+            local = null;
+            template = null;
+            received = 0;
+            pending = default;
+            dialogue = null;
+            models.Clear();
+            npcs.Clear();
+            foreach (var peer in peers.Values)
+            {
+                peer.input = default;
+                peer.heard = 0f;
+                peer.dialogue = null;
+            }
+
+            foreach (var root in scene.GetRootGameObjects())
+            {
+                var actor = root.GetComponentInChildren<RealmPlayer>();
+                if (actor) template = actor;
+                foreach (var npc in root.GetComponentsInChildren<RealmNpc>()) npcs.Add(npc.NpcId, npc);
+            }
+            orderedNpcs = npcs.Values.OrderBy(n => n.NpcId, StringComparer.Ordinal).ToArray();
+            if (template) template.gameObject.SetActive(false);
+        }
+
+        private RealmPlayer Actor(int slot, bool isLocal, bool authority)
+        {
+            if (models.TryGetValue(slot, out var actor)) return actor;
+            actor = Instantiate(template);
+            actor.gameObject.name = $"Jugador · {CharacterLabels[slot]}";
+            actor.gameObject.SetActive(true);
+            actor.ConfigureOnline(slot, isLocal, authority);
+            models.Add(slot, actor);
+            if (isLocal) local = actor;
+            return actor;
+        }
+
+        public void Travel(GameObject actor, RealmPortal portal)
+        {
+            if (!manager.IsHost || changing || !local || actor != local.gameObject ||
+                (portal.transform.position - actor.transform.position).sqrMagnitude > 4f * 4f ||
+                !portal.gameObject.activeInHierarchy) return;
+            LoadRealm(System.IO.Path.GetFileNameWithoutExtension(portal.DestinationScene));
+        }
+
+        private void LoadRealm(string name)
+        {
+            var result = manager.SceneManager.LoadScene(name, LoadSceneMode.Single);
+            changing = result == SceneEventProgressStatus.Started;
+            if (!changing) StatusText = "No se pudo viajar en este momento.";
+        }
+
+        private void Update()
+        {
+            if (closing || !manager.IsListening) return;
+            if (manager.IsServer)
+            {
+                if (sceneRequestAt > 0f && Time.unscaledTime >= sceneRequestAt)
+                {
+                    sceneRequestAt = 0f;
+                    LoadRealm(FirstRealm);
+                }
+                if (!template || changing) return;
+                foreach (var client in manager.ConnectedClientsIds)
+                {
+                    if (!peers.TryGetValue(client, out var peer)) continue;
+                    var actor = Actor(peer.slot, client == NetworkManager.ServerClientId, true);
+                    bool active = Time.unscaledTime - peer.heard < .45f;
+                    actor.Simulate(actor == local ? actor.ReadFrame() : active ? peer.input : default, Time.deltaTime);
+                    peer.input.Buttons &= PlayerButtons.Sprint;
+                    if (changing) break;
+                }
+                if (changing || Time.unscaledTime < sendAt) return;
+                sendAt = Time.unscaledTime + .08f;
+                Publish();
+            }
+            else if (local && manager.IsConnectedClient)
+            {
+                var sample = local.ReadFrame();
+                pending.Move = sample.Move;
+                pending.Yaw = sample.Yaw;
+                pending.Buttons = (pending.Buttons & ~PlayerButtons.Sprint) | sample.Buttons;
+                if (Time.unscaledTime < sendAt) return;
+                sendAt = Time.unscaledTime + .05f;
+                SendInput(pending);
+                pending.Buttons = PlayerButtons.None;
+            }
+        }
+
+        private void SendInput(RealmInput input)
+        {
+            using var writer = new FastBufferWriter(24, Allocator.Temp);
+            writer.WriteValueSafe(realm);
+            writer.WriteValueSafe(++inputSequence);
+            writer.WriteValueSafe(input.Move.x);
+            writer.WriteValueSafe(input.Move.y);
+            writer.WriteValueSafe(input.Yaw);
+            writer.WriteValueSafe((ushort)input.Buttons);
+            var delivery = (input.Buttons & ~PlayerButtons.Sprint) != 0 ? NetworkDelivery.ReliableSequenced : NetworkDelivery.UnreliableSequenced;
+            manager.CustomMessagingManager.SendNamedMessage(InputMessage, NetworkManager.ServerClientId, writer, delivery);
+        }
+
+        private void ReceiveInput(ulong sender, FastBufferReader reader)
+        {
+            if (!manager.IsServer || changing || !peers.TryGetValue(sender, out var peer) || !reader.TryBeginRead(22)) return;
+            reader.ReadValueSafe(out int scene);
+            reader.ReadValueSafe(out uint number);
+            reader.ReadValueSafe(out float horizontal);
+            reader.ReadValueSafe(out float vertical);
+            reader.ReadValueSafe(out float yaw);
+            reader.ReadValueSafe(out ushort buttons);
+            if (scene != realm || !float.IsFinite(horizontal) || !float.IsFinite(vertical) || !float.IsFinite(yaw)) return;
+            // Edge actions use reliable delivery. A newer movement sample may arrive first.
+            var edges = (PlayerButtons)(buttons & 510);
+            if (edges != PlayerButtons.None)
+            {
+                if (number <= peer.edgeSequence) edges = PlayerButtons.None;
+                else peer.edgeSequence = number;
+            }
+            if (number <= peer.sequence)
+            {
+                if (edges != PlayerButtons.None && peer.sequence - number <= 8) peer.input.Buttons |= edges;
+                return;
+            }
+            peer.sequence = number;
+            peer.heard = Time.unscaledTime;
+            peer.input.Move = Vector2.ClampMagnitude(new Vector2(horizontal, vertical), 1f);
+            peer.input.Yaw = Mathf.Repeat(yaw, 360f);
+            peer.input.Buttons = (peer.input.Buttons & ~PlayerButtons.Sprint) | (PlayerButtons)(buttons & 1) | edges;
+        }
+
+        private void Publish()
+        {
+            var frame = new RealmFrame
+            {
+                realm = realm, sequence = ++sequence,
+                players = models.Values.Select(p => p.CaptureFrame()).ToArray(),
+                npcs = orderedNpcs.Select(n => n.CaptureFrame()).ToArray()
+            };
+            var campaign = QuestCampaign.Current.ExportSnapshot();
+            foreach (var client in manager.ConnectedClientsIds)
+            {
+                if (!peers.TryGetValue(client, out var peer) || !models.TryGetValue(peer.slot, out var actor)) continue;
+                var privateDialogue = npcs.Values.Select(n => n.DialogueFor(actor.Combat)).FirstOrDefault(x => x != null);
+                if (client == NetworkManager.ServerClientId)
+                {
+                    dialogue = privateDialogue;
+                    continue;
+                }
+                frame.ownSlot = peer.slot;
+                SendWorld(client, frame);
+                if (campaign != peer.campaign)
+                {
+                    SendJson(CampaignMessage, client, campaign);
+                    peer.campaign = campaign;
+                }
+                string line = privateDialogue == null ? "" : JsonUtility.ToJson(privateDialogue);
+                if (line == peer.dialogue) continue;
+                SendJson(DialogueMessage, client, line);
+                peer.dialogue = line;
+            }
+        }
+
+        private void SendJson(string message, ulong to, string json)
+        {
+            using var writer = new FastBufferWriter(sizeof(int) + json.Length * sizeof(char), Allocator.Temp);
+            writer.WriteValueSafe(json);
+            manager.CustomMessagingManager.SendNamedMessage(message, to, writer, NetworkDelivery.ReliableFragmentedSequenced);
+        }
+
+        private bool ReadHost(ulong sender, FastBufferReader reader, out string json)
+        {
+            json = null;
+            if (manager.IsServer || sender != NetworkManager.ServerClientId || reader.Length > 32768) return false;
+            reader.ReadValueSafe(out json);
+            return true;
+        }
+
+        private void SendWorld(ulong client, RealmFrame frame)
+        {
+            using var writer = new FastBufferWriter(1024, Allocator.Temp);
+            writer.WriteValueSafe(frame.realm);
+            writer.WriteValueSafe(frame.sequence);
+            writer.WriteValueSafe((byte)frame.ownSlot);
+            writer.WriteValueSafe((byte)frame.players.Length);
+            foreach (var player in frame.players)
+            {
+                writer.WriteValueSafe((byte)player.slot);
+                writer.WriteValueSafe((byte)player.health);
+                WriteMotion(writer, player.motion);
+                writer.WriteValueSafe(player.special);
+                writer.WriteValueSafe(player.ability);
+                writer.WriteValueSafe(player.ultimate);
+                writer.WriteValueSafe(player.action);
+            }
+            writer.WriteValueSafe((byte)frame.npcs.Length);
+            foreach (var npc in frame.npcs)
+            {
+                writer.WriteValueSafe((byte)npc.state);
+                writer.WriteValueSafe((byte)npc.health);
+                writer.WriteValueSafe(npc.windup);
+                WriteMotion(writer, npc.motion);
+            }
+            manager.CustomMessagingManager.SendNamedMessage(FrameMessage, client, writer, NetworkDelivery.UnreliableSequenced);
+        }
+
+        private static void WriteMotion(FastBufferWriter writer, MotionFrame motion)
+        {
+            writer.WriteValueSafe(motion.position);
+            writer.WriteValueSafe(motion.yaw);
+            writer.WriteValueSafe(motion.pose);
+            writer.WriteValueSafe(motion.normalized);
+            writer.WriteValueSafe(motion.pitch);
+        }
+
+        private static MotionFrame ReadMotion(FastBufferReader reader)
+        {
+            reader.ReadValueSafe(out Vector3 position);
+            reader.ReadValueSafe(out float yaw);
+            reader.ReadValueSafe(out int pose);
+            reader.ReadValueSafe(out float normalized);
+            reader.ReadValueSafe(out float pitch);
+            return new MotionFrame { position = position, yaw = yaw, pose = pose, normalized = normalized, pitch = pitch };
+        }
+
+        private void ReceiveWorld(ulong sender, FastBufferReader reader)
+        {
+            if (!template || manager.IsServer || sender != NetworkManager.ServerClientId) return;
+            reader.ReadValueSafe(out int scene);
+            reader.ReadValueSafe(out uint frameNumber);
+            if (scene != realm || frameNumber <= received) return;
+            reader.ReadValueSafe(out byte ownSlot);
+            reader.ReadValueSafe(out byte count);
+            if (ownSlot >= Capacity || count > Capacity) return;
+            received = frameNumber;
+            int visible = 0;
+            for (int i = 0; i < count; i++)
+            {
+                reader.ReadValueSafe(out byte slot);
+                reader.ReadValueSafe(out byte health);
+                var motion = ReadMotion(reader);
+                reader.ReadValueSafe(out float special);
+                reader.ReadValueSafe(out float ability);
+                reader.ReadValueSafe(out float ultimate);
+                reader.ReadValueSafe(out string action);
+                if (slot >= Capacity) return;
+                visible |= 1 << slot;
+                Actor(slot, slot == ownSlot, false).ApplyFrame(new PlayerFrame
+                {
+                    slot = slot, health = health, motion = motion, action = action,
+                    special = special, ability = ability, ultimate = ultimate
+                });
+            }
+            for (int slot = 0; slot < Capacity; slot++)
+            {
+                if ((visible & (1 << slot)) == 0 && models.Remove(slot, out var old)) Destroy(old.gameObject);
+            }
+            reader.ReadValueSafe(out byte npcCount);
+            if (npcCount != orderedNpcs.Length) return;
+            for (int i = 0; i < npcCount; i++)
+            {
+                reader.ReadValueSafe(out byte state);
+                reader.ReadValueSafe(out byte health);
+                reader.ReadValueSafe(out bool windup);
+                var motion = ReadMotion(reader);
+                orderedNpcs[i].ApplyFrame(new NpcFrame { state = state, health = health, windup = windup, motion = motion });
+            }
+        }
+
+        private void ReceiveCampaign(ulong sender, FastBufferReader reader)
+        {
+            if (ReadHost(sender, reader, out var json)) QuestCampaign.Current.ApplySnapshot(json);
+        }
+
+        private void ReceiveDialogue(ulong sender, FastBufferReader reader)
+        {
+            if (ReadHost(sender, reader, out var json)) dialogue = json.Length == 0 ? null : JsonUtility.FromJson<DialogueFrame>(json);
+        }
+
+        private static bool IsPrivate(IPAddress ip)
+        {
+            if (ip.AddressFamily != AddressFamily.InterNetwork) return false;
+            var b = ip.GetAddressBytes();
+            return b[0] == 127 || b[0] == 10 || b[0] == 192 && b[1] == 168 ||
+                b[0] == 172 && b[1] >= 16 && b[1] < 32;
+        }
+
+        private static string LanAddress() => NetworkInterface.GetAllNetworkInterfaces()
+            .Where(n => n.OperationalStatus == OperationalStatus.Up).SelectMany(n => n.GetIPProperties().UnicastAddresses)
+            .Select(a => a.Address).FirstOrDefault(a => IsPrivate(a) && !IPAddress.IsLoopback(a))?.ToString() ?? "127.0.0.1";
+
+        private void OnGUI()
+        {
+            if (SceneManager.GetActiveScene().name == RoomScene)
+            {
+                float width = Mathf.Min(400f, Screen.width - 32f);
+                GUILayout.BeginArea(new Rect((Screen.width - width) * .5f, 48, width, 390f), GUI.skin.box);
+                GUILayout.Label("Hora Aventura · Fractured Realms");
+                GUILayout.Label("Cooperativo · hasta 5 jugadores");
+                GUI.enabled = !InRoom && !closing;
+                GUILayout.Label("Personaje preferido");
+                prefer = GUILayout.SelectionGrid(prefer, CharacterLabels, 3);
+                if (GUILayout.Button("Crear sala por Internet")) _ = OpenInternet();
+                if (GUILayout.Button("Crear sala en red local")) OpenLan(LanAddress(), 7777, prefer);
+                GUILayout.Label("Código de sala");
+                joinCode = GUILayout.TextField(joinCode, 32).Trim();
+                if (GUILayout.Button("Unirse por código"))
+                {
+                    if (joinCode.StartsWith("L-", StringComparison.Ordinal))
+                    {
+                        if (!JoinLan(joinCode, prefer)) StatusText = "Código local inválido.";
+                    }
+                    else _ = JoinInternet(joinCode);
+                }
+                if (GUILayout.Button("Jugar sin conexión")) SceneManager.LoadScene(FirstRealm);
+                GUI.enabled = true;
+                GUILayout.Label(StatusText);
+                if (InRoom && GUILayout.Button("Cancelar")) _ = Leave();
+                GUILayout.EndArea();
+                return;
+            }
+
+            if (!InRoom) return;
+            GUILayout.BeginArea(new Rect(Screen.width - 296, Screen.height - 116, 280, 101), GUI.skin.box);
+            GUILayout.Label((IsHost ? "Host" : "Cliente") + $" · {PlayerCount}/{Capacity} jugadores");
+            if (IsHost && RoomCode.Length > 0 && GUILayout.Button("Copiar código · " + RoomCode)) GUIUtility.systemCopyBuffer = RoomCode;
+            if (GUILayout.Button("Salir de la sala")) _ = Leave();
+            GUILayout.EndArea();
+            if (dialogue == null) return;
+            GUILayout.BeginArea(new Rect(16, 319, 390, 95), GUI.skin.box);
+            GUILayout.Label(dialogue.speaker);
+            GUILayout.Label(dialogue.line);
+            if (!string.IsNullOrEmpty(dialogue.prompt)) GUILayout.Label("E · " + dialogue.prompt);
+            GUILayout.EndArea();
+        }
+    }
+}

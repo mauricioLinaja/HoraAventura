@@ -28,6 +28,18 @@ namespace HoraAventura
         [SerializeField] private float voidHeight;
 
         private static int chosen;
+        private int characterIndex;
+        private int replicatedPose;
+        private bool localActor;
+        private bool authority;
+        private bool hasFrame;
+        private PlayerFrame replica;
+        internal PlayerCombat Combat => combat;
+        internal Transform Presentation => presentation;
+        internal int CharacterIndex => characterIndex;
+        internal Animator VisualAnimator => animator;
+        internal PlayerFrame CurrentFrame => authority ? CaptureFrame() : replica;
+
         private PlayerMotor motor;
         private Animator animator;
         private InputActionAsset localControls;
@@ -46,11 +58,19 @@ namespace HoraAventura
         {
             motor = GetComponent<PlayerMotor>();
             combat = GetComponent<PlayerCombat>();
+            if (RealmSession.InRoom) return;
+            authority = localActor = true;
+            LoadCharacter(chosen, true);
+            SetupInput();
+        }
+
+        private void SetupInput()
+        {
+            if (localControls) return;
             var controls = Resources.Load<InputActionAsset>("RealmControls");
             if (!controls)
             {
                 Debug.LogError("No se pudo cargar RealmControls.", this);
-                enabled = false;
                 return;
             }
 
@@ -72,49 +92,120 @@ namespace HoraAventura
             select = new InputAction[characters.Length];
             for (int i = 0; i < select.Length; i++)
                 select[i] = map.FindAction($"Character{i + 1}");
-            LoadCharacter(chosen);
+            localControls.Enable();
         }
 
-        private void OnEnable() => localControls.Enable();
+        private void OnEnable() { if (localControls) localControls.Enable(); }
         private void OnDisable() { if (localControls) localControls.Disable(); }
         private void OnDestroy() => Destroy(localControls);
 
+        internal void ConfigureOnline(int slot, bool isLocal, bool canSimulate)
+        {
+            localActor = isLocal;
+            authority = canSimulate;
+            LoadCharacter(slot, canSimulate);
+            if (!isLocal) return;
+            orbitCamera.Follow(transform);
+            orbitCamera.Snap(characters[slot].spawn.eulerAngles.y);
+            SetupInput();
+        }
+
+        internal RealmInput ReadFrame()
+        {
+            if (!localControls) return default;
+            var mouseDelta = aim.IsPressed() ? mouse.ReadValue<Vector2>() : Vector2.zero;
+            orbitCamera.Orbit(mouseDelta, orbit.ReadValue<Vector2>(), Time.deltaTime);
+            var frame = new RealmInput { Move = move.ReadValue<Vector2>(), Yaw = orbitCamera.Yaw };
+            if (sprint.IsPressed()) frame.Buttons |= PlayerButtons.Sprint;
+            if (jump.WasPressedThisFrame()) frame.Buttons |= PlayerButtons.Jump;
+            if (dodge.WasPressedThisFrame()) frame.Buttons |= PlayerButtons.Dodge;
+            if (reset.WasPressedThisFrame()) frame.Buttons |= PlayerButtons.Reset;
+            if (basic.WasPressedThisFrame()) frame.Buttons |= PlayerButtons.Basic;
+            if (special.WasPressedThisFrame()) frame.Buttons |= PlayerButtons.Special;
+            if (ability.WasPressedThisFrame()) frame.Buttons |= PlayerButtons.Ability;
+            if (ultimate.WasPressedThisFrame()) frame.Buttons |= PlayerButtons.Ultimate;
+            if (interact.WasPressedThisFrame()) frame.Buttons |= PlayerButtons.Interact;
+            return frame;
+        }
+
         private void Update()
         {
+            if (RealmSession.InRoom)
+            {
+                if (!authority && hasFrame)
+                {
+                    float blend = 1f - Mathf.Exp(-20f * Time.deltaTime);
+                    transform.position = Vector3.Lerp(transform.position, replica.motion.position, blend);
+                    transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.Euler(0,replica.motion.yaw,0), blend);
+                    presentation.localRotation = Quaternion.Euler(replica.motion.pitch, 0, 0);
+                }
+                if (localActor && Time.unscaledTime >= nextTargetRefresh) RefreshTarget();
+                return;
+            }
+            if (!localControls) return;
             for (int i = 0; i < select.Length; i++)
             {
                 if (i == chosen || !select[i].WasPressedThisFrame()) continue;
-                LoadCharacter(i);
+                LoadCharacter(i, true);
                 break;
             }
 
-            if (reset.WasPressedThisFrame() || transform.position.y < voidHeight)
-                Place();
+            Simulate(ReadFrame(), Time.deltaTime);
+        }
 
-            var mouseDelta = aim.IsPressed() ? mouse.ReadValue<Vector2>() : Vector2.zero;
-            orbitCamera.Orbit(mouseDelta, orbit.ReadValue<Vector2>(), Time.deltaTime);
-            motor.Step(move.ReadValue<Vector2>(), orbitCamera.Yaw, sprint.IsPressed(),
-                jump.WasPressedThisFrame(), dodge.WasPressedThisFrame(), Time.deltaTime);
+        internal void Simulate(RealmInput input, float dt)
+        {
+            if (!authority) return;
+            if ((input.Pressed(PlayerButtons.Reset) && (!RealmSession.InRoom || combat.Health.Depleted)) ||
+                transform.position.y < voidHeight)
+                Place(true);
 
-            if (combat)
-            {
-                combat.Tick(Time.deltaTime);
-                if (basic.WasPressedThisFrame()) combat.TryCommand(CombatCommand.Basic);
-                else if (special.WasPressedThisFrame()) combat.TryCommand(CombatCommand.Special);
-                else if (ability.WasPressedThisFrame()) combat.TryCommand(CombatCommand.Ability);
-                else if (ultimate.WasPressedThisFrame()) combat.TryCommand(CombatCommand.Ultimate);
-            }
+            motor.Step(input.Move, input.Yaw, input.Pressed(PlayerButtons.Sprint),
+                input.Pressed(PlayerButtons.Jump), input.Pressed(PlayerButtons.Dodge), dt);
+            combat.Tick(dt);
+            if (input.Pressed(PlayerButtons.Basic)) combat.TryCommand(CombatCommand.Basic);
+            else if (input.Pressed(PlayerButtons.Special)) combat.TryCommand(CombatCommand.Special);
+            else if (input.Pressed(PlayerButtons.Ability)) combat.TryCommand(CombatCommand.Ability);
+            else if (input.Pressed(PlayerButtons.Ultimate)) combat.TryCommand(CombatCommand.Ultimate);
 
-            if (interact.WasPressedThisFrame() && (!combat || !combat.Health.Depleted))
+            if (input.Pressed(PlayerButtons.Interact) && !combat.Health.Depleted)
             {
                 RefreshTarget();
                 if (target) target.Interact(gameObject);
             }
-            else if (Time.unscaledTime >= nextTargetRefresh)
+            else if (localActor && Time.unscaledTime >= nextTargetRefresh)
                 RefreshTarget();
         }
 
-        private void LoadCharacter(int index)
+        internal PlayerFrame CaptureFrame()
+        {
+            var frame = new PlayerFrame
+            {
+                slot = characterIndex,
+                health = combat.Health.Current,
+                action = combat.Action,
+                special = combat.Remaining(CombatCommand.Special),
+                ability = combat.Remaining(CombatCommand.Ability),
+                ultimate = combat.Remaining(CombatCommand.Ultimate),
+                motion = new MotionFrame
+                {
+                    position = transform.position, yaw = transform.eulerAngles.y, pitch = presentation.localEulerAngles.x
+                }
+            };
+            RealmAnimation.Capture(animator, ref frame.motion);
+            return frame;
+        }
+
+        internal void ApplyFrame(PlayerFrame frame)
+        {
+            replica = frame;
+            combat.GetComponent<CombatHealth>().ApplyReplica(frame.health);
+            if (!hasFrame) transform.SetPositionAndRotation(frame.motion.position, Quaternion.Euler(0,frame.motion.yaw,0));
+            hasFrame = true;
+            RealmAnimation.Apply(animator, frame.motion, ref replicatedPose);
+        }
+
+        private void LoadCharacter(int index, bool enablePhysics)
         {
             if (animator)
             {
@@ -123,21 +214,30 @@ namespace HoraAventura
                 previous.transform.SetParent(null);
                 Destroy(previous);
             }
-            chosen = index;
-            var entry = characters[chosen];
+            if (!RealmSession.InRoom) chosen = index;
+            characterIndex = index;
+            var entry = characters[index];
             var visual = Instantiate(entry.prefab, presentation);
             animator = visual.GetComponentInChildren<Animator>();
             animator.runtimeAnimatorController = entry.controller;
-            Place();
+            Place(enablePhysics);
         }
 
-        private void Place()
+        private void Place(bool enablePhysics)
         {
-            var entry = characters[chosen];
+            var entry = characters[characterIndex];
             presentation.localRotation = Quaternion.identity;
-            motor.Place(entry.spawn, animator, presentation, entry.splitJump, entry.proceduralJump);
-            if (combat) combat.Equip(chosen);
-            orbitCamera.Snap(entry.spawn.eulerAngles.y);
+            if (enablePhysics)
+            {
+                motor.Place(entry.spawn, animator, presentation, entry.splitJump, entry.proceduralJump);
+                combat.Equip(characterIndex);
+            }
+            else
+            {
+                GetComponent<CharacterController>().enabled = false;
+                transform.SetPositionAndRotation(entry.spawn.position, entry.spawn.rotation);
+            }
+            if (localActor) orbitCamera.Snap(entry.spawn.eulerAngles.y);
             target = null;
             nextTargetRefresh = 0f;
         }
@@ -165,10 +265,11 @@ namespace HoraAventura
 
         private void OnGUI()
         {
+            if (!localActor || !animator) return;
             GUILayout.BeginArea(new Rect(16, 16, 390, combat ? 206 : 170), GUI.skin.box);
-            GUILayout.Label($"{realmName} · {characters[chosen].label}");
+            GUILayout.Label($"{realmName} · {characters[characterIndex].label}");
             GUILayout.Label("WASD mover  ·  Mayús correr  ·  Espacio saltar  ·  Ctrl esquivar");
-            GUILayout.Label("Ratón derecho + mover / flechas cámara  ·  1–5 personaje  ·  R volver");
+            GUILayout.Label("Ratón derecho / flechas cámara  ·  R reaparecer");
             foreach (var portal in portals)
             {
                 var delta = portal.transform.position - transform.position;
@@ -179,9 +280,10 @@ namespace HoraAventura
             }
             if (combat)
             {
-                GUILayout.Label($"Salud {combat.Health.Current}/{combat.Health.Maximum} · {combat.Action}");
-                GUILayout.Label($"Clic izq. básico/ combo · Q especial {combat.Remaining(CombatCommand.Special):0.0}");
-                GUILayout.Label($"F habilidad {combat.Remaining(CombatCommand.Ability):0.0} · G definitiva {combat.Remaining(CombatCommand.Ultimate):0.0}");
+                var status = authority ? CaptureFrame() : replica;
+                GUILayout.Label($"Salud {status.health}/100 · {status.action}");
+                GUILayout.Label($"Clic izq. básico/ combo · Q especial {status.special:0.0}");
+                GUILayout.Label($"F habilidad {status.ability:0.0} · G definitiva {status.ultimate:0.0}");
             }
             if (target) GUILayout.Label($"E / X (mando) · {target.InteractionLabel}");
             GUILayout.EndArea();

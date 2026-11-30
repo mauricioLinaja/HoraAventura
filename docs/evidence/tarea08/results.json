@@ -1,0 +1,1251 @@
+{
+  "unityEditor": "6000.5.6f1",
+  "netcodeForGameObjects": "2.14.0",
+  "multiplayerServices": "2.5.0",
+  "unityTransport": "2.7.4",
+  "target": "StandaloneWindows64",
+  "developmentPlayer": true,
+  "graphicsEnabled": false,
+  "sameComputer": true,
+  "buildErrors": 0,
+  "buildWarnings": 1,
+  "unityRelayCancellationAndRetry": "PASS",
+  "suites": [
+    {
+      "transport": "loopback",
+      "snapshots": [
+        {
+          "simultaneous": 1,
+          "realm": "ReinoDulce",
+          "peers": [
+            {
+              "processId": 22792,
+              "slot": 0,
+              "pawnCount": 1,
+              "npcCount": 4,
+              "enabledAgents": 4,
+              "isHost": true,
+              "position": {
+                "x": 7.0,
+                "y": 0.04000629484653473,
+                "z": 53.9999885559082
+              },
+              "seals": 0,
+              "campaignStatus": "Available"
+            }
+          ]
+        },
+        {
+          "simultaneous": 2,
+          "realm": "ReinoDulce",
+          "peers": [
+            {
+              "processId": 21088,
+              "slot": 1,
+              "pawnCount": 2,
+              "npcCount": 4,
+              "enabledAgents": 0,
+              "isHost": false,
+              "position": {
+                "x": 9.399998664855957,
+                "y": 0.04000629484653473,
+                "z": 53.99998092651367
+              },
+              "seals": 0,
+              "campaignStatus": "Available"
+            },
+            {
+              "processId": 22792,
+              "slot": 0,
+              "pawnCount": 2,
+              "npcCount": 4,
+              "enabledAgents": 4,
+              "isHost": true,
+              "position": {
+                "x": 7.0,
+                "y": 0.040006235241889954,
+                "z": 53.9999885559082
+              },
+              "seals": 0,
+              "campaignStatus": "Available"
+            }
+          ],
+          "minimumHorizontalSeparation": 2.4
+        },
+        {
+          "simultaneous": 3,
+          "realm": "ReinoDulce",
+          "peers": [
+            {
+              "processId": 21088,
+              "slot": 1,
+              "pawnCount": 3,
+              "npcCount": 4,
+              "enabledAgents": 0,
+              "isHost": false,
+              "position": {
+                "x": 9.399998664855957,
+                "y": 0.040006235241889954,
+                "z": 53.99998092651367
+              },
+              "seals": 0,
+              "campaignStatus": "Available"
+            },
+            {
+              "processId": 25400,
+              "slot": 2,
+              "pawnCount": 3,
+              "npcCount": 4,
+              "enabledAgents": 0,
+              "isHost": false,
+              "position": {
+                "x": 4.59999942779541,
+                "y": 0.04000629484653473,
+                "z": 53.99998092651367
+              },
+              "seals": 0,
+              "campaignStatus": "Available"
+            },
+            {
+              "processId": 22792,
+              "slot": 0,
+              "pawnCount": 3,
+              "npcCount": 4,
+              "enabledAgents": 4,
+              "isHost": true,
+              "position": {
+                "x": 7.0,
+                "y": 0.040006235241889954,
+                "z": 53.9999885559082
+              },
+              "seals": 0,
+              "campaignStatus": "Available"
+            }
+          ],
+          "minimumHorizontalSeparation": 2.4
+        },
+        {
+          "simultaneous": 4,
+          "realm": "ReinoDulce",
+          "peers": [
+            {
+              "processId": 21088,
+              "slot": 1,
+              "pawnCount": 4,
+              "npcCount": 4,
+              "enabledAgents": 0,
+              "isHost": false,
+              "position": {
+                "x": 9.399998664855957,
+                "y": 0.040006235241889954,
+                "z": 53.99998092651367
+              },
+              "seals": 0,
+              "campaignStatus": "Available"
+            },
+            {
+              "processId": 25400,
+              "slot": 2,
+              "pawnCount": 4,
+              "npcCount": 4,
+              "enabledAgents": 0,
+              "isHost": false,
+              "position": {
+                "x": 4.59999942779541,
+                "y": 0.040006235241889954,
+                "z": 53.99998092651367
+              },
+              "seals": 0,
+              "campaignStatus": "Available"
+            },
+            {
+              "processId": 14636,
+              "slot": 3,
+              "pawnCount": 4,
+              "npcCount": 4,
+              "enabledAgents": 0,
+              "isHost": false,
+              "position": {
+                "x": 9.399998664855957,
+                "y": 0.04000665247440338,
+                "z": 56.99998092651367
+              },
+              "seals": 0,
+              "campaignStatus": "Available"
+            },
+            {
+              "processId": 22792,
+              "slot": 0,
+              "pawnCount": 4,
+              "npcCount": 4,
+              "enabledAgents": 4,
+              "isHost": true,
+              "position": {
+                "x": 7.0,
+                "y": 0.040006235241889954,
+                "z": 53.9999885559082
+              },
+              "seals": 0,
+              "campaignStatus": "Available"
+            }
+          ],
+          "minimumHorizontalSeparation": 2.4
+        },
+        {
+          "simultaneous": 5,
+          "realm": "ReinoDulce",
+          "peers": [
+            {
+              "processId": 21088,
+              "slot": 1,
+              "pawnCount": 5,
+              "npcCount": 4,
+              "enabledAgents": 0,
+              "isHost": false,
+              "position": {
+                "x": 9.399998664855957,
+                "y": 0.040006235241889954,
+                "z": 53.99998092651367
+              },
+              "seals": 0,
+              "campaignStatus": "Available"
+            },
+            {
+              "processId": 25400,
+              "slot": 2,
+              "pawnCount": 5,
+              "npcCount": 4,
+              "enabledAgents": 0,
+              "isHost": false,
+              "position": {
+                "x": 4.59999942779541,
+                "y": 0.040006235241889954,
+                "z": 53.99998092651367
+              },
+              "seals": 0,
+              "campaignStatus": "Available"
+            },
+            {
+              "processId": 14636,
+              "slot": 3,
+              "pawnCount": 5,
+              "npcCount": 4,
+              "enabledAgents": 0,
+              "isHost": false,
+              "position": {
+                "x": 9.399998664855957,
+                "y": 0.040006592869758606,
+                "z": 56.99998092651367
+              },
+              "seals": 0,
+              "campaignStatus": "Available"
+            },
+            {
+              "processId": 7836,
+              "slot": 4,
+              "pawnCount": 5,
+              "npcCount": 4,
+              "enabledAgents": 0,
+              "isHost": false,
+              "position": {
+                "x": 4.59999942779541,
+                "y": 0.04000671207904816,
+                "z": 56.99998474121094
+              },
+              "seals": 0,
+              "campaignStatus": "Available"
+            },
+            {
+              "processId": 22792,
+              "slot": 0,
+              "pawnCount": 5,
+              "npcCount": 4,
+              "enabledAgents": 4,
+              "isHost": true,
+              "position": {
+                "x": 7.0,
+                "y": 0.040006235241889954,
+                "z": 53.9999885559082
+              },
+              "seals": 0,
+              "campaignStatus": "Available"
+            }
+          ],
+          "minimumHorizontalSeparation": 2.4
+        },
+        {
+          "simultaneous": 5,
+          "realm": "ReinoHelado",
+          "peers": [
+            {
+              "processId": 21088,
+              "slot": 1,
+              "pawnCount": 5,
+              "npcCount": 4,
+              "enabledAgents": 0,
+              "isHost": false,
+              "position": {
+                "x": 2.400000810623169,
+                "y": 3.840054512023926,
+                "z": 165.99993896484375
+              },
+              "seals": 0,
+              "campaignStatus": "Active"
+            },
+            {
+              "processId": 25400,
+              "slot": 2,
+              "pawnCount": 5,
+              "npcCount": 4,
+              "enabledAgents": 0,
+              "isHost": false,
+              "position": {
+                "x": -2.3999996185302734,
+                "y": 3.840136766433716,
+                "z": 165.99993896484375
+              },
+              "seals": 0,
+              "campaignStatus": "Active"
+            },
+            {
+              "processId": 14636,
+              "slot": 3,
+              "pawnCount": 5,
+              "npcCount": 4,
+              "enabledAgents": 0,
+              "isHost": false,
+              "position": {
+                "x": 2.400000810623169,
+                "y": 3.840054750442505,
+                "z": 168.9999542236328
+              },
+              "seals": 0,
+              "campaignStatus": "Active"
+            },
+            {
+              "processId": 7836,
+              "slot": 4,
+              "pawnCount": 5,
+              "npcCount": 4,
+              "enabledAgents": 0,
+              "isHost": false,
+              "position": {
+                "x": -2.3999991416931152,
+                "y": 3.8400380611419678,
+                "z": 168.9999542236328
+              },
+              "seals": 0,
+              "campaignStatus": "Active"
+            },
+            {
+              "processId": 22792,
+              "slot": 0,
+              "pawnCount": 5,
+              "npcCount": 4,
+              "enabledAgents": 4,
+              "isHost": true,
+              "position": {
+                "x": 4.4058981529815355e-07,
+                "y": 3.8400187492370605,
+                "z": 165.99993896484375
+              },
+              "seals": 0,
+              "campaignStatus": "Active"
+            }
+          ],
+          "minimumHorizontalSeparation": 2.4
+        },
+        {
+          "simultaneous": 5,
+          "realm": "ReinoHelado",
+          "peers": [
+            {
+              "processId": 21088,
+              "slot": 1,
+              "pawnCount": 5,
+              "npcCount": 4,
+              "enabledAgents": 0,
+              "isHost": false,
+              "position": {
+                "x": 2.400000810623169,
+                "y": 3.8400189876556396,
+                "z": 165.99993896484375
+              },
+              "seals": 0,
+              "campaignStatus": "Active"
+            },
+            {
+              "processId": 25400,
+              "slot": 2,
+              "pawnCount": 5,
+              "npcCount": 4,
+              "enabledAgents": 0,
+              "isHost": false,
+              "position": {
+                "x": -2.3999996185302734,
+                "y": 3.8400187492370605,
+                "z": 165.99993896484375
+              },
+              "seals": 0,
+              "campaignStatus": "Active"
+            },
+            {
+              "processId": 14636,
+              "slot": 3,
+              "pawnCount": 5,
+              "npcCount": 4,
+              "enabledAgents": 0,
+              "isHost": false,
+              "position": {
+                "x": 2.400000810623169,
+                "y": 3.8400192260742188,
+                "z": 168.9999542236328
+              },
+              "seals": 0,
+              "campaignStatus": "Active"
+            },
+            {
+              "processId": 22792,
+              "slot": 0,
+              "pawnCount": 5,
+              "npcCount": 4,
+              "enabledAgents": 4,
+              "isHost": true,
+              "position": {
+                "x": 4.4058981529815355e-07,
+                "y": 3.8400187492370605,
+                "z": 165.99993896484375
+              },
+              "seals": 0,
+              "campaignStatus": "Active"
+            },
+            {
+              "processId": 15160,
+              "slot": 4,
+              "pawnCount": 5,
+              "npcCount": 4,
+              "enabledAgents": 0,
+              "isHost": false,
+              "position": {
+                "x": -2.3999991416931152,
+                "y": 3.8400189876556396,
+                "z": 168.9999542236328
+              },
+              "seals": 0,
+              "campaignStatus": "Active"
+            }
+          ],
+          "minimumHorizontalSeparation": 2.4
+        },
+        {
+          "simultaneous": 5,
+          "realm": "ReinoFuego",
+          "peers": [
+            {
+              "processId": 21088,
+              "slot": 1,
+              "pawnCount": 5,
+              "npcCount": 4,
+              "enabledAgents": 0,
+              "isHost": false,
+              "position": {
+                "x": 2.4000003337860107,
+                "y": 51.93533706665039,
+                "z": 71.99996185302734
+              },
+              "seals": 0,
+              "campaignStatus": "Active"
+            },
+            {
+              "processId": 25400,
+              "slot": 2,
+              "pawnCount": 5,
+              "npcCount": 4,
+              "enabledAgents": 0,
+              "isHost": false,
+              "position": {
+                "x": -2.3999996185302734,
+                "y": 51.85490798950195,
+                "z": 71.9999771118164
+              },
+              "seals": 0,
+              "campaignStatus": "Active"
+            },
+            {
+              "processId": 14636,
+              "slot": 3,
+              "pawnCount": 5,
+              "npcCount": 4,
+              "enabledAgents": 0,
+              "isHost": false,
+              "position": {
+                "x": 2.4000003337860107,
+                "y": 51.75407791137695,
+                "z": 74.9999771118164
+              },
+              "seals": 0,
+              "campaignStatus": "Active"
+            },
+            {
+              "processId": 22792,
+              "slot": 0,
+              "pawnCount": 5,
+              "npcCount": 4,
+              "enabledAgents": 4,
+              "isHost": true,
+              "position": {
+                "x": 4.2468306560294877e-07,
+                "y": 51.88593673706055,
+                "z": 71.99996185302734
+              },
+              "seals": 0,
+              "campaignStatus": "Active"
+            },
+            {
+              "processId": 15160,
+              "slot": 4,
+              "pawnCount": 5,
+              "npcCount": 4,
+              "enabledAgents": 0,
+              "isHost": false,
+              "position": {
+                "x": -2.3999996185302734,
+                "y": 51.63990783691406,
+                "z": 74.99996948242188
+              },
+              "seals": 0,
+              "campaignStatus": "Active"
+            }
+          ],
+          "minimumHorizontalSeparation": 2.4
+        },
+        {
+          "simultaneous": 5,
+          "realm": "Nocheosfera",
+          "peers": [
+            {
+              "processId": 21088,
+              "slot": 1,
+              "pawnCount": 5,
+              "npcCount": 4,
+              "enabledAgents": 0,
+              "isHost": false,
+              "position": {
+                "x": -0.600001335144043,
+                "y": 51.12003707885742,
+                "z": 30.99998664855957
+              },
+              "seals": 0,
+              "campaignStatus": "Active"
+            },
+            {
+              "processId": 25400,
+              "slot": 2,
+              "pawnCount": 5,
+              "npcCount": 4,
+              "enabledAgents": 0,
+              "isHost": false,
+              "position": {
+                "x": -5.40000057220459,
+                "y": 51.12022018432617,
+                "z": 30.999984741210938
+              },
+              "seals": 0,
+              "campaignStatus": "Active"
+            },
+            {
+              "processId": 14636,
+              "slot": 3,
+              "pawnCount": 5,
+              "npcCount": 4,
+              "enabledAgents": 0,
+              "isHost": false,
+              "position": {
+                "x": -0.6000015735626221,
+                "y": 51.1202278137207,
+                "z": 33.99998474121094
+              },
+              "seals": 0,
+              "campaignStatus": "Active"
+            },
+            {
+              "processId": 22792,
+              "slot": 0,
+              "pawnCount": 5,
+              "npcCount": 4,
+              "enabledAgents": 4,
+              "isHost": true,
+              "position": {
+                "x": -3.0000007152557373,
+                "y": 51.119998931884766,
+                "z": 30.99998664855957
+              },
+              "seals": 0,
+              "campaignStatus": "Active"
+            },
+            {
+              "processId": 15160,
+              "slot": 4,
+              "pawnCount": 5,
+              "npcCount": 4,
+              "enabledAgents": 0,
+              "isHost": false,
+              "position": {
+                "x": -5.4000020027160645,
+                "y": 51.12012481689453,
+                "z": 33.99998474121094
+              },
+              "seals": 0,
+              "campaignStatus": "Active"
+            }
+          ],
+          "minimumHorizontalSeparation": 2.4
+        }
+      ],
+      "passedChecks": [
+        "host opening room",
+        "party 2",
+        "party 3",
+        "party 4",
+        "party 5",
+        "client movement and locomotion replicated",
+        "client ability and cooldown replicated",
+        "NPC authority and player health",
+        "enemy state on every peer",
+        "purified on every peer",
+        "recruited ally on every peer",
+        "client dialogue advanced shared quest",
+        "synchronized portal",
+        "client disconnect cleanup",
+        "late join syncs scene and quest",
+        "synchronized portal to ReinoFuego",
+        "campaign in ReinoFuego",
+        "synchronized portal to Nocheosfera",
+        "campaign in Nocheosfera",
+        "host leaves cleanly",
+        "only host wrote campaign progress"
+      ],
+      "playerLogsChecked": 6,
+      "runtimeErrorsDetected": 0,
+      "campaignSaveWrittenByHost": true
+    },
+    {
+      "transport": "unity-relay",
+      "snapshots": [
+        {
+          "simultaneous": 1,
+          "realm": "ReinoDulce",
+          "peers": [
+            {
+              "processId": 20408,
+              "slot": 0,
+              "pawnCount": 1,
+              "npcCount": 4,
+              "enabledAgents": 4,
+              "isHost": true,
+              "position": {
+                "x": 7.0,
+                "y": 0.040006235241889954,
+                "z": 53.9999885559082
+              },
+              "seals": 0,
+              "campaignStatus": "Available"
+            }
+          ]
+        },
+        {
+          "simultaneous": 2,
+          "realm": "ReinoDulce",
+          "peers": [
+            {
+              "processId": 11968,
+              "slot": 1,
+              "pawnCount": 2,
+              "npcCount": 4,
+              "enabledAgents": 0,
+              "isHost": false,
+              "position": {
+                "x": 9.399998664855957,
+                "y": 0.040006354451179504,
+                "z": 53.99998092651367
+              },
+              "seals": 0,
+              "campaignStatus": "Available"
+            },
+            {
+              "processId": 20408,
+              "slot": 0,
+              "pawnCount": 2,
+              "npcCount": 4,
+              "enabledAgents": 4,
+              "isHost": true,
+              "position": {
+                "x": 7.0,
+                "y": 0.040006235241889954,
+                "z": 53.9999885559082
+              },
+              "seals": 0,
+              "campaignStatus": "Available"
+            }
+          ],
+          "minimumHorizontalSeparation": 2.4
+        },
+        {
+          "simultaneous": 3,
+          "realm": "ReinoDulce",
+          "peers": [
+            {
+              "processId": 11968,
+              "slot": 1,
+              "pawnCount": 3,
+              "npcCount": 4,
+              "enabledAgents": 0,
+              "isHost": false,
+              "position": {
+                "x": 9.399998664855957,
+                "y": 0.040006235241889954,
+                "z": 53.99998092651367
+              },
+              "seals": 0,
+              "campaignStatus": "Available"
+            },
+            {
+              "processId": 20356,
+              "slot": 2,
+              "pawnCount": 3,
+              "npcCount": 4,
+              "enabledAgents": 0,
+              "isHost": false,
+              "position": {
+                "x": 4.59999942779541,
+                "y": 0.04000629484653473,
+                "z": 53.99998092651367
+              },
+              "seals": 0,
+              "campaignStatus": "Available"
+            },
+            {
+              "processId": 20408,
+              "slot": 0,
+              "pawnCount": 3,
+              "npcCount": 4,
+              "enabledAgents": 4,
+              "isHost": true,
+              "position": {
+                "x": 7.0,
+                "y": 0.040006235241889954,
+                "z": 53.9999885559082
+              },
+              "seals": 0,
+              "campaignStatus": "Available"
+            }
+          ],
+          "minimumHorizontalSeparation": 2.4
+        },
+        {
+          "simultaneous": 4,
+          "realm": "ReinoDulce",
+          "peers": [
+            {
+              "processId": 11968,
+              "slot": 1,
+              "pawnCount": 4,
+              "npcCount": 4,
+              "enabledAgents": 0,
+              "isHost": false,
+              "position": {
+                "x": 9.399998664855957,
+                "y": 0.040006235241889954,
+                "z": 53.99998092651367
+              },
+              "seals": 0,
+              "campaignStatus": "Available"
+            },
+            {
+              "processId": 20356,
+              "slot": 2,
+              "pawnCount": 4,
+              "npcCount": 4,
+              "enabledAgents": 0,
+              "isHost": false,
+              "position": {
+                "x": 4.59999942779541,
+                "y": 0.040006235241889954,
+                "z": 53.99998092651367
+              },
+              "seals": 0,
+              "campaignStatus": "Available"
+            },
+            {
+              "processId": 5368,
+              "slot": 3,
+              "pawnCount": 4,
+              "npcCount": 4,
+              "enabledAgents": 0,
+              "isHost": false,
+              "position": {
+                "x": 9.399998664855957,
+                "y": 0.04000665247440338,
+                "z": 56.99998092651367
+              },
+              "seals": 0,
+              "campaignStatus": "Available"
+            },
+            {
+              "processId": 20408,
+              "slot": 0,
+              "pawnCount": 4,
+              "npcCount": 4,
+              "enabledAgents": 4,
+              "isHost": true,
+              "position": {
+                "x": 7.0,
+                "y": 0.040006235241889954,
+                "z": 53.9999885559082
+              },
+              "seals": 0,
+              "campaignStatus": "Available"
+            }
+          ],
+          "minimumHorizontalSeparation": 2.4
+        },
+        {
+          "simultaneous": 5,
+          "realm": "ReinoDulce",
+          "peers": [
+            {
+              "processId": 11968,
+              "slot": 1,
+              "pawnCount": 5,
+              "npcCount": 4,
+              "enabledAgents": 0,
+              "isHost": false,
+              "position": {
+                "x": 9.399998664855957,
+                "y": 0.040006235241889954,
+                "z": 53.99998092651367
+              },
+              "seals": 0,
+              "campaignStatus": "Available"
+            },
+            {
+              "processId": 20356,
+              "slot": 2,
+              "pawnCount": 5,
+              "npcCount": 4,
+              "enabledAgents": 0,
+              "isHost": false,
+              "position": {
+                "x": 4.59999942779541,
+                "y": 0.040006235241889954,
+                "z": 53.99998092651367
+              },
+              "seals": 0,
+              "campaignStatus": "Available"
+            },
+            {
+              "processId": 5368,
+              "slot": 3,
+              "pawnCount": 5,
+              "npcCount": 4,
+              "enabledAgents": 0,
+              "isHost": false,
+              "position": {
+                "x": 9.399998664855957,
+                "y": 0.040006592869758606,
+                "z": 56.99998092651367
+              },
+              "seals": 0,
+              "campaignStatus": "Available"
+            },
+            {
+              "processId": 16356,
+              "slot": 4,
+              "pawnCount": 5,
+              "npcCount": 4,
+              "enabledAgents": 0,
+              "isHost": false,
+              "position": {
+                "x": 4.59999942779541,
+                "y": 0.04000665247440338,
+                "z": 56.99998474121094
+              },
+              "seals": 0,
+              "campaignStatus": "Available"
+            },
+            {
+              "processId": 20408,
+              "slot": 0,
+              "pawnCount": 5,
+              "npcCount": 4,
+              "enabledAgents": 4,
+              "isHost": true,
+              "position": {
+                "x": 7.0,
+                "y": 0.040006235241889954,
+                "z": 53.9999885559082
+              },
+              "seals": 0,
+              "campaignStatus": "Available"
+            }
+          ],
+          "minimumHorizontalSeparation": 2.4
+        },
+        {
+          "simultaneous": 5,
+          "realm": "ReinoHelado",
+          "peers": [
+            {
+              "processId": 11968,
+              "slot": 1,
+              "pawnCount": 5,
+              "npcCount": 4,
+              "enabledAgents": 0,
+              "isHost": false,
+              "position": {
+                "x": 2.400000810623169,
+                "y": 3.8415334224700928,
+                "z": 165.99993896484375
+              },
+              "seals": 0,
+              "campaignStatus": "Active"
+            },
+            {
+              "processId": 20356,
+              "slot": 2,
+              "pawnCount": 5,
+              "npcCount": 4,
+              "enabledAgents": 0,
+              "isHost": false,
+              "position": {
+                "x": -2.3999996185302734,
+                "y": 3.841538190841675,
+                "z": 165.99993896484375
+              },
+              "seals": 0,
+              "campaignStatus": "Active"
+            },
+            {
+              "processId": 5368,
+              "slot": 3,
+              "pawnCount": 5,
+              "npcCount": 4,
+              "enabledAgents": 0,
+              "isHost": false,
+              "position": {
+                "x": 2.400000810623169,
+                "y": 3.8415396213531494,
+                "z": 168.9999542236328
+              },
+              "seals": 0,
+              "campaignStatus": "Active"
+            },
+            {
+              "processId": 16356,
+              "slot": 4,
+              "pawnCount": 5,
+              "npcCount": 4,
+              "enabledAgents": 0,
+              "isHost": false,
+              "position": {
+                "x": -2.3999991416931152,
+                "y": 3.8421270847320557,
+                "z": 168.9999542236328
+              },
+              "seals": 0,
+              "campaignStatus": "Active"
+            },
+            {
+              "processId": 20408,
+              "slot": 0,
+              "pawnCount": 5,
+              "npcCount": 4,
+              "enabledAgents": 4,
+              "isHost": true,
+              "position": {
+                "x": 4.4058981529815355e-07,
+                "y": 3.8400187492370605,
+                "z": 165.99993896484375
+              },
+              "seals": 0,
+              "campaignStatus": "Active"
+            }
+          ],
+          "minimumHorizontalSeparation": 2.4
+        },
+        {
+          "simultaneous": 5,
+          "realm": "ReinoHelado",
+          "peers": [
+            {
+              "processId": 11968,
+              "slot": 1,
+              "pawnCount": 5,
+              "npcCount": 4,
+              "enabledAgents": 0,
+              "isHost": false,
+              "position": {
+                "x": 2.400000810623169,
+                "y": 3.8400189876556396,
+                "z": 165.99993896484375
+              },
+              "seals": 0,
+              "campaignStatus": "Active"
+            },
+            {
+              "processId": 20356,
+              "slot": 2,
+              "pawnCount": 5,
+              "npcCount": 4,
+              "enabledAgents": 0,
+              "isHost": false,
+              "position": {
+                "x": -2.3999996185302734,
+                "y": 3.8400189876556396,
+                "z": 165.99993896484375
+              },
+              "seals": 0,
+              "campaignStatus": "Active"
+            },
+            {
+              "processId": 5368,
+              "slot": 3,
+              "pawnCount": 5,
+              "npcCount": 4,
+              "enabledAgents": 0,
+              "isHost": false,
+              "position": {
+                "x": 2.400000810623169,
+                "y": 3.8400192260742188,
+                "z": 168.9999542236328
+              },
+              "seals": 0,
+              "campaignStatus": "Active"
+            },
+            {
+              "processId": 20408,
+              "slot": 0,
+              "pawnCount": 5,
+              "npcCount": 4,
+              "enabledAgents": 4,
+              "isHost": true,
+              "position": {
+                "x": 4.4058981529815355e-07,
+                "y": 3.8400187492370605,
+                "z": 165.99993896484375
+              },
+              "seals": 0,
+              "campaignStatus": "Active"
+            },
+            {
+              "processId": 22252,
+              "slot": 4,
+              "pawnCount": 5,
+              "npcCount": 4,
+              "enabledAgents": 0,
+              "isHost": false,
+              "position": {
+                "x": -2.3999991416931152,
+                "y": 3.8400189876556396,
+                "z": 168.9999542236328
+              },
+              "seals": 0,
+              "campaignStatus": "Active"
+            }
+          ],
+          "minimumHorizontalSeparation": 2.4
+        },
+        {
+          "simultaneous": 5,
+          "realm": "ReinoFuego",
+          "peers": [
+            {
+              "processId": 11968,
+              "slot": 1,
+              "pawnCount": 5,
+              "npcCount": 4,
+              "enabledAgents": 0,
+              "isHost": false,
+              "position": {
+                "x": 2.4000003337860107,
+                "y": 51.93531036376953,
+                "z": 71.99996185302734
+              },
+              "seals": 0,
+              "campaignStatus": "Active"
+            },
+            {
+              "processId": 20356,
+              "slot": 2,
+              "pawnCount": 5,
+              "npcCount": 4,
+              "enabledAgents": 0,
+              "isHost": false,
+              "position": {
+                "x": -2.3999996185302734,
+                "y": 51.856163024902344,
+                "z": 71.9999771118164
+              },
+              "seals": 0,
+              "campaignStatus": "Active"
+            },
+            {
+              "processId": 5368,
+              "slot": 3,
+              "pawnCount": 5,
+              "npcCount": 4,
+              "enabledAgents": 0,
+              "isHost": false,
+              "position": {
+                "x": 2.4000003337860107,
+                "y": 51.75404739379883,
+                "z": 74.9999771118164
+              },
+              "seals": 0,
+              "campaignStatus": "Active"
+            },
+            {
+              "processId": 20408,
+              "slot": 0,
+              "pawnCount": 5,
+              "npcCount": 4,
+              "enabledAgents": 4,
+              "isHost": true,
+              "position": {
+                "x": 4.2468306560294877e-07,
+                "y": 51.88593673706055,
+                "z": 71.99996185302734
+              },
+              "seals": 0,
+              "campaignStatus": "Active"
+            },
+            {
+              "processId": 22252,
+              "slot": 4,
+              "pawnCount": 5,
+              "npcCount": 4,
+              "enabledAgents": 0,
+              "isHost": false,
+              "position": {
+                "x": -2.3999996185302734,
+                "y": 51.637672424316406,
+                "z": 74.99996948242188
+              },
+              "seals": 0,
+              "campaignStatus": "Active"
+            }
+          ],
+          "minimumHorizontalSeparation": 2.4
+        },
+        {
+          "simultaneous": 5,
+          "realm": "Nocheosfera",
+          "peers": [
+            {
+              "processId": 11968,
+              "slot": 1,
+              "pawnCount": 5,
+              "npcCount": 4,
+              "enabledAgents": 0,
+              "isHost": false,
+              "position": {
+                "x": -0.600001335144043,
+                "y": 51.12000274658203,
+                "z": 30.99998664855957
+              },
+              "seals": 0,
+              "campaignStatus": "Active"
+            },
+            {
+              "processId": 20356,
+              "slot": 2,
+              "pawnCount": 5,
+              "npcCount": 4,
+              "enabledAgents": 0,
+              "isHost": false,
+              "position": {
+                "x": -5.40000057220459,
+                "y": 51.12000274658203,
+                "z": 30.999984741210938
+              },
+              "seals": 0,
+              "campaignStatus": "Active"
+            },
+            {
+              "processId": 5368,
+              "slot": 3,
+              "pawnCount": 5,
+              "npcCount": 4,
+              "enabledAgents": 0,
+              "isHost": false,
+              "position": {
+                "x": -0.6000015735626221,
+                "y": 51.12000274658203,
+                "z": 33.99998474121094
+              },
+              "seals": 0,
+              "campaignStatus": "Active"
+            },
+            {
+              "processId": 20408,
+              "slot": 0,
+              "pawnCount": 5,
+              "npcCount": 4,
+              "enabledAgents": 4,
+              "isHost": true,
+              "position": {
+                "x": -3.0000007152557373,
+                "y": 51.119998931884766,
+                "z": 30.99998664855957
+              },
+              "seals": 0,
+              "campaignStatus": "Active"
+            },
+            {
+              "processId": 22252,
+              "slot": 4,
+              "pawnCount": 5,
+              "npcCount": 4,
+              "enabledAgents": 0,
+              "isHost": false,
+              "position": {
+                "x": -5.4000020027160645,
+                "y": 51.12000274658203,
+                "z": 33.99998474121094
+              },
+              "seals": 0,
+              "campaignStatus": "Active"
+            }
+          ],
+          "minimumHorizontalSeparation": 2.4
+        }
+      ],
+      "passedChecks": [
+        "host opening room",
+        "party 2",
+        "party 3",
+        "party 4",
+        "party 5",
+        "client movement and locomotion replicated",
+        "client ability and cooldown replicated",
+        "NPC authority and player health",
+        "enemy state on every peer",
+        "purified on every peer",
+        "recruited ally on every peer",
+        "client dialogue advanced shared quest",
+        "synchronized portal",
+        "client disconnect cleanup",
+        "late join syncs scene and quest",
+        "synchronized portal to ReinoFuego",
+        "campaign in ReinoFuego",
+        "synchronized portal to Nocheosfera",
+        "campaign in Nocheosfera",
+        "host leaves cleanly",
+        "only host wrote campaign progress"
+      ],
+      "playerLogsChecked": 6,
+      "runtimeErrorsDetected": 0,
+      "campaignSaveWrittenByHost": true
+    }
+  ]
+}

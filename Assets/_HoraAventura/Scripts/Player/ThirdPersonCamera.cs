@@ -21,6 +21,7 @@ namespace HoraAventura
         private float pivotVelocity;
 
         public float Yaw { get; private set; }
+        public void Follow(Transform actor) => target = actor;
 
         public void Snap(float heading)
         {
@@ -44,6 +45,7 @@ namespace HoraAventura
 
         private void PlaceCamera(float dt)
         {
+            if (!target) return;
             var currentPivot = target.position + Vector3.up * 1.38f;
             pivotY = dt > 0f ? Mathf.SmoothDamp(pivotY, currentPivot.y, ref pivotVelocity, .095f, Mathf.Infinity, dt) : currentPivot.y;
             var pivot = new Vector3(currentPivot.x, Mathf.Clamp(pivotY, currentPivot.y - .4f, currentPivot.y + .4f), currentPivot.z);

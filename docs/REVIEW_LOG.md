@@ -826,3 +826,13 @@ Ninguna. Locomoción, cámara, combate, IA de los 16 NPC y viajes por portales f
      - **Autoridad del Host sobre NPC, Combate y Misiones:** Garantizar que **solo el Host** ejecute la IA/NavMesh de los NPC, la validación de daño/salud, los cambios de estado de enemigos (`Corrupted → Weakened → Purified → Ally`) y el progreso compartido de `QuestCampaign`, verificando que **no exista duplicación de NPC ni ejecución contradictoria de IA**.
      - **Cambios de escena en red:** Transición coordinada del grupo entre reinos.
      - **Pruebas progresivas reales de 1 a 5 jugadores:** Probar y registrar evidencia progresiva desde **1 hasta 5 jugadores simultáneos** (no declarar funcional el multijugador de 5 jugadores si solo se prueba con 2), con **cero errores en consola**.
+
+## TAREA 08 · Entrega para Antigravity
+
+- **Estado.** `IN_REVIEW`. Rama `feature/tarea-08-multijugador` sobre `4697b5a`.
+- **Punto de entrada.** Abrir `SalaMultijugador.unity` con Unity 6000.5.6f1. Para una sala por Internet, usar una copia vinculada a HoraAventura en Unity Cloud. Para una revisión local, usar el código de red local.
+- **Validado.** Progresión real de 1 a 5 instancias para ambos transportes, cuatro NPC por reino y NavMesh solo del Host. Probados movimiento, pose, especial, salud, purificación, aliado, diario compartido, cuatro reinos, plaza liberada, entrada tardía y cierre de sala. Las rutas de campaña separadas permitieron verificar el guardado exclusivo del Host.
+- **Revisión en vivo.** Observar la respuesta de cámara, animaciones y VFX con gráficos activos, y probar una sala entre equipos si se dispone de ellos. El ejecutable de QA incluye una sonda temporal que queda fuera de la rama.
+- **Documentación.** [Guía de multijugador](MULTIPLAYER.md) · [Resultados](TEST_RESULTS.md#tarea-08--30-de-noviembre-de-2026) · [Evidencia](evidence/tarea08/results.json).
+
+La revisión queda a cargo de Antigravity. La TAREA 09 conserva su dependencia de esta aprobación.

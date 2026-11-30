@@ -15,6 +15,7 @@ namespace HoraAventura
         private readonly QuestDefinition[] definitions;
         private readonly Dictionary<string, QuestDefinition> byId;
         private CampaignSave state;
+        private string cachedSnapshot;
         public event Action Changed;
         public bool RecoveredBackup => storage.WasRecovered;
         public string SaveMessage => storage.Error;
@@ -28,7 +29,22 @@ namespace HoraAventura
             definitions = Resources.LoadAll<QuestDefinition>(ResourceFolder)
                 .OrderBy(q => q.secondary).ThenBy(q => q.id, StringComparer.Ordinal).ToArray();
             byId = definitions.ToDictionary(q => q.id, StringComparer.Ordinal);
-            state = storage.Load(Validate);
+            state = RealmSession.HasAuthority ? storage.Load(Validate) : new CampaignSave { version = CampaignSave.Schema };
+        }
+
+        internal static void BeginSession() => instance = null;
+
+        internal string ExportSnapshot() => cachedSnapshot ??= JsonUtility.ToJson(state);
+
+        internal bool ApplySnapshot(string snapshot)
+        {
+            if (RealmSession.HasAuthority || snapshot == cachedSnapshot) return false;
+            var imported = JsonUtility.FromJson<CampaignSave>(snapshot);
+            if (imported == null || imported.version != CampaignSave.Schema || !Validate(imported)) return false;
+            state = imported;
+            cachedSnapshot = snapshot;
+            Changed?.Invoke();
+            return true;
         }
 
         public QuestStatus Status(string id) => byId.TryGetValue(id, out var q) ? Status(q, state) : QuestStatus.Locked;
@@ -58,6 +74,7 @@ namespace HoraAventura
 
         public bool FinishDialogue(string npcId, QuestDialogue dialogue)
         {
+            if (!RealmSession.HasAuthority) return false;
             var updated = state.Clone();
             if (dialogue.Action != DialogueAction.Talk)
             {
@@ -83,7 +100,7 @@ namespace HoraAventura
 
         public bool Record(QuestEvent type, string subjectId)
         {
-            if (string.IsNullOrEmpty(subjectId)) return false;
+            if (!RealmSession.HasAuthority || string.IsNullOrEmpty(subjectId)) return false;
             var updated = state.Clone();
             bool changed = false;
             if (type == QuestEvent.Purify && !updated.purified.Contains(subjectId))
@@ -169,6 +186,7 @@ namespace HoraAventura
         {
             if (!storage.Save(next)) return false;
             state = next;
+            cachedSnapshot = null;
             Changed?.Invoke();
             return true;
         }

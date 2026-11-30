@@ -76,7 +76,7 @@ namespace HoraAventura
 
         public bool TryCommand(CombatCommand command)
         {
-            if (Health.Depleted || stun > 0f || motor.IsDodging || !motor.OnGround) return false;
+            if (!RealmSession.HasAuthority || Health.Depleted || stun > 0f || motor.IsDodging || !motor.OnGround) return false;
             if (striking)
             {
                 if (command != CombatCommand.Basic || !chainFirst || buffered || elapsed < active.impactAt * .7f)
@@ -100,7 +100,7 @@ namespace HoraAventura
 
         public bool ReceiveHit(int amount)
         {
-            if (motor.IsDodging || !Health.Damage(amount)) return false;
+            if (!RealmSession.HasAuthority || motor.IsDodging || !Health.Damage(amount)) return false;
             striking = buffered = false;
             stun = .36f;
             motor.PlayCombatPose(Health.Depleted ? Down : Hit);
