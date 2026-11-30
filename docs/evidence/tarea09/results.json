@@ -1,0 +1,261 @@
+{
+  "unity": "6000.5.6f1",
+  "target": "StandaloneWindows64 Development",
+  "buildErrors": 0,
+  "buildWarnings": 0,
+  "graphicalReview": {
+    "scene": "SalaMultijugador",
+    "resolution": [
+      1600,
+      900
+    ],
+    "file": "lobby.png",
+    "singleHostFromUi": true,
+    "reachedScene": "ReinoDulce"
+  },
+  "networkTests": [
+    {
+      "transport": "lan",
+      "parties": [
+        {
+          "count": 1,
+          "peers": [
+            {
+              "pid": 29168,
+              "host": true,
+              "slot": 0
+            }
+          ]
+        },
+        {
+          "count": 2,
+          "peers": [
+            {
+              "pid": 3792,
+              "host": false,
+              "slot": 1
+            },
+            {
+              "pid": 29168,
+              "host": true,
+              "slot": 0
+            }
+          ]
+        },
+        {
+          "count": 3,
+          "peers": [
+            {
+              "pid": 3792,
+              "host": false,
+              "slot": 2
+            },
+            {
+              "pid": 16880,
+              "host": false,
+              "slot": 1
+            },
+            {
+              "pid": 29168,
+              "host": true,
+              "slot": 0
+            }
+          ]
+        },
+        {
+          "count": 4,
+          "peers": [
+            {
+              "pid": 3792,
+              "host": false,
+              "slot": 2
+            },
+            {
+              "pid": 16880,
+              "host": false,
+              "slot": 1
+            },
+            {
+              "pid": 26500,
+              "host": false,
+              "slot": 3
+            },
+            {
+              "pid": 29168,
+              "host": true,
+              "slot": 0
+            }
+          ]
+        },
+        {
+          "count": 5,
+          "peers": [
+            {
+              "pid": 3792,
+              "host": false,
+              "slot": 2
+            },
+            {
+              "pid": 16880,
+              "host": false,
+              "slot": 1
+            },
+            {
+              "pid": 26500,
+              "host": false,
+              "slot": 3
+            },
+            {
+              "pid": 19616,
+              "host": false,
+              "slot": 4
+            },
+            {
+              "pid": 29168,
+              "host": true,
+              "slot": 0
+            }
+          ]
+        }
+      ],
+      "verified": [
+        "host stays in lobby",
+        "client joins by code",
+        "ready replicated, duplicate hero rejected, client cannot launch",
+        "hero selection synchronized and resets ready",
+        "3 independent peers in lobby",
+        "4 independent peers in lobby",
+        "5 independent peers in lobby",
+        "host cannot launch with unready party",
+        "all five ready and only host can launch",
+        "all peers receive the cinematic",
+        "all five enter Reino Dulce",
+        "host and clients return to lobby"
+      ],
+      "playerLogs": 5,
+      "runtimeErrors": 0
+    },
+    {
+      "transport": "relay",
+      "parties": [
+        {
+          "count": 1,
+          "peers": [
+            {
+              "pid": 29656,
+              "host": true,
+              "slot": 0
+            }
+          ]
+        },
+        {
+          "count": 2,
+          "peers": [
+            {
+              "pid": 28816,
+              "host": false,
+              "slot": 1
+            },
+            {
+              "pid": 29656,
+              "host": true,
+              "slot": 0
+            }
+          ]
+        },
+        {
+          "count": 3,
+          "peers": [
+            {
+              "pid": 28816,
+              "host": false,
+              "slot": 2
+            },
+            {
+              "pid": 2744,
+              "host": false,
+              "slot": 1
+            },
+            {
+              "pid": 29656,
+              "host": true,
+              "slot": 0
+            }
+          ]
+        },
+        {
+          "count": 4,
+          "peers": [
+            {
+              "pid": 28816,
+              "host": false,
+              "slot": 2
+            },
+            {
+              "pid": 2744,
+              "host": false,
+              "slot": 1
+            },
+            {
+              "pid": 3440,
+              "host": false,
+              "slot": 3
+            },
+            {
+              "pid": 29656,
+              "host": true,
+              "slot": 0
+            }
+          ]
+        },
+        {
+          "count": 5,
+          "peers": [
+            {
+              "pid": 28816,
+              "host": false,
+              "slot": 2
+            },
+            {
+              "pid": 2744,
+              "host": false,
+              "slot": 1
+            },
+            {
+              "pid": 3440,
+              "host": false,
+              "slot": 3
+            },
+            {
+              "pid": 28296,
+              "host": false,
+              "slot": 4
+            },
+            {
+              "pid": 29656,
+              "host": true,
+              "slot": 0
+            }
+          ]
+        }
+      ],
+      "verified": [
+        "host stays in lobby",
+        "client joins by code",
+        "ready replicated, duplicate hero rejected, client cannot launch",
+        "hero selection synchronized and resets ready",
+        "3 independent peers in lobby",
+        "4 independent peers in lobby",
+        "5 independent peers in lobby",
+        "host cannot launch with unready party",
+        "all five ready and only host can launch",
+        "all peers receive the cinematic",
+        "all five enter Reino Dulce",
+        "host and clients return to lobby"
+      ],
+      "playerLogs": 5,
+      "runtimeErrors": 0
+    }
+  ],
+  "scope": "Independent processes on one workstation. Network suites launched with -batchmode -nographics."
+}

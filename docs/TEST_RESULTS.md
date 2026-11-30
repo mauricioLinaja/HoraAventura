@@ -106,3 +106,11 @@ Verificación mediante Unity MCP `script eval` en Play Mode y `console status`. 
 - **Compilación y alcance.** El build de desarrollo Windows terminó con cero errores. Se revisaron seis logs de jugadores por transporte, más la prueba de cancelación, sin errores de ejecución detectados. El SDK de Unity Services informó un aviso del Editor de compilación sobre vínculo o sesión. Los procesos de prueba corrieron sin gráficos en el mismo equipo. Para validar presentación visual y condiciones de redes distintas queda la pasada manual.
 
 [Evidencia de los dos transportes](evidence/tarea08/results.json) · [Guía para reproducir la partida](MULTIPLAYER.md).
+
+## TAREA 09 · 30 de noviembre de 2026
+
+- **Primera experiencia.** En Play Mode se usaron los botones del lobby para crear una sala LAN, seleccionar BMO, marcar LISTO y lanzar. El Host permaneció en el lobby mientras se preparaba y llegó a Reino Dulce. Se inspeccionó la vista del lobby a 1600 × 900.
+- **Red.** En Windows se verificó la progresión de 1 a 5 procesos por LAN y por Relay. Se rechazó un héroe ocupado, cambiar de héroe restableció la preparación y todos recibieron el estado de Ready. Los clientes carecen de autoridad para lanzar. Con el grupo completo listo, el Host inició la cinemática, los cinco entraron en Reino Dulce y volvieron al lobby al salir el Host.
+- **Alcance.** Los diez logs de ejecución se inspeccionaron sin errores detectados. Las instancias se ejecutaron en un solo equipo y sin gráficos. La cinemática se comprobó en red como reproducción de Timeline y cambio de escena. La última captura usa el ajuste visual de ancho y salto de línea de las tarjetas, aplicado después de generar el ejecutable de red. Durante la captura, Unity Pipeline registró una excepción de socket del servidor MCP. Los logs de los ejecutables quedaron libres de errores. Queda la pasada visual en grupo y entre equipos distintos.
+
+[Captura del Editor](evidence/tarea09/lobby.png) · [Evidencia](evidence/tarea09/results.json).

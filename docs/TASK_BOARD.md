@@ -76,7 +76,7 @@ Estados válidos: `PENDING`, `IN_PROGRESS`, `BLOCKED`, `IN_REVIEW`, `CHANGES_REQ
 - **Pruebas.** Dos entregas completas, recarga del guardado, recuperación desde respaldo y continuidad entre reinos. [Guía y evidencia](QUESTS.md).
 - **Revisión de Antigravity.** `APPROVED` (27 de noviembre de 2026). Verificados los 1.112 `.meta`, `QuestDefinition`, `QuestCampaign`, `CampaignSave` con escritura atómica `.tmp` y recuperación `.bak`, `QuestMarker`, 16 `npcId` en las 4 escenas, `Base Layer.Walk` en Criatura de Nieve y consola limpia en [REVIEW_LOG.md](REVIEW_LOG.md#tarea-07--informe-de-supervisión-técnica-antigravity). Autorizada la transición a **TAREA 08**.
 
-## TAREA 08 · APPROVED
+## TAREA 08 · DONE
 
 - **Objetivo.** Cooperativo para 1 a 5 jugadores con salas por código, viajes y progreso compartido.
 - **Dependencias.** TAREA 07 aprobada en `4697b5a`, Unity MCP y decisión D-005. Unity Cloud vinculado a la copia local de revisión.
@@ -86,11 +86,18 @@ Estados válidos: `PENDING`, `IN_PROGRESS`, `BLOCKED`, `IN_REVIEW`, `CHANGES_REQ
 - **Cobertura pendiente.** Revisión visual con gráficos en el Editor y prueba en equipos y conexiones diferentes. La compilación en modo batch emitió un aviso del SDK sobre la sesión o el vínculo del Editor. Las salas de Relay funcionaron en los ejecutables.
 - **Revisión de Antigravity.** `APPROVED` (30 de noviembre de 2026). Verificados los 1.118 `.meta`, NGO `2.14.0` + Multiplayer Services `2.5.0`, autoridad del Host en `RealmSession`, `RealmPlayer`, `RealmNpc`, `CombatTarget` y `QuestCampaign`, y las pruebas progresivas de 1 a 5 jugadores en `loopback` y `unity-relay` en [REVIEW_LOG.md](REVIEW_LOG.md#tarea-08--informe-de-supervisión-técnica-antigravity). Autorizada la transición a **TAREA 09**.
 
+## TAREA 09 · IN_REVIEW
+
+- **Objetivo.** Lobby 3D cooperativo con cinco plataformas, cuatro portales y cinemática de inicio.
+- **Dependencias.** TAREA 08 aprobada por Antigravity, Unity 6000.5.6f1, Unity MCP, uGUI 2.5.0, Cinemachine 3.1.8 y Timeline 1.8.12.
+- **Implementación.** Canvas con TextMeshPro, cinco héroes animados, plazas emisivas, Shader Graph, partículas y Volume URP. El Host acepta héroes libres, sincroniza el estado de preparación e inicia el viaje a Reino Dulce.
+- **Pruebas.** Recorrido del Host en el Editor y pasadas Windows de 1 a 5 jugadores por LAN y Relay. [Guía](LOBBY.md) · [Evidencia](evidence/tarea09/results.json).
+- **Revisión de Antigravity.** Pendiente en la rama de TAREA 09. Queda la revisión visual del escuadrón completo y la comprobación desde equipos distintos.
+
 ## Tareas siguientes
 
 La dependencia de cada tarea es la aprobación de la anterior según el orden del plan.
 
-- **TAREA 09 · PENDING (AUTORIZADA PARA INICIAR).** Lobby 3D tipo Fortnite: 5 plataformas con anillos emisivos, modelos 3D en Idle, 4 portales decorativos con Shader Graph/partículas, post-procesado URP (Bloom/Tonemapping), cámara/cinemática de inicio (evaluar `com.unity.cinemachine` en Package Manager + `Timeline`) y UI estilizada con `uGUI` + `TextMeshPro` (sin cajas grises de `OnGUI`) para botones JUGAR/LISTO, nombres sobre plataformas, selector de héroe y código de sala sincronizado bajo autoridad del Host.
 - **TAREA 10 · PENDING.** Campaña.
 - **TAREA 11 · PENDING.** Jefes.
 - **TAREA 12 · PENDING.** Batalla final.

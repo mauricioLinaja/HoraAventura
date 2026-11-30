@@ -925,3 +925,10 @@ Ninguna. El modo de un jugador sin conexión (`!RealmSession.InRoom`) conserva i
      - **Interfaz y Estado de Sala:** Selección de personaje sincronizada, nombres visibles de los jugadores sobre cada plataforma, estado `Ready` (`LISTO`) por jugador, visualización/copia del código de sala real (Internet Relay y LAN) y botón **JUGAR**.
      - **Seguridad y Autoridad del Host:** Garantizar que **ningún cliente no autorizado pueda iniciar la partida ni forzar el estado del Host**, y que los cambios de personaje y estado `Ready` se sincronicen limpiamente entre los participantes.
      - **Cinemática de inicio:** Transición mediante cinemática de inicio (paneo de cámara hacia el grupo / activación del portal central con efectos luminosos) al pulsar **JUGAR** antes de entrar al reino inicial, verificando **cero errores en consola**.
+
+## TAREA 09 · Entrega para Antigravity
+
+- **Estado.** En revisión en la rama feature/tarea-09-lobby-3d, basada en 166bbfc.
+- **Recorrido.** Abrir SalaMultijugador.unity, elegir héroe, crear sala, copiar el código, marcar LISTO e iniciar desde el Host. [Guía](LOBBY.md).
+- **Auditoría.** Revisar en vivo la legibilidad de las cinco tarjetas, los efectos de portal, la transición de Cinemachine y Timeline, y una conexión desde dos equipos. [Evidencia de LAN y Relay](evidence/tarea09/results.json).
+- **Dependencia.** La TAREA 10 espera la aprobación de este hito.

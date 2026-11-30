@@ -17,7 +17,7 @@ using UnityEngine.SceneManagement;
 
 namespace HoraAventura
 {
-    public sealed class RealmSession : MonoBehaviour
+    public sealed partial class RealmSession : MonoBehaviour
     {
         public const string RoomScene = "SalaMultijugador";
         public const string FirstRealm = "ReinoDulce";
@@ -39,6 +39,9 @@ namespace HoraAventura
         private sealed class Peer
         {
             public int slot;
+            public string alias;
+            public bool ready;
+            public string lastLobby;
             public RealmInput input;
             public float heard;
             public string campaign;
@@ -56,11 +59,10 @@ namespace HoraAventura
         private bool internetConnecting, leaveAfterConnect;
         private byte[] secret;
         private int prefer, realm = -1;
-        private float sendAt, sceneRequestAt;
+        private float sendAt;
         private uint sequence, received, inputSequence;
         private RealmInput pending;
         private DialogueFrame dialogue;
-        private string joinCode = "";
         public string RoomCode { get; private set; } = "";
         public string StatusText { get; private set; } = "";
         public int PlayerCount => models.Count;
@@ -86,7 +88,7 @@ namespace HoraAventura
                 EnableSceneManagement = true,
                 TickRate = 30,
                 PlayerPrefab = null,
-                ProtocolVersion = 1
+                ProtocolVersion = 2
             };
             manager.ConnectionApprovalCallback += Approve;
             manager.OnServerStarted += RegisterServer;
@@ -211,9 +213,9 @@ namespace HoraAventura
             bool proof = host || !lan || request.Payload.Length == 9 && secret != null &&
                 CryptographicOperations.FixedTimeEquals(new ReadOnlySpan<byte>(request.Payload, 1, 8), secret);
             var slot = AvailableSlot(wanted);
-            response.Approved = proof && slot >= 0 && !closing;
+            response.Approved = proof && slot >= 0 && !closing && lobbyLaunchTime <= 0;
             response.CreatePlayerObject = false;
-            if (response.Approved) peers[request.ClientNetworkId] = new Peer { slot = slot };
+            if (response.Approved) peers[request.ClientNetworkId] = new Peer { slot = slot, alias = host ? localAlias : "" };
             else response.Reason = !proof ? "Código incorrecto." : "Sala llena o cerrada.";
         }
 
@@ -228,12 +230,11 @@ namespace HoraAventura
         {
             starting = false;
             QuestCampaign.BeginSession();
-            if (!peers.ContainsKey(NetworkManager.ServerClientId)) peers.Add(NetworkManager.ServerClientId, new Peer { slot = AvailableSlot(prefer) });
+            if (!peers.ContainsKey(NetworkManager.ServerClientId)) peers.Add(NetworkManager.ServerClientId, new Peer { slot = AvailableSlot(prefer), alias = localAlias });
             manager.SceneManager.SetClientSynchronizationMode(LoadSceneMode.Single);
             manager.SceneManager.OnLoadEventCompleted += (_, _, _, _) => changing = false;
             manager.CustomMessagingManager.RegisterNamedMessageHandler(InputMessage, ReceiveInput);
-            sceneRequestAt = Time.unscaledTime + .15f;
-            changing = true;
+            manager.CustomMessagingManager.RegisterNamedMessageHandler(LobbyInput, ReceiveLobbyInput);
             StatusText = "Sala abierta";
         }
 
@@ -241,6 +242,7 @@ namespace HoraAventura
         {
             starting = false;
             if (manager.IsServer) return;
+            manager.CustomMessagingManager.RegisterNamedMessageHandler(LobbyState, ReceiveLobby);
             manager.CustomMessagingManager.RegisterNamedMessageHandler(FrameMessage, ReceiveWorld);
             manager.CustomMessagingManager.RegisterNamedMessageHandler(CampaignMessage, ReceiveCampaign);
             manager.CustomMessagingManager.RegisterNamedMessageHandler(DialogueMessage, ReceiveDialogue);
@@ -250,6 +252,7 @@ namespace HoraAventura
         {
             if (manager.IsServer)
             {
+                if (InLobby && lobbyLaunchTime > 0) AbortLaunch();
                 if (peers.Remove(id, out var peer) && models.Remove(peer.slot, out var actor)) Destroy(actor.gameObject);
                 return;
             }
@@ -279,6 +282,7 @@ namespace HoraAventura
             if (manager.IsListening) manager.Shutdown();
             while (manager.ShutdownInProgress) await Task.Yield();
             starting = changing = false;
+            ResetLobby();
             peers.Clear();
             models.Clear();
             npcs.Clear();
@@ -292,6 +296,7 @@ namespace HoraAventura
         private void Failed(string reason)
         {
             starting = changing = false;
+            ResetLobby();
             peers.Clear();
             RoomCode = "";
             StatusText = reason;
@@ -349,19 +354,16 @@ namespace HoraAventura
         {
             var result = manager.SceneManager.LoadScene(name, LoadSceneMode.Single);
             changing = result == SceneEventProgressStatus.Started;
+            if (!changing && InLobby) AbortLaunch();
             if (!changing) StatusText = "No se pudo viajar en este momento.";
         }
 
         private void Update()
         {
             if (closing || !manager.IsListening) return;
+            if (InLobby) { TickLobby(); return; }
             if (manager.IsServer)
             {
-                if (sceneRequestAt > 0f && Time.unscaledTime >= sceneRequestAt)
-                {
-                    sceneRequestAt = 0f;
-                    LoadRealm(FirstRealm);
-                }
                 if (!template || changing) return;
                 foreach (var client in manager.ConnectedClientsIds)
                 {
@@ -593,35 +595,7 @@ namespace HoraAventura
 
         private void OnGUI()
         {
-            if (SceneManager.GetActiveScene().name == RoomScene)
-            {
-                float width = Mathf.Min(400f, Screen.width - 32f);
-                GUILayout.BeginArea(new Rect((Screen.width - width) * .5f, 48, width, 390f), GUI.skin.box);
-                GUILayout.Label("Hora Aventura · Fractured Realms");
-                GUILayout.Label("Cooperativo · hasta 5 jugadores");
-                GUI.enabled = !InRoom && !closing;
-                GUILayout.Label("Personaje preferido");
-                prefer = GUILayout.SelectionGrid(prefer, CharacterLabels, 3);
-                if (GUILayout.Button("Crear sala por Internet")) _ = OpenInternet();
-                if (GUILayout.Button("Crear sala en red local")) OpenLan(LanAddress(), 7777, prefer);
-                GUILayout.Label("Código de sala");
-                joinCode = GUILayout.TextField(joinCode, 32).Trim();
-                if (GUILayout.Button("Unirse por código"))
-                {
-                    if (joinCode.StartsWith("L-", StringComparison.Ordinal))
-                    {
-                        if (!JoinLan(joinCode, prefer)) StatusText = "Código local inválido.";
-                    }
-                    else _ = JoinInternet(joinCode);
-                }
-                if (GUILayout.Button("Jugar sin conexión")) SceneManager.LoadScene(FirstRealm);
-                GUI.enabled = true;
-                GUILayout.Label(StatusText);
-                if (InRoom && GUILayout.Button("Cancelar")) _ = Leave();
-                GUILayout.EndArea();
-                return;
-            }
-
+            if (InLobby) return;
             if (!InRoom) return;
             GUILayout.BeginArea(new Rect(Screen.width - 296, Screen.height - 116, 280, 101), GUI.skin.box);
             GUILayout.Label((IsHost ? "Host" : "Cliente") + $" · {PlayerCount}/{Capacity} jugadores");
