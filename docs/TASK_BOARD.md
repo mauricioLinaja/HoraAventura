@@ -90,7 +90,7 @@ Estados válidos: `PENDING`, `IN_PROGRESS`, `BLOCKED`, `IN_REVIEW`, `CHANGES_REQ
 
 La dependencia de cada tarea es la aprobación de la anterior según el orden del plan.
 
-- **TAREA 09 · PENDING (AUTORIZADA PARA INICIAR).** Lobby 3D.
+- **TAREA 09 · PENDING (AUTORIZADA PARA INICIAR).** Lobby 3D tipo Fortnite: 5 plataformas con anillos emisivos, modelos 3D en Idle, 4 portales decorativos con Shader Graph/partículas, post-procesado URP (Bloom/Tonemapping), cámara/cinemática de inicio (evaluar `com.unity.cinemachine` en Package Manager + `Timeline`) y UI estilizada con `uGUI` + `TextMeshPro` (sin cajas grises de `OnGUI`) para botones JUGAR/LISTO, nombres sobre plataformas, selector de héroe y código de sala sincronizado bajo autoridad del Host.
 - **TAREA 10 · PENDING.** Campaña.
 - **TAREA 11 · PENDING.** Jefes.
 - **TAREA 12 · PENDING.** Batalla final.
