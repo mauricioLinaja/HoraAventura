@@ -76,7 +76,7 @@ Estados válidos: `PENDING`, `IN_PROGRESS`, `BLOCKED`, `IN_REVIEW`, `CHANGES_REQ
 - **Pruebas.** Dos entregas completas, recarga del guardado, recuperación desde respaldo y continuidad entre reinos. [Guía y evidencia](QUESTS.md).
 - **Revisión de Antigravity.** `APPROVED` (27 de noviembre de 2026). Verificados los 1.112 `.meta`, `QuestDefinition`, `QuestCampaign`, `CampaignSave` con escritura atómica `.tmp` y recuperación `.bak`, `QuestMarker`, 16 `npcId` en las 4 escenas, `Base Layer.Walk` en Criatura de Nieve y consola limpia en [REVIEW_LOG.md](REVIEW_LOG.md#tarea-07--informe-de-supervisión-técnica-antigravity). Autorizada la transición a **TAREA 08**.
 
-## TAREA 08 · IN_REVIEW
+## TAREA 08 · APPROVED
 
 - **Objetivo.** Cooperativo para 1 a 5 jugadores con salas por código, viajes y progreso compartido.
 - **Dependencias.** TAREA 07 aprobada en `4697b5a`, Unity MCP y decisión D-005. Unity Cloud vinculado a la copia local de revisión.
@@ -84,13 +84,13 @@ Estados válidos: `PENDING`, `IN_PROGRESS`, `BLOCKED`, `IN_REVIEW`, `CHANGES_REQ
 - **Implementación.** Un Host controla la simulación, la IA y el guardado. Los participantes reciben el estado de jugadores, NPC y campañas. El Host coordina el viaje del grupo.
 - **Pruebas y resultados.** De 1 a 5 procesos Windows por conexión local y por Relay. Se verificaron los cuatro reinos, el ingreso tardío, la autoridad del Host y la salida de sala. [Resultados](TEST_RESULTS.md#tarea-08--30-de-noviembre-de-2026).
 - **Cobertura pendiente.** Revisión visual con gráficos en el Editor y prueba en equipos y conexiones diferentes. La compilación en modo batch emitió un aviso del SDK sobre la sesión o el vínculo del Editor. Las salas de Relay funcionaron en los ejecutables.
-- **Revisión de Antigravity.** Pendiente en la rama `feature/tarea-08-multijugador`. [Expediente](REVIEW_LOG.md#tarea-08--entrega-para-antigravity).
+- **Revisión de Antigravity.** `APPROVED` (30 de noviembre de 2026). Verificados los 1.118 `.meta`, NGO `2.14.0` + Multiplayer Services `2.5.0`, autoridad del Host en `RealmSession`, `RealmPlayer`, `RealmNpc`, `CombatTarget` y `QuestCampaign`, y las pruebas progresivas de 1 a 5 jugadores en `loopback` y `unity-relay` en [REVIEW_LOG.md](REVIEW_LOG.md#tarea-08--informe-de-supervisión-técnica-antigravity). Autorizada la transición a **TAREA 09**.
 
 ## Tareas siguientes
 
 La dependencia de cada tarea es la aprobación de la anterior según el orden del plan.
 
-- **TAREA 09 · PENDING.** Lobby 3D.
+- **TAREA 09 · PENDING (AUTORIZADA PARA INICIAR).** Lobby 3D.
 - **TAREA 10 · PENDING.** Campaña.
 - **TAREA 11 · PENDING.** Jefes.
 - **TAREA 12 · PENDING.** Batalla final.

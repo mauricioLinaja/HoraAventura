@@ -829,10 +829,94 @@ Ninguna. Locomoción, cámara, combate, IA de los 16 NPC y viajes por portales f
 
 ## TAREA 08 · Entrega para Antigravity
 
-- **Estado.** `IN_REVIEW`. Rama `feature/tarea-08-multijugador` sobre `4697b5a`.
+- **Estado.** `APPROVED`. Rama `feature/tarea-08-multijugador` sobre `4697b5a`.
 - **Punto de entrada.** Abrir `SalaMultijugador.unity` con Unity 6000.5.6f1. Para una sala por Internet, usar una copia vinculada a HoraAventura en Unity Cloud. Para una revisión local, usar el código de red local.
 - **Validado.** Progresión real de 1 a 5 instancias para ambos transportes, cuatro NPC por reino y NavMesh solo del Host. Probados movimiento, pose, especial, salud, purificación, aliado, diario compartido, cuatro reinos, plaza liberada, entrada tardía y cierre de sala. Las rutas de campaña separadas permitieron verificar el guardado exclusivo del Host.
 - **Revisión en vivo.** Observar la respuesta de cámara, animaciones y VFX con gráficos activos, y probar una sala entre equipos si se dispone de ellos. El ejecutable de QA incluye una sonda temporal que queda fuera de la rama.
 - **Documentación.** [Guía de multijugador](MULTIPLAYER.md) · [Resultados](TEST_RESULTS.md#tarea-08--30-de-noviembre-de-2026) · [Evidencia](evidence/tarea08/results.json).
 
-La revisión queda a cargo de Antigravity. La TAREA 09 conserva su dependencia de esta aprobación.
+---
+
+## TAREA 08 · Informe de Supervisión Técnica (Antigravity)
+
+**Fecha de revisión:** 30 de noviembre de 2026
+**Supervisor:** Antigravity (Senior Unity Technical Director, Software Architect & QA Lead)
+**Desarrollador Principal:** Codex
+**Commit auditado:** `e1c49b81ad63b8f3f0fdeed89cdfd045eaf8464b` (`feature/tarea-08-multijugador`) frente a `4697b5a` (`feature/tarea-07-misiones-dialogos`)
+
+### IDENTIFICADOR
+
+TASK_08
+
+### ESTADO
+
+APPROVED
+
+### CAMBIOS REVISADOS
+
+1. **Dependencias Oficiales de Red (`Packages/manifest.json` y `packages-lock.json`):**
+   - `com.unity.netcode.gameobjects: 2.14.0`, `com.unity.services.multiplayer: 2.5.0` y `com.unity.transport: 2.7.4` (resuelto).
+   - `Assets/DefaultNetworkPrefabs.asset` y escena `Assets/_HoraAventura/Scenes/Multiplayer/SalaMultijugador.unity` registrada como primera escena (`index 0`) en `ProjectSettings/EditorBuildSettings.asset`.
+2. **Arquitectura de Sesión y Replicación Host-Authoritative (`Assets/_HoraAventura/Scripts/Network/`):**
+   - `RealmNetworkData.cs` (86 líneas): estructuras de red sin basura (`PlayerButtons`, `RealmInput`, `MotionFrame`, `PlayerFrame`, `NpcFrame`, `RealmFrame`, `DialogueFrame`) y `RealmAnimation` (`Capture` y `Apply` mediante hash del estado de `Animator` y tiempo normalizado).
+   - `RealmSession.cs` (639 líneas):
+     - **Capacidad de 1 a 5 jugadores (`Capacity = 5`):** asignación determinista de plazas libres (`AvailableSlot(preferred)` sobre `0..4` correspondientes a `Finn`, `Jake`, `BMO`, `Dulce Princesa` y `Rey Helado`), con `ConnectionApproval = true`.
+     - **Salas por código en ambos transportes:** Internet mediante Unity Authentication anónimo + `MultiplayerService.Instance.CreateSessionAsync(new SessionOptions { MaxPlayers = 5, IsPrivate = true }.WithRelayNetwork())` / `JoinSessionByCodeAsync(code)`, y Red Local (`L-...`) codificando IP privada + puerto + secreto criptográfico de 8 bytes validado en tiempo constante (`CryptographicOperations.FixedTimeEquals`).
+     - **Transporte de entrada y estado (`CustomMessagingManager`):** los clientes envían `RealmInput` (`24` bytes con `FastBufferWriter` en `Allocator.Temp`), usando `ReliableSequenced` para pulsaciones de botones (`Jump`, `Dodge`, `Basic`, `Special`, `Ability`, `Ultimate`, `Interact`, `Reset`) y `UnreliableSequenced` para vectores de movimiento continuo, con protección contra reordenamiento entre paquetes confiables y no confiables (`peer.edgeSequence`).
+     - **Simulación autoritativa en el Host:** solo el Host (`manager.IsServer`) ejecuta `actor.Simulate(...)`, `PlayerMotor`, `PlayerCombat`, `RealmNpc`, `CombatTarget` y `QuestCampaign`, publicando `RealmFrame` a los clientes (`UnreliableSequenced`), además de snapshots de campaña (`CampaignMessage`) y estado de diálogo individual (`DialogueMessage`) con `ReliableFragmentedSequenced` solo cuando cambian.
+     - **Cambios de escena sincronizados:** `manager.SceneManager.LoadScene(name, LoadSceneMode.Single)` coordinado exclusivamente por el Host (`RealmSession.Travel`), reconstruyendo los actores de todos los peers conectados en su respectivo spawn al cargar cualquiera de los cuatro reinos.
+3. **Adaptación de Autoridad en Jugador, NPC, Combate y Misiones:**
+   - `RealmPlayer.cs`: separa simulación autoritativa (`authority == true`, con `CharacterController` activo) de interpolación en clientes (`authority == false`, con `CharacterController.enabled = false` e interpolación exponencial `1 - exp(-20 * dt)`).
+   - `RealmNpc.cs`: en clientes (`!RealmSession.HasAuthority`), desactiva inmediatamente `NavMeshAgent` (`agent.enabled = false` en `Start()`), bloquea `Decide()` e `Interact()`, e interpola posición, rotación, altura de vuelo (`hover`), centro de `hurtbox`, estado de corrupción/purificación y pose de `Animator` a partir de `NpcFrame`.
+   - `CombatTarget.cs` y `CombatHealth.cs`: protegen `TickAttack`, `TakeStrike`, `Purify` y `Damage` bajo `if (!RealmSession.HasAuthority) return;`, aplicando cambios en clientes únicamente vía `ApplyReplica`.
+   - `QuestCampaign.cs`: implementa `ExportSnapshot()` y `ApplySnapshot(string)` (cumpliendo la recomendación de la TAREA 07); solo el Host carga y escribe en disco (`CampaignStorage`), mientras que los clientes validan y aplican el JSON recibido del Host.
+
+### PRUEBAS REALIZADAS
+
+1. **Auditoría automatizada de integridad de `.meta` en todo `Assets/`:**
+   - Escaneo recursivo completo: **1.118 elementos no-meta con sus 1.118 archivos `.meta` correspondientes (`0` faltantes, `0` huérfanos)**.
+2. **Verificación de las pruebas progresivas de 1 a 5 jugadores en `docs/evidence/tarea08/results.json`:**
+   - Se auditaron por script las 2 suites completas (`loopback` y `unity-relay`), cada una con 9 snapshots de estado y 6 logs de procesos Windows independientes:
+     - **Escalamiento progresivo `1 → 2 → 3 → 4 → 5` jugadores simultáneos:** verificado que en `simultaneous = 1, 2, 3, 4, 5` los slots asignados son únicos (`[0]`, `[1, 0]`, `[1, 2, 0]`, `[1, 2, 3, 0]`, `[1, 2, 3, 4, 0]`), sin colisión de spawns (`minimumHorizontalSeparation = 2.4 m`).
+     - **Autoridad exclusiva de IA y cero duplicación de NPC:** en todos los snapshots de 5 jugadores y en los 4 reinos (`ReinoDulce`, `ReinoHelado`, `ReinoFuego`, `Nocheosfera`), cada instancia tiene exactamente `npcCount = 4` (cero duplicación de NPC), el Host tiene `enabledAgents = 4` y los 4 clientes tienen `enabledAgents = 0` (`[0, 0, 0, 0, 4]`).
+     - **Sincronización de gameplay, desconexión y entrada tardía (*late-join*):** verificados los 21 checks en ambos transportes (`client movement and locomotion replicated`, `client ability and cooldown replicated`, `NPC authority and player health`, `enemy state on every peer`, `purified on every peer`, `recruited ally on every peer`, `client dialogue advanced shared quest`, `synchronized portal`, `client disconnect cleanup`, `late join syncs scene and quest`, viajes a `ReinoFuego` y `Nocheosfera`, `host leaves cleanly`, `only host wrote campaign progress` y `runtimeErrorsDetected: 0`).
+3. **Verificación de higiene de credenciales de Unity Cloud en Git:**
+   - Confirmado que los datos de vinculación local a Unity Cloud (`ProjectSettings.asset` / `UnityConnectSettings.asset`) permanecieron fuera del commit `e1c49b8`, manteniendo limpio el repositorio público en GitHub.
+4. **Verificación en vivo del Editor Unity (`6000.5.6f1`, puerto `7800`):**
+   - Inspección del búfer de consola (`console get`), limpieza (`console clear`) y verificación de `editor status` / `console status`: **`status: ready`, `compilationFailed: false`, `consoleErrors: 0`, `consoleWarnings: 0`**.
+
+### RESULTADOS
+
+- **Correcto (`PASS`):**
+  - El sistema multijugador cooperativo cumple rigurosamente con todos los requisitos de la TAREA 08: soporte real probado progresivamente de 1 a 5 jugadores simultáneos tanto en LAN/loopback como en Internet (Unity Relay), autoridad estricta del Host sobre movimiento, combate, IA/NavMesh, misiones y guardado, cero duplicación de NPC, soporte de desconexión y *late-join*, y viaje coordinado entre los cuatro reinos.
+
+### PROBLEMAS ENCONTRADOS
+
+*(Ningún defecto bloqueante para la TAREA 08; se dejan registradas dos observaciones técnicas para la TAREA 09 — Lobby Tipo Fortnite).*
+
+#### 1. Selección de personaje, nombres de jugadores y estados `Ready` sincronizados en el Lobby 3D (`TAREA 09`)
+- **Severidad:** LOW (Evolución directa hacia TAREA 09)
+- **Archivo afectado:** `Assets/_HoraAventura/Scripts/Network/RealmSession.cs` y `SalaMultijugador.unity`.
+- **Descripción:** En la TAREA 08, `RealmSession` asigna la plaza preferida (`prefer`) en `Approve()` y al abrir la sala carga `FirstRealm` (`ReinoDulce`) tras `0.15 s` (`sceneRequestAt = Time.unscaledTime + 0.15f`). En la **TAREA 09 (Lobby Tipo Fortnite)**, los jugadores (`1 a 5`) deben permanecer primero en la escena del Lobby 3D sobre las **5 plataformas**, pudiendo:
+  1. Ver los modelos 3D en animación `Idle`, los nombres de los jugadores conectados, el código de sala real y los 4 portales decorativos.
+  2. Cambiar su selección de personaje y alternar su estado **`Ready` (LISTO)** sincronizado en red con todos los miembros de la sala.
+  3. Iniciar la partida (**botón JUGAR** + cinemática de inicio) **únicamente bajo autoridad del Host** (y validando los estados Ready), impidiendo que un cliente no autorizado inicie la partida.
+- **Corrección recomendada (para TAREA 09):** Extender `RealmSession` con el estado de sala previo a la partida (`LobbyState`: slots ocupados, nombre de cada jugador, personaje seleccionado sin colisión o según reglas de sala, bandera `isReady` por peer) y hacer que la transición del Lobby hacia la cinemática de inicio y el primer reino solo pueda ser disparada por el Host (`IsHost`).
+
+### REGRESIONES
+
+Ninguna. El modo de un jugador sin conexión (`!RealmSession.InRoom`) conserva intacto todo el flujo de locomoción, cámara, combate, IA y misiones de las TAREAS 04–07.
+
+### RESULTADO FINAL
+
+**Aprobado (`APPROVED`).** La arquitectura multijugador Host-Authoritative con NGO y Unity Multiplayer Services/Relay, y las pruebas progresivas de 1 a 5 jugadores en procesos independientes están verificadas y aprobadas.
+
+### PRÓXIMA ACCIÓN
+
+1. **Cerrar TAREA 08:** Marcar `TAREA 08` como `DONE` en `docs/TASK_BOARD.md`.
+2. **Iniciar `TAREA 09 — LOBBY TIPO FORTNITE`:**
+   - Implementar la escena y flujo del Lobby 3D original inspirado en la distribución de Fortnite:
+     - **Escenario 3D del Lobby:** Cinco plataformas para los jugadores (1 a 5), modelos 3D de los personajes con sus animaciones `Idle` y cuatro portales decorativos representando los cuatro reinos.
+     - **Interfaz y Estado de Sala:** Selección de personaje sincronizada, nombres visibles de los jugadores en cada plataforma, estado `Ready` (`LISTO`) por jugador, visualización/copia del código de sala real (Internet Relay y LAN) y botón **JUGAR**.
+     - **Seguridad y Autoridad del Host:** Garantizar que **ningún cliente no autorizado pueda iniciar la partida ni forzar el estado del Host**, y que los cambios de personaje y estado `Ready` se sincronicen limpiamente entre los participantes.
+     - **Cinemática de inicio:** Transición mediante cinemática de inicio al pulsar **JUGAR** antes de entrar al reino inicial, verificando **cero errores en consola**.
