@@ -257,5 +257,395 @@
       "runtimeErrors": 0
     }
   ],
-  "scope": "Independent processes on one workstation. Network suites launched with -batchmode -nographics."
+  "scope": "Independent processes on one workstation. Network suites launched with -batchmode -nographics.",
+  "redesign": {
+    "base": "14bd4a8",
+    "unity": "6000.5.6f1",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "captures": [
+      "pre-sala-1920x1080.png",
+      "sala-lista-1920x1080.png"
+    ],
+    "heroIdleStates": [
+      {
+        "hero": 0,
+        "clip": "Finn_Idle_Lobby",
+        "height": 38.1,
+        "bounds": "(1.69, 1.79, 0.58)"
+      },
+      {
+        "hero": 1,
+        "clip": "Jake_Idle",
+        "height": 38.1,
+        "bounds": "(1.43, 1.79, 0.78)"
+      },
+      {
+        "hero": 2,
+        "clip": "EXPORT_BMO_Idle",
+        "height": 38.1,
+        "bounds": "(1.82, 1.79, 0.63)"
+      },
+      {
+        "hero": 3,
+        "clip": "Princess_Idle",
+        "height": 38.1,
+        "bounds": "(0.53, 1.79, 0.28)"
+      },
+      {
+        "hero": 4,
+        "clip": "IK_Idle",
+        "height": 38.1,
+        "bounds": "(1.29, 1.79, 1.12)"
+      }
+    ],
+    "activeRoomChecks": {
+      "host": true,
+      "connectionBarHidden": true,
+      "copied": true,
+      "ready": true,
+      "launch": true
+    },
+    "offlineAndLeaveChecks": {
+      "salir": true,
+      "offline": true,
+      "scene": "ReinoDulce"
+    },
+    "newFontWarnings": 0,
+    "newEditorRuntimeErrors": 0,
+    "editorToolErrors": 0,
+    "performance": {
+      "fps": 146.9,
+      "cpuMs": 6.74,
+      "gpuMs": 5.17,
+      "gpuTimingSupported": true,
+      "totalAllocatedMiB": 1237.8,
+      "reservedMiB": 1914.9,
+      "batches": null,
+      "drawCalls": 341,
+      "width": 1920,
+      "height": 1080,
+      "api": "Direct3D12",
+      "samples": 170,
+      "batchCounter": {
+        "source": "UnityStats.batchStats.batches",
+        "rawValue": 0,
+        "status": "unavailable",
+        "drawCallsInSameSample": 341
+      }
+    },
+    "performanceContext": "Editor Play Mode, active LAN room, 1 local player, Direct3D12 at 1920 x 1080. CPU and GPU use frame timing; memory is Unity allocated memory.",
+    "build": {
+      "target": "StandaloneWindows64 Development",
+      "errors": 0,
+      "warnings": 0
+    },
+    "networkContext": "Five separate Windows processes on the same computer, with graphics disabled.",
+    "networkTests": [
+      {
+        "transport": "lan",
+        "parties": [
+          {
+            "count": 1,
+            "peers": [
+              {
+                "pid": 3704,
+                "host": true,
+                "slot": 0,
+                "squad": "ESCUADRA (1/5)",
+                "connectionBarVisible": false
+              }
+            ]
+          },
+          {
+            "count": 2,
+            "peers": [
+              {
+                "pid": 28428,
+                "host": false,
+                "slot": 1,
+                "squad": "ESCUADRA (2/5)",
+                "connectionBarVisible": false
+              },
+              {
+                "pid": 3704,
+                "host": true,
+                "slot": 0,
+                "squad": "ESCUADRA (2/5)",
+                "connectionBarVisible": false
+              }
+            ]
+          },
+          {
+            "count": 3,
+            "peers": [
+              {
+                "pid": 28428,
+                "host": false,
+                "slot": 2,
+                "squad": "ESCUADRA (3/5)",
+                "connectionBarVisible": false
+              },
+              {
+                "pid": 17024,
+                "host": false,
+                "slot": 1,
+                "squad": "ESCUADRA (3/5)",
+                "connectionBarVisible": false
+              },
+              {
+                "pid": 3704,
+                "host": true,
+                "slot": 0,
+                "squad": "ESCUADRA (3/5)",
+                "connectionBarVisible": false
+              }
+            ]
+          },
+          {
+            "count": 4,
+            "peers": [
+              {
+                "pid": 28428,
+                "host": false,
+                "slot": 2,
+                "squad": "ESCUADRA (4/5)",
+                "connectionBarVisible": false
+              },
+              {
+                "pid": 17024,
+                "host": false,
+                "slot": 1,
+                "squad": "ESCUADRA (4/5)",
+                "connectionBarVisible": false
+              },
+              {
+                "pid": 21216,
+                "host": false,
+                "slot": 3,
+                "squad": "ESCUADRA (4/5)",
+                "connectionBarVisible": false
+              },
+              {
+                "pid": 3704,
+                "host": true,
+                "slot": 0,
+                "squad": "ESCUADRA (4/5)",
+                "connectionBarVisible": false
+              }
+            ]
+          },
+          {
+            "count": 5,
+            "peers": [
+              {
+                "pid": 28428,
+                "host": false,
+                "slot": 2,
+                "squad": "ESCUADRA (5/5)",
+                "connectionBarVisible": false
+              },
+              {
+                "pid": 17024,
+                "host": false,
+                "slot": 1,
+                "squad": "ESCUADRA (5/5)",
+                "connectionBarVisible": false
+              },
+              {
+                "pid": 21216,
+                "host": false,
+                "slot": 3,
+                "squad": "ESCUADRA (5/5)",
+                "connectionBarVisible": false
+              },
+              {
+                "pid": 29232,
+                "host": false,
+                "slot": 4,
+                "squad": "ESCUADRA (5/5)",
+                "connectionBarVisible": false
+              },
+              {
+                "pid": 3704,
+                "host": true,
+                "slot": 0,
+                "squad": "ESCUADRA (5/5)",
+                "connectionBarVisible": false
+              }
+            ]
+          }
+        ],
+        "passedChecks": [
+          "host stays in lobby",
+          "client joins by code",
+          "ready replicated, duplicate hero rejected, client cannot launch",
+          "hero selection synchronized and resets ready",
+          "3 independent peers in lobby",
+          "4 independent peers in lobby",
+          "5 independent peers in lobby",
+          "host cannot launch with unready party",
+          "all five ready and only host can launch",
+          "all peers receive the cinematic",
+          "all five enter Reino Dulce",
+          "host and clients return to lobby"
+        ],
+        "logsInspected": 5,
+        "runtimeErrors": 0
+      },
+      {
+        "transport": "relay",
+        "parties": [
+          {
+            "count": 1,
+            "peers": [
+              {
+                "pid": 4188,
+                "host": true,
+                "slot": 0,
+                "squad": "ESCUADRA (1/5)",
+                "connectionBarVisible": false
+              }
+            ]
+          },
+          {
+            "count": 2,
+            "peers": [
+              {
+                "pid": 10516,
+                "host": false,
+                "slot": 1,
+                "squad": "ESCUADRA (2/5)",
+                "connectionBarVisible": false
+              },
+              {
+                "pid": 4188,
+                "host": true,
+                "slot": 0,
+                "squad": "ESCUADRA (2/5)",
+                "connectionBarVisible": false
+              }
+            ]
+          },
+          {
+            "count": 3,
+            "peers": [
+              {
+                "pid": 10516,
+                "host": false,
+                "slot": 2,
+                "squad": "ESCUADRA (3/5)",
+                "connectionBarVisible": false
+              },
+              {
+                "pid": 28696,
+                "host": false,
+                "slot": 1,
+                "squad": "ESCUADRA (3/5)",
+                "connectionBarVisible": false
+              },
+              {
+                "pid": 4188,
+                "host": true,
+                "slot": 0,
+                "squad": "ESCUADRA (3/5)",
+                "connectionBarVisible": false
+              }
+            ]
+          },
+          {
+            "count": 4,
+            "peers": [
+              {
+                "pid": 10516,
+                "host": false,
+                "slot": 2,
+                "squad": "ESCUADRA (4/5)",
+                "connectionBarVisible": false
+              },
+              {
+                "pid": 28696,
+                "host": false,
+                "slot": 1,
+                "squad": "ESCUADRA (4/5)",
+                "connectionBarVisible": false
+              },
+              {
+                "pid": 20968,
+                "host": false,
+                "slot": 3,
+                "squad": "ESCUADRA (4/5)",
+                "connectionBarVisible": false
+              },
+              {
+                "pid": 4188,
+                "host": true,
+                "slot": 0,
+                "squad": "ESCUADRA (4/5)",
+                "connectionBarVisible": false
+              }
+            ]
+          },
+          {
+            "count": 5,
+            "peers": [
+              {
+                "pid": 10516,
+                "host": false,
+                "slot": 2,
+                "squad": "ESCUADRA (5/5)",
+                "connectionBarVisible": false
+              },
+              {
+                "pid": 28696,
+                "host": false,
+                "slot": 1,
+                "squad": "ESCUADRA (5/5)",
+                "connectionBarVisible": false
+              },
+              {
+                "pid": 20968,
+                "host": false,
+                "slot": 3,
+                "squad": "ESCUADRA (5/5)",
+                "connectionBarVisible": false
+              },
+              {
+                "pid": 26896,
+                "host": false,
+                "slot": 4,
+                "squad": "ESCUADRA (5/5)",
+                "connectionBarVisible": false
+              },
+              {
+                "pid": 4188,
+                "host": true,
+                "slot": 0,
+                "squad": "ESCUADRA (5/5)",
+                "connectionBarVisible": false
+              }
+            ]
+          }
+        ],
+        "passedChecks": [
+          "host stays in lobby",
+          "client joins by code",
+          "ready replicated, duplicate hero rejected, client cannot launch",
+          "hero selection synchronized and resets ready",
+          "3 independent peers in lobby",
+          "4 independent peers in lobby",
+          "5 independent peers in lobby",
+          "host cannot launch with unready party",
+          "all five ready and only host can launch",
+          "all peers receive the cinematic",
+          "all five enter Reino Dulce",
+          "host and clients return to lobby"
+        ],
+        "logsInspected": 5,
+        "runtimeErrors": 0
+      }
+    ]
+  }
 }

@@ -1034,3 +1034,10 @@ Ninguna en los sistemas de combate, NPC, misiones o multijugador de los 4 reinos
    - **Etapa D:** Ajustar iluminación ambiental azul/violeta, luces puntuales por portal reflejadas en el suelo, iluminación de recorte/frontal para los personajes y Bloom moderado.
    - **Etapa E:** Rediseñar la UI completa: barra superior limpia con emblema, sub-barra de conexión que oculta su contenedor padre completo al entrar en sala, etiquetas flotantes compactas que no tapen los portales, **Panel Derecho `ESCUADRA (X/5)`**, selector inferior con **retratos reales de los 5 personajes** y botón dorado **`▶ JUGAR`** / **`LISTO`** sin caracteres Unicode faltantes (`0` warnings de TMP).
    - **Etapa F, G y H:** Verificar los 5 modelos 3D en `Idle`, repetir la validación multijugador, registrar métricas de rendimiento (FPS, CPU, GPU, memoria, draw calls) y guardar **capturas reales desde Unity** (`pre-sala` y `en sala activa`) en `docs/evidence/tarea09/` para la nueva revisión de Antigravity.
+
+## TAREA 09 · Segunda entrega para Antigravity
+
+- **Estado.** IN_REVIEW. Rediseño sobre la auditoría 14bd4a8 en la misma rama.
+- **Escenario y UI.** Cámara más cercana, plataformas escalonadas, portales de cantera y bronce, reflejos de luces de color sobre piedra pulida, horizonte con niebla y nuevo Canvas con escuadra y retratos de los modelos reales.
+- **Validación.** El estado de conexión oculta la sub-barra, LISTO usa un icono de imagen, y la escuadra se verificó en 1–5 procesos LAN y Relay. La autoridad y la cinemática siguen el flujo aprobado.
+- **Evidencia.** [Captura pre-sala](evidence/tarea09/pre-sala-1920x1080.png) · [Captura en sala](evidence/tarea09/sala-lista-1920x1080.png) · [Pruebas y métricas](evidence/tarea09/results.json).

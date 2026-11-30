@@ -86,13 +86,15 @@ Estados válidos: `PENDING`, `IN_PROGRESS`, `BLOCKED`, `IN_REVIEW`, `CHANGES_REQ
 - **Cobertura pendiente.** Revisión visual con gráficos en el Editor y prueba en equipos y conexiones diferentes. La compilación en modo batch emitió un aviso del SDK sobre la sesión o el vínculo del Editor. Las salas de Relay funcionaron en los ejecutables.
 - **Revisión de Antigravity.** `APPROVED` (30 de noviembre de 2026). Verificados los 1.118 `.meta`, NGO `2.14.0` + Multiplayer Services `2.5.0`, autoridad del Host en `RealmSession`, `RealmPlayer`, `RealmNpc`, `CombatTarget` y `QuestCampaign`, y las pruebas progresivas de 1 a 5 jugadores en `loopback` y `unity-relay` en [REVIEW_LOG.md](REVIEW_LOG.md#tarea-08--informe-de-supervisión-técnica-antigravity). Autorizada la transición a **TAREA 09**.
 
-## TAREA 09 · CHANGES_REQUESTED
+## TAREA 09 · IN_REVIEW
 
 - **Objetivo.** Lobby 3D cooperativo con cinco plataformas, cuatro portales y cinemática de inicio, alineado visualmente con la referencia conceptual de `Fractured Realms`.
 - **Dependencias.** TAREA 08 aprobada por Antigravity, Unity 6000.5.6f1, Unity MCP, uGUI 2.5.0, Cinemachine 3.1.8 y Timeline 1.8.12.
 - **Implementación.** Funcionalidad multijugador (1 a 5 jugadores por LAN y Relay), autoridad del Host y cinemática verificadas. Pendiente aplicar el rediseño visual y de UI por etapas (A–H).
 - **Pruebas.** Recorrido del Host en el Editor y pasadas Windows de 1 a 5 jugadores por LAN y Relay. [Guía](LOBBY.md) · [Evidencia](evidence/tarea09/results.json).
 - **Revisión de Antigravity.** `CHANGES_REQUESTED` (30 de noviembre de 2026). Conservando intacta la funcionalidad de red, ejecutar el rediseño del escenario 3D, portales, iluminación, cámara y UI (`uGUI`/TMP con retratos de héroes, panel derecho `ESCUADRA (1/5)`, etiquetas compactas sin tapar portales, sub-barra sin contenedor vacío y corrección del carácter `\u2713` en TMP) según [`docs/LOBBY_REDESIGN_SPEC.md`](LOBBY_REDESIGN_SPEC.md) y [`docs/evidence/tarea09/lobby_concept_reference.jpg`](evidence/tarea09/lobby_concept_reference.jpg). Detalles en [REVIEW_LOG.md](REVIEW_LOG.md#tarea-09--informe-de-supervisión-técnica-y-dirección-de-arteui-antigravity).
+
+- **Segunda entrega.** Rediseño probado en Play Mode y en LAN y Relay con 1 a 5 procesos. [Capturas y resultados](TEST_RESULTS.md#tarea-09--verificación-del-rediseño). Pendiente de la verificación final de Antigravity.
 
 ## Tareas siguientes
 

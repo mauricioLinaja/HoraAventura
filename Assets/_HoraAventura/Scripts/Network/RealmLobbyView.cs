@@ -22,20 +22,32 @@ namespace HoraAventura
         [SerializeField] private TMP_InputField alias, code;
         [SerializeField] private TextMeshProUGUI ticket, status, readyLabel;
         [SerializeField] private RectTransform canvas;
+        [SerializeField] private GameObject connectionBar;
+        [SerializeField] private Image connectionIndicator;
+        [SerializeField] private TextMeshProUGUI squadTitle;
+        [SerializeField] private Sprite[] portraits;
+        [SerializeField] private Sprite emptyPortrait;
+        [SerializeField] private Image[] squadPortraits, heroBadges;
+        [SerializeField] private TextMeshProUGUI[] squadNames, squadStates;
+        [SerializeField] private GameObject[] squadCrowns, squadSignals, plateCrowns, plateEmptyIcons;
+        [SerializeField] private Image readyIcon;
+        [SerializeField] private RectTransform interfaceFrame;
+        [SerializeField] private Renderer[] vortices;
 
-        private static readonly Color Ready = new Color32(66, 253, 168, 255);
+        private static readonly Color Ready = new Color32(56, 242, 156, 255);
         private static readonly Color Waiting = new Color32(255, 204, 104, 255);
-        private static readonly Color Cyan = new Color32(50, 220, 255, 255);
-        private static readonly Color Gold = new Color32(255, 196, 77, 255);
+        private static readonly Color Cyan = new Color32(41, 227, 255, 255);
+        private static readonly Color Gold = new Color32(245, 185, 66, 255);
         private readonly int[] displayed = { -1, -1, -1, -1, -1 };
         private readonly GameObject[] figures = new GameObject[5];
-        private MaterialPropertyBlock ringColor;
+        private MaterialPropertyBlock ringColor, vortexOffset;
         private RealmSession session;
         private double playingAt;
 
         private void Start()
         {
             ringColor = new MaterialPropertyBlock();
+            vortexOffset = new MaterialPropertyBlock();
             session = RealmSession.Current;
             alias.onEndEdit.AddListener(session.SetLobbyAlias);
             for (int i = 0; i < heroButtons.Length; i++)
@@ -54,7 +66,11 @@ namespace HoraAventura
                 var own = session.LobbyView.players.FirstOrDefault(player => player.own);
                 if (own != null) session.SetReady(!own.ready);
             });
-            launch.onClick.AddListener(() => session.LaunchLobby());
+            launch.onClick.AddListener(() =>
+            {
+                if (!RealmSession.InRoom) RealmSession.PlayOffline();
+                else if (session.IsHost) session.LaunchLobby();
+            });
         }
 
         private void ApplyAlias() => session.SetLobbyAlias(alias.text);
@@ -78,30 +94,32 @@ namespace HoraAventura
             bool isReady = own != null && own.ready;
             int selected = own?.slot ?? session.PreferredHero;
 
-            internet.gameObject.SetActive(!inRoom);
-            lan.gameObject.SetActive(!inRoom);
-            join.gameObject.SetActive(!inRoom);
-            code.gameObject.SetActive(!inRoom);
-            offline.gameObject.SetActive(!inRoom);
+            connectionBar.SetActive(!inRoom);
             back.gameObject.SetActive(inRoom && !launching);
             alias.interactable = !launching;
             ready.gameObject.SetActive(connected);
             ready.interactable = own != null && !launching;
-            readyLabel.text = isReady ? "✓  LISTO" : "¡LISTO!";
+            readyLabel.text = isReady ? "LISTO" : "¡LISTO!";
+            readyIcon.enabled = isReady;
             ready.image.color = isReady ? Ready : Gold;
-            launch.gameObject.SetActive(session.IsHost);
-            launch.interactable = session.CanLaunch;
+            launch.gameObject.SetActive(!inRoom || session.IsHost);
+            launch.interactable = !inRoom || session.CanLaunch;
             copy.interactable = session.RoomCode.Length > 0;
             ticket.text = session.RoomCode.Length == 0 ? "—" : session.RoomCode;
-            status.text = launching ? "El portal se está abriendo…" : session.IsHost && !session.CanLaunch
-                ? "El escuadrón debe estar listo" : connected ? $"{snapshot.players.Length} / 5 jugadores" : session.StatusText;
+            status.text = launching ? "Iniciando viaje" : connected ? "Sala abierta" :
+                inRoom ? "Conectando..." : string.IsNullOrWhiteSpace(session.StatusText) ? "Sin conexión" : session.StatusText;
+            connectionIndicator.color = connected ? Ready : Waiting;
+            squadTitle.text = $"ESCUADRA ({snapshot.players.Length}/{RealmSession.Capacity})";
+            interfaceFrame.gameObject.SetActive(!launching);
 
             for (int i = 0; i < heroButtons.Length; i++)
             {
                 int slot = i;
                 heroButtons[i].interactable = !launching && (!inRoom || connected) &&
                     !snapshot.players.Any(p => p.slot == slot && !p.own);
-                heroButtons[i].image.color = i == selected ? Cyan : new Color32(48, 32, 67, 255);
+                bool current = i == selected;
+                heroButtons[i].image.color = current ? new Color32(18, 91, 122, 255) : Color.white;
+                heroBadges[i].gameObject.SetActive(current);
             }
 
             for (int i = 0; i < platforms.Length; i++)
@@ -110,20 +128,41 @@ namespace HoraAventura
                 bool preview = i == 0 && !inRoom;
                 int slot = player?.slot ?? (preview ? selected : -1);
                 ShowHero(i, slot);
-                plateNames[i].text = player != null ? player.alias + (player.host ? " · HOST" : "") :
-                    preview ? "Tu héroe" : "Plaza libre";
-                plateStates[i].text = slot < 0 ? "—" : RealmSession.HeroName(slot) +
-                    (player == null ? "" : player.ready ? "\nLISTO" : "\nPREPARÁNDOSE");
-                plateStates[i].color = player == null ? Cyan : player.ready ? Ready : Waiting;
+                bool occupied = slot >= 0;
+                plateNames[i].text = player != null ? player.alias : preview ? "Tu héroe" : "Plaza libre";
+                plateNames[i].rectTransform.anchoredPosition = new Vector2(0, occupied ? 9 : 0);
+                plateStates[i].text = occupied ? RealmSession.HeroName(slot) : "";
+                plateStates[i].color = player?.ready == true ? Ready : Cyan;
+                plateCrowns[i].SetActive(player?.host == true);
+                plateEmptyIcons[i].SetActive(!occupied);
+                squadPortraits[i].sprite = player != null ? portraits[player.slot] : emptyPortrait;
+                squadNames[i].text = player != null ? player.alias : "Plaza libre";
+                squadStates[i].text = player == null ? "" : player.host
+                    ? (player.ready ? "Anfitrión  /  LISTO" : "Anfitrión  /  Preparándose")
+                    : player.ready ? "LISTO" : "Preparándose";
+                squadStates[i].color = player?.ready == true ? Ready : Waiting;
+                squadCrowns[i].SetActive(player?.host == true);
+                squadSignals[i].SetActive(player != null);
                 Color rim = player?.ready == true ? Ready : Cyan;
                 ringColor.SetColor("_Glow", rim * (slot < 0 ? .65f : 2.2f));
                 rings[i].SetPropertyBlock(ringColor);
-                var point = stageCamera.WorldToScreenPoint(platforms[i].position + new Vector3(0f, 2.05f, 0f));
+                var point = stageCamera.WorldToScreenPoint(platforms[i].position + Vector3.up * (occupied ? (i == 0 ? 1.91f : 1.63f) : 1.05f));
                 RectTransformUtility.ScreenPointToLocalPointInRectangle(canvas, point, null, out var position);
                 plates[i].anchoredPosition = position;
                 plates[i].gameObject.SetActive(!launching && point.z > 0f);
             }
 
+            if (vortices != null)
+            {
+                float phase = Time.unscaledTime * .53f;
+                for (int i = 0; i < vortices.Length; i++)
+                {
+                    float angle = phase + i * 1.7f;
+                    vortexOffset.SetVector("_BaseMap_ST", new Vector4(.95f, .95f,
+                        .025f + .018f * Mathf.Cos(angle), .025f + .018f * Mathf.Sin(angle)));
+                    vortices[i].SetPropertyBlock(vortexOffset);
+                }
+            }
             if (launching && session.LobbyClock >= snapshot.launchTime && playingAt != snapshot.launchTime)
             {
                 playingAt = snapshot.launchTime;
@@ -156,7 +195,11 @@ namespace HoraAventura
             if (renderers.Length == 0) return;
             var bounds = renderers[0].bounds;
             foreach (var renderer in renderers) bounds.Encapsulate(renderer.bounds);
-            figure.transform.localScale *= 1.65f / Mathf.Max(.1f, bounds.size.y);
+            float presentationHeight = index == 0 ? 1.79f : 1.51f;
+            float scale = presentationHeight / Mathf.Max(.1f, bounds.size.y);
+            figure.transform.localScale *= scale;
+            var offset = bounds.center - platforms[index].position;
+            figure.transform.position -= new Vector3(offset.x, bounds.min.y - platforms[index].position.y, offset.z) * scale;
         }
     }
 }

@@ -12,3 +12,11 @@ El Host asigna las plazas, valida las acciones y publica el estado de la sala. C
 El lobby utiliza uGUI 2.5.0 y TextMeshPro en un Canvas con Input System, los cinco prefabs y controladores de animación del juego, Cinemachine 3.1.8, Timeline 1.8.12, Shader Graph y Particle System. Su Volume local a la escena activa Bloom, Tonemapping ACES, Color Adjustments y Vignette. UPM resolvió Cinemachine desde el registro oficial.
 
 [Unity UI](https://docs.unity3d.com/Packages/com.unity.ugui@2.0/manual/index.html) · [Cinemachine en Unity 6.5](https://docs.unity.com/en-us/engine/6000.5/manual/packages-list/packages-all/pack-safe/com-unity-cinemachine) · [Posprocesado URP](https://docs.unity.com/en-us/engine/6000.0/manual/post-processing-and-full-screen-effects/urp/add-post-processing).
+
+## Auditoría visual del rediseño
+
+En pre-sala el botón principal JUGAR y el botón JUGAR SIN CONEXIÓN abren Reino Dulce en modo local. En una sala, LISTO permanece disponible para cada jugador y JUGAR se habilita al Host cuando todos confirman. SALIR devuelve la interfaz de conexión.
+
+Cada instancia coloca al jugador local en la plataforma central. El panel ESCUADRA muestra los alias, los héroes, la preparación y la corona del Host. El código de la captura se generó durante una prueba por loopback. La sesión de la captura terminó al verificar SALIR.
+
+[Especificación](LOBBY_REDESIGN_SPEC.md) · [Pre-sala](evidence/tarea09/pre-sala-1920x1080.png) · [Sala activa](evidence/tarea09/sala-lista-1920x1080.png) · [Evidencia](evidence/tarea09/results.json).

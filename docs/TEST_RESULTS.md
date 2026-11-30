@@ -114,3 +114,11 @@ Verificación mediante Unity MCP `script eval` en Play Mode y `console status`. 
 - **Alcance.** Los diez logs de ejecución se inspeccionaron sin errores detectados. Las instancias se ejecutaron en un solo equipo y sin gráficos. La cinemática se comprobó en red como reproducción de Timeline y cambio de escena. La última captura incorpora el ajuste visual de las tarjetas y el clip Finn_Idle_Lobby, comprobado en Play Mode después de generar el ejecutable de red. Durante la captura, Unity Pipeline registró una excepción de socket del servidor MCP. Los logs de los ejecutables quedaron libres de errores. Queda la pasada visual en grupo y entre equipos distintos.
 
 [Captura del Editor](evidence/tarea09/lobby.png) · [Evidencia](evidence/tarea09/results.json).
+
+## TAREA 09 · Verificación del rediseño
+
+- **Escenario e interfaz.** Capturas reales a 1920 × 1080 en pre-sala y dentro de una sala con LISTO. Se comprobaron los cinco estados Idle, los retratos, la ocultación de la sub-barra, el código mostrado y la acción de copiar. SALIR reactivó los controles y JUGAR SIN CONEXIÓN cargó Reino Dulce. Cero advertencias de fuente nuevas.
+- **Red.** Pasadas progresivas de 1 a 5 procesos Windows en LAN y Unity Relay. El panel de escuadra mostró el conteo correcto en cada instancia. Se rechazó la selección duplicada, se comprobó Ready y solo el Host pudo iniciar. Los cinco recibieron la cinemática, llegaron a Reino Dulce y volvieron al lobby al salir el Host. Cero errores detectados en diez logs de ejecución.
+- **Rendimiento.** 146.9 FPS, CPU 6.74 ms, GPU 5.17 ms, 1237.8 MiB asignados, 341 draw calls. El contador de batches del Editor devolvió 0 con draw calls activos, así que se registró como no disponible. Medición en Play Mode en una sala LAN con un jugador, mediante FrameTimingManager, ProfilerRecorder y estadísticas de Unity. La memoria corresponde al valor asignado por el Editor. Las pruebas de red se ejecutaron en un equipo único sin gráficos.
+
+[Pre-sala](evidence/tarea09/pre-sala-1920x1080.png) · [Sala activa](evidence/tarea09/sala-lista-1920x1080.png) · [Resultados](evidence/tarea09/results.json).
