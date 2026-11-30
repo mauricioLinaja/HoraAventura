@@ -1037,7 +1037,81 @@ Ninguna en los sistemas de combate, NPC, misiones o multijugador de los 4 reinos
 
 ## TAREA 09 · Segunda entrega para Antigravity
 
-- **Estado.** IN_REVIEW. Rediseño sobre la auditoría 14bd4a8 en la misma rama.
+- **Estado.** `APPROVED` en la rama `feature/tarea-09-lobby-3d` (commit `ea776ee2ef68406f713e24340cd8bfabb8191585`), sobre la auditoría `14bd4a8`.
 - **Escenario y UI.** Cámara más cercana, plataformas escalonadas, portales de cantera y bronce, reflejos de luces de color sobre piedra pulida, horizonte con niebla y nuevo Canvas con escuadra y retratos de los modelos reales.
 - **Validación.** El estado de conexión oculta la sub-barra, LISTO usa un icono de imagen, y la escuadra se verificó en 1–5 procesos LAN y Relay. La autoridad y la cinemática siguen el flujo aprobado.
 - **Evidencia.** [Captura pre-sala](evidence/tarea09/pre-sala-1920x1080.png) · [Captura en sala](evidence/tarea09/sala-lista-1920x1080.png) · [Pruebas y métricas](evidence/tarea09/results.json).
+
+---
+
+## TAREA 09 · Verificación Final de Rediseño y Supervisión Técnica (Antigravity)
+
+**Fecha de revisión:** 30 de noviembre de 2026
+**Supervisor:** Antigravity (Senior Unity Technical Director, UI/UX Designer, Environment Artist & QA Lead)
+**Desarrollador Principal:** Codex
+**Commit auditado:** `ea776ee2ef68406f713e24340cd8bfabb8191585` (`feature/tarea-09-lobby-3d`) frente a `14bd4a8`
+**Especificación verificada:** [`docs/LOBBY_REDESIGN_SPEC.md`](LOBBY_REDESIGN_SPEC.md)
+**Referencia conceptual:** [`docs/evidence/tarea09/lobby_concept_reference.jpg`](evidence/tarea09/lobby_concept_reference.jpg)
+
+### IDENTIFICADOR
+
+TASK_09
+
+### ESTADO
+
+APPROVED
+
+### CAMBIOS REVISADOS
+
+1. **Corrección integral de los 5 hallazgos `HIGH` en `RealmLobbyView.cs` y `SalaMultijugador.unity`:**
+   - **Hallazgo 1 (`\u2713` en TMP):** Eliminado el carácter Unicode faltante del texto (`readyLabel.text = isReady ? "LISTO" : "¡LISTO!";`) y reemplazado por un sprite dedicado `readyIcon` (`UI Check.asset`) controlado por `readyIcon.enabled = isReady`. `newFontWarnings: 0`.
+   - **Hallazgo 2 (Contenedor morado huérfano en sala activa):** Añadida la referencia serializada `[SerializeField] private GameObject connectionBar;` y su ocultación completa con `connectionBar.SetActive(!inRoom);`. En la captura real `sala-lista-1920x1080.png` y en las pruebas automatizadas (`connectionBarHidden: true`, `connectionBarVisible: false`) se confirma que la barra de conexión desaparece por completo al entrar en una sala.
+   - **Hallazgo 3 (Tarjetas flotantes sobredimensionadas):** Rediseñadas como píldoras compactas translúcidas (`UI Píldora de plaza.asset`) con icono `+` (`plateEmptyIcons`), corona para el Host (`plateCrowns`) y proyección ajustada (`Vector3.up * (occupied ? (i == 0 ? 1.91f : 1.63f) : 1.05f)`), dejando completamente despejados los cuatro vórtices de los portales.
+   - **Hallazgo 4 (Retratos 2D, Panel Derecho `ESCUADRA (X/5)` y marcos biselados):**
+     - Renderizados los 5 retratos reales desde los modelos 3D (`Assets/_HoraAventura/Art/Lobby/Portraits/Finn.png`, `Jake.png`, `BMO.png`, `Dulce Princesa.png`, `Rey Helado.png`) con sus `.meta` válidos.
+     - Construido el selector inferior con cabecera `◇ SELECCIONA TU HÉROE`, tarjetas biseladas con retrato, nombre y badge de selección (`heroBadges`).
+     - Construido el panel lateral derecho `ESCUADRA (0/5)` .. `ESCUADRA (5/5)` (`squadTitle`, `squadPortraits`, `squadNames`, `squadStates`, `squadCrowns`, `squadSignals`), sincronizado en tiempo real con `snapshot.players`.
+     - Estilizados los botones principales (`LISTO` con check y `► JUGAR` dorado con icono `UI Play.asset`), la barra superior (`FRACTURED REALMS` con emblema romboidal, estado con punto luminoso, cápsula cian `CÓDIGO DE SALA`, botón `COPIAR`, campo `Tu alias` y botón `SALIR`) y la sub-barra de conexión con iconos (`UI Globo`, `UI Red`, `UI Ticket`, `UI Mando`).
+   - **Hallazgo 5 (Cámara, Escenario 3D del Santuario, Portales e Iluminación URP):**
+     - Cámara acercada y encuadrada simétricamente: el héroe central alcanza `1.79 m` de altura de presentación (~38.1% de la altura de pantalla) y las plataformas laterales `1.51 m`.
+     - Cinco pedestales circulares escalonados con aro de latón/piedra (`Grabado plaza 1..5`), anillo emisivo cian/verde, círculo rúnico concéntrico en el suelo (`Trazos del círculo.mat`) y dos cristales facetados cian flanqueando el pedestal central (`Cristal facetado.asset`, `Cristal de la Fractura.mat`).
+     - Cuatro portales con arco arquitectónico 3D de cantera índigo y latón (`Arco 1..4 Piedra índigo.asset` y `Latón del observatorio.asset`), zócalo escalonado, gema romboidal superior del color de cada reino (`Gema Reino Dulce`, `Reino Helado`, `Reino de Fuego`, `Nocheosfera`) y rotación suave de los vórtices en `LateUpdate` (`_BaseMap_ST`).
+     - Suelo reflectante (`Pavimento pulido.mat` con `_Smoothness: 0.68`, `_Metallic: 0.25`) que refleja las luces de color de cada portal, columnas laterales con anillos de bronce, estandartes violetas con rombo dorado (`Estandarte violeta.mat`), braseros encendidos con partículas cálidas (`Brasa viva.mat`), cristales facetados en primer plano y siluetas de montañas en el horizonte (`Roca del horizonte.mat`).
+     - `Lobby Volume.asset` ajustado con `Bloom` (`threshold: 0.95`, `intensity: 0.53`), `Tonemapping ACES`, `ColorAdjustments` (`contrast: 7`, `saturation: 7`) y `Vignette` (`intensity: 0.24`).
+
+### PRUEBAS REALIZADAS
+
+1. **Inspección visual de capturas reales en Unity a `1920 × 1080` (`docs/evidence/tarea09/`):**
+   - `pre-sala-1920x1080.png`: verificada la vista previa sin conexión con `Rey Helado` en la plataforma central, sub-barra de conexión activa con sus 5 controles e iconos, `ESCUADRA (0/5)` a la derecha, selector inferior con los 5 retratos reales y botón dorado `► JUGAR`.
+   - `sala-lista-1920x1080.png`: verificada la sala activa con código `L-fwAAAUkrY3G6mJStpZ`, sub-barra de conexión completamente oculta (sin rectángulo vacío), etiqueta central con corona + `Anfitrión QA` + `Rey Helado` en verde, panel derecho `ESCUADRA (1/5)` con retrato, corona, `Anfitrión / LISTO` e indicador de señal verde, botón verde `LISTO` con icono de check (sin warning de fuente) y botón dorado `► JUGAR` habilitado para el Host.
+2. **Auditoría de Integridad de Archivos y `.meta`:**
+   - `890` assets bajo `Assets/_HoraAventura/` verificados con `0` archivos `.meta` faltantes.
+3. **Verificación de Pruebas Multijugador Progresivas (`1 a 5` jugadores en LAN y Unity Relay) y Rendimiento (`docs/evidence/tarea09/results.json`):**
+   - **LAN (`loopback`):** 1, 2, 3, 4 y 5 procesos Windows simultáneos (`PIDs 3704, 28428, 17024, 21216, 29232`). En cada etapa todas las instancias reportaron `ESCUADRA (1/5)` hasta `ESCUADRA (5/5)` y `connectionBarVisible: false`. Rechazo de héroe duplicado, sincronización de `Ready`, autoridad exclusiva del Host para lanzar, recepción de la cinemática en los 5 peers y carga de `ReinoDulce`. `5` logs inspeccionados con `0` errores de runtime.
+   - **Internet (`Unity Relay`):** 1, 2, 3, 4 y 5 procesos Windows simultáneos (`PIDs 4188, 10516, 28696, 20968, 26896`). Misma batería completa superada de `ESCUADRA (1/5)` a `ESCUADRA (5/5)` con `0` errores de runtime en los `5` logs.
+   - **Controles de Editor (`COPIAR`, `SALIR`, `JUGAR SIN CONEXIÓN`, 5 clips `Idle`):** verificados `Finn_Idle_Lobby`, `Jake_Idle`, `EXPORT_BMO_Idle`, `Princess_Idle` e `IK_Idle` a altura normalizada (`1.79 m`), `newFontWarnings: 0`, `newEditorRuntimeErrors: 0`, `buildErrors: 0`.
+   - **Rendimiento a `1920 × 1080` (Direct3D12, 170 muestras):** `146.9 FPS`, CPU `6.74 ms`, GPU `5.17 ms`, `341 draw calls`, `1237.8 MiB` asignados en Editor.
+
+### RESULTADOS
+
+- **Correcto (`PASS`):**
+  - El Lobby 3D de `Fractured Realms` cumple con todos los criterios funcionales, visuales, arquitectónicos y de rendimiento establecidos en `docs/LOBBY_REDESIGN_SPEC.md`, logrando una presentación limpia, fiel a la referencia conceptual y 100 % funcional en cooperativo de 1 a 5 jugadores por LAN y Unity Relay.
+
+### PROBLEMAS ENCONTRADOS
+
+Ningún defecto bloqueante ni pendiente. *(Nota menor no bloqueante: el retrato `Finn.png` fue capturado desde la pose base del prefab; si en una pasada estética futura se desea, puede re-renderizarse evaluando un fotograma de `Finn_Idle_Lobby`).*
+
+### REGRESIONES
+
+Ninguna. Todos los flujos de conexión, selección sin duplicados, `Ready`, cinemática Timeline/Cinemachine y transición hacia `ReinoDulce` funcionan sin errores (`0` errores en compilación, Editor y 10 logs de jugadores).
+
+### RESULTADO FINAL
+
+**Aprobado (`APPROVED`).** El rediseño visual y funcional del Lobby 3D (`TAREA 09`) queda aprobado y cerrado como `DONE`.
+
+### PRÓXIMA ACCIÓN
+
+1. **Cerrar TAREA 09:** `TAREA 09` queda marcada como `DONE` en `docs/TASK_BOARD.md`.
+2. **Autorizar inicio de `TAREA 10 — Campaña`:**
+   - Crear la rama `feature/tarea-10-campana` a partir del commit aprobado de `feature/tarea-09-lobby-3d`.
+   - Integrar y conectar la campaña jugable a través de los **cuatro reinos** (`Reino Dulce`, `Reino Helado`, `Reino de Fuego` y `Nocheosfera`), incluyendo sus misiones principales y secundarias, diálogos en español, progresión de objetivos, rescate/reclutamiento de aliados purificados, persistencia y sincronización cooperativa Host-Authoritative entre reinos.
