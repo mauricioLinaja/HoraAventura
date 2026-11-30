@@ -928,7 +928,109 @@ Ninguna. El modo de un jugador sin conexión (`!RealmSession.InRoom`) conserva i
 
 ## TAREA 09 · Entrega para Antigravity
 
-- **Estado.** En revisión en la rama feature/tarea-09-lobby-3d, basada en 166bbfc.
-- **Recorrido.** Abrir SalaMultijugador.unity, elegir héroe, crear sala, copiar el código, marcar LISTO e iniciar desde el Host. [Guía](LOBBY.md).
+- **Estado.** `CHANGES_REQUESTED` en la rama `feature/tarea-09-lobby-3d`, basada en `166bbfc`.
+- **Recorrido.** Abrir `SalaMultijugador.unity`, elegir héroe, crear sala, copiar el código, marcar LISTO e iniciar desde el Host. [Guía](LOBBY.md).
 - **Auditoría.** Revisar en vivo la legibilidad de las cinco tarjetas, los efectos de portal, la transición de Cinemachine y Timeline, y una conexión desde dos equipos. [Evidencia de LAN y Relay](evidence/tarea09/results.json).
 - **Dependencia.** La TAREA 10 espera la aprobación de este hito.
+
+---
+
+## TAREA 09 · Informe de Supervisión Técnica y Dirección de Arte/UI (Antigravity)
+
+**Fecha de revisión:** 30 de noviembre de 2026
+**Supervisor:** Antigravity (Senior Unity Technical Director, UI/UX Designer, Environment Artist & QA Lead)
+**Desarrollador Principal:** Codex
+**Commits auditados:** `4922d60` y `510302d7fde27ca539b644d727fa0348366672d0` (`feature/tarea-09-lobby-3d`) frente a `166bbfc` (`feature/tarea-08-multijugador`)
+**Especificación obligatoria de rediseño:** [`docs/LOBBY_REDESIGN_SPEC.md`](LOBBY_REDESIGN_SPEC.md)
+**Referencia conceptual objetivo:** [`docs/evidence/tarea09/lobby_concept_reference.jpg`](evidence/tarea09/lobby_concept_reference.jpg)
+
+### IDENTIFICADOR
+
+TASK_09
+
+### ESTADO
+
+CHANGES_REQUESTED
+
+### CAMBIOS REVISADOS
+
+1. **Funcionalidad Multijugador y Sincronización (`RealmSessionLobby.cs`, `RealmSession.cs`, `RealmLobbyView.cs`):**
+   - Creación/unión a sala por Internet (Relay) y LAN (`L-...`), código de sala, botón copiar, modo sin conexión, alias, selección de los 5 personajes sin duplicados, estado `LISTO` (`Ready`), validación de que solo el Host puede lanzar la partida (`session.IsHost && session.CanLaunch`) y transición con `Cinemachine 3.1.8` + `Timeline 1.8.12` (`Inicio del viaje.playable`) hacia `ReinoDulce`.
+2. **Escena, Materiales, Shaders y UI (`Assets/_HoraAventura/Art/Lobby/` y `SalaMultijugador.unity`):**
+   - `LobbyGlow.shadergraph`, materiales de los 4 portales, `Lobby Volume.asset`, `Finn_Idle_Lobby.anim`, `Finn Lobby.overrideController` y el `Canvas` con `TextMeshPro`.
+
+### PRUEBAS REALIZADAS
+
+1. **Verificación de pruebas de red de 1 a 5 jugadores (`docs/evidence/tarea09/results.json`):**
+   - Confirmado que la lógica de red en LAN y Relay funciona correctamente de 1 a 5 instancias simultáneas (`0` errores de runtime en los 10 logs de jugadores; rechazo de héroes duplicados; reinicio de `Ready` al cambiar de héroe; bloqueo de inicio si algún miembro no está listo o si quien intenta lanzar es un cliente).
+2. **Inspección Visual y de UI en Unity Editor (`SalaMultijugador.unity`) frente a la Imagen Conceptual de Referencia (`lobby_concept_reference.jpg`):**
+   - Cotejo directo de las capturas reales en Play Mode (tanto antes de crear sala como dentro de una sala activa con `Jake` / `Rey Helado` / `Finn`) frente al diseño conceptual objetivo.
+
+### RESULTADOS
+
+- **Funcionalidad de Red (`PASS`):** La arquitectura de red del Lobby, la autoridad del Host y la transición por Timeline hacia `ReinoDulce` están sólidas y **deben conservarse intactas**.
+- **Calidad Visual, UI/UX y Escenario 3D (`FAIL — CHANGES_REQUESTED`):** La interfaz y el escenario actuales se ven excesivamente planos y básicos (cajas rectangulares opacas sin retratos, etiquetas que tapan los portales, barra superior huérfana vacía al entrar en sala, glifo Unicode roto en `TextMeshPro` y escenario oscuro vacío sin profundidad ni reflejos).
+
+### PROBLEMAS ENCONTRADOS
+
+#### 1. Carácter Unicode `\u2713` faltante en fuente `LiberationSans SDF` (Warning en consola y glifo roto `□ LISTO`)
+- **Severidad:** HIGH
+- **Archivo afectado:** `Assets/_HoraAventura/Scripts/Network/RealmLobbyView.cs` (línea 90) y `Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset`.
+- **Descripción:** Al pulsar el botón `¡LISTO!`, el código asigna `readyLabel.text = isReady ? "✓  LISTO" : "¡LISTO!";`. La fuente `LiberationSans SDF` no contiene el carácter `\u2713`, lo que emite en la consola de Unity la advertencia: `The character with Unicode value \u2713 was not found in the [LiberationSans SDF] font asset or any potential fallbacks. It was replaced by Unicode character \u25A1 in text object [Texto]` y muestra un cuadrado roto (`□ LISTO`).
+- **Pasos para reproducir:** Entrar en Play Mode en `SalaMultijugador.unity`, crear una sala y pulsar `¡LISTO!`.
+- **Corrección recomendada:** Eliminar el carácter `\u2713` del texto y usar un icono `Image` (sprite 2D de check) dentro del botón o texto compatible con el atlas SDF, garantizando **cero advertencias de fuentes en consola**.
+
+#### 2. Panel contenedor huérfano vacío en la parte superior cuando el jugador está dentro de una sala (`inRoom == true`)
+- **Severidad:** HIGH
+- **Archivo afectado:** `Assets/_HoraAventura/Scripts/Network/RealmLobbyView.cs` (líneas 81–85) y `SalaMultijugador.unity`.
+- **Descripción:** Cuando el jugador crea o se une a una sala (`inRoom == true`), `RealmLobbyView` oculta individualmente los botones `internet`, `lan`, `join`, `code` y `offline`, pero **deja activo el `GameObject` del panel de fondo morado que los contenía**, quedando un rectángulo morado vacío gigante flotando debajo de la barra superior que tapa los capiteles de las columnas.
+- **Pasos para reproducir:** Crear una sala en `SalaMultijugador.unity` y observar la franja vacía debajo de la barra superior.
+- **Corrección recomendada:** Desactivar el `GameObject` contenedor completo de la sub-barra de conexión cuando `inRoom == true` (o hacer que sus controles formen parte limpia del diseño sin dejar paneles vacíos).
+
+#### 3. Tarjetas flotantes de plataformas (`plates[0..4]`) sobredimensionadas y tapando el centro de los 4 portales
+- **Severidad:** HIGH
+- **Archivo afectado:** `Assets/_HoraAventura/Scripts/Network/RealmLobbyView.cs` (líneas 113–125) y `SalaMultijugador.unity`.
+- **Descripción:** Las 5 placas (`Plaza libre` / `Tu héroe`) son rectángulos grandes y opacos proyectados a `+2.05 m` de altura (`platforms[i].position + new Vector3(0f, 2.05f, 0f)`). Con la cámara actual, las 4 placas laterales caen directamente encima de la mitad de los 4 portales, ocultando los vórtices y solapándose entre sí.
+- **Pasos para reproducir:** Abrir `SalaMultijugador.unity` en Play Mode y observar cómo los carteles `Plaza libre` tapan los 4 portales.
+- **Corrección recomendada:** Rediseñar las etiquetas flotantes como píldoras compactas y elegantes (`42–50 px` de alto, estilo cápsula/hexágono oscuro translúcido `#0E162B` con borde fino dorado para el héroe activo y azulado para `Plaza libre` con icono de usuario `+`), ubicadas a baja altura sobre las plataformas vacías (`~0.85–1.10 m`) o justo sobre el personaje sin tapar el centro de los portales.
+
+#### 4. Falta de Retratos en el Selector de Héroes, falta del Panel Derecho `ESCUADRA (1/5)` y botones planos sin estilo
+- **Severidad:** HIGH
+- **Archivo afectado:** `Assets/_HoraAventura/Scenes/Multiplayer/SalaMultijugador.unity` y `RealmLobbyView.cs`.
+- **Descripción:**
+  1. Los 5 botones inferiores de selección de héroe (`Finn`, `Jake`, `BMO`, `Dulce Princesa`, `Rey Helado`) son simples rectángulos planos con texto, sin el retrato de cada personaje, sin la cabecera `◇ SELECCIONA TU HÉROE` y sin el badge de check en la tarjeta seleccionada.
+  2. Falta por completo el **Panel Derecho de Lista de Jugadores (`ESCUADRA (1/5)`)** que muestra las 5 plazas con retrato circular, corona de anfitrión, nombre, estado (`Anfitrión` / `LISTO` / `Plaza libre`) e indicador de conexión.
+  3. El botón principal **`▶ JUGAR`** / **`LISTO`** y los botones superiores carecen de marcos biselados dorados, degradados e iconos.
+- **Corrección recomendada:** Seguir la sección **3.3 de `docs/LOBBY_REDESIGN_SPEC.md`**:
+  - Renderizar desde los 5 modelos 3D reales del proyecto sus **5 retratos (`128×128` PNG)** y colocarlos a la izquierda del nombre en cada tarjeta del selector inferior y en el panel derecho `ESCUADRA (X/5)`.
+  - Construir el **Panel Derecho `ESCUADRA (X/5)`** sincronizado en tiempo real con `snapshot.players`.
+  - Estilizar la Barra Superior (emblema romboidal + `FRACTURED REALMS`, punto verde de estado, cápsula cian de código + botón dorado `COPIAR`, campo `Tu alias` con icono y botón de ajustes/salir) y el botón destacado **`▶ JUGAR`** en la esquina inferior derecha.
+
+#### 5. Escenario 3D vacío, portales sin marco arquitectónico 3D y personaje central demasiado pequeño
+- **Severidad:** HIGH
+- **Archivo afectado:** `Assets/_HoraAventura/Scenes/Multiplayer/SalaMultijugador.unity` y `Assets/_HoraAventura/Art/Lobby/`.
+- **Descripción:**
+  1. La cámara está demasiado alta y retirada, haciendo que el personaje central se vea pequeño y aislado en medio de un suelo negro sin textura ni reflejos.
+  2. Las 5 plataformas son discos muy finos sin base escalonada metálica/piedra ni círculo rúnico central en el suelo.
+  3. Los 4 portales tienen un aro blanco plano saturado por Bloom en lugar de un **marco de arco arquitectónico 3D de piedra y bronce con gema superior** y base escalonada.
+  4. Faltan elementos de ambientación del santuario: columnas con estandartes colgantes y braseros cálidos, cristales emisivos en primer plano lateral, luces puntuales de color por portal que se reflejen en el suelo pulido (`Smoothness ≈ 0.68`) y siluetas de montañas/islas flotantes en el fondo azul/violeta.
+- **Corrección recomendada:** Implementar las **Etapas B, C y D de `docs/LOBBY_REDESIGN_SPEC.md`**.
+
+### REGRESIONES
+
+Ninguna en los sistemas de combate, NPC, misiones o multijugador de los 4 reinos (`TAREAS 00–08`), pero la `TAREA 09` requiere completar el rediseño visual y de UI antes de ser aprobada.
+
+### RESULTADO FINAL
+
+**Requiere correcciones (`CHANGES_REQUESTED`).** La funcionalidad multijugador del Lobby está verificada, pero se solicita ejecutar el rediseño visual y de interfaz conforme a [`docs/LOBBY_REDESIGN_SPEC.md`](LOBBY_REDESIGN_SPEC.md) y la referencia [`docs/evidence/tarea09/lobby_concept_reference.jpg`](evidence/tarea09/lobby_concept_reference.jpg).
+
+### PRÓXIMA ACCIÓN
+
+1. **Leer [`docs/LOBBY_REDESIGN_SPEC.md`](LOBBY_REDESIGN_SPEC.md)** y examinar la imagen de referencia [`docs/evidence/tarea09/lobby_concept_reference.jpg`](evidence/tarea09/lobby_concept_reference.jpg).
+2. **Ejecutar las Etapas A a H en la rama `feature/tarea-09-lobby-3d`:**
+   - **Etapa A:** Conservar el 100% de la funcionalidad multijugador (Internet Relay, LAN, código, copiar, unirse, offline, alias, selección de héroe, Ready, inicio exclusivo por Host + cinemática).
+   - **Etapa B:** Reorganizar cámara (`stageCamera` más baja y cercana al héroe central), suelo de piedra oscura reflectante con círculo rúnico central, 5 plataformas circulares escalonadas en bronce/piedra con anillos emisivos, columnas con estandartes y braseros, cristales low-poly laterales y fondo de montañas/islas flotantes.
+   - **Etapa C:** Construir marcos arquitectónicos 3D con gema superior y zócalo para los 4 portales (Rosa, Cian, Naranja, Violeta) y afinar el contraste del shader de remolino + partículas discretas.
+   - **Etapa D:** Ajustar iluminación ambiental azul/violeta, luces puntuales por portal reflejadas en el suelo, iluminación de recorte/frontal para los personajes y Bloom moderado.
+   - **Etapa E:** Rediseñar la UI completa: barra superior limpia con emblema, sub-barra de conexión que oculta su contenedor padre completo al entrar en sala, etiquetas flotantes compactas que no tapen los portales, **Panel Derecho `ESCUADRA (X/5)`**, selector inferior con **retratos reales de los 5 personajes** y botón dorado **`▶ JUGAR`** / **`LISTO`** sin caracteres Unicode faltantes (`0` warnings de TMP).
+   - **Etapa F, G y H:** Verificar los 5 modelos 3D en `Idle`, repetir la validación multijugador, registrar métricas de rendimiento (FPS, CPU, GPU, memoria, draw calls) y guardar **capturas reales desde Unity** (`pre-sala` y `en sala activa`) en `docs/evidence/tarea09/` para la nueva revisión de Antigravity.
