@@ -9,17 +9,20 @@ namespace HoraAventura
         [SerializeField] private string destinationScene;
         [SerializeField] private string destinationName;
 
+        [SerializeField] private bool requiresFinal;
         private static AsyncOperation loading;
 
         public string DestinationScene => destinationScene;
         public string DestinationName => destinationName;
-        public override string InteractionLabel => $"Viajar a {destinationName}";
+        public override string InteractionLabel => requiresFinal && !QuestCampaign.Current.FinalUnlocked
+            ? "Completa El eco de los cuatro reinos para entrar"
+            : $"Viajar a {destinationName}";
 
         private void OnTriggerEnter(Collider other) => Interact(other.transform.root.gameObject);
 
         public override void Interact(GameObject actor)
         {
-            if (!RealmSession.HasAuthority) return;
+            if (!RealmSession.HasAuthority || (requiresFinal && !QuestCampaign.Current.FinalUnlocked)) return;
             if (RealmSession.InRoom)
             {
                 RealmSession.Current.Travel(actor, this);

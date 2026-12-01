@@ -138,3 +138,13 @@ Verificación mediante Unity MCP `script eval` en Play Mode y `console status`. 
 - **Alcance.** La sonda colocó jugadores cerca de los jefes e invocó golpes y proximidad. El build y los logs de red se revisaron sin errores. Quedan por auditar visualmente los avisos durante un recorrido manual y probar los otros cuatro jefes con clientes conectados.
 
 [Guía](BOSSES.md) · [Evidencia](evidence/tarea11/results.json).
+
+## TAREA 12 · Batalla final
+
+- **Compilación.** Ejecutable Windows x64 generado sin errores de C#. El informe de Unity incluyó dos errores HTTP de su servidor Pipeline durante la compilación. Ambos se identificaron en Editor.log.
+- **Play Mode.** Una partida con cinco aliados comprobó el bloqueo de daño durante la apertura, las cuatro fases en orden, la purificación, la victoria y la restauración del sello cerrado al volver a entrar.
+- **Cooperativo LAN.** Cinco partidas independientes, de uno a cinco jugadores, entraron por los portales y completaron el encuentro. Se observaron ambas cinemáticas y las cuatro fases, y se comprobó el rechazo de escrituras de cliente y el guardado del Host. Los logs de los ejecutables se revisaron sin errores.
+- **Tamaño de red.** En la partida de cinco jugadores, SendWorld envió a los cuatro clientes una instantánea sintética de cinco jugadores y 24 NPC con avisos. Se usó un ID de escena de prueba para evitar que el estado sintético reemplazara la partida. La secuencia real siguió hasta el cierre.
+- **Alcance.** La sonda colocó a los jugadores e invocó golpes para comprobar el flujo. Las pruebas LAN se ejecutaron en un equipo, sin gráficos. Quedan por revisar el equilibrio durante una partida manual y el transporte Relay.
+
+[Guía](FINAL_BATTLE.md) · [Pruebas](evidence/tarea12/results.json).

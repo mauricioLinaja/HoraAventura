@@ -335,6 +335,9 @@ MonoBehaviour:
   secondForm: {fileID: 0}
   attackPose: Base Layer.GGU_Boss_Slam
   secondAttackPose: Base Layer.GGU_Boss_Shockwave
+  finalEncounter: 0
+  thirdAttackPose: 
+  fourthAttackPose: 
 --- !u!114 &133978015
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -378,6 +381,7 @@ MonoBehaviour:
   encounter: {fileID: 133978017}
   localThreat: {fileID: 0}
   offersDialogueAfterPurification: 0
+  bindAgentAfterLoad: 1
   npcId: dulce.guardian-chicle
   dialogueLines: []
 --- !u!195 &133978016
@@ -387,7 +391,7 @@ NavMeshAgent:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 133978012}
-  m_Enabled: 1
+  m_Enabled: 0
   m_AgentTypeID: 0
   m_Radius: 0.46
   m_Speed: 3.5
@@ -588,6 +592,7 @@ MonoBehaviour:
   encounter: {fileID: 159861868}
   localThreat: {fileID: 0}
   offersDialogueAfterPurification: 0
+  bindAgentAfterLoad: 1
   npcId: dulce.guardia
   dialogueLines: []
 --- !u!195 &159861873
@@ -597,7 +602,7 @@ NavMeshAgent:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 159861867}
-  m_Enabled: 1
+  m_Enabled: 0
   m_AgentTypeID: 0
   m_Radius: 0.46
   m_Speed: 3.5
@@ -1446,6 +1451,7 @@ MonoBehaviour:
   encounter: {fileID: 0}
   localThreat: {fileID: 159861872}
   offersDialogueAfterPurification: 0
+  bindAgentAfterLoad: 1
   npcId: dulce.menta
   dialogueLines:
   - "Puedo se\xF1alarte la salida cuando est\xE9s listo para viajar."
@@ -1456,7 +1462,7 @@ NavMeshAgent:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 760764024}
-  m_Enabled: 1
+  m_Enabled: 0
   m_AgentTypeID: 0
   m_Radius: 0.46
   m_Speed: 3.5
@@ -8059,6 +8065,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HoraAventura.RealmPortal
   destinationScene: Assets/_HoraAventura/Scenes/Realms/Nocheosfera/Nocheosfera.unity
   destinationName: Nocheosfera
+  requiresFinal: 0
 --- !u!54 &1201796830
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -9228,6 +9235,7 @@ MonoBehaviour:
   encounter: {fileID: 0}
   localThreat: {fileID: 159861872}
   offersDialogueAfterPurification: 0
+  bindAgentAfterLoad: 1
   npcId: dulce.gomita
   dialogueLines:
   - Los puentes siguen abiertos. Nos reuniremos cerca de la plaza.
@@ -9238,7 +9246,7 @@ NavMeshAgent:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1848127530}
-  m_Enabled: 1
+  m_Enabled: 0
   m_AgentTypeID: 0
   m_Radius: 0.46
   m_Speed: 3.5
@@ -9657,6 +9665,7 @@ MonoBehaviour:
   encounter: {fileID: 0}
   localThreat: {fileID: 159861872}
   offersDialogueAfterPurification: 0
+  bindAgentAfterLoad: 1
   npcId: dulce.canela
   dialogueLines:
   - Puedo avisar a los vecinos si aparece otro guardia corrompido.
@@ -9667,7 +9676,7 @@ NavMeshAgent:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1946796651}
-  m_Enabled: 1
+  m_Enabled: 0
   m_AgentTypeID: 0
   m_Radius: 0.46
   m_Speed: 3.5
@@ -9837,6 +9846,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HoraAventura.RealmPortal
   destinationScene: Assets/_HoraAventura/Scenes/Realms/ReinoHelado/ReinoHelado.unity
   destinationName: Reino Helado
+  requiresFinal: 0
 --- !u!54 &1997227570
 Rigidbody:
   m_ObjectHideFlags: 0

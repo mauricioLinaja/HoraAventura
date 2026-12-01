@@ -82,7 +82,12 @@ namespace HoraAventura
         public void TakeStrike(int damage, Color tint)
         {
             if (!RealmSession.HasAuthority || State != CorruptionState.Corrupted || damage <= 0) return;
-            if (Boss) Boss.Begin();
+            if (Boss)
+            {
+                if (FinalBattle.BlocksBoss(GetComponent<RealmNpc>().NpcId)) return;
+                Boss.Begin();
+                damage = Boss.LimitPhaseDamage(damage);
+            }
             if (!Health.Damage(damage)) return;
             if (Boss) Boss.OnDamage();
             else CancelAttack();

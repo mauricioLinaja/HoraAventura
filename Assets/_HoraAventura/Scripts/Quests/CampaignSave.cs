@@ -20,6 +20,7 @@ namespace HoraAventura
         }
 
         public int version;
+        public bool finalCompleted;
         public List<QuestEntry> quests = new List<QuestEntry>();
         public List<string> purified = new List<string>();
         public List<string> recruited = new List<string>();

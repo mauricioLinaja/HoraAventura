@@ -109,10 +109,16 @@ Estados válidos: `PENDING`, `IN_PROGRESS`, `BLOCKED`, `IN_REVIEW`, `CHANGES_REQ
 - **Pruebas.** Los cinco encuentros verificados en Play Mode y el Guardián de Chicle en cooperativo LAN progresivo de 1 a 5 procesos Windows (`650` HP, replicación en 4 clientes de aviso, Fase 2 y purificación, `0` errores de compilación ni runtime). [Guía](BOSSES.md) · [Resultados](TEST_RESULTS.md#tarea-11--jefes-cooperativos) · [Evidencia](evidence/tarea11/results.json).
 - **Revisión de Antigravity.** `APPROVED` (30 de noviembre de 2026). Verificados en `633ace0` los `896` assets con `0` `.meta` faltantes, los 10 estados de ataque en `AnimatorController`, la compatibilidad con la campaña de `TAREA 10` y las pruebas locales y cooperativas de 1 a 5 procesos en [REVIEW_LOG.md](REVIEW_LOG.md#tarea-11--informe-de-supervisión-técnica-antigravity). Autorizada la transición a **TAREA 12**.
 
+## TAREA 12 · IN_REVIEW
+
+- **Objetivo.** Reunión de aliados, cuatro fases cooperativas, purificación y cierre persistente de la Fractura.
+- **Implementación.** Santuario accesible al entregar la misión principal final de Nocheosfera. Dos secuencias Timeline/Cinemachine y envío fragmentado para instantáneas grandes.
+- **Pruebas.** Play Mode y partidas LAN completas con 1 a 5 procesos. [Guía](FINAL_BATTLE.md) · [Evidencia](evidence/tarea12/results.json).
+- **Revisión de Antigravity.** Pendiente en feature/tarea-12-batalla-final.
+
 ## Tareas siguientes
 
 La dependencia de cada tarea es la aprobación de la anterior según el orden del plan.
 
-- **TAREA 12 · PENDING.** Batalla final.
 - **TAREA 13 · PENDING.** Optimización y QA.
 - **TAREA 14 · PENDING.** Build Windows.

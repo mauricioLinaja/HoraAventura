@@ -14,6 +14,8 @@ namespace HoraAventura
         [SerializeField] private Material ringMaterial;
         [SerializeField] private GameObject secondForm;
         [SerializeField] private string attackPose, secondAttackPose;
+        [SerializeField] private bool finalEncounter;
+        [SerializeField] private string thirdAttackPose, fourthAttackPose;
         private CombatTarget encounter;
         private LineRenderer ring;
         private Vector3 center;
@@ -24,7 +26,7 @@ namespace HoraAventura
 
         public byte Phase { get; private set; } = 1;
         public float Reach => reach;
-        public float WarningRadius => radius * (Phase == 2 ? 1.26f : 1f);
+        public float WarningRadius => radius * (1f + .26f * (Phase - 1));
         public bool TelegraphActive => resolvesAt > 0f;
         public Vector3 WarningCenter => center;
 
@@ -50,20 +52,34 @@ namespace HoraAventura
             }
             if (!target || Time.time < readyAt || !encounter.InRange(target)) return;
             Begin();
-            center = target.transform.position;
+            center = Phase switch
+            {
+                2 when finalEncounter => transform.position,
+                3 => target.transform.position + target.transform.forward * 1.8f,
+                4 => Vector3.Lerp(transform.position, target.transform.position, .45f),
+                _ => target.transform.position
+            };
             if (Physics.Raycast(center + Vector3.up, Vector3.down, out var floor, 4f, 1, QueryTriggerInteraction.Ignore))
                 center.y = floor.point.y;
-            resolvesAt = Time.time + (Phase == 1 ? 1.08f : .86f);
+            resolvesAt = Time.time + (Phase == 1 ? 1.08f : Phase == 2 ? .86f : Phase == 3 ? 1.13f : 1.33f);
             ShowRing(true, center);
-            encounter.PlayBossPose(Phase == 2 ? secondAttackPose : attackPose);
+            encounter.PlayBossPose(Phase switch { 2 => secondAttackPose, 3 => thirdAttackPose, 4 => fourthAttackPose, _ => attackPose });
+        }
+
+        internal int LimitPhaseDamage(int damage)
+        {
+            if (!finalEncounter || Phase >= 4) return damage;
+            int floor = encounter.Health.Maximum * (4 - Phase) / 4;
+            return Mathf.Min(damage, Mathf.Max(1, encounter.Health.Current - floor));
         }
 
         internal void OnDamage()
         {
             if (!RealmSession.HasAuthority) return;
             if (encounter.Health.Depleted) { Cancel(); return; }
-            if (Phase != 1 || encounter.Health.Current * 2 > encounter.Health.Maximum) return;
-            SetPhase(2);
+            int phases = finalEncounter ? 4 : 2;
+            if (Phase >= phases || encounter.Health.Current > encounter.Health.Maximum * (phases - Phase) / phases) return;
+            SetPhase((byte)(Phase + 1));
             Cancel();
             readyAt = Time.time + .7f;
         }
@@ -72,7 +88,7 @@ namespace HoraAventura
         {
             if (phase == Phase) return;
             Phase = phase;
-            if (secondForm && encounter.State != CorruptionState.Purified)
+            if (secondForm && phase >= 2 && encounter.State != CorruptionState.Purified)
                 encounter.SwitchCorruptedVisual(secondForm);
         }
 
@@ -99,7 +115,7 @@ namespace HoraAventura
                 if (Mathf.Abs(distance.y) > 2.2f || distance.x * distance.x + distance.z * distance.z > limit) continue;
                 if (Physics.Linecast(center + Vector3.up * .75f, player.transform.position + Vector3.up * .8f, 1,
                     QueryTriggerInteraction.Ignore)) continue;
-                player.ReceiveHit(damage + (Phase == 2 ? 4 : 0));
+                player.ReceiveHit(damage + 4 * (Phase - 1));
             }
             encounter.ShowBossImpact(center, tint);
         }

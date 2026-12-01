@@ -16,6 +16,12 @@ namespace HoraAventura
             Current = restore ? maximum : Mathf.Min(Current, maximum);
         }
 
+        internal void Recover(int amount)
+        {
+            if (RealmSession.HasAuthority && !Depleted)
+                Current = Mathf.Min(maximum, Current + amount);
+        }
+
         public void Restore() => Current = maximum;
         internal void ApplyReplica(int current) => Current = Mathf.Clamp(current, 0, maximum);
 

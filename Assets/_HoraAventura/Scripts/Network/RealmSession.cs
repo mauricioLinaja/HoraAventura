@@ -28,7 +28,7 @@ namespace HoraAventura
         public static PlayerCombat LocalActor => Current && Current.local ? Current.local.Combat : null;
 
         private const string InputMessage = "hora.input.1";
-        private const string FrameMessage = "hora.realm.3";
+        private const string FrameMessage = "hora.realm.4";
         private const string CampaignMessage = "hora.campaign.1";
         private const string DialogueMessage = "hora.dialogue.1";
         private readonly Dictionary<ulong, Peer> peers = new Dictionary<ulong, Peer>(Capacity);
@@ -65,6 +65,7 @@ namespace HoraAventura
         private DialogueFrame dialogue;
         public string RoomCode { get; private set; } = "";
         public string StatusText { get; private set; } = "";
+        internal double GameClock => manager.ServerTime.Time;
         public int PlayerCount => models.Count;
         public bool IsHost => manager && manager.IsHost;
 
@@ -88,7 +89,7 @@ namespace HoraAventura
                 EnableSceneManagement = true,
                 TickRate = 30,
                 PlayerPrefab = null,
-                ProtocolVersion = 3
+                ProtocolVersion = 4
             };
             manager.ConnectionApprovalCallback += Approve;
             manager.OnServerStarted += RegisterServer;
@@ -482,7 +483,7 @@ namespace HoraAventura
 
         private void SendWorld(ulong client, RealmFrame frame)
         {
-            using var writer = new FastBufferWriter(1024, Allocator.Temp);
+            using var writer = new FastBufferWriter(1024, Allocator.Temp, 8192);
             writer.WriteValueSafe(frame.realm);
             writer.WriteValueSafe(frame.sequence);
             writer.WriteValueSafe((byte)frame.ownSlot);
@@ -508,7 +509,20 @@ namespace HoraAventura
                 if (npc.phase != 0 && npc.windup) writer.WriteValueSafe(npc.warning);
                 WriteMotion(writer, npc.motion);
             }
-            manager.CustomMessagingManager.SendNamedMessage(FrameMessage, client, writer, NetworkDelivery.UnreliableSequenced);
+            var battle = FinalBattle.Current;
+            writer.WriteValueSafe(battle != null);
+            if (battle)
+            {
+                var state = battle.Capture();
+                writer.WriteValueSafe(state.initialized);
+                writer.WriteValueSafe(state.stage);
+                writer.WriteValueSafe(state.changedAt);
+                writer.WriteValueSafe(state.roster);
+            }
+            // Leave room for NGO and transport headers on the ordinary unreliable path.
+            var delivery = writer.Length <= 1024
+                ? NetworkDelivery.UnreliableSequenced : NetworkDelivery.ReliableFragmentedSequenced;
+            manager.CustomMessagingManager.SendNamedMessage(FrameMessage, client, writer, delivery);
         }
 
         private static void WriteMotion(FastBufferWriter writer, MotionFrame motion)
@@ -576,6 +590,19 @@ namespace HoraAventura
                 var motion = ReadMotion(reader);
                 orderedNpcs[i].ApplyFrame(new NpcFrame { state = state, health = health, maximum = maximum,
                     phase = phase, warning = warning, windup = windup, motion = motion });
+            }
+            reader.ReadValueSafe(out bool final);
+            if (final)
+            {
+                reader.ReadValueSafe(out bool initialized);
+                reader.ReadValueSafe(out byte stage);
+                reader.ReadValueSafe(out double changedAt);
+                reader.ReadValueSafe(out uint roster);
+                var battle = FinalBattle.Current;
+                if (battle) battle.Apply(new FinalBattleFrame
+                {
+                    initialized = initialized, stage = stage, changedAt = changedAt, roster = roster
+                });
             }
         }
 

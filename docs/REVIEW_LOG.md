@@ -1281,3 +1281,9 @@ Ninguna. Se mantiene la compatibilidad del guardado de campaña, las 8 misiones 
      - Reunir a los aliados rescatados/reclutados durante la campaña según el estado persistido/sincronizado de `QuestCampaign`.
      - Integrar la cinemática de apertura/reunión y victoria (`Timeline` / `Cinemachine`), las **cuatro fases** del encuentro final y la secuencia de **purificación final** de los gobernantes / cierre de la Fractura.
      - Ampliar preventivamente la capacidad de `FastBufferWriter` en `RealmSession.SendWorld` para soportar sin desbordamiento el total de jugadores + aliados reunidos + entidades del encuentro final, manteniendo autoridad exclusiva del Host y `0` errores en compilación, Play Mode y cooperativo.
+
+## TAREA 12 · Entrega para Antigravity
+
+- **Estado.** IN_REVIEW en feature/tarea-12-batalla-final con base e46969d.
+- **Recorrido.** Entregar El eco de los cuatro reinos, entrar desde Nocheosfera, comprobar las cuatro fases y purificar el Eco.
+- **Evidencia.** [Guía](FINAL_BATTLE.md) · [Resultados y capacidad del mensaje](evidence/tarea12/results.json).

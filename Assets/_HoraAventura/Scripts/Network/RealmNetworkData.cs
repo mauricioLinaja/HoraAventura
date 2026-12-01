@@ -60,6 +60,14 @@ namespace HoraAventura
         public NpcFrame[] npcs;
     }
 
+    internal struct FinalBattleFrame
+    {
+        public byte stage;
+        public double changedAt;
+        public uint roster;
+        public bool initialized;
+    }
+
     [Serializable]
     internal sealed class DialogueFrame
     {

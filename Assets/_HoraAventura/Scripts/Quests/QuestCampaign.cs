@@ -20,6 +20,19 @@ namespace HoraAventura
         public event Action Changed;
         public bool RecoveredBackup => storage.WasRecovered;
         public string SaveMessage => storage.Error;
+        public bool FinalCompleted => state.finalCompleted;
+        internal bool FinalUnlocked => Status("noche.eco") == QuestStatus.Rewarded;
+
+        internal bool CompleteFinal()
+        {
+            if (!RealmSession.HasAuthority || !FinalUnlocked) return false;
+            if (state.finalCompleted) return true;
+            var next = state.Clone();
+            if (!next.purified.Contains(FinalBattle.BossId)) next.purified.Add(FinalBattle.BossId);
+            next.finalCompleted = true;
+            return Commit(next);
+        }
+
         public int Seals => state.quests.Where(q => q.rewarded).Sum(q => byId[q.id].reward);
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]

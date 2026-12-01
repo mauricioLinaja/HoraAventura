@@ -1,0 +1,132 @@
+{
+  "unity": "6000.5.6f1",
+  "build": {
+    "target": "Windows x64 Development",
+    "compilerErrors": 0,
+    "reportErrors": 2,
+    "reportErrorSource": "Unity Pipeline HTTP endpoint",
+    "warnings": 0
+  },
+  "local": {
+    "roster": 5,
+    "phases": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "opening": true,
+    "damageBlockedDuringOpening": true,
+    "victory": true,
+    "restored": true
+  },
+  "lan": [
+    {
+      "players": 1,
+      "processes": [
+        12076
+      ],
+      "allies": 5,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "cinematicsObserved": 1,
+      "fragmentationStress": false,
+      "hostSaved": true,
+      "clientsWithAuthority": 0,
+      "runtimeErrors": 0
+    },
+    {
+      "players": 2,
+      "processes": [
+        16228,
+        17024
+      ],
+      "allies": 5,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "cinematicsObserved": 2,
+      "fragmentationStress": false,
+      "hostSaved": true,
+      "clientsWithAuthority": 0,
+      "runtimeErrors": 0
+    },
+    {
+      "players": 3,
+      "processes": [
+        16688,
+        29128,
+        25984
+      ],
+      "allies": 5,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "cinematicsObserved": 3,
+      "fragmentationStress": false,
+      "hostSaved": true,
+      "clientsWithAuthority": 0,
+      "runtimeErrors": 0
+    },
+    {
+      "players": 4,
+      "processes": [
+        6940,
+        13596,
+        3036,
+        20292
+      ],
+      "allies": 5,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "cinematicsObserved": 4,
+      "fragmentationStress": false,
+      "hostSaved": true,
+      "clientsWithAuthority": 0,
+      "runtimeErrors": 0
+    },
+    {
+      "players": 5,
+      "processes": [
+        9188,
+        15192,
+        21484,
+        17104,
+        23472
+      ],
+      "allies": 5,
+      "phases": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "cinematicsObserved": 5,
+      "fragmentationStress": true,
+      "hostSaved": true,
+      "clientsWithAuthority": 0,
+      "runtimeErrors": 0
+    }
+  ],
+  "bufferStress": {
+    "initialBytes": 1024,
+    "maximumBytes": 8192,
+    "playerEntries": 5,
+    "syntheticNpcEntries": 24,
+    "description": "SendWorld sent a large frame to all four clients. Its synthetic scene ID prevents application to the live scene. The ordinary encounter continued normally."
+  }
+}

@@ -30,6 +30,7 @@ namespace HoraAventura
         [SerializeField] private CombatTarget encounter;
         [SerializeField] private RealmNpc localThreat;
         [SerializeField] private bool offersDialogueAfterPurification;
+        [SerializeField] private bool bindAgentAfterLoad;
         private RealmBoss Boss => encounter ? encounter.Boss : null;
 
         [SerializeField] private string npcId;
@@ -116,7 +117,10 @@ namespace HoraAventura
         private static bool IsDialogueState(NpcState state) => state == NpcState.Idle || state == NpcState.Patrol ||
             state == NpcState.Talk || state == NpcState.Interact;
 
-        public override bool CanInteract => State == NpcState.Weakened || State == NpcState.Purified ||
+        public override bool CanInteract => npcId != FinalBattle.BossId || State == NpcState.Weakened
+            ? CanInteractNormally : false;
+
+        private bool CanInteractNormally => State == NpcState.Weakened || State == NpcState.Purified ||
             ((!encounter || offersDialogueAfterPurification) && IsDialogueState(State));
         public override string InteractionLabel => State switch
         {
@@ -138,6 +142,15 @@ namespace HoraAventura
             {
                 agent.enabled = false;
                 return;
+            }
+            if (bindAgentAfterLoad)
+            {
+                var filter = new NavMeshQueryFilter { agentTypeID = agent.agentTypeID, areaMask = agent.areaMask };
+                if (NavMesh.SamplePosition(home, out var surface, 1.25f, filter))
+                {
+                    transform.position = home = surface.position;
+                    agent.enabled = true;
+                }
             }
             SetState(encounter ? NpcState.Corrupted : NpcState.Idle);
             if (encounter && !string.IsNullOrEmpty(npcId) && QuestCampaign.Current.WasPurified(npcId))
@@ -181,6 +194,13 @@ namespace HoraAventura
 
         private void Decide()
         {
+            if (encounter && encounter.State == CorruptionState.Corrupted && FinalBattle.BlocksBoss(npcId))
+            {
+                target = null;
+                Halt();
+                return;
+            }
+
             var viewer = FindNearest(32f, false);
             dormant = !viewer;
             if (dormant && State != NpcState.Ally && State != NpcState.Purified && State != NpcState.Weakened)
@@ -396,7 +416,10 @@ namespace HoraAventura
             switch (State)
             {
                 case NpcState.Weakened:
-                    if (QuestCampaign.Current.Record(QuestEvent.Purify, npcId)) PresentPurified(true);
+                    bool purified = npcId == FinalBattle.BossId
+                        ? FinalBattle.Current && FinalBattle.Current.Purify()
+                        : QuestCampaign.Current.Record(QuestEvent.Purify, npcId);
+                    if (purified) PresentPurified(true);
                     break;
                 case NpcState.Purified when !offersDialogueAfterPurification:
                     if (!QuestCampaign.Current.Record(QuestEvent.Recruit, npcId)) break;

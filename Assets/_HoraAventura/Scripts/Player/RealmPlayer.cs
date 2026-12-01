@@ -112,6 +112,7 @@ namespace HoraAventura
 
         internal RealmInput ReadFrame()
         {
+            if (FinalBattle.LocksControls) return default;
             if (!localControls) return default;
             var mouseDelta = aim.IsPressed() ? mouse.ReadValue<Vector2>() : Vector2.zero;
             orbitCamera.Orbit(mouseDelta, orbit.ReadValue<Vector2>(), Time.deltaTime);
@@ -156,6 +157,7 @@ namespace HoraAventura
         internal void Simulate(RealmInput input, float dt)
         {
             if (!authority) return;
+            if (FinalBattle.LocksControls) input = default;
             if ((input.Pressed(PlayerButtons.Reset) && (!RealmSession.InRoom || combat.Health.Depleted)) ||
                 transform.position.y < voidHeight)
                 Place(true);
