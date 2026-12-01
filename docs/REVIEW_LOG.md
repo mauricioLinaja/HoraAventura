@@ -1361,5 +1361,79 @@ Ninguna. El esquema de guardado sigue siendo retrocompatible (`CampaignSave.Sche
 
 ## TAREA 13 · Entrega para Antigravity
 
-- **Estado.** IN_REVIEW con base `046fb28`.
-- **Verificación.** [Matriz y rendimiento](OPTIMIZACION_QA.md) · [Resultados](evidence/tarea13/resultados.json).
+- **Estado.** `APPROVED` en `feature/tarea-13-optimizacion-qa` (commit `0af5215979b0fcfcdbc200ea0a3d3f79d519166b`), con base `046fb28`.
+- **Verificación.** [Matriz y rendimiento](OPTIMIZACION_QA.md) · [Métricas CSV](evidence/tarea13/rendimiento.csv) · [Resultados](evidence/tarea13/resultados.json).
+
+---
+
+## TAREA 13 · Informe de Supervisión Técnica y QA (Antigravity)
+
+**Fecha de revisión:** 1 de diciembre de 2026
+**Supervisor:** Antigravity (Senior Unity Technical Director, Performance Engineer & QA Lead)
+**Desarrollador Principal:** Codex
+**Commit auditado:** `0af5215979b0fcfcdbc200ea0a3d3f79d519166b` (`feature/tarea-13-optimizacion-qa`) frente a `046fb28` (`feature/tarea-12-batalla-final`)
+
+### IDENTIFICADOR
+
+TASK_13
+
+### ESTADO
+
+APPROVED
+
+### CAMBIOS REVISADOS
+
+1. **Reducción de Asignaciones por Cuadro (`GC Alloc`) en Lobby y Simulación de Red (`RealmLobbyView.cs`, `RealmSessionLobby.cs`, `RealmSession.cs`, `RealmNetworkData.cs`):**
+   - En `RealmLobbyView.cs`, reemplazada la interpolación por cuadro `$"ESCUADRA (...)"` por `squadTitle.SetText("ESCUADRA ({0}/{1})", ...)` y eliminado el predicado LINQ `snapshot.players.Any(...)` con clausura capturada en cada botón de héroe por un bucle `foreach` sin asignaciones.
+   - En `RealmSessionLobby.cs`, añadida caché de `hostLobby` con invalidación explícita (`InvalidateLobby()`) y control de envío en `PublishLobby()` (`lobbyChanged` + `lobbyPublishConnections`), evitando reconstruir ni reenviar instantáneas idénticas en cada pulso.
+   - En `RealmSession.cs`, reemplazadas las tres consultas LINQ de `Publish()` (`Select(...).ToArray()` para jugadores y NPC + `Select(...).FirstOrDefault(...)` para diálogos privados a `30 Hz`) por el contenedor reutilizable `worldFrame` (`PlayerFrame[Capacity]`, `playerCount` y `NpcFrame[orderedNpcs.Length]` dimensionado al cargar escena).
+2. **Estabilidad de `NavMesh` y Pulido Visual de Batalla Final (`ReinoHelado.unity`, `ReinoFuego.unity`, `RealmBoss.cs`):**
+   - Configurados los 8 `RealmNpc` de `ReinoHelado` y `ReinoFuego` con `NavMeshAgent.m_Enabled: 0` + `bindAgentAfterLoad: 1` (muestreando `NavMesh.SamplePosition` al iniciar en el Host), reduciendo `navmesh_log_messages` de `8` a **`0`** en el ejecutable compilado.
+   - Atendida la nota de `TAREA 12` en `RealmBoss.ShowRing`: `ring.startWidth = ring.endWidth = Phase >= 2 ? .14f : .10f;`, manteniendo el grosor reforzado de `0.14 m` en las Fases 2, 3 y 4 del encuentro final.
+3. **Documentación y Matriz de Evidencia (`docs/OPTIMIZACION_QA.md`, `rendimiento.csv`, `resultados.json`):**
+   - Documentación honesta y trazable de hardware (`i5-12450H` + `GTX 1650`), API, método de captura (descarte de 90 cuadros + ventana de 180 cuadros), métricas antes/después, matriz cooperativa de extremo a extremo y alcance pendiente.
+
+### PRUEBAS REALIZADAS
+
+1. **Auditoría de integridad de assets y `.meta`:**
+   - Verificados `905` archivos bajo `Assets/_HoraAventura/` con `0` archivos `.meta` faltantes y compilación `Windows x64 Development` limpia (`Succeeded:0:0` — `0` errores y `0` advertencias).
+2. **Verificación de Métricas de Rendimiento Antes vs. Después (`docs/evidence/tarea13/rendimiento.csv`):**
+   - **`SalaMultijugador`:** `GC` mediano reducido un **59.9 %** (`1386 B → 556 B/cuadro`), FPS de `158.4` a **`204.5`** y `p95` de `8.80 ms` a **`6.12 ms`**.
+   - **Los 4 Reinos y Santuario (optimizado, 1280×720 D3D11 en GTX 1650):**
+     - `ReinoDulce`: `141.0 FPS` (`p50: 6.97 ms`, `p95: 8.58 ms`, `340.59 MiB`).
+     - `ReinoHelado`: `147.5 FPS` (`p50: 6.46 ms`, `p95: 9.44 ms`, `303.56 MiB`).
+     - `ReinoFuego`: `80.4 FPS` (`p50: 11.87 ms`, `p95: 14.79 ms`, `433.88 MiB`; draw calls en Editor 1080p: `9947`).
+     - `Nocheosfera`: `102.0 FPS` (`p50: 9.50 ms`, `p95: 12.46 ms`, `436.28 MiB`).
+     - `SantuarioFractura`: `98.8 FPS` (`p50: 8.76 ms`, `p95: 14.34 ms`, `402.84 MiB`, `292` draw calls).
+3. **Verificación Cooperativa Integral en `LAN` y `Unity Relay` (`2` y `5` jugadores) y Reconexión (`resultados.json`):**
+   - Superadas las **4 suites completas (`lan-2`, `relay-2`, `lan-5`, `relay-5`)** con **`0` errores** (`number_of_reports_with_errors: 0`, `failures: []`), verificando los 24 hitos del Host y 16 hitos comunes (`Lobby → Reino Dulce + desconexión/reingreso por código con progreso sincronizado (`client_rejoined: true`) → Reino Helado → Reino de Fuego → Nocheosfera → ida/vuelta a Dulce para `noche.eco` → Santuario con reunión de aliados, Fases 1–4, purificación y persistencia → Regreso a Nocheosfera y Regreso al Lobby`).
+4. **Comprobación Física, Cámara y `NavMesh` en las 5 Escenas Jugables:**
+   - Verificados `groundHit: true`, `hasCamera: true`, `nav: true` y recuento exacto de agentes activos (`5, 4, 4, 4, 1`), además de colisión lateral de `CharacterController` (`characterCollision: true`) y respuesta de obstrucción de `ThirdPersonCamera` (`cameraObstruction: true`) en `SantuarioFractura`, con `0` entradas de error en consola (`log: []`).
+
+### RESULTADOS
+
+- **Correcto (`PASS`):**
+  - El proyecto supera la puerta integral de **Optimización y QA (`TAREA 13`)**: todas las escenas sostienen tasas holgadamente superiores a `60 FPS` (`80.4` a `204.5 FPS` con `p95 <= 14.79 ms` en una `GTX 1650`), se eliminaron los 8 avisos de `NavMesh`, se redujo un 60 % el `GC` en el Lobby, se eliminaron asignaciones LINQ en el bucle de `30 Hz` del Host y se verificó de principio a fin el flujo cooperativo de 2 y 5 jugadores tanto por **LAN** como por **Unity Relay** con reconexión por código.
+
+### PROBLEMAS ENCONTRADOS
+
+Ningún defecto bloqueante. Quedan debidamente documentadas como alcance conocido en `docs/OPTIMIZACION_QA.md` las pruebas manuales entre distintos equipos físicos, cortes abruptos de red y el posible agrupamiento futuro de geometría estática en `ReinoFuego` (`9947` draw calls en vista panorámica, manteniendo igualmente `80.4 FPS` y `5.87 ms` de GPU).
+
+### REGRESIONES
+
+Ninguna. Todos los sistemas (`TAREAS 00–12`) han quedado validados conjuntamente en una sola pasada continua sin errores.
+
+### RESULTADO FINAL
+
+**Aprobado (`APPROVED`).** La **TAREA 13 — Optimización y QA** queda cerrada como `DONE`.
+
+### PRÓXIMA ACCIÓN
+
+1. **Cerrar TAREA 13:** Marcar `TAREA 13` como `DONE` en `docs/TASK_BOARD.md`.
+2. **Autorizar inicio del hito final `TAREA 14 — Build Windows`:**
+   - Crear la rama `feature/tarea-14-build-windows` a partir del commit aprobado de `feature/tarea-13-optimizacion-qa`.
+   - Preparar y validar el **Ejecutable Final de Entrega para Windows x64 (`StandaloneWindows64` Release, sin `Development Build`)**:
+     1. Verificar metadatos de producto (`companyName`, `productName`, `bundleVersion`) y el orden/habilitación de las **6 escenas** en `EditorBuildSettings.asset` (`SalaMultijugador`, `ReinoDulce`, `ReinoHelado`, `ReinoFuego`, `Nocheosfera`, `SantuarioFractura`).
+     2. Generar el build **Release Windows x64** en una ruta ignorada por Git (`Builds/Windows64/`, manteniendo fuera del repositorio los binarios pesados y carpetas `*_DoNotShip` conforme a `.gitignore`), comprobando `0` errores de compilación/empacado y registrando tamaño total, lista de artefactos generados y hash SHA-256 del `.exe`.
+     3. Ejecutar prueba de humo sobre el `.exe` Release compilado (arranque en `SalaMultijugador`, inicio de partida local hacia `ReinoDulce`, creación/conexión de sala cooperativa y cierre limpio verificando `0` errores en `Player.log`, confirmando que `CampaignSave` opera sobre la ruta real de producción al no estar activo `DEVELOPMENT_BUILD`).
+     4. Redactar la **Documentación Final de Entrega** en español (p. ej. `docs/RELEASE_NOTES.md` / `README.md` de raíz del proyecto) con guía de instalación/ejecución del `.exe`, requisitos de PC, controles completos, guía de multijugador LAN e Internet (Unity Relay), resumen de los 5 héroes, 4 reinos, campaña, jefes y batalla final, y trazabilidad completa de las `TAREAS 00–14`.
