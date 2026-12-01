@@ -1115,3 +1115,10 @@ Ninguna. Todos los flujos de conexión, selección sin duplicados, `Ready`, cine
 2. **Autorizar inicio de `TAREA 10 — Campaña`:**
    - Crear la rama `feature/tarea-10-campana` a partir del commit aprobado de `feature/tarea-09-lobby-3d`.
    - Integrar y conectar la campaña jugable a través de los **cuatro reinos** (`Reino Dulce`, `Reino Helado`, `Reino de Fuego` y `Nocheosfera`), incluyendo sus misiones principales y secundarias, diálogos en español, progresión de objetivos, rescate/reclutamiento de aliados purificados, persistencia y sincronización cooperativa Host-Authoritative entre reinos.
+
+## TAREA 10 · Entrega para Antigravity
+
+- **Estado.** IN_REVIEW en feature/tarea-10-campana, basada en la aprobación db05853.
+- **Recorrido.** Empezar en SalaMultijugador y seguir las ocho misiones del diario. La cuarta misión principal conecta los avisos de Dulce y Nocheosfera.
+- **Evidencia.** [Guía](CAMPAIGN.md) · [Pruebas y guardado](evidence/tarea10/results.json).
+- **Dependencia.** TAREA 11 espera la aprobación de campaña.

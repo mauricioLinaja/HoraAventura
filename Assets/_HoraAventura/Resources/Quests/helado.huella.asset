@@ -33,5 +33,6 @@ MonoBehaviour:
   turnIn:
   - "Tu informe confirma que alguien cruz\xF3 la explanada."
   - Guarda estos dos sellos para lo que venga.
+  - Las huellas apuntan al Reino de Fuego. Lleva el informe a Princesa Flama.
   completed:
   - El sendero ya tiene una ruta segura marcada.

@@ -1,0 +1,109 @@
+{
+  "unity": "6000.5.6f1",
+  "build": {
+    "target": "StandaloneWindows64 Development",
+    "errors": 0,
+    "warnings": 0
+  },
+  "singlePlayer": {
+    "mode": "Unity Editor Play Mode",
+    "isolatedSave": true,
+    "questCount": 8,
+    "totalSeals": 12,
+    "quests": [
+      {
+        "id": "dulce.luz",
+        "objectives": 2,
+        "rewarded": true
+      },
+      {
+        "id": "dulce.rescate",
+        "objectives": 2,
+        "rewarded": true
+      },
+      {
+        "id": "helado.huella",
+        "objectives": 2,
+        "rewarded": true
+      },
+      {
+        "id": "helado.bandada",
+        "objectives": 2,
+        "rewarded": true
+      },
+      {
+        "id": "fuego.brasa",
+        "objectives": 2,
+        "rewarded": true
+      },
+      {
+        "id": "fuego.guardian",
+        "objectives": 2,
+        "rewarded": true
+      },
+      {
+        "id": "noche.eco",
+        "objectives": 4,
+        "rewarded": true
+      },
+      {
+        "id": "noche.dueto",
+        "objectives": 1,
+        "rewarded": true
+      }
+    ],
+    "purified": [
+      "dulce.guardia",
+      "helado.pinguino-corrompido",
+      "fuego.guardia",
+      "noche.marceline"
+    ],
+    "recruited": [
+      "dulce.guardia",
+      "helado.pinguino-corrompido",
+      "fuego.guardia",
+      "noche.marceline"
+    ],
+    "backupRecovery": {
+      "seals": 12,
+      "recovered": true,
+      "recruited": true
+    },
+    "method": "Scene loads and dialogue/marker handlers exercised by the probe. NPC encounters use the combat damage receiver and proximity interaction."
+  },
+  "network": {
+    "hostProcess": 17148,
+    "clientProcess": 27800,
+    "transport": "LAN loopback",
+    "realms": [
+      {
+        "scene": "0-ReinoDulce",
+        "seals": 2
+      },
+      {
+        "scene": "1-ReinoHelado",
+        "seals": 4
+      },
+      {
+        "scene": "2-ReinoFuego",
+        "seals": 6
+      },
+      {
+        "scene": "3-Nocheosfera",
+        "seals": 6
+      },
+      {
+        "scene": "4-ReinoDulce",
+        "seals": 6
+      },
+      {
+        "scene": "5-Nocheosfera",
+        "seals": 9
+      }
+    ],
+    "clientMutationRejected": true,
+    "onlyHostSaved": true,
+    "marcelineRecruitmentReplicated": true,
+    "runtimeErrors": 0
+  }
+}

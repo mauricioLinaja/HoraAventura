@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b37df110d1e499a4884c436bb7e84a9d, type: 3}
+  m_Name: helado.bandada
+  m_EditorClassIdentifier: Assembly-CSharp::HoraAventura.QuestDefinition
+  id: helado.bandada
+  title: Una voz en la tormenta
+  secondary: 1
+  giverId: helado.reggaeton
+  prerequisiteId: helado.huella
+  reward: 1
+  objectives:
+  - eventType: 2
+    targetId: helado.pinguino-corrompido
+    description: "Purifica al ping\xFCino corrompido del Reino Helado."
+  - eventType: 3
+    targetId: helado.pinguino-corrompido
+    description: "Invita al ping\xFCino purificado a unirse."
+  offer:
+  - "Mi compa\xF1ero se perdi\xF3 entre las r\xE1fagas. Lo reconoc\xED aunque la
+    Fractura cambi\xF3 su plumaje."
+  - "Cuando recupere la calma, inv\xEDtalo a volver. Te espero junto a la ruta."
+  reminder:
+  - "Vuelve con Ping\xFCino Reggaet\xF3n en el Reino Helado al completar el rescate."
+  turnIn:
+  - Ya vuelve a reconocer nuestra llamada. Gracias por esperar a que estuviera listo.
+  completed:
+  - "La bandada guarda un lugar para nuestro compa\xF1ero."

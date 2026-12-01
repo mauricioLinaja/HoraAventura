@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b37df110d1e499a4884c436bb7e84a9d, type: 3}
+  m_Name: noche.eco
+  m_EditorClassIdentifier: Assembly-CSharp::HoraAventura.QuestDefinition
+  id: noche.eco
+  title: El eco de los cuatro reinos
+  secondary: 0
+  giverId: noche.hunson
+  prerequisiteId: fuego.brasa
+  reward: 2
+  objectives:
+  - eventType: 0
+    targetId: noche.menta
+    description: Habla con Mayordomo Menta en la Nocheosfera.
+  - eventType: 1
+    targetId: noche.eco
+    description: Examina el eco de la Fractura junto al sendero.
+  - eventType: 2
+    targetId: noche.marceline
+    description: Debilita y purifica a Marceline.
+  - eventType: 0
+    targetId: dulce.menta
+    description: Lleva el aviso a Mayordomo Menta en Reino Dulce.
+  offer:
+  - "El faro de Fuego alcanz\xF3 la Nocheosfera. Menta puede ayudarte a separar el
+    eco de la niebla."
+  - "Examina la se\xF1al y ayuda a Marceline. Despu\xE9s avisa a Menta en Reino Dulce
+    antes de volver a verme."
+  reminder:
+  - "Hunson espera el informe en la Nocheosfera. El diario indica en qu\xE9 reino
+    contin\xFAa la misi\xF3n."
+  turnIn:
+  - "Ya tenemos el mismo aviso en ambos lados del portal. Marceline est\xE1 a salvo
+    y los cuatro caminos siguen abiertos."
+  - "Conserva estos sellos. Los reinos est\xE1n preparados para lo que venga."
+  completed:
+  - "Los cuatro reinos conocen la se\xF1al de la Fractura."

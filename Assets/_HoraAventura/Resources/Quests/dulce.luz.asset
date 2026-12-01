@@ -34,5 +34,6 @@ MonoBehaviour:
   turnIn:
   - "Con tu informe ya sabemos por d\xF3nde empezar la reparaci\xF3n."
   - Estos dos sellos reconocen tu ayuda.
+  - El rastro sigue en Reino Helado. Busca a Criatura de Nieve al llegar.
   completed:
   - Gracias por ayudar a recuperar la luz de la plaza.

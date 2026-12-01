@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b37df110d1e499a4884c436bb7e84a9d, type: 3}
+  m_Name: noche.dueto
+  m_EditorClassIdentifier: Assembly-CSharp::HoraAventura.QuestDefinition
+  id: noche.dueto
+  title: Un sitio en el grupo
+  secondary: 1
+  giverId: noche.flambo
+  prerequisiteId: noche.eco
+  reward: 1
+  objectives:
+  - eventType: 3
+    targetId: noche.marceline
+    description: Invita a Marceline purificada a unirse al grupo.
+  offer:
+  - "Marceline ya tiene fuerzas para decidir si quiere acompa\xF1arnos."
+  - "Preg\xFAntale si se suma y vuelve a contarme."
+  reminder:
+  - Flambo espera en la Nocheosfera para saber si Marceline se une.
+  turnIn:
+  - "Me alegra que se quede cerca. Este sello es por acompa\xF1arla en el regreso."
+  completed:
+  - Marceline tiene un lugar en el grupo.

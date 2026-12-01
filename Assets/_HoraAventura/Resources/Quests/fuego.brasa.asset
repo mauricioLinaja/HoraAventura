@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b37df110d1e499a4884c436bb7e84a9d, type: 3}
+  m_Name: fuego.brasa
+  m_EditorClassIdentifier: Assembly-CSharp::HoraAventura.QuestDefinition
+  id: fuego.brasa
+  title: La brasa que orienta
+  secondary: 0
+  giverId: fuego.princesa
+  prerequisiteId: helado.huella
+  reward: 2
+  objectives:
+  - eventType: 0
+    targetId: fuego.flambo
+    description: Habla con Flambo en el Reino de Fuego.
+  - eventType: 1
+    targetId: fuego.faro
+    description: Examina el faro de brasas junto a la ruta.
+  offer:
+  - El informe del Reino Helado confirma que la Fractura se mueve entre portales.
+  - "Flambo conoce el cauce. Habla con \xE9l y revisa el faro para encontrar el paso
+    hacia la Nocheosfera."
+  reminder:
+  - Princesa Flama espera tu informe en el Reino de Fuego.
+  turnIn:
+  - "El faro vuelve a marcar la ruta. La se\xF1al del otro lado llega desde la Nocheosfera."
+  - "Busca a Hunson al cruzar. Entender\xE1 la se\xF1al si le cuentas lo que viste."
+  completed:
+  - "El faro mantiene la ruta se\xF1alada hacia la Nocheosfera."

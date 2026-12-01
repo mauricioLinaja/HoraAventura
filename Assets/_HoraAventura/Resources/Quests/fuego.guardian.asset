@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b37df110d1e499a4884c436bb7e84a9d, type: 3}
+  m_Name: fuego.guardian
+  m_EditorClassIdentifier: Assembly-CSharp::HoraAventura.QuestDefinition
+  id: fuego.guardian
+  title: De vuelta al puesto
+  secondary: 1
+  giverId: fuego.lobo
+  prerequisiteId: fuego.brasa
+  reward: 1
+  objectives:
+  - eventType: 2
+    targetId: fuego.guardia
+    description: Purifica al guardia corrompido del Reino de Fuego.
+  - eventType: 3
+    targetId: fuego.guardia
+    description: Recluta al guardia cuando recupere su forma.
+  offer:
+  - "El guardia encend\xEDa el faro antes de que se perdiera la se\xF1al."
+  - "Rompe la corrupci\xF3n e inv\xEDtalo a custodiar la ruta con nosotros."
+  reminder:
+  - "El Lobo espera en el Reino de Fuego hasta que el guardia est\xE9 a salvo."
+  turnIn:
+  - Ya podemos recorrer el camino juntos. Lleva este sello por traerlo de vuelta.
+  completed:
+  - El guardia vuelve a cuidar el camino.

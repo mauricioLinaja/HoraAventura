@@ -16,6 +16,7 @@ namespace HoraAventura
         private readonly Dictionary<string, QuestDefinition> byId;
         private CampaignSave state;
         private string cachedSnapshot;
+        private Vector2 journalScroll;
         public event Action Changed;
         public bool RecoveredBackup => storage.WasRecovered;
         public string SaveMessage => storage.Error;
@@ -54,22 +55,41 @@ namespace HoraAventura
 
         public QuestDialogue DialogueFor(string npcId, string[] residentLines)
         {
+            QuestDefinition available = null;
+            QuestDefinition active = null;
+            QuestDefinition rewarded = null;
             foreach (var q in definitions)
             {
                 if (q.giverId != npcId) continue;
                 switch (Status(q, state))
                 {
-                    case QuestStatus.Available:
-                        return new QuestDialogue(q.offer, q.id, DialogueAction.Accept);
                     case QuestStatus.Ready:
                         return new QuestDialogue(q.turnIn, q.id, DialogueAction.Claim);
+                    case QuestStatus.Available:
+                        available ??= q;
+                        break;
                     case QuestStatus.Active:
-                        return new QuestDialogue(q.reminder);
+                        active ??= q;
+                        break;
                     case QuestStatus.Rewarded:
-                        return new QuestDialogue(q.completed);
+                        rewarded ??= q;
+                        break;
                 }
             }
+
+            if (available) return new QuestDialogue(available.offer, available.id, DialogueAction.Accept);
+            if (active) return new QuestDialogue(active.reminder);
+            // An earlier reward should never replace a briefing for another mission.
+            if (rewarded && !definitions.Any(q => NeedsTalk(q, npcId)))
+                return new QuestDialogue(rewarded.completed);
             return new QuestDialogue(residentLines);
+        }
+
+        private bool NeedsTalk(QuestDefinition q, string npcId)
+        {
+            if (Status(q, state) != QuestStatus.Active) return false;
+            var objective = q.objectives[ObjectiveIndex(q.id)];
+            return objective.eventType == QuestEvent.Talk && objective.targetId == npcId;
         }
 
         public bool FinishDialogue(string npcId, QuestDialogue dialogue)
@@ -108,7 +128,8 @@ namespace HoraAventura
                 updated.purified.Add(subjectId);
                 changed = true;
             }
-            if (type == QuestEvent.Recruit && updated.purified.Contains(subjectId) && !updated.recruited.Contains(subjectId))
+            if (type == QuestEvent.Recruit && !updated.purified.Contains(subjectId)) return false;
+            if (type == QuestEvent.Recruit && !updated.recruited.Contains(subjectId))
             {
                 updated.recruited.Add(subjectId);
                 changed = true;
@@ -196,7 +217,9 @@ namespace HoraAventura
             float width = Mathf.Min(320f, Screen.width * .36f);
             GUILayout.BeginArea(new Rect(Screen.width - width - 16, 16, width, 295f), GUI.skin.box);
             GUILayout.Label($"Misiones · Sellos de Luz {Seals}");
-            foreach (var q in definitions)
+            GUILayout.Label($"Aliados rescatados y reclutados: {state.recruited.Count}");
+            journalScroll = GUILayout.BeginScrollView(journalScroll);
+            foreach (var q in definitions.OrderBy(q => Status(q, state) == QuestStatus.Rewarded))
             {
                 var status = Status(q, state);
                 if (status == QuestStatus.Locked) continue;
@@ -210,6 +233,8 @@ namespace HoraAventura
                 };
                 GUILayout.Label(text, GUILayout.ExpandWidth(true));
             }
+            if (Status("noche.eco") == QuestStatus.Rewarded) GUILayout.Label("Los cuatro reinos están avisados.");
+            GUILayout.EndScrollView();
             if (storage.Error != null) GUILayout.Label(storage.Error);
             else if (storage.WasRecovered) GUILayout.Label("Progreso recuperado de la copia de respaldo.");
             GUILayout.EndArea();

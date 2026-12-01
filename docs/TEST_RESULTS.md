@@ -122,3 +122,11 @@ Verificación mediante Unity MCP `script eval` en Play Mode y `console status`. 
 - **Rendimiento.** 146.9 FPS, CPU 6.74 ms, GPU 5.17 ms, 1237.8 MiB asignados, 341 draw calls. El contador de batches del Editor devolvió 0 con draw calls activos, así que se registró como no disponible. Medición en Play Mode en una sala LAN con un jugador, mediante FrameTimingManager, ProfilerRecorder y estadísticas de Unity. La memoria corresponde al valor asignado por el Editor. Las pruebas de red se ejecutaron en un equipo único sin gráficos.
 
 [Pre-sala](evidence/tarea09/pre-sala-1920x1080.png) · [Sala activa](evidence/tarea09/sala-lista-1920x1080.png) · [Resultados](evidence/tarea09/results.json).
+
+## TAREA 10 · Campaña de los cuatro reinos
+
+- **Juego local.** Ocho misiones entregadas, doce sellos y cuatro NPC purificados y reclutados. Se volvió a Dulce para completar el aviso y a Nocheosfera para la entrega. La sonda cargó escenas e invocó los manejadores de diálogo y objetivos. Los rescates usaron el receptor de combate y la interacción de proximidad. Se comprobó el guardado aislado, la restauración de aliados y la recuperación de doce sellos desde el respaldo.
+- **Cooperativo LAN.** Dos ejecutables Windows en un equipo recorrieron los cuatro reinos y volvieron a Dulce y Nocheosfera por los portales. Cada comprobación del cliente esperó el progreso del Host. La sonda comprobó el reclutamiento de Marceline replicado y el rechazo de escrituras desde el cliente. Solo el Host guardó. Los ejecutables se probaron sin gráficos.
+- **Alcance.** La partida de prueba cooperativa completó cuatro misiones principales y el rescate de Marceline. La pasada local cubrió los cuatro rescates. Quedan por verificar un recorrido manual y esta campaña en Relay.
+
+[Guía](CAMPAIGN.md) · [Resultados](evidence/tarea10/results.json).
