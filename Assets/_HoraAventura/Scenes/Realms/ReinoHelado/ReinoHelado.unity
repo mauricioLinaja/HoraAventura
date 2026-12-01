@@ -3741,6 +3741,7 @@ MonoBehaviour:
   thinkOffset: 0.049
   encounter: {fileID: 0}
   localThreat: {fileID: 1468874778}
+  offersDialogueAfterPurification: 0
   npcId: helado.criatura
   dialogueLines:
   - "La explanada es m\xE1s segura que los bordes del hielo."
@@ -4769,6 +4770,7 @@ GameObject:
   - component: {fileID: 1468874774}
   - component: {fileID: 1468874779}
   - component: {fileID: 1468874778}
+  - component: {fileID: 1468874780}
   m_Layer: 6
   m_Name: "Ping\xFCino \xB7 encuentro de combate"
   m_TagString: Untagged
@@ -4791,7 +4793,7 @@ MonoBehaviour:
   corruptedModel: {fileID: 19251148}
   purifiedModel: {fileID: 1637853961}
   effects: {fileID: 1897205415}
-  attackClip: {fileID: -4843386863439474671, guid: 1d2f4d2a66c435e47a32e403cefef378, type: 3}
+  attackClip: {fileID: 0}
   hurtClip: {fileID: 0}
 --- !u!114 &1468874775
 MonoBehaviour:
@@ -4805,7 +4807,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7c76ebad83773ab499f675352c9a9a5e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HoraAventura.CombatHealth
-  maximum: 90
+  maximum: 225
 --- !u!136 &1468874776
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -4863,30 +4865,31 @@ MonoBehaviour:
   animator: {fileID: 19251150}
   currentPoses:
     idle: Base Layer.COR_Idle
-    move: Base Layer.COR_Walk
+    move: Base Layer.COR_Run
     talk: Base Layer.COR_Idle
     interact: Base Layer.COR_Idle
     flee: Base Layer.COR_Run
     alert: Base Layer.COR_Alert
-    weakened: Base Layer.COR_Death
+    weakened: Base Layer.COR_Stunned
   purifiedPoses:
     idle: Base Layer.IPN_Idle
     move: Base Layer.IPN_Walk
-    talk: Base Layer.IPN_Idle
-    interact: Base Layer.IPN_Idle
-    flee: Base Layer.IPN_Run
+    talk: Base Layer.IPN_Happy
+    interact: Base Layer.IPN_Happy
+    flee: Base Layer.IPN_Walk
     alert: Base Layer.IPN_Idle
-    weakened: Base Layer.IPN_Death
+    weakened: Base Layer.IPN_Idle
   patrol: []
   hoverHeight: 0
   worldMask:
     serializedVersion: 2
     m_Bits: 1
-  perceptionRadius: 6.9
+  perceptionRadius: 9
   thinkInterval: 0.2
   thinkOffset: 0
   encounter: {fileID: 1468874774}
   localThreat: {fileID: 0}
+  offersDialogueAfterPurification: 0
   npcId: helado.pinguino-corrompido
   dialogueLines: []
 --- !u!195 &1468874779
@@ -4911,6 +4914,28 @@ NavMeshAgent:
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 1
+--- !u!114 &1468874780
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1468874773}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc5f627b9700a984fa63ec9c47e90666, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HoraAventura.RealmBoss
+  soloHealth: 225
+  healthPerAlly: 85
+  damage: 15
+  radius: 2.75
+  reach: 5.5
+  tint: {r: 0.3, g: 0.84, b: 1, a: 1}
+  ringMaterial: {fileID: 2100000, guid: d94c017a07f43f9438f2a44366df88f7, type: 2}
+  secondForm: {fileID: 0}
+  attackPose: Base Layer.COR_Attack_01
+  secondAttackPose: Base Layer.COR_Attack_03
 --- !u!1 &1480550747
 GameObject:
   m_ObjectHideFlags: 0
@@ -7952,6 +7977,7 @@ MonoBehaviour:
   thinkOffset: 0.147
   encounter: {fileID: 0}
   localThreat: {fileID: 1468874778}
+  offersDialogueAfterPurification: 0
   npcId: helado.reggaeton
   dialogueLines:
   - Puedo esperar junto a la entrada mientras revisas el portal.
@@ -13104,6 +13130,7 @@ MonoBehaviour:
   thinkOffset: 0.098
   encounter: {fileID: 0}
   localThreat: {fileID: 1468874778}
+  offersDialogueAfterPurification: 0
   npcId: helado.explorador
   dialogueLines:
   - El sendero guarda huellas nuevas. Mantente en el camino.

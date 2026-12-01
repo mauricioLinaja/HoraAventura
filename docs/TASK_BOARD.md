@@ -101,11 +101,17 @@ Estados válidos: `PENDING`, `IN_PROGRESS`, `BLOCKED`, `IN_REVIEW`, `CHANGES_REQ
 - **Pruebas.** Ocho entregas, doce sellos, cuatro aliados purificados y reclutados, recuperación desde respaldo en Play Mode y recorrido cooperativo LAN en los cuatro reinos con `0` errores de compilación ni runtime. [Guía](CAMPAIGN.md) · [Resultados](TEST_RESULTS.md#tarea-10--campaña-de-los-cuatro-reinos) · [Evidencia](evidence/tarea10/results.json).
 - **Revisión de Antigravity.** `APPROVED` (30 de noviembre de 2026). Verificados en `c6c0ce9` el grafo completo de las 8 misiones contra los 16 NPC y 4 `QuestMarker`, `895` assets con `0` `.meta` faltantes, autoridad del Host en `QuestCampaign.cs` y las pruebas locales y LAN en [REVIEW_LOG.md](REVIEW_LOG.md#tarea-10--informe-de-supervisión-técnica-antigravity). Autorizada la transición a **TAREA 11**.
 
+## TAREA 11 · IN_REVIEW
+
+- **Objetivo.** Cinco jefes cooperativos con fases, ataques de área anunciados y purificación de campaña.
+- **Implementación.** Se reutilizaron las variantes reales y el encuentro del Pingüino corrompido para Reino Helado. Princesa Flama y Hunson conservan sus diálogos de campaña tras la purificación.
+- **Pruebas.** Los cinco encuentros en Play Mode y el Guardián en una sala LAN con cinco procesos Windows. [Guía](BOSSES.md) · [Evidencia](evidence/tarea11/results.json).
+- **Revisión de Antigravity.** Pendiente en feature/tarea-11-jefes.
+
 ## Tareas siguientes
 
 La dependencia de cada tarea es la aprobación de la anterior según el orden del plan.
 
-- **TAREA 11 · PENDING.** Jefes.
 - **TAREA 12 · PENDING.** Batalla final.
 - **TAREA 13 · PENDING.** Optimización y QA.
 - **TAREA 14 · PENDING.** Build Windows.

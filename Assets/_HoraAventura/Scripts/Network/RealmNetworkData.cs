@@ -43,7 +43,9 @@ namespace HoraAventura
     internal struct NpcFrame
     {
         public string id;
-        public int state, health;
+        public int state, health, maximum;
+        public byte phase;
+        public Vector3 warning;
         public MotionFrame motion;
         public bool windup;
     }

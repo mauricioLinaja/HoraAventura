@@ -546,6 +546,7 @@ Transform:
   m_Children:
   - {fileID: 435504669}
   - {fileID: 163464318}
+  - {fileID: 1280256449}
   m_Father: {fileID: 1511429811}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!64 &40813415
@@ -2081,6 +2082,7 @@ MonoBehaviour:
   thinkOffset: 0.098
   encounter: {fileID: 0}
   localThreat: {fileID: 1511429812}
+  offersDialogueAfterPurification: 0
   npcId: noche.flambo
   dialogueLines:
   - Recorro el sendero flotando cerca del suelo.
@@ -19190,6 +19192,77 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -8437857286435195721, guid: 421b49f1f7a798b4d8d31fa786729eea, type: 3}
+--- !u!1001 &270944977
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 802685145}
+    m_Modifications:
+    - target: {fileID: 2672904461637725823, guid: 3496aed18f452fb40b7a34842d83d33b, type: 3}
+      propertyPath: m_Name
+      value: "Hunson \xB7 monstruosa"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2672904461637725823, guid: 3496aed18f452fb40b7a34842d83d33b, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8951786086895269560, guid: 3496aed18f452fb40b7a34842d83d33b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8951786086895269560, guid: 3496aed18f452fb40b7a34842d83d33b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8951786086895269560, guid: 3496aed18f452fb40b7a34842d83d33b, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8951786086895269560, guid: 3496aed18f452fb40b7a34842d83d33b, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8951786086895269560, guid: 3496aed18f452fb40b7a34842d83d33b, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8951786086895269560, guid: 3496aed18f452fb40b7a34842d83d33b, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8951786086895269560, guid: 3496aed18f452fb40b7a34842d83d33b, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8951786086895269560, guid: 3496aed18f452fb40b7a34842d83d33b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8951786086895269560, guid: 3496aed18f452fb40b7a34842d83d33b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8951786086895269560, guid: 3496aed18f452fb40b7a34842d83d33b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 3496aed18f452fb40b7a34842d83d33b, type: 3}
+--- !u!4 &270944978 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8951786086895269560, guid: 3496aed18f452fb40b7a34842d83d33b, type: 3}
+  m_PrefabInstance: {fileID: 270944977}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &270944979 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2672904461637725823, guid: 3496aed18f452fb40b7a34842d83d33b, type: 3}
+  m_PrefabInstance: {fileID: 270944977}
+  m_PrefabAsset: {fileID: 0}
 --- !u!64 &273536410
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -26236,6 +26309,7 @@ MonoBehaviour:
   thinkOffset: 0.147
   encounter: {fileID: 0}
   localThreat: {fileID: 1511429812}
+  offersDialogueAfterPurification: 0
   npcId: noche.menta
   dialogueLines:
   - Los portales nos mantienen cerca de la ruta de regreso.
@@ -26490,6 +26564,9 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1497271077}
+  - {fileID: 832055873}
+  - {fileID: 1873274370}
+  - {fileID: 270944978}
   m_Father: {fileID: 1915954844}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!64 &804309669
@@ -26871,6 +26948,77 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -4453381611524303899, guid: 421b49f1f7a798b4d8d31fa786729eea, type: 3}
+--- !u!1001 &832055872
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 802685145}
+    m_Modifications:
+    - target: {fileID: 4792574712124611633, guid: 39f336527858cd646a9369de6225f395, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4792574712124611633, guid: 39f336527858cd646a9369de6225f395, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4792574712124611633, guid: 39f336527858cd646a9369de6225f395, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4792574712124611633, guid: 39f336527858cd646a9369de6225f395, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4792574712124611633, guid: 39f336527858cd646a9369de6225f395, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4792574712124611633, guid: 39f336527858cd646a9369de6225f395, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4792574712124611633, guid: 39f336527858cd646a9369de6225f395, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4792574712124611633, guid: 39f336527858cd646a9369de6225f395, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4792574712124611633, guid: 39f336527858cd646a9369de6225f395, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4792574712124611633, guid: 39f336527858cd646a9369de6225f395, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7709218811489143174, guid: 39f336527858cd646a9369de6225f395, type: 3}
+      propertyPath: m_Name
+      value: "Hunson \xB7 normal"
+      objectReference: {fileID: 0}
+    - target: {fileID: 7709218811489143174, guid: 39f336527858cd646a9369de6225f395, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 39f336527858cd646a9369de6225f395, type: 3}
+--- !u!4 &832055873 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4792574712124611633, guid: 39f336527858cd646a9369de6225f395, type: 3}
+  m_PrefabInstance: {fileID: 832055872}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &832055874 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7709218811489143174, guid: 39f336527858cd646a9369de6225f395, type: 3}
+  m_PrefabInstance: {fileID: 832055872}
+  m_PrefabAsset: {fileID: 0}
 --- !u!64 &836159159
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -33447,6 +33595,77 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HoraAventura.CombatHealth
   maximum: 100
+--- !u!1001 &1280256448
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 39579070}
+    m_Modifications:
+    - target: {fileID: 1169831746119246181, guid: f1241f5de4b8c17438b8ada10c67d5d4, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1169831746119246181, guid: f1241f5de4b8c17438b8ada10c67d5d4, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1169831746119246181, guid: f1241f5de4b8c17438b8ada10c67d5d4, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1169831746119246181, guid: f1241f5de4b8c17438b8ada10c67d5d4, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1169831746119246181, guid: f1241f5de4b8c17438b8ada10c67d5d4, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1169831746119246181, guid: f1241f5de4b8c17438b8ada10c67d5d4, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1169831746119246181, guid: f1241f5de4b8c17438b8ada10c67d5d4, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1169831746119246181, guid: f1241f5de4b8c17438b8ada10c67d5d4, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1169831746119246181, guid: f1241f5de4b8c17438b8ada10c67d5d4, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1169831746119246181, guid: f1241f5de4b8c17438b8ada10c67d5d4, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8512998346721313127, guid: f1241f5de4b8c17438b8ada10c67d5d4, type: 3}
+      propertyPath: m_Name
+      value: "Marceline \xB7 murcielago"
+      objectReference: {fileID: 0}
+    - target: {fileID: 8512998346721313127, guid: f1241f5de4b8c17438b8ada10c67d5d4, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: f1241f5de4b8c17438b8ada10c67d5d4, type: 3}
+--- !u!4 &1280256449 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1169831746119246181, guid: f1241f5de4b8c17438b8ada10c67d5d4, type: 3}
+  m_PrefabInstance: {fileID: 1280256448}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1280256450 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8512998346721313127, guid: f1241f5de4b8c17438b8ada10c67d5d4, type: 3}
+  m_PrefabInstance: {fileID: 1280256448}
+  m_PrefabAsset: {fileID: 0}
 --- !u!64 &1281981646
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -36351,6 +36570,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Personaje
       objectReference: {fileID: 0}
+    - target: {fileID: 7709218811489143174, guid: 39f336527858cd646a9369de6225f395, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -36359,11 +36582,6 @@ PrefabInstance:
 --- !u!4 &1497271077 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4792574712124611633, guid: 39f336527858cd646a9369de6225f395, type: 3}
-  m_PrefabInstance: {fileID: 1497271076}
-  m_PrefabAsset: {fileID: 0}
---- !u!95 &1497271078 stripped
-Animator:
-  m_CorrespondingSourceObject: {fileID: 4326295275651948888, guid: 39f336527858cd646a9369de6225f395, type: 3}
   m_PrefabInstance: {fileID: 1497271076}
   m_PrefabAsset: {fileID: 0}
 --- !u!64 &1498402537
@@ -36468,6 +36686,7 @@ GameObject:
   - component: {fileID: 1511429808}
   - component: {fileID: 1511429813}
   - component: {fileID: 1511429812}
+  - component: {fileID: 1511429814}
   m_Layer: 6
   m_Name: "Marceline \xB7 encuentro de combate"
   m_TagString: Untagged
@@ -36490,8 +36709,8 @@ MonoBehaviour:
   corruptedModel: {fileID: 435504668}
   purifiedModel: {fileID: 163464317}
   effects: {fileID: 173775434}
-  attackClip: {fileID: 1697954173703203939, guid: 6e423b8b33123d241ba8918e9d565e57, type: 3}
-  hurtClip: {fileID: 2649775823248478447, guid: 6e423b8b33123d241ba8918e9d565e57, type: 3}
+  attackClip: {fileID: 0}
+  hurtClip: {fileID: 0}
 --- !u!114 &1511429809
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -36504,7 +36723,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7c76ebad83773ab499f675352c9a9a5e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HoraAventura.CombatHealth
-  maximum: 90
+  maximum: 255
 --- !u!136 &1511429810
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -36562,30 +36781,31 @@ MonoBehaviour:
   animator: {fileID: 435504670}
   currentPoses:
     idle: Base Layer.MAR_Corrupt_Idle
-    move: Base Layer.MAR_Corrupt_Walk
+    move: Base Layer.MAR_Corrupt_Float
     talk: Base Layer.MAR_Corrupt_Idle
     interact: Base Layer.MAR_Corrupt_Idle
-    flee: Base Layer.MAR_Corrupt_Walk
+    flee: Base Layer.MAR_Corrupt_Float
     alert: Base Layer.MAR_Corrupt_Alert
-    weakened: Base Layer.MAR_Corrupt_Defeated
+    weakened: Base Layer.MAR_Corrupt_Stun
   purifiedPoses:
-    idle: Base Layer.MAR_Float_Idle
-    move: Base Layer.MAR_Float_Move
+    idle: Base Layer.MAR_Idle
+    move: Base Layer.MAR_Walk
     talk: Base Layer.MAR_Talk
-    interact: Base Layer.MAR_Interact
-    flee: Base Layer.MAR_Float_Move
-    alert: Base Layer.MAR_Power_Alert
-    weakened: Base Layer.MAR_Defeated
+    interact: Base Layer.MAR_Talk
+    flee: Base Layer.MAR_Walk
+    alert: Base Layer.MAR_Idle
+    weakened: Base Layer.MAR_Idle
   patrol: []
-  hoverHeight: 0.54
+  hoverHeight: 0.48
   worldMask:
     serializedVersion: 2
     m_Bits: 1
-  perceptionRadius: 6.9
+  perceptionRadius: 9
   thinkInterval: 0.2
   thinkOffset: 0
   encounter: {fileID: 1511429808}
   localThreat: {fileID: 0}
+  offersDialogueAfterPurification: 0
   npcId: noche.marceline
   dialogueLines: []
 --- !u!195 &1511429813
@@ -36610,6 +36830,28 @@ NavMeshAgent:
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 1
+--- !u!114 &1511429814
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1511429807}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc5f627b9700a984fa63ec9c47e90666, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HoraAventura.RealmBoss
+  soloHealth: 255
+  healthPerAlly: 95
+  damage: 16
+  radius: 3
+  reach: 6
+  tint: {r: 0.8, g: 0.48, b: 1, a: 1}
+  ringMaterial: {fileID: 2100000, guid: d94c017a07f43f9438f2a44366df88f7, type: 2}
+  secondForm: {fileID: 1280256450}
+  attackPose: Base Layer.MAR_Corrupt_PowerBurst
+  secondAttackPose: Base Layer.MAR_Bat_Fly
 --- !u!64 &1511559202
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -41791,6 +42033,78 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 8583276391384837636, guid: 421b49f1f7a798b4d8d31fa786729eea, type: 3}
+--- !u!1001 &1873274369
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 802685145}
+    m_Modifications:
+    - target: {fileID: 4263578515822841569, guid: 9acaaaee77383f549ba8bb2fb5577193, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4263578515822841569, guid: 9acaaaee77383f549ba8bb2fb5577193, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4263578515822841569, guid: 9acaaaee77383f549ba8bb2fb5577193, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4263578515822841569, guid: 9acaaaee77383f549ba8bb2fb5577193, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4263578515822841569, guid: 9acaaaee77383f549ba8bb2fb5577193, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4263578515822841569, guid: 9acaaaee77383f549ba8bb2fb5577193, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4263578515822841569, guid: 9acaaaee77383f549ba8bb2fb5577193, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4263578515822841569, guid: 9acaaaee77383f549ba8bb2fb5577193, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4263578515822841569, guid: 9acaaaee77383f549ba8bb2fb5577193, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4263578515822841569, guid: 9acaaaee77383f549ba8bb2fb5577193, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6784123739290684155, guid: 9acaaaee77383f549ba8bb2fb5577193, type: 3}
+      propertyPath: m_Name
+      value: "Hunson \xB7 corrompida"
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 9acaaaee77383f549ba8bb2fb5577193, type: 3}
+--- !u!4 &1873274370 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4263578515822841569, guid: 9acaaaee77383f549ba8bb2fb5577193, type: 3}
+  m_PrefabInstance: {fileID: 1873274369}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &1873274371 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 6724932052676102845, guid: 9acaaaee77383f549ba8bb2fb5577193, type: 3}
+  m_PrefabInstance: {fileID: 1873274369}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1873274372 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6784123739290684155, guid: 9acaaaee77383f549ba8bb2fb5577193, type: 3}
+  m_PrefabInstance: {fileID: 1873274369}
+  m_PrefabAsset: {fileID: 0}
 --- !u!64 &1875741122
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -42507,6 +42821,9 @@ GameObject:
   - component: {fileID: 1915954847}
   - component: {fileID: 1915954846}
   - component: {fileID: 1915954845}
+  - component: {fileID: 1915954850}
+  - component: {fileID: 1915954849}
+  - component: {fileID: 1915954848}
   m_Layer: 6
   m_Name: Hunson
   m_TagString: Untagged
@@ -42545,35 +42862,36 @@ MonoBehaviour:
   displayName: Hunson
   speech: "La niebla enga\xF1a. Busca caminos entre las mesetas."
   visual: {fileID: 802685145}
-  animator: {fileID: 1497271078}
+  animator: {fileID: 1873274371}
   currentPoses:
-    idle: Base Layer.HUN_Float_Idle
-    move: Base Layer.HUN_Float_Move
+    idle: Base Layer.HUN_Corrupt_Idle
+    move: Base Layer.HUN_Corrupt_Walk
+    talk: Base Layer.HUN_Corrupt_Idle
+    interact: Base Layer.HUN_Corrupt_Idle
+    flee: Base Layer.HUN_Corrupt_Walk
+    alert: Base Layer.HUN_Corrupt_Alert
+    weakened: Base Layer.HUN_Corrupt_Stun
+  purifiedPoses:
+    idle: Base Layer.HUN_Idle
+    move: Base Layer.HUN_Walk
     talk: Base Layer.HUN_Talk
     interact: Base Layer.HUN_Talk
-    flee: Base Layer.HUN_Float_Move
-    alert: Base Layer.HUN_Power_Alert
-    weakened: Base Layer.HUN_Defeated
-  purifiedPoses:
-    idle: 
-    move: 
-    talk: 
-    interact: 
-    flee: 
-    alert: 
-    weakened: 
+    flee: Base Layer.HUN_Walk
+    alert: Base Layer.HUN_Idle
+    weakened: Base Layer.HUN_Idle
   patrol:
   - {x: -9.400002, y: 51.240578, z: 29.999977}
   - {x: -5.199996, y: 51.197495, z: 26.199974}
-  hoverHeight: 0.68
+  hoverHeight: 0
   worldMask:
     serializedVersion: 2
     m_Bits: 1
-  perceptionRadius: 8
+  perceptionRadius: 9
   thinkInterval: 0.221
   thinkOffset: 0.049
-  encounter: {fileID: 0}
+  encounter: {fileID: 1915954849}
   localThreat: {fileID: 1511429812}
+  offersDialogueAfterPurification: 1
   npcId: noche.hunson
   dialogueLines:
   - "La niebla enga\xF1a. Busca caminos entre las mesetas."
@@ -42622,6 +42940,58 @@ CapsuleCollider:
   m_Height: 1.8
   m_Direction: 1
   m_Center: {x: 0, y: 0.9, z: 0}
+--- !u!114 &1915954848
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1915954843}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc5f627b9700a984fa63ec9c47e90666, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HoraAventura.RealmBoss
+  soloHealth: 320
+  healthPerAlly: 110
+  damage: 19
+  radius: 3.2
+  reach: 6.5
+  tint: {r: 0.75, g: 0.38, b: 1, a: 1}
+  ringMaterial: {fileID: 2100000, guid: d94c017a07f43f9438f2a44366df88f7, type: 2}
+  secondForm: {fileID: 270944979}
+  attackPose: Base Layer.HUN_Corrupt_ShadowCast
+  secondAttackPose: Base Layer.HUN_Monster_Attack02
+--- !u!114 &1915954849
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1915954843}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09e581c6a9217254d925273b261212de, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HoraAventura.CombatTarget
+  corruptedModel: {fileID: 1873274372}
+  purifiedModel: {fileID: 832055874}
+  effects: {fileID: 173775434}
+  attackClip: {fileID: 0}
+  hurtClip: {fileID: 0}
+--- !u!114 &1915954850
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1915954843}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c76ebad83773ab499f675352c9a9a5e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HoraAventura.CombatHealth
+  maximum: 320
 --- !u!64 &1917557837
 MeshCollider:
   m_ObjectHideFlags: 0

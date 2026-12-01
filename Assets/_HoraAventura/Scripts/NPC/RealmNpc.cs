@@ -29,6 +29,8 @@ namespace HoraAventura
         [SerializeField] private float thinkOffset;
         [SerializeField] private CombatTarget encounter;
         [SerializeField] private RealmNpc localThreat;
+        [SerializeField] private bool offersDialogueAfterPurification;
+        private RealmBoss Boss => encounter ? encounter.Boss : null;
 
         [SerializeField] private string npcId;
         [SerializeField, TextArea] private string[] dialogueLines;
@@ -60,6 +62,9 @@ namespace HoraAventura
                 health = encounter ? encounter.Health.Current : 0,
                 state = (int)State,
                 windup = encounter && encounter.WindingUp,
+                maximum = encounter ? encounter.Health.Maximum : 0,
+                phase = Boss ? Boss.Phase : (byte)0,
+                warning = Boss && Boss.TelegraphActive ? Boss.WarningCenter : Vector3.zero,
                 motion = new MotionFrame { position = transform.position, yaw = transform.eulerAngles.y, pitch = hover }
             };
             RealmAnimation.Capture(animator, ref frame.motion);
@@ -75,7 +80,9 @@ namespace HoraAventura
             if (replicaFrames++ == 0) transform.SetPositionAndRotation(frame.motion.position, Quaternion.Euler(0,frame.motion.yaw,0));
             if (encounter)
             {
-                bool purified = State == NpcState.Purified || State == NpcState.Ally;
+                bool purified = State == NpcState.Purified || State == NpcState.Ally ||
+                    (offersDialogueAfterPurification && IsDialogueState(State));
+                if (Boss && !purified) Boss.SetPhase(frame.phase);
                 encounter.ApplyReplica(frame, purified);
                 if (purified && !usesPurifiedPoses)
                 {
@@ -83,6 +90,11 @@ namespace HoraAventura
                     usesPurifiedPoses = true;
                     replicaPose = 0;
                 }
+            }
+            if (encounter && !usesPurifiedPoses && animator != encounter.CurrentAnimator)
+            {
+                animator = encounter.CurrentAnimator;
+                replicaPose = 0;
             }
             RealmAnimation.Apply(animator, frame.motion, ref replicaPose);
         }
@@ -101,12 +113,15 @@ namespace HoraAventura
         public PlayerCombat Target => target;
         public float Hover => hover;
 
+        private static bool IsDialogueState(NpcState state) => state == NpcState.Idle || state == NpcState.Patrol ||
+            state == NpcState.Talk || state == NpcState.Interact;
+
         public override bool CanInteract => State == NpcState.Weakened || State == NpcState.Purified ||
-            (!encounter && (State == NpcState.Idle || State == NpcState.Patrol || State == NpcState.Talk));
+            ((!encounter || offersDialogueAfterPurification) && IsDialogueState(State));
         public override string InteractionLabel => State switch
         {
             NpcState.Weakened => "Purificar " + displayName,
-            NpcState.Purified => "Reclutar " + displayName,
+            NpcState.Purified when !offersDialogueAfterPurification => "Reclutar " + displayName,
             NpcState.Talk => dialogue != null && line == dialogue.Lines.Length - 1 ?
                 (dialogue.Action == DialogueAction.Accept ? "Aceptar misión" : dialogue.Action == DialogueAction.Claim ? "Recibir recompensa" : "Confirmar") : "Continuar",
             _ => "Hablar con " + displayName
@@ -156,6 +171,11 @@ namespace HoraAventura
             if (State == NpcState.Combat && target) encounter.TickAttack(target);
             if (dormant && hover < .015f) return;
             UpdateHover();
+            if (encounter && !usesPurifiedPoses && animator != encounter.CurrentAnimator)
+            {
+                animator = encounter.CurrentAnimator;
+                pose = 0;
+            }
             Animate();
         }
 
@@ -167,7 +187,7 @@ namespace HoraAventura
             {
                 target = conversation = null;
                 if (encounter) encounter.CancelAttack();
-                SetState(encounter ? NpcState.Corrupted : NpcState.Idle, .35f);
+                SetState(encounter && encounter.State == CorruptionState.Corrupted ? NpcState.Corrupted : NpcState.Idle, .35f);
                 Halt();
                 return;
             }
@@ -188,7 +208,7 @@ namespace HoraAventura
                 }
             }
 
-            if (State == NpcState.Purified) return;
+            if (State == NpcState.Purified && !offersDialogueAfterPurification) return;
             if (State == NpcState.Ally)
             {
                 if (!Living(leader)) leader = FindNearest(32f, false);
@@ -227,7 +247,7 @@ namespace HoraAventura
             if (found != target)
             {
                 target = found;
-                encounter.CancelAttack();
+                if (!Boss) encounter.CancelAttack();
             }
 
             if (!target || (target.transform.position - home).sqrMagnitude > 17f * 17f)
@@ -246,6 +266,7 @@ namespace HoraAventura
             {
                 Face(target.transform.position);
                 if (Time.time < holdUntil) return;
+                if (Boss) Boss.Begin();
                 SetState(NpcState.Combat);
             }
 
@@ -377,7 +398,7 @@ namespace HoraAventura
                 case NpcState.Weakened:
                     if (QuestCampaign.Current.Record(QuestEvent.Purify, npcId)) PresentPurified(true);
                     break;
-                case NpcState.Purified:
+                case NpcState.Purified when !offersDialogueAfterPurification:
                     if (!QuestCampaign.Current.Record(QuestEvent.Recruit, npcId)) break;
                     leader = player;
                     SetState(NpcState.Ally);
@@ -448,7 +469,7 @@ namespace HoraAventura
 
         private void Animate()
         {
-            if (encounter && encounter.HoldsPose)
+            if (encounter && (encounter.HoldsPose || (Boss && Boss.TelegraphActive)))
             {
                 pose = 0;
                 return;
@@ -467,7 +488,7 @@ namespace HoraAventura
             };
 
             int hash = Animator.StringToHash(name);
-            if (hash == pose) return;
+            if (hash == pose || !animator.HasState(0, hash)) return;
             pose = hash;
             animator.CrossFadeInFixedTime(hash, .10f);
         }
@@ -484,13 +505,15 @@ namespace HoraAventura
             string text = talking ? (State == NpcState.Interact ? "Conversación completada" : dialogue?.Lines[line] ?? speech) : State switch
             {
                 NpcState.Weakened => "Debilitado · E para purificar",
-                NpcState.Purified => "Purificado · E para reclutar",
+                NpcState.Purified => offersDialogueAfterPurification ? "Purificado · E para hablar" : "Purificado · E para reclutar",
                 NpcState.Ally => "Aliado · siguiendo",
                 NpcState.Alert => "En alerta",
                 NpcState.Combat when encounter.WindingUp || replicatedWindup => "Prepara un ataque",
-                _ => $"Corrompido · {encounter.Health.Current}/{encounter.Health.Maximum}"
+                _ => IsDialogueState(State) && offersDialogueAfterPurification ? "A salvo" : $"Corrompido · {encounter.Health.Current}/{encounter.Health.Maximum}"
             };
             GUILayout.Label(displayName + " · " + text);
+            if (Boss && encounter.State == CorruptionState.Corrupted)
+                GUILayout.Label($"Fase {Boss.Phase} · {encounter.Health.Current}/{encounter.Health.Maximum}");
             if (State == NpcState.Talk && dialogue != null) GUILayout.Label($"E · {InteractionLabel}  ({line + 1}/{dialogue.Lines.Length})");
             GUILayout.EndArea();
         }

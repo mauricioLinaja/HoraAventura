@@ -10,6 +10,12 @@ namespace HoraAventura
         public bool Depleted => Current == 0;
 
         private void Awake() => Restore();
+        internal void SetMaximum(int value, bool restore)
+        {
+            maximum = Mathf.Max(1, value);
+            Current = restore ? maximum : Mathf.Min(Current, maximum);
+        }
+
         public void Restore() => Current = maximum;
         internal void ApplyReplica(int current) => Current = Mathf.Clamp(current, 0, maximum);
 

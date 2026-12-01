@@ -16,26 +16,30 @@ namespace HoraAventura
         private float attackAt, readyAt, poseUntil;
         private PlayerCombat windupTarget;
 
+        public RealmBoss Boss { get; private set; }
+        internal Animator CurrentAnimator => animator;
         public CombatHealth Health { get; private set; }
         public CorruptionState State { get; private set; }
-        public bool WindingUp => windupTarget;
+        public bool WindingUp => Boss ? Boss.TelegraphActive : windupTarget;
         public bool HoldsPose => Time.time < poseUntil;
         public Animator PurifiedAnimator => purifiedModel.GetComponentInChildren<Animator>();
         public Vector3 AimPoint => corruptedModel.transform.position + Vector3.up * .8f;
 
         private void Awake()
         {
+            Boss = GetComponent<RealmBoss>();
             Health = GetComponent<CombatHealth>();
             animator = corruptedModel.GetComponentInChildren<Animator>();
         }
 
         public bool InRange(PlayerCombat target) => target && target.Health && !target.Health.Depleted &&
-            (target.transform.position - transform.position).sqrMagnitude <= 2.35f * 2.35f &&
+            (target.transform.position - transform.position).sqrMagnitude <= (Boss ? Boss.Reach * Boss.Reach : 2.35f * 2.35f) &&
             !Physics.Linecast(AimPoint, target.transform.position + Vector3.up * .8f, 1, QueryTriggerInteraction.Ignore);
 
         public void TickAttack(PlayerCombat target)
         {
             if (!RealmSession.HasAuthority || State != CorruptionState.Corrupted) return;
+            if (Boss) { Boss.Tick(target); return; }
             if (windupTarget)
             {
                 if (Time.time < attackAt) return;
@@ -53,12 +57,35 @@ namespace HoraAventura
             effects.Burst(transform.position + Vector3.up * .32f, new Color(1f, .64f, .26f), 13);
         }
 
-        public void CancelAttack() => windupTarget = null;
+        public void CancelAttack()
+        {
+            windupTarget = null;
+            if (Boss) Boss.Cancel();
+        }
+
+        internal void SwitchCorruptedVisual(GameObject model)
+        {
+            corruptedModel.SetActive(false);
+            corruptedModel = model;
+            corruptedModel.SetActive(true);
+            animator = corruptedModel.GetComponentInChildren<Animator>();
+        }
+
+        internal void PlayBossPose(string pose)
+        {
+            int hash = Animator.StringToHash(pose);
+            if (animator.HasState(0, hash)) animator.CrossFadeInFixedTime(hash, .08f);
+        }
+
+        internal void ShowBossImpact(Vector3 center, Color tint) => effects.Burst(center + Vector3.up * .4f, tint, 16);
 
         public void TakeStrike(int damage, Color tint)
         {
-            if (!RealmSession.HasAuthority || State != CorruptionState.Corrupted || !Health.Damage(damage)) return;
-            CancelAttack();
+            if (!RealmSession.HasAuthority || State != CorruptionState.Corrupted || damage <= 0) return;
+            if (Boss) Boss.Begin();
+            if (!Health.Damage(damage)) return;
+            if (Boss) Boss.OnDamage();
+            else CancelAttack();
             readyAt = Time.time + 1.25f;
             effects.Burst(AimPoint, tint, 8);
             if (Health.Depleted)
@@ -69,13 +96,14 @@ namespace HoraAventura
             }
 
             Play(hurtClip, .06f);
-            poseUntil = Time.time + .32f;
+            if (!Boss || !Boss.TelegraphActive) poseUntil = Time.time + .32f;
         }
 
         public void Purify(bool showEffects = true)
         {
             if (!RealmSession.HasAuthority || State == CorruptionState.Purified) return;
             State = CorruptionState.Purified;
+            if (Boss) Boss.Cancel();
             corruptedModel.SetActive(false);
             purifiedModel.SetActive(true);
             if (showEffects) effects.Burst(purifiedModel.transform.position + Vector3.up * .8f, new Color(.47f, 1f, .82f), 19);
@@ -93,6 +121,11 @@ namespace HoraAventura
                 if (rescued) effects.Burst(purifiedModel.transform.position + Vector3.up * .8f, Color.cyan, 19);
             }
             State = next;
+            if (Boss)
+            {
+                Health.SetMaximum(frame.maximum, false);
+                Boss.ApplyWarning(frame.windup && !purified, frame.warning);
+            }
             Health.ApplyReplica(frame.health);
         }
 

@@ -275,6 +275,186 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1473724161}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &133978012
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 133978013}
+  - component: {fileID: 133978019}
+  - component: {fileID: 133978018}
+  - component: {fileID: 133978017}
+  - component: {fileID: 133978016}
+  - component: {fileID: 133978015}
+  - component: {fileID: 133978014}
+  m_Layer: 6
+  m_Name: "Guardi\xE1n de Chicle \xB7 Jefe"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &133978013
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 133978012}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 7, y: 0.083378896, z: 59.99998}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1916598527}
+  m_Father: {fileID: 1002366564}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &133978014
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 133978012}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc5f627b9700a984fa63ec9c47e90666, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HoraAventura.RealmBoss
+  soloHealth: 270
+  healthPerAlly: 95
+  damage: 17
+  radius: 3
+  reach: 5.5
+  tint: {r: 1, g: 0.46, b: 0.74, a: 1}
+  ringMaterial: {fileID: 2100000, guid: d94c017a07f43f9438f2a44366df88f7, type: 2}
+  secondForm: {fileID: 0}
+  attackPose: Base Layer.GGU_Boss_Slam
+  secondAttackPose: Base Layer.GGU_Boss_Shockwave
+--- !u!114 &133978015
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 133978012}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f2e48380dfa5664fb6663952a5678a3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HoraAventura.RealmNpc
+  displayName: "Guardi\xE1n de Chicle"
+  speech: 
+  visual: {fileID: 1916598527}
+  animator: {fileID: 1939408662}
+  currentPoses:
+    idle: Base Layer.GGU_Boss_Idle
+    move: Base Layer.GGU_Boss_Walk
+    talk: Base Layer.GGU_Boss_Idle
+    interact: Base Layer.GGU_Boss_Idle
+    flee: Base Layer.GGU_Boss_Walk
+    alert: Base Layer.GGU_Boss_Roar
+    weakened: Base Layer.GGU_Boss_Stun
+  purifiedPoses:
+    idle: Base Layer.GGU_Idle
+    move: Base Layer.GGU_Walk
+    talk: Base Layer.GGU_Greet
+    interact: Base Layer.GGU_Greet
+    flee: Base Layer.GGU_Walk
+    alert: Base Layer.GGU_Idle
+    weakened: Base Layer.GGU_Idle
+  patrol: []
+  hoverHeight: 0
+  worldMask:
+    serializedVersion: 2
+    m_Bits: 1
+  perceptionRadius: 9
+  thinkInterval: 0.2
+  thinkOffset: 0
+  encounter: {fileID: 133978017}
+  localThreat: {fileID: 0}
+  offersDialogueAfterPurification: 0
+  npcId: dulce.guardian-chicle
+  dialogueLines: []
+--- !u!195 &133978016
+NavMeshAgent:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 133978012}
+  m_Enabled: 1
+  m_AgentTypeID: 0
+  m_Radius: 0.46
+  m_Speed: 3.5
+  m_Acceleration: 8
+  avoidancePriority: 39
+  m_AngularSpeed: 450
+  m_StoppingDistance: 0.2
+  m_AutoTraverseOffMeshLink: 1
+  m_AutoBraking: 1
+  m_AutoRepath: 1
+  m_Height: 1.8
+  m_BaseOffset: 0
+  m_WalkableMask: 4294967295
+  m_ObstacleAvoidanceType: 1
+--- !u!114 &133978017
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 133978012}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09e581c6a9217254d925273b261212de, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HoraAventura.CombatTarget
+  corruptedModel: {fileID: 1939408663}
+  purifiedModel: {fileID: 1052864695}
+  effects: {fileID: 1103873802}
+  attackClip: {fileID: 0}
+  hurtClip: {fileID: 0}
+--- !u!114 &133978018
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 133978012}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c76ebad83773ab499f675352c9a9a5e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HoraAventura.CombatHealth
+  maximum: 270
+--- !u!136 &133978019
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 133978012}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.5
+  m_Height: 1.8
+  m_Direction: 1
+  m_Center: {x: 0, y: 0.9, z: 0}
 --- !u!1 &159861867
 GameObject:
   m_ObjectHideFlags: 0
@@ -407,6 +587,7 @@ MonoBehaviour:
   thinkOffset: 0
   encounter: {fileID: 159861868}
   localThreat: {fileID: 0}
+  offersDialogueAfterPurification: 0
   npcId: dulce.guardia
   dialogueLines: []
 --- !u!195 &159861873
@@ -1264,6 +1445,7 @@ MonoBehaviour:
   thinkOffset: 0.147
   encounter: {fileID: 0}
   localThreat: {fileID: 159861872}
+  offersDialogueAfterPurification: 0
   npcId: dulce.menta
   dialogueLines:
   - "Puedo se\xF1alarte la salida cuando est\xE9s listo para viajar."
@@ -2374,6 +2556,7 @@ Transform:
   - {fileID: 1946796652}
   - {fileID: 1848127531}
   - {fileID: 760764025}
+  - {fileID: 133978013}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1013731690
@@ -2601,6 +2784,77 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1052864693
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1916598527}
+    m_Modifications:
+    - target: {fileID: 3743901597071491479, guid: 1f3d179e885f5d0469b7353874e96f80, type: 3}
+      propertyPath: m_Name
+      value: "GuardianChicle \xB7 normal"
+      objectReference: {fileID: 0}
+    - target: {fileID: 3743901597071491479, guid: 1f3d179e885f5d0469b7353874e96f80, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8580936937254768213, guid: 1f3d179e885f5d0469b7353874e96f80, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8580936937254768213, guid: 1f3d179e885f5d0469b7353874e96f80, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8580936937254768213, guid: 1f3d179e885f5d0469b7353874e96f80, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8580936937254768213, guid: 1f3d179e885f5d0469b7353874e96f80, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8580936937254768213, guid: 1f3d179e885f5d0469b7353874e96f80, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8580936937254768213, guid: 1f3d179e885f5d0469b7353874e96f80, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8580936937254768213, guid: 1f3d179e885f5d0469b7353874e96f80, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8580936937254768213, guid: 1f3d179e885f5d0469b7353874e96f80, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8580936937254768213, guid: 1f3d179e885f5d0469b7353874e96f80, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8580936937254768213, guid: 1f3d179e885f5d0469b7353874e96f80, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 1f3d179e885f5d0469b7353874e96f80, type: 3}
+--- !u!4 &1052864694 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8580936937254768213, guid: 1f3d179e885f5d0469b7353874e96f80, type: 3}
+  m_PrefabInstance: {fileID: 1052864693}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1052864695 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3743901597071491479, guid: 1f3d179e885f5d0469b7353874e96f80, type: 3}
+  m_PrefabInstance: {fileID: 1052864693}
+  m_PrefabAsset: {fileID: 0}
 --- !u!64 &1087246744
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -8973,6 +9227,7 @@ MonoBehaviour:
   thinkOffset: 0.098
   encounter: {fileID: 0}
   localThreat: {fileID: 159861872}
+  offersDialogueAfterPurification: 0
   npcId: dulce.gomita
   dialogueLines:
   - Los puentes siguen abiertos. Nos reuniremos cerca de la plaza.
@@ -9155,6 +9410,111 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 436745519598841537, guid: 5e62a5ea3cd50f14b8f09279918feba4, type: 3}
+--- !u!1 &1916598526
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1916598527}
+  m_Layer: 0
+  m_Name: "Presentaci\xF3n NPC"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1916598527
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1916598526}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1052864694}
+  - {fileID: 1939408661}
+  m_Father: {fileID: 133978013}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1939408660
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1916598527}
+    m_Modifications:
+    - target: {fileID: 3772741503300008397, guid: 8334a363a0796ab48bcabe308ebf0291, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3772741503300008397, guid: 8334a363a0796ab48bcabe308ebf0291, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3772741503300008397, guid: 8334a363a0796ab48bcabe308ebf0291, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3772741503300008397, guid: 8334a363a0796ab48bcabe308ebf0291, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3772741503300008397, guid: 8334a363a0796ab48bcabe308ebf0291, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3772741503300008397, guid: 8334a363a0796ab48bcabe308ebf0291, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3772741503300008397, guid: 8334a363a0796ab48bcabe308ebf0291, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3772741503300008397, guid: 8334a363a0796ab48bcabe308ebf0291, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3772741503300008397, guid: 8334a363a0796ab48bcabe308ebf0291, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3772741503300008397, guid: 8334a363a0796ab48bcabe308ebf0291, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4835142422980565822, guid: 8334a363a0796ab48bcabe308ebf0291, type: 3}
+      propertyPath: m_Name
+      value: "GuardianChicle \xB7 corrompida"
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 8334a363a0796ab48bcabe308ebf0291, type: 3}
+--- !u!4 &1939408661 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3772741503300008397, guid: 8334a363a0796ab48bcabe308ebf0291, type: 3}
+  m_PrefabInstance: {fileID: 1939408660}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &1939408662 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 562176150722950142, guid: 8334a363a0796ab48bcabe308ebf0291, type: 3}
+  m_PrefabInstance: {fileID: 1939408660}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1939408663 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4835142422980565822, guid: 8334a363a0796ab48bcabe308ebf0291, type: 3}
+  m_PrefabInstance: {fileID: 1939408660}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1942255511
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9296,6 +9656,7 @@ MonoBehaviour:
   thinkOffset: 0.049
   encounter: {fileID: 0}
   localThreat: {fileID: 159861872}
+  offersDialogueAfterPurification: 0
   npcId: dulce.canela
   dialogueLines:
   - Puedo avisar a los vecinos si aparece otro guardia corrompido.

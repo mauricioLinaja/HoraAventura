@@ -8728,6 +8728,77 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 1993283733347609320, guid: fed3f25ad2dae66439e2235b606f00cf, type: 3}
+--- !u!1001 &197505776
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 856279570}
+    m_Modifications:
+    - target: {fileID: 17579092698097782, guid: bc3623d827213e34b97111070c6386c0, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 17579092698097782, guid: bc3623d827213e34b97111070c6386c0, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 17579092698097782, guid: bc3623d827213e34b97111070c6386c0, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 17579092698097782, guid: bc3623d827213e34b97111070c6386c0, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 17579092698097782, guid: bc3623d827213e34b97111070c6386c0, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 17579092698097782, guid: bc3623d827213e34b97111070c6386c0, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 17579092698097782, guid: bc3623d827213e34b97111070c6386c0, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 17579092698097782, guid: bc3623d827213e34b97111070c6386c0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 17579092698097782, guid: bc3623d827213e34b97111070c6386c0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 17579092698097782, guid: bc3623d827213e34b97111070c6386c0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2126266902347299737, guid: bc3623d827213e34b97111070c6386c0, type: 3}
+      propertyPath: m_Name
+      value: "PrincesaFlama \xB7 normal"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2126266902347299737, guid: bc3623d827213e34b97111070c6386c0, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: bc3623d827213e34b97111070c6386c0, type: 3}
+--- !u!4 &197505777 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 17579092698097782, guid: bc3623d827213e34b97111070c6386c0, type: 3}
+  m_PrefabInstance: {fileID: 197505776}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &197505778 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2126266902347299737, guid: bc3623d827213e34b97111070c6386c0, type: 3}
+  m_PrefabInstance: {fileID: 197505776}
+  m_PrefabAsset: {fileID: 0}
 --- !u!64 &200292440
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -25308,6 +25379,78 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 2811125919684497083, guid: fed3f25ad2dae66439e2235b606f00cf, type: 3}
+--- !u!1001 &441962007
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 856279570}
+    m_Modifications:
+    - target: {fileID: 5364448301336561361, guid: 3c903fc1415124142b740c1c04d66d58, type: 3}
+      propertyPath: m_Name
+      value: "PrincesaFlama \xB7 corrompida"
+      objectReference: {fileID: 0}
+    - target: {fileID: 6584933865164459495, guid: 3c903fc1415124142b740c1c04d66d58, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6584933865164459495, guid: 3c903fc1415124142b740c1c04d66d58, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6584933865164459495, guid: 3c903fc1415124142b740c1c04d66d58, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6584933865164459495, guid: 3c903fc1415124142b740c1c04d66d58, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6584933865164459495, guid: 3c903fc1415124142b740c1c04d66d58, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6584933865164459495, guid: 3c903fc1415124142b740c1c04d66d58, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6584933865164459495, guid: 3c903fc1415124142b740c1c04d66d58, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6584933865164459495, guid: 3c903fc1415124142b740c1c04d66d58, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6584933865164459495, guid: 3c903fc1415124142b740c1c04d66d58, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6584933865164459495, guid: 3c903fc1415124142b740c1c04d66d58, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 3c903fc1415124142b740c1c04d66d58, type: 3}
+--- !u!4 &441962008 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6584933865164459495, guid: 3c903fc1415124142b740c1c04d66d58, type: 3}
+  m_PrefabInstance: {fileID: 441962007}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &441962009 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 1264406187339624076, guid: 3c903fc1415124142b740c1c04d66d58, type: 3}
+  m_PrefabInstance: {fileID: 441962007}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &441962010 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5364448301336561361, guid: 3c903fc1415124142b740c1c04d66d58, type: 3}
+  m_PrefabInstance: {fileID: 441962007}
+  m_PrefabAsset: {fileID: 0}
 --- !u!64 &445565722
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -32213,6 +32356,8 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2009484214}
+  - {fileID: 197505777}
+  - {fileID: 441962008}
   m_Father: {fileID: 1882123063}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!64 &857806850
@@ -34540,6 +34685,7 @@ MonoBehaviour:
   thinkOffset: 0.049
   encounter: {fileID: 0}
   localThreat: {fileID: 1201961478}
+  offersDialogueAfterPurification: 0
   npcId: fuego.flambo
   dialogueLines:
   - Me mantengo sobre el camino para evitar la lava.
@@ -36504,6 +36650,7 @@ MonoBehaviour:
   thinkOffset: 0.147
   encounter: {fileID: 0}
   localThreat: {fileID: 1201961478}
+  offersDialogueAfterPurification: 0
   npcId: fuego.lobo
   dialogueLines:
   - "Las rocas de aqu\xED son peligrosas. Sigue la ruta marcada."
@@ -38512,6 +38659,7 @@ MonoBehaviour:
   thinkOffset: 0
   encounter: {fileID: 1201961474}
   localThreat: {fileID: 0}
+  offersDialogueAfterPurification: 0
   npcId: fuego.guardia
   dialogueLines: []
 --- !u!195 &1201961479
@@ -50729,6 +50877,9 @@ GameObject:
   - component: {fileID: 1882123066}
   - component: {fileID: 1882123065}
   - component: {fileID: 1882123064}
+  - component: {fileID: 1882123069}
+  - component: {fileID: 1882123068}
+  - component: {fileID: 1882123067}
   m_Layer: 6
   m_Name: Princesa Flama
   m_TagString: Untagged
@@ -50767,35 +50918,36 @@ MonoBehaviour:
   displayName: Princesa Flama
   speech: "Si las brasas se acercan, al\xE9jate de las orillas del cauce."
   visual: {fileID: 856279570}
-  animator: {fileID: 2009484215}
+  animator: {fileID: 441962009}
   currentPoses:
-    idle: Base Layer.FP_Float_Idle
+    idle: Base Layer.FP_Corrupt_Idle
+    move: Base Layer.FP_Corrupt_Walk
+    talk: Base Layer.FP_Corrupt_Idle
+    interact: Base Layer.FP_Corrupt_Idle
+    flee: Base Layer.FP_Corrupt_Walk
+    alert: Base Layer.FP_Corrupt_Alert
+    weakened: Base Layer.FP_Corrupt_Stun
+  purifiedPoses:
+    idle: Base Layer.FP_Idle
     move: Base Layer.FP_Walk
     talk: Base Layer.FP_Talk
-    interact: Base Layer.FP_Interact
+    interact: Base Layer.FP_Talk
     flee: Base Layer.FP_Walk
-    alert: Base Layer.FP_Combat_Alert
-    weakened: Base Layer.FP_Defeated
-  purifiedPoses:
-    idle: 
-    move: 
-    talk: 
-    interact: 
-    flee: 
-    alert: 
-    weakened: 
+    alert: Base Layer.FP_Idle
+    weakened: Base Layer.FP_Idle
   patrol:
   - {x: 7.1, y: 52.24996, z: 71.39994}
   - {x: 5.3, y: 52.338356, z: 67.599945}
-  hoverHeight: 0.44
+  hoverHeight: 0
   worldMask:
     serializedVersion: 2
     m_Bits: 1
-  perceptionRadius: 8
+  perceptionRadius: 9
   thinkInterval: 0.242
   thinkOffset: 0.098
-  encounter: {fileID: 0}
+  encounter: {fileID: 1882123068}
   localThreat: {fileID: 1201961478}
+  offersDialogueAfterPurification: 1
   npcId: fuego.princesa
   dialogueLines:
   - "Si las brasas se acercan, al\xE9jate de las orillas del cauce."
@@ -50844,6 +50996,58 @@ CapsuleCollider:
   m_Height: 1.8
   m_Direction: 1
   m_Center: {x: 0, y: 0.9, z: 0}
+--- !u!114 &1882123067
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1882123062}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc5f627b9700a984fa63ec9c47e90666, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HoraAventura.RealmBoss
+  soloHealth: 290
+  healthPerAlly: 100
+  damage: 17
+  radius: 3.1
+  reach: 6.1
+  tint: {r: 1, g: 0.54, b: 0.18, a: 1}
+  ringMaterial: {fileID: 2100000, guid: d94c017a07f43f9438f2a44366df88f7, type: 2}
+  secondForm: {fileID: 0}
+  attackPose: Base Layer.FP_Corrupt_Fireball
+  secondAttackPose: Base Layer.FP_Corrupt_FireWave
+--- !u!114 &1882123068
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1882123062}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09e581c6a9217254d925273b261212de, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HoraAventura.CombatTarget
+  corruptedModel: {fileID: 441962010}
+  purifiedModel: {fileID: 197505778}
+  effects: {fileID: 40525560}
+  attackClip: {fileID: 0}
+  hurtClip: {fileID: 0}
+--- !u!114 &1882123069
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1882123062}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c76ebad83773ab499f675352c9a9a5e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HoraAventura.CombatHealth
+  maximum: 290
 --- !u!64 &1884966677
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -53365,6 +53569,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Personaje
       objectReference: {fileID: 0}
+    - target: {fileID: 2126266902347299737, guid: bc3623d827213e34b97111070c6386c0, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5194275165276125896, guid: bc3623d827213e34b97111070c6386c0, type: 3}
       propertyPath: m_CullingMode
       value: 1
@@ -53377,11 +53585,6 @@ PrefabInstance:
 --- !u!4 &2009484214 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 17579092698097782, guid: bc3623d827213e34b97111070c6386c0, type: 3}
-  m_PrefabInstance: {fileID: 2009484213}
-  m_PrefabAsset: {fileID: 0}
---- !u!95 &2009484215 stripped
-Animator:
-  m_CorrespondingSourceObject: {fileID: 5194275165276125896, guid: bc3623d827213e34b97111070c6386c0, type: 3}
   m_PrefabInstance: {fileID: 2009484213}
   m_PrefabAsset: {fileID: 0}
 --- !u!64 &2013412262

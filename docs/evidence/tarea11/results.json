@@ -1,0 +1,94 @@
+{
+  "editor": "6000.5.6f1",
+  "build": {
+    "target": "Windows64 Development",
+    "errors": 0,
+    "warnings": 0
+  },
+  "local": {
+    "method": "Play Mode through Unity MCP. Test positions and strikes injected; boss ticks and purification were live.",
+    "encounters": [
+      {
+        "realm": "ReinoDulce",
+        "id": "dulce.guardian-chicle",
+        "health": 270,
+        "phaseTwo": true,
+        "alternate": false,
+        "telegrafo": true,
+        "damage": 17,
+        "purified": true,
+        "campaignTalk": false
+      },
+      {
+        "realm": "ReinoHelado",
+        "id": "helado.pinguino-corrompido",
+        "health": 225,
+        "phaseTwo": true,
+        "alternate": false,
+        "telegrafo": true,
+        "damage": 15,
+        "purified": true,
+        "campaignTalk": false
+      },
+      {
+        "realm": "ReinoFuego",
+        "id": "fuego.princesa",
+        "health": 290,
+        "phaseTwo": true,
+        "alternate": false,
+        "telegrafo": true,
+        "damage": 17,
+        "purified": true,
+        "campaignTalk": true
+      },
+      {
+        "realm": "Nocheosfera",
+        "id": "noche.marceline",
+        "health": 255,
+        "phaseTwo": true,
+        "alternate": true,
+        "telegrafo": true,
+        "damage": 16,
+        "purified": true,
+        "campaignTalk": false
+      },
+      {
+        "realm": "Nocheosfera",
+        "id": "noche.hunson",
+        "health": 320,
+        "phaseTwo": true,
+        "alternate": true,
+        "telegrafo": true,
+        "damage": 19,
+        "purified": true,
+        "campaignTalk": true
+      }
+    ],
+    "guardianRestoredAfterReturn": true
+  },
+  "cooperative": {
+    "transport": "LAN loopback",
+    "processes": [
+      12172,
+      6244,
+      26964,
+      10744,
+      3408
+    ],
+    "joinCounts": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "maxBossHealth": 650,
+    "warningsReplicated": 4,
+    "dynamicTargetChanged": true,
+    "phaseReplicated": 4,
+    "purificationReplicated": 4,
+    "hostSaved": true,
+    "localDamageOnClientRejected": true,
+    "runtimeErrors": 0
+  }
+}

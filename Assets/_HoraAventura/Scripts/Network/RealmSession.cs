@@ -28,7 +28,7 @@ namespace HoraAventura
         public static PlayerCombat LocalActor => Current && Current.local ? Current.local.Combat : null;
 
         private const string InputMessage = "hora.input.1";
-        private const string FrameMessage = "hora.realm.1";
+        private const string FrameMessage = "hora.realm.3";
         private const string CampaignMessage = "hora.campaign.1";
         private const string DialogueMessage = "hora.dialogue.1";
         private readonly Dictionary<ulong, Peer> peers = new Dictionary<ulong, Peer>(Capacity);
@@ -88,7 +88,7 @@ namespace HoraAventura
                 EnableSceneManagement = true,
                 TickRate = 30,
                 PlayerPrefab = null,
-                ProtocolVersion = 2
+                ProtocolVersion = 3
             };
             manager.ConnectionApprovalCallback += Approve;
             manager.OnServerStarted += RegisterServer;
@@ -501,8 +501,11 @@ namespace HoraAventura
             foreach (var npc in frame.npcs)
             {
                 writer.WriteValueSafe((byte)npc.state);
-                writer.WriteValueSafe((byte)npc.health);
+                writer.WriteValueSafe((ushort)npc.health);
+                writer.WriteValueSafe((ushort)npc.maximum);
+                writer.WriteValueSafe(npc.phase);
                 writer.WriteValueSafe(npc.windup);
+                if (npc.phase != 0 && npc.windup) writer.WriteValueSafe(npc.warning);
                 WriteMotion(writer, npc.motion);
             }
             manager.CustomMessagingManager.SendNamedMessage(FrameMessage, client, writer, NetworkDelivery.UnreliableSequenced);
@@ -564,10 +567,15 @@ namespace HoraAventura
             for (int i = 0; i < npcCount; i++)
             {
                 reader.ReadValueSafe(out byte state);
-                reader.ReadValueSafe(out byte health);
+                reader.ReadValueSafe(out ushort health);
+                reader.ReadValueSafe(out ushort maximum);
+                reader.ReadValueSafe(out byte phase);
                 reader.ReadValueSafe(out bool windup);
+                Vector3 warning = default;
+                if (phase != 0 && windup) reader.ReadValueSafe(out warning);
                 var motion = ReadMotion(reader);
-                orderedNpcs[i].ApplyFrame(new NpcFrame { state = state, health = health, windup = windup, motion = motion });
+                orderedNpcs[i].ApplyFrame(new NpcFrame { state = state, health = health, maximum = maximum,
+                    phase = phase, warning = warning, windup = windup, motion = motion });
             }
         }
 

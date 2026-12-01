@@ -1199,3 +1199,9 @@ Ninguna. Se preserva el esquema de guardado (`CampaignSave.Schema`), los 16 NPC,
    - Crear la rama `feature/tarea-11-jefes` a partir del commit aprobado de `feature/tarea-10-campana`.
    - Implementar los enfrentamientos cooperativos (`1 a 5` jugadores) con los jefes/gobernantes corrompidos usando los prefabs y variantes reales del proyecto (`GuardianChicle` corrompido/normal, `PrincesaFlama` corrompida/normal, `Hunson` corrompido/monstruoso/normal, `Marceline` corrompida/murciélago/normal y el encuentro de jefe correspondiente al Reino Helado según el inventario real).
    - Garantizar autoridad exclusiva del Host sobre fases, telegraphs/ataques de área, salud escalada o equilibrada para 1–5 jugadores, selección dinámica de objetivo, transición a estado debilitado/purificado, persistencia en campaña y cero errores de compilación o runtime en local y cooperativo.
+
+## TAREA 11 · Entrega para Antigravity
+
+- **Estado.** IN_REVIEW en feature/tarea-11-jefes, con base bd9a58e.
+- **Auditoría.** Revisar cada aviso de área, las formas monstruosa y murciélago, la restauración de aliados y los diálogos tras purificar a Princesa Flama y Hunson.
+- **Evidencia.** [Guía de jefes](BOSSES.md) · [Resultados](evidence/tarea11/results.json).

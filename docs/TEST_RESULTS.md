@@ -130,3 +130,11 @@ Verificación mediante Unity MCP `script eval` en Play Mode y `console status`. 
 - **Alcance.** La partida de prueba cooperativa completó cuatro misiones principales y el rescate de Marceline. La pasada local cubrió los cuatro rescates. Quedan por verificar un recorrido manual y esta campaña en Relay.
 
 [Guía](CAMPAIGN.md) · [Resultados](evidence/tarea10/results.json).
+
+## TAREA 11 · Jefes cooperativos
+
+- **Play Mode.** Los cinco encuentros mostraron aviso, aplicaron daño, entraron en fase dos y se purificaron. Marceline y Hunson cambiaron de modelo. Tras la purificación, Princesa Flama y Hunson volvieron al diálogo. El Guardián reapareció como aliado al volver a Reino Dulce.
+- **Cooperativo.** El lobby incorporó de 1 a 5 procesos Windows por LAN. Los cuatro clientes del Guardián recibieron 650 puntos de salud inicial, el aviso, la segunda fase y su estado de aliado. El Host cambió de objetivo al mover a otro jugador más cerca y fue el único en guardar. Los intentos locales de daño desde el cliente fueron rechazados.
+- **Alcance.** La sonda colocó jugadores cerca de los jefes e invocó golpes y proximidad. El build y los logs de red se revisaron sin errores. Quedan por auditar visualmente los avisos durante un recorrido manual y probar los otros cuatro jefes con clientes conectados.
+
+[Guía](BOSSES.md) · [Evidencia](evidence/tarea11/results.json).
