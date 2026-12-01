@@ -93,12 +93,13 @@ Estados válidos: `PENDING`, `IN_PROGRESS`, `BLOCKED`, `IN_REVIEW`, `CHANGES_REQ
 - **Implementación.** Escenario 3D del Santuario de los Portales (cinco pedestales escalonados con anillos emisivos y círculo rúnico central, cuatro arcos arquitectónicos 3D con gema superior y vórtices animados, pavimento pulido reflectante, columnas con estandartes, braseros, cristales y horizonte), interfaz `uGUI`/TMP con los 5 retratos renderizados desde los modelos del juego, panel derecho `ESCUADRA (1/5)` sincronizado, etiquetas compactas, sub-barra auto-ocultable en sala y cinemática de salida con Cinemachine y Timeline.
 - **Pruebas.** Capturas reales a `1920 × 1080` en pre-sala y sala activa (`146.9 FPS`, CPU `6.74 ms`, GPU `5.17 ms`, `341 draw calls`, `0` warnings de fuentes TMP) y pasadas progresivas Windows de 1 a 5 jugadores por LAN y Unity Relay (`0` errores en 10 logs). [Guía](LOBBY.md) · [Especificación](LOBBY_REDESIGN_SPEC.md) · [Resultados](TEST_RESULTS.md#tarea-09--verificación-del-rediseño) · [Evidencia](evidence/tarea09/results.json).
 - **Revisión de Antigravity.** `APPROVED` (30 de noviembre de 2026). Verificados en `ea776ee` los 890 assets con `.meta`, las capturas reales `pre-sala-1920x1080.png` y `sala-lista-1920x1080.png`, la resolución de los 5 hallazgos `HIGH`, el rendimiento a 1080p y las pruebas multijugador de 1 a 5 jugadores en LAN y Relay en [REVIEW_LOG.md](REVIEW_LOG.md#tarea-09--verificación-final-de-rediseño-y-supervisión-técnica-antigravity). Autorizada la transición a **TAREA 10**.
-## TAREA 10 · IN_REVIEW
+## TAREA 10 · DONE
 
 - **Objetivo.** Campaña de los cuatro reinos con cuatro misiones principales, cuatro rescates secundarios y diálogos en español.
-- **Implementación.** Los informes abren el encargo del reino siguiente. La ruta final vuelve a Dulce antes de la entrega en Nocheosfera. Los aliados se restauran en sus reinos de origen y los clientes reciben el diario del Host.
-- **Pruebas.** Ocho entregas y doce sellos en Play Mode, cuatro aliados, recuperación del respaldo y recorrido cooperativo por LAN. [Guía](CAMPAIGN.md) · [Evidencia](evidence/tarea10/results.json).
-- **Revisión de Antigravity.** Pendiente en la rama feature/tarea-10-campana.
+- **Dependencias.** TAREA 09 aprobada en `db05853`, sistema de misiones (`TAREA 07`), multijugador (`TAREA 08`) y cuatro reinos (`TAREA 03`).
+- **Implementación.** Ocho `QuestDefinition` conectadas a través de Reino Dulce, Reino Helado, Reino de Fuego y Nocheosfera (`12` Sellos de Luz), nuevos `QuestMarker` (`fuego.faro`, `noche.eco`), prioridad de diálogos en `QuestCampaign.DialogueFor()`, protección de reclutamiento tras purificación, diario con desplazamiento y sincronización cooperativa Host-Authoritative con respaldo `progress.json.bak`.
+- **Pruebas.** Ocho entregas, doce sellos, cuatro aliados purificados y reclutados, recuperación desde respaldo en Play Mode y recorrido cooperativo LAN en los cuatro reinos con `0` errores de compilación ni runtime. [Guía](CAMPAIGN.md) · [Resultados](TEST_RESULTS.md#tarea-10--campaña-de-los-cuatro-reinos) · [Evidencia](evidence/tarea10/results.json).
+- **Revisión de Antigravity.** `APPROVED` (30 de noviembre de 2026). Verificados en `c6c0ce9` el grafo completo de las 8 misiones contra los 16 NPC y 4 `QuestMarker`, `895` assets con `0` `.meta` faltantes, autoridad del Host en `QuestCampaign.cs` y las pruebas locales y LAN en [REVIEW_LOG.md](REVIEW_LOG.md#tarea-10--informe-de-supervisión-técnica-antigravity). Autorizada la transición a **TAREA 11**.
 
 ## Tareas siguientes
 

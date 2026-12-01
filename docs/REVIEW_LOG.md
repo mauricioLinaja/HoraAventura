@@ -1118,7 +1118,84 @@ Ninguna. Todos los flujos de conexión, selección sin duplicados, `Ready`, cine
 
 ## TAREA 10 · Entrega para Antigravity
 
-- **Estado.** IN_REVIEW en feature/tarea-10-campana, basada en la aprobación db05853.
+- **Estado.** `APPROVED` en `feature/tarea-10-campana` (commit `c6c0ce954867f279bec4dc1c25148c28d6c54aec`), basada en la aprobación `db05853`.
 - **Recorrido.** Empezar en SalaMultijugador y seguir las ocho misiones del diario. La cuarta misión principal conecta los avisos de Dulce y Nocheosfera.
 - **Evidencia.** [Guía](CAMPAIGN.md) · [Pruebas y guardado](evidence/tarea10/results.json).
-- **Dependencia.** TAREA 11 espera la aprobación de campaña.
+- **Dependencia.** TAREA 11 autorizada tras la aprobación de campaña.
+
+---
+
+## TAREA 10 · Informe de Supervisión Técnica (Antigravity)
+
+**Fecha de revisión:** 30 de noviembre de 2026
+**Supervisor:** Antigravity (Senior Unity Technical Director, Architect & QA Lead)
+**Desarrollador Principal:** Codex
+**Commit auditado:** `c6c0ce954867f279bec4dc1c25148c28d6c54aec` (`feature/tarea-10-campana`) frente a `db05853` (`feature/tarea-09-lobby-3d`)
+
+### IDENTIFICADOR
+
+TASK_10
+
+### ESTADO
+
+APPROVED
+
+### CAMBIOS REVISADOS
+
+1. **Integración completa de las 8 misiones de campaña en los 4 reinos (`Assets/_HoraAventura/Resources/Quests/`):**
+   - **Ruta principal (4 misiones, 2 Sellos de Luz c/u = 8 sellos):**
+     - `dulce.luz` (*Una luz para la plaza*, `giverId: dulce.canela`, `prerequisiteId: ""`, objetivos `Talk dulce.menta` → `Explore dulce.baliza`). Diálogo de entrega actualizado para dirigir al jugador hacia Reino Helado (`Criatura de Nieve`).
+     - `helado.huella` (*Huellas bajo la nieve*, `giverId: helado.criatura`, `prerequisiteId: dulce.luz`, objetivos `Explore helado.huellas` → `Talk helado.explorador`). Diálogo de entrega actualizado para dirigir hacia Reino de Fuego (`Princesa Flama`).
+     - `fuego.brasa` (*La brasa que orienta*, `giverId: fuego.princesa`, `prerequisiteId: helado.huella`, objetivos `Talk fuego.flambo` → `Explore fuego.faro`). Diálogo de entrega dirige hacia Nocheosfera (`Hunson`).
+     - `noche.eco` (*El eco de los cuatro reinos*, `giverId: noche.hunson`, `prerequisiteId: fuego.brasa`, objetivos `Talk noche.menta` → `Explore noche.eco` → `Purify noche.marceline` → `Talk dulce.menta` cruzando a Reino Dulce y regreso a `noche.hunson`).
+   - **Rescates secundarios (4 misiones, 1 Sello de Luz c/u = 4 sellos; total = 12 Sellos de Luz):**
+     - `dulce.rescate` (*Volver a casa*, `giverId: dulce.gomita`, `prerequisiteId: dulce.luz`, `Purify` + `Recruit` `dulce.guardia`).
+     - `helado.bandada` (*Una voz en la tormenta*, `giverId: helado.reggaeton`, `prerequisiteId: helado.huella`, `Purify` + `Recruit` `helado.pinguino-corrompido`).
+     - `fuego.guardian` (*De vuelta al puesto*, `giverId: fuego.lobo`, `prerequisiteId: fuego.brasa`, `Purify` + `Recruit` `fuego.guardia`).
+     - `noche.dueto` (*Un sitio en el grupo*, `giverId: noche.flambo`, `prerequisiteId: noche.eco`, `Recruit` `noche.marceline`).
+2. **Escenas de Reino de Fuego y Nocheosfera (`ReinoFuego.unity` y `Nocheosfera.unity`):**
+   - Incorporados los nuevos `QuestMarker` (`fuego.faro` y `noche.eco`) en capa `6`, con `SphereCollider` trigger y referencia `indicator` conectada a su `MeshRenderer`, en línea con los marcadores ya verificados en Reino Dulce y Reino Helado.
+3. **Motor de campaña y reglas de autoridad (`Assets/_HoraAventura/Scripts/Quests/QuestCampaign.cs`):**
+   - `DialogueFor()` prioriza `Ready` → `Available` → `Active` → `Rewarded` y verifica `!definitions.Any(q => NeedsTalk(q, npcId))` para impedir que una recompensa previa bloquee una conversación necesaria para otra misión activa (crítico para el regreso a `dulce.menta` en `noche.eco`).
+   - `Record()` refuerza la invariante `if (type == QuestEvent.Recruit && !updated.purified.Contains(subjectId)) return false;`.
+   - `AdvanceKnown()` reconoce rescates/purificaciones realizados antes de aceptar la misión correspondiente.
+   - `DrawJournal()` añade contador de aliados rescatados/reclutados, desplazamiento con `BeginScrollView`, ordenación de misiones entregadas al final y aviso de cierre cuando `noche.eco` queda recompensada.
+   - Conserva estrictamente la autoridad del Host (`RealmSession.HasAuthority`) en `FinishDialogue()`, `Record()` y guardado en disco, mientras los clientes aplican snapshots validados vía `ApplySnapshot()`.
+
+### PRUEBAS REALIZADAS
+
+1. **Verificación de referencias cruzadas del grafo de misiones y escenas:**
+   - Cotejados todos los `giverId`, `prerequisiteId` y `targetId` de los 8 `QuestDefinition` contra los 16 `npcId` y 4 `markerId` serializados en `ReinoDulce.unity`, `ReinoHelado.unity`, `ReinoFuego.unity` y `Nocheosfera.unity`. Coincidencia exacta `100%`, grafo acíclico y suma exacta de `12` Sellos de Luz.
+2. **Auditoría de integridad de assets y `.meta`:**
+   - Verificados `895` archivos bajo `Assets/_HoraAventura/` con `0` archivos `.meta` faltantes.
+3. **Verificación de evidencia de pruebas locales y cooperativas (`docs/evidence/tarea10/results.json`):**
+   - **Compilación:** `StandaloneWindows64 Development` con `0` errores y `0` advertencias.
+   - **Un jugador (Play Mode):** 8 misiones entregadas, `12` Sellos de Luz, `4` aliados purificados y reclutados (`dulce.guardia`, `helado.pinguino-corrompido`, `fuego.guardia`, `noche.marceline`), protección contra duplicación de recompensas y recuperación íntegra desde `progress.json.bak` (`seals: 12`, `recovered: true`, `recruited: true`).
+   - **Cooperativo LAN (`PIDs 17148` y `27800`):** recorrido por los 4 reinos con ida y vuelta (`ReinoDulce → ReinoHelado → ReinoFuego → Nocheosfera → ReinoDulce → Nocheosfera`), progresión de sellos sincronizada (`2 → 4 → 6 → 9`), reclutamiento de Marceline replicado (`marcelineRecruitmentReplicated: true`), mutaciones de cliente rechazadas (`clientMutationRejected: true`), escritura en disco exclusiva del Host (`onlyHostSaved: true`) y `0` errores de runtime.
+
+### RESULTADOS
+
+- **Correcto (`PASS`):**
+  - La campaña de los cuatro reinos está completamente conectada, es coherente en español, resiste rescates fuera de orden y corrupción de archivo de guardado, mantiene compatibilidad con los IDs de `TAREA 07` y respeta el modelo Host-Authoritative en cooperativo.
+
+### PROBLEMAS ENCONTRADOS
+
+Ningún defecto bloqueante. Se dejan dos notas de seguimiento para la fase de QA (**TAREA 13**):
+1. Completar una pasada cooperativa de la campaña sobre **Unity Relay** y un recorrido manual completo con gráficos en la fase de QA (`TAREA 13`).
+2. Evaluar en `TAREA 13` la migración estética del diario in-game (`DrawJournal()` en `OnGUI`) a `uGUI`/`TMP` para unificar su presentación con el Lobby 3D de `TAREA 09`.
+
+### REGRESIONES
+
+Ninguna. Se preserva el esquema de guardado (`CampaignSave.Schema`), los 16 NPC, el combate, la purificación/reclutamiento y el Lobby 3D de las tareas anteriores.
+
+### RESULTADO FINAL
+
+**Aprobado (`APPROVED`).** La **TAREA 10 — Campaña** queda cerrada como `DONE`.
+
+### PRÓXIMA ACCIÓN
+
+1. **Cerrar TAREA 10:** Marcar `TAREA 10` como `DONE` en `docs/TASK_BOARD.md`.
+2. **Autorizar inicio de `TAREA 11 — Jefes`:**
+   - Crear la rama `feature/tarea-11-jefes` a partir del commit aprobado de `feature/tarea-10-campana`.
+   - Implementar los enfrentamientos cooperativos (`1 a 5` jugadores) con los jefes/gobernantes corrompidos usando los prefabs y variantes reales del proyecto (`GuardianChicle` corrompido/normal, `PrincesaFlama` corrompida/normal, `Hunson` corrompido/monstruoso/normal, `Marceline` corrompida/murciélago/normal y el encuentro de jefe correspondiente al Reino Helado según el inventario real).
+   - Garantizar autoridad exclusiva del Host sobre fases, telegraphs/ataques de área, salud escalada o equilibrada para 1–5 jugadores, selección dinámica de objetivo, transición a estado debilitado/purificado, persistencia en campaña y cero errores de compilación o runtime en local y cooperativo.
