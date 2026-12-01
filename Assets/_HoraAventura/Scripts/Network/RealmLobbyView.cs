@@ -109,14 +109,19 @@ namespace HoraAventura
             status.text = launching ? "Iniciando viaje" : connected ? "Sala abierta" :
                 inRoom ? "Conectando..." : string.IsNullOrWhiteSpace(session.StatusText) ? "Sin conexión" : session.StatusText;
             connectionIndicator.color = connected ? Ready : Waiting;
-            squadTitle.text = $"ESCUADRA ({snapshot.players.Length}/{RealmSession.Capacity})";
+            squadTitle.SetText("ESCUADRA ({0}/{1})", snapshot.players.Length, RealmSession.Capacity);
             interfaceFrame.gameObject.SetActive(!launching);
 
             for (int i = 0; i < heroButtons.Length; i++)
             {
-                int slot = i;
-                heroButtons[i].interactable = !launching && (!inRoom || connected) &&
-                    !snapshot.players.Any(p => p.slot == slot && !p.own);
+                bool occupiedByOther = false;
+                foreach (var player in snapshot.players)
+                {
+                    if (player.slot != i || player.own) continue;
+                    occupiedByOther = true;
+                    break;
+                }
+                heroButtons[i].interactable = !launching && (!inRoom || connected) && !occupiedByOther;
                 bool current = i == selected;
                 heroButtons[i].image.color = current ? new Color32(18, 91, 122, 255) : Color.white;
                 heroBadges[i].gameObject.SetActive(current);

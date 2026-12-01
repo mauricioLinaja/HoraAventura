@@ -31,6 +31,9 @@ namespace HoraAventura
         }
 
         private LobbySnapshot remoteLobby = new LobbySnapshot();
+        private LobbySnapshot hostLobby;
+        private int hostLobbyConnections = -1;
+        private bool lobbyChanged = true;
         private double lobbyLaunchTime;
         private bool sentAlias;
         private string localAlias = "";
@@ -39,8 +42,26 @@ namespace HoraAventura
         internal int PreferredHero => prefer;
         internal bool IsConnectedToRoom => manager && manager.IsConnectedClient;
         internal double LobbyClock => manager.ServerTime.Time;
-        internal LobbySnapshot LobbyView => IsHost
-            ? SnapshotFor(NetworkManager.ServerClientId) : remoteLobby;
+        internal LobbySnapshot LobbyView
+        {
+            get
+            {
+                if (!IsHost) return remoteLobby;
+                int connections = manager.ConnectedClientsIds.Count;
+                if (hostLobby == null || hostLobbyConnections != connections)
+                {
+                    hostLobby = SnapshotFor(NetworkManager.ServerClientId);
+                    hostLobbyConnections = connections;
+                }
+                return hostLobby;
+            }
+        }
+
+        private void InvalidateLobby()
+        {
+            hostLobby = null;
+            lobbyChanged = true;
+        }
         internal bool CanLaunch => IsHost && InLobby && !changing && !closing &&
             !internetConnecting && lobbyLaunchTime <= 0 && peers.Count > 0 &&
             peers.Count == manager.ConnectedClientsIds.Count && peers.Values.All(p => p.ready);
@@ -50,7 +71,11 @@ namespace HoraAventura
             localAlias = CleanAlias(value);
             sentAlias = false;
             if (!IsHost || !InLobby || lobbyLaunchTime > 0) return;
-            if (peers.TryGetValue(NetworkManager.ServerClientId, out var host)) host.alias = localAlias;
+            if (peers.TryGetValue(NetworkManager.ServerClientId, out var host) && host.alias != localAlias)
+            {
+                host.alias = localAlias;
+                InvalidateLobby();
+            }
         }
 
         internal void ChooseHero(int slot)
@@ -73,6 +98,7 @@ namespace HoraAventura
             if (!CanLaunch) return false;
             // Give all connected clients the same start timestamp before Timeline plays.
             lobbyLaunchTime = LobbyClock + .65;
+            InvalidateLobby();
             PublishLobby();
             return true;
         }
@@ -80,6 +106,7 @@ namespace HoraAventura
         private void AbortLaunch()
         {
             lobbyLaunchTime = 0;
+            InvalidateLobby();
             StatusText = "La partida se detuvo. Confirmen que están listos.";
         }
 
@@ -89,6 +116,8 @@ namespace HoraAventura
             lobbySendAt = 0f;
             sentAlias = false;
             remoteLobby = new LobbySnapshot();
+            lobbyPublishConnections = -1;
+            InvalidateLobby();
         }
 
         private static string CleanAlias(string value) => string.IsNullOrEmpty(value) ? "" :
@@ -133,7 +162,9 @@ namespace HoraAventura
             switch (action)
             {
                 case 0:
-                    player.alias = CleanAlias(alias);
+                    string cleanAlias = CleanAlias(alias);
+                    if (player.alias == cleanAlias) return;
+                    player.alias = cleanAlias;
                     break;
                 case 1:
                     if (value < 0 || value >= Capacity || peers.Values.Any(p => p != player && p.slot == value)) return;
@@ -143,9 +174,13 @@ namespace HoraAventura
                     if (IsHost && sender == NetworkManager.ServerClientId) prefer = value;
                     break;
                 case 2:
-                    if (value <= 1) player.ready = value == 1;
+                    if (value > 1 || player.ready == (value == 1)) return;
+                    player.ready = value == 1;
                     break;
+                default:
+                    return;
             }
+            InvalidateLobby();
         }
 
         private LobbySnapshot SnapshotFor(ulong viewer)
@@ -163,8 +198,14 @@ namespace HoraAventura
             return new LobbySnapshot { players = players, launchTime = lobbyLaunchTime };
         }
 
+        private int lobbyPublishConnections = -1;
+
         private void PublishLobby()
         {
+            int connections = manager.ConnectedClientsIds.Count;
+            if (!lobbyChanged && connections == lobbyPublishConnections) return;
+            lobbyChanged = false;
+            lobbyPublishConnections = connections;
             foreach (ulong id in manager.ConnectedClientsIds)
             {
                 if (id == NetworkManager.ServerClientId || !peers.TryGetValue(id, out var player)) continue;
@@ -190,6 +231,7 @@ namespace HoraAventura
                 if (lobbyLaunchTime > 0 && LobbyClock >= lobbyLaunchTime + CinematicDuration)
                 {
                     lobbyLaunchTime = 0;
+                    InvalidateLobby();
                     LoadRealm(FirstRealm);
                 }
                 else if (Time.unscaledTime >= lobbySendAt)

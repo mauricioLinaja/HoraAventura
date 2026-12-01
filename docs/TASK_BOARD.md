@@ -117,9 +117,15 @@ Estados válidos: `PENDING`, `IN_PROGRESS`, `BLOCKED`, `IN_REVIEW`, `CHANGES_REQ
 - **Pruebas.** Secuencia completa y persistencia verificadas en Play Mode, cinco partidas cooperativas LAN independientes de 1 a 5 procesos Windows (`cinematicsObserved == players`, `0` errores de runtime) y prueba de estrés de red con 5 jugadores y 24 NPC. [Guía](FINAL_BATTLE.md) · [Resultados](TEST_RESULTS.md#tarea-12--batalla-final) · [Evidencia](evidence/tarea12/results.json).
 - **Revisión de Antigravity.** `APPROVED` (1 de diciembre de 2026). Verificados en `d4d8b1f` los `905` assets con `0` `.meta` faltantes, materiales URP de `Art/Final/`, las 4 poses en `AnimatorController`, la persistencia en `CampaignSave`, el crecimiento/fragmentación de `FastBufferWriter` y las pruebas locales y LAN de 1 a 5 procesos en [REVIEW_LOG.md](REVIEW_LOG.md#tarea-12--informe-de-supervisión-técnica-antigravity). Autorizada la transición a **TAREA 13**.
 
+## TAREA 13 · IN_REVIEW
+
+- **Objetivo.** Optimización y QA del lobby, los cuatro reinos, el Santuario y el recorrido cooperativo.
+- **Entrega.** Reutilización de instantáneas de red, navegación de Helado y Fuego y grosor de avisos en la batalla final.
+- **Verificación.** [Matriz y método](OPTIMIZACION_QA.md) · [Métricas](evidence/tarea13/rendimiento.csv) · [Resultados](evidence/tarea13/resultados.json).
+- **Revisión de Antigravity.** Pendiente en feature/tarea-13-optimizacion-qa.
+
 ## Tareas siguientes
 
 La dependencia de cada tarea es la aprobación de la anterior según el orden del plan.
 
-- **TAREA 13 · PENDING.** Optimización y QA.
 - **TAREA 14 · PENDING.** Build Windows.

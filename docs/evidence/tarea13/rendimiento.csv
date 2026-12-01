@@ -1,0 +1,13 @@
+build,scene,frames,fps,frame_ms_p50,frame_ms_p95,cpu_main_ms_p50,gpu_ms_p50,player_draw_calls_p50,used_memory_mib_p50,gc_bytes_per_frame_p50,gc_bytes_per_frame_mean
+baseline,SalaMultijugador,180,158.4,5.96,8.8,5.51,1.83,,263.72,1386,1394
+baseline,ReinoDulce,180,93.2,9.88,16.95,9.85,2.66,,340.22,29510,29535
+baseline,ReinoHelado,180,136.9,6.87,10.92,6.83,2.07,,302.21,27574,27727
+baseline,ReinoFuego,180,71.4,13.25,20.71,10.85,6.06,,432.03,29158,29256
+baseline,Nocheosfera,180,74.9,12.07,21.98,11.48,3.04,,434.81,30884,30881
+baseline,SantuarioFractura,180,89.0,10.01,17.7,9.87,2.72,,401.32,24914,24922
+optimized,SalaMultijugador,180,204.5,4.95,6.12,4.51,1.99,,263.81,556,564
+optimized,ReinoDulce,180,141.0,6.97,8.58,6.88,2.11,,340.59,29274,29515
+optimized,ReinoHelado,180,147.5,6.46,9.44,6.42,1.89,,303.56,27826,27977
+optimized,ReinoFuego,180,80.4,11.87,14.79,10.21,5.87,,433.88,29158,29328
+optimized,Nocheosfera,180,102.0,9.5,12.46,9.44,2.72,,436.28,30744,30964
+optimized,SantuarioFractura,180,98.8,8.76,14.34,8.67,2.46,,402.84,24914,24924

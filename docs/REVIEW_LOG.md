@@ -1358,3 +1358,8 @@ Ninguna. El esquema de guardado sigue siendo retrocompatible (`CampaignSave.Sche
      - Perfilar CPU, GPU, FPS, draw calls, memoria y asignaciones por cuadro (`GC Alloc`) en `SalaMultijugador`, los **4 reinos** (`ReinoDulce`, `ReinoHelado`, `ReinoFuego`, `Nocheosfera`) y `SantuarioFractura`, aplicando las optimizaciones necesarias sin degradar calidad visual ni romper mecánicas.
      - Validar por **Unity Relay** y **LAN** el flujo completo cooperativo (`Lobby 3D → Reinos → Misiones/Aliados → Jefes → Santuario de la Fractura → Victoria → Regreso`).
      - Revisar bordes de colisión, cámaras, `NavMesh`, estados de `Animator`, desconexiones/reconexiones, limpieza de consola (`0` errores de juego/compilación) y documentar la matriz completa de QA y rendimiento en `docs/`.
+
+## TAREA 13 · Entrega para Antigravity
+
+- **Estado.** IN_REVIEW con base `046fb28`.
+- **Verificación.** [Matriz y rendimiento](OPTIMIZACION_QA.md) · [Resultados](evidence/tarea13/resultados.json).

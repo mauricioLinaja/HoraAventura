@@ -51,6 +51,7 @@ namespace HoraAventura
         }
 
         private RealmNpc[] orderedNpcs = Array.Empty<RealmNpc>();
+        private readonly RealmFrame worldFrame = new RealmFrame { players = new PlayerFrame[Capacity] };
         private RealmPlayer template, local;
         private NetworkManager manager;
         private UnityTransport transport;
@@ -216,7 +217,11 @@ namespace HoraAventura
             var slot = AvailableSlot(wanted);
             response.Approved = proof && slot >= 0 && !closing && lobbyLaunchTime <= 0;
             response.CreatePlayerObject = false;
-            if (response.Approved) peers[request.ClientNetworkId] = new Peer { slot = slot, alias = host ? localAlias : "" };
+            if (response.Approved)
+            {
+                peers[request.ClientNetworkId] = new Peer { slot = slot, alias = host ? localAlias : "" };
+                InvalidateLobby();
+            }
             else response.Reason = !proof ? "Código incorrecto." : "Sala llena o cerrada.";
         }
 
@@ -254,7 +259,11 @@ namespace HoraAventura
             if (manager.IsServer)
             {
                 if (InLobby && lobbyLaunchTime > 0) AbortLaunch();
-                if (peers.Remove(id, out var peer) && models.Remove(peer.slot, out var actor)) Destroy(actor.gameObject);
+                if (peers.Remove(id, out var peer))
+                {
+                    if (models.Remove(peer.slot, out var actor)) Destroy(actor.gameObject);
+                    InvalidateLobby();
+                }
                 return;
             }
             if (id != manager.LocalClientId && manager.IsConnectedClient || closing) return;
@@ -328,6 +337,7 @@ namespace HoraAventura
                 foreach (var npc in root.GetComponentsInChildren<RealmNpc>()) npcs.Add(npc.NpcId, npc);
             }
             orderedNpcs = npcs.Values.OrderBy(n => n.NpcId, StringComparer.Ordinal).ToArray();
+            worldFrame.npcs = new NpcFrame[orderedNpcs.Length];
             if (template) template.gameObject.SetActive(false);
         }
 
@@ -436,17 +446,22 @@ namespace HoraAventura
 
         private void Publish()
         {
-            var frame = new RealmFrame
-            {
-                realm = realm, sequence = ++sequence,
-                players = models.Values.Select(p => p.CaptureFrame()).ToArray(),
-                npcs = orderedNpcs.Select(n => n.CaptureFrame()).ToArray()
-            };
+            var frame = worldFrame;
+            frame.realm = realm;
+            frame.sequence = ++sequence;
+            frame.playerCount = 0;
+            foreach (var player in models.Values) frame.players[frame.playerCount++] = player.CaptureFrame();
+            for (int i = 0; i < orderedNpcs.Length; i++) frame.npcs[i] = orderedNpcs[i].CaptureFrame();
             var campaign = QuestCampaign.Current.ExportSnapshot();
             foreach (var client in manager.ConnectedClientsIds)
             {
                 if (!peers.TryGetValue(client, out var peer) || !models.TryGetValue(peer.slot, out var actor)) continue;
-                var privateDialogue = npcs.Values.Select(n => n.DialogueFor(actor.Combat)).FirstOrDefault(x => x != null);
+                DialogueFrame privateDialogue = null;
+                foreach (var npc in orderedNpcs)
+                {
+                    privateDialogue = npc.DialogueFor(actor.Combat);
+                    if (privateDialogue != null) break;
+                }
                 if (client == NetworkManager.ServerClientId)
                 {
                     dialogue = privateDialogue;
@@ -487,9 +502,10 @@ namespace HoraAventura
             writer.WriteValueSafe(frame.realm);
             writer.WriteValueSafe(frame.sequence);
             writer.WriteValueSafe((byte)frame.ownSlot);
-            writer.WriteValueSafe((byte)frame.players.Length);
-            foreach (var player in frame.players)
+            writer.WriteValueSafe((byte)frame.playerCount);
+            for (int i = 0; i < frame.playerCount; i++)
             {
+                var player = frame.players[i];
                 writer.WriteValueSafe((byte)player.slot);
                 writer.WriteValueSafe((byte)player.health);
                 WriteMotion(writer, player.motion);

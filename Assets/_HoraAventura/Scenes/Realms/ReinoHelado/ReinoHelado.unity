@@ -347,6 +347,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HoraAventura.RealmPortal
   destinationScene: Assets/_HoraAventura/Scenes/Realms/ReinoFuego/ReinoFuego.unity
   destinationName: Reino de Fuego
+  requiresFinal: 0
 --- !u!54 &34575398
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -3742,6 +3743,7 @@ MonoBehaviour:
   encounter: {fileID: 0}
   localThreat: {fileID: 1468874778}
   offersDialogueAfterPurification: 0
+  bindAgentAfterLoad: 1
   npcId: helado.criatura
   dialogueLines:
   - "La explanada es m\xE1s segura que los bordes del hielo."
@@ -3752,7 +3754,7 @@ NavMeshAgent:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1067907610}
-  m_Enabled: 1
+  m_Enabled: 0
   m_AgentTypeID: 0
   m_Radius: 0.46
   m_Speed: 3.5
@@ -4890,6 +4892,7 @@ MonoBehaviour:
   encounter: {fileID: 1468874774}
   localThreat: {fileID: 0}
   offersDialogueAfterPurification: 0
+  bindAgentAfterLoad: 1
   npcId: helado.pinguino-corrompido
   dialogueLines: []
 --- !u!195 &1468874779
@@ -4899,7 +4902,7 @@ NavMeshAgent:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1468874773}
-  m_Enabled: 1
+  m_Enabled: 0
   m_AgentTypeID: 0
   m_Radius: 0.46
   m_Speed: 3.5
@@ -4936,6 +4939,9 @@ MonoBehaviour:
   secondForm: {fileID: 0}
   attackPose: Base Layer.COR_Attack_01
   secondAttackPose: Base Layer.COR_Attack_03
+  finalEncounter: 0
+  thirdAttackPose: 
+  fourthAttackPose: 
 --- !u!1 &1480550747
 GameObject:
   m_ObjectHideFlags: 0
@@ -6682,6 +6688,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HoraAventura.RealmPortal
   destinationScene: Assets/_HoraAventura/Scenes/Realms/ReinoDulce/ReinoDulce.unity
   destinationName: Reino Dulce
+  requiresFinal: 0
 --- !u!54 &1503025738
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -7978,6 +7985,7 @@ MonoBehaviour:
   encounter: {fileID: 0}
   localThreat: {fileID: 1468874778}
   offersDialogueAfterPurification: 0
+  bindAgentAfterLoad: 1
   npcId: helado.reggaeton
   dialogueLines:
   - Puedo esperar junto a la entrada mientras revisas el portal.
@@ -7988,7 +7996,7 @@ NavMeshAgent:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1833920327}
-  m_Enabled: 1
+  m_Enabled: 0
   m_AgentTypeID: 0
   m_Radius: 0.46
   m_Speed: 3.5
@@ -13131,6 +13139,7 @@ MonoBehaviour:
   encounter: {fileID: 0}
   localThreat: {fileID: 1468874778}
   offersDialogueAfterPurification: 0
+  bindAgentAfterLoad: 1
   npcId: helado.explorador
   dialogueLines:
   - El sendero guarda huellas nuevas. Mantente en el camino.
@@ -13141,7 +13150,7 @@ NavMeshAgent:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1962767968}
-  m_Enabled: 1
+  m_Enabled: 0
   m_AgentTypeID: 0
   m_Radius: 0.46
   m_Speed: 3.5

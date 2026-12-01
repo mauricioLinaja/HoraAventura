@@ -25045,6 +25045,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HoraAventura.RealmPortal
   destinationScene: Assets/_HoraAventura/Scenes/Realms/Nocheosfera/Nocheosfera.unity
   destinationName: Nocheosfera
+  requiresFinal: 0
 --- !u!54 &423387088
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -34686,6 +34687,7 @@ MonoBehaviour:
   encounter: {fileID: 0}
   localThreat: {fileID: 1201961478}
   offersDialogueAfterPurification: 0
+  bindAgentAfterLoad: 1
   npcId: fuego.flambo
   dialogueLines:
   - Me mantengo sobre el camino para evitar la lava.
@@ -34696,7 +34698,7 @@ NavMeshAgent:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 999697238}
-  m_Enabled: 1
+  m_Enabled: 0
   m_AgentTypeID: 0
   m_Radius: 0.46
   m_Speed: 3.5
@@ -36651,6 +36653,7 @@ MonoBehaviour:
   encounter: {fileID: 0}
   localThreat: {fileID: 1201961478}
   offersDialogueAfterPurification: 0
+  bindAgentAfterLoad: 1
   npcId: fuego.lobo
   dialogueLines:
   - "Las rocas de aqu\xED son peligrosas. Sigue la ruta marcada."
@@ -36661,7 +36664,7 @@ NavMeshAgent:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1097241412}
-  m_Enabled: 1
+  m_Enabled: 0
   m_AgentTypeID: 0
   m_Radius: 0.46
   m_Speed: 3.5
@@ -38660,6 +38663,7 @@ MonoBehaviour:
   encounter: {fileID: 1201961474}
   localThreat: {fileID: 0}
   offersDialogueAfterPurification: 0
+  bindAgentAfterLoad: 1
   npcId: fuego.guardia
   dialogueLines: []
 --- !u!195 &1201961479
@@ -38669,7 +38673,7 @@ NavMeshAgent:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1201961473}
-  m_Enabled: 1
+  m_Enabled: 0
   m_AgentTypeID: 0
   m_Radius: 0.46
   m_Speed: 3.5
@@ -40607,6 +40611,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HoraAventura.RealmPortal
   destinationScene: Assets/_HoraAventura/Scenes/Realms/ReinoHelado/ReinoHelado.unity
   destinationName: Reino Helado
+  requiresFinal: 0
 --- !u!54 &1307194804
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -50948,6 +50953,7 @@ MonoBehaviour:
   encounter: {fileID: 1882123068}
   localThreat: {fileID: 1201961478}
   offersDialogueAfterPurification: 1
+  bindAgentAfterLoad: 1
   npcId: fuego.princesa
   dialogueLines:
   - "Si las brasas se acercan, al\xE9jate de las orillas del cauce."
@@ -50958,7 +50964,7 @@ NavMeshAgent:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1882123062}
-  m_Enabled: 1
+  m_Enabled: 0
   m_AgentTypeID: 0
   m_Radius: 0.46
   m_Speed: 3.5
@@ -51018,6 +51024,9 @@ MonoBehaviour:
   secondForm: {fileID: 0}
   attackPose: Base Layer.FP_Corrupt_Fireball
   secondAttackPose: Base Layer.FP_Corrupt_FireWave
+  finalEncounter: 0
+  thirdAttackPose: 
+  fourthAttackPose: 
 --- !u!114 &1882123068
 MonoBehaviour:
   m_ObjectHideFlags: 0

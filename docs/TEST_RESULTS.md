@@ -148,3 +148,13 @@ Verificación mediante Unity MCP `script eval` en Play Mode y `console status`. 
 - **Alcance.** La sonda colocó a los jugadores e invocó golpes para comprobar el flujo. Las pruebas LAN se ejecutaron en un equipo, sin gráficos. Quedan por revisar el equilibrio durante una partida manual y el transporte Relay.
 
 [Guía](FINAL_BATTLE.md) · [Pruebas](evidence/tarea12/results.json).
+
+## TAREA 13 · Optimización y QA
+
+- **LAN · 2 jugadores.** PASS. Ver los hitos registrados por los participantes.
+- **RELAY · 2 jugadores.** PASS. Ver los hitos registrados por los participantes.
+- **LAN · 5 jugadores.** PASS. Ver los hitos registrados por los participantes.
+- **RELAY · 5 jugadores.** PASS. Ver los hitos registrados por los participantes.
+- **Lobby en reposo.** GC mediano de 1386 a 556 B/cuadro. Las métricas del ejecutable pertenecen a una sola pasada por revisión y pueden variar por la carga del equipo.
+- **Draw calls.** La mediana más alta de UnityStats en Play Mode fue 9947 en ReinoFuego, a 1920 × 1080.
+- **Play Mode.** 0 errores registrados en el recorrido del Editor. El suelo, la cámara y el NavMesh se comprobaron al aparecer en las cinco escenas de juego. La sonda de pared del Santuario ejercitó la colisión lateral y el acercamiento de la cámara.

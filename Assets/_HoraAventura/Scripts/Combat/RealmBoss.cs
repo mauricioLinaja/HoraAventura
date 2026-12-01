@@ -141,7 +141,7 @@ namespace HoraAventura
             renderedCenter = position;
             renderedPhase = Phase;
             ring.startColor = ring.endColor = tint;
-            ring.startWidth = ring.endWidth = Phase == 2 ? .14f : .10f;
+            ring.startWidth = ring.endWidth = Phase >= 2 ? .14f : .10f;
             ring.enabled = true;
             for (int i = 0; i < ring.positionCount; i++)
             {

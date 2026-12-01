@@ -57,6 +57,7 @@ namespace HoraAventura
         public int ownSlot;
         public uint sequence;
         public PlayerFrame[] players;
+        public int playerCount;
         public NpcFrame[] npcs;
     }
 
