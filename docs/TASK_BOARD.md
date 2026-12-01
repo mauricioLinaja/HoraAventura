@@ -109,12 +109,13 @@ Estados válidos: `PENDING`, `IN_PROGRESS`, `BLOCKED`, `IN_REVIEW`, `CHANGES_REQ
 - **Pruebas.** Los cinco encuentros verificados en Play Mode y el Guardián de Chicle en cooperativo LAN progresivo de 1 a 5 procesos Windows (`650` HP, replicación en 4 clientes de aviso, Fase 2 y purificación, `0` errores de compilación ni runtime). [Guía](BOSSES.md) · [Resultados](TEST_RESULTS.md#tarea-11--jefes-cooperativos) · [Evidencia](evidence/tarea11/results.json).
 - **Revisión de Antigravity.** `APPROVED` (30 de noviembre de 2026). Verificados en `633ace0` los `896` assets con `0` `.meta` faltantes, los 10 estados de ataque en `AnimatorController`, la compatibilidad con la campaña de `TAREA 10` y las pruebas locales y cooperativas de 1 a 5 procesos en [REVIEW_LOG.md](REVIEW_LOG.md#tarea-11--informe-de-supervisión-técnica-antigravity). Autorizada la transición a **TAREA 12**.
 
-## TAREA 12 · IN_REVIEW
+## TAREA 12 · DONE
 
 - **Objetivo.** Reunión de aliados, cuatro fases cooperativas, purificación y cierre persistente de la Fractura.
-- **Implementación.** Santuario accesible al entregar la misión principal final de Nocheosfera. Dos secuencias Timeline/Cinemachine y envío fragmentado para instantáneas grandes.
-- **Pruebas.** Play Mode y partidas LAN completas con 1 a 5 procesos. [Guía](FINAL_BATTLE.md) · [Evidencia](evidence/tarea12/results.json).
-- **Revisión de Antigravity.** Pendiente en feature/tarea-12-batalla-final.
+- **Dependencias.** TAREA 11 aprobada en `e46969d`, campaña (`TAREA 10`), jefes (`TAREA 11`), Timeline 1.8.12 y Cinemachine 3.1.8.
+- **Implementación.** Escena `SantuarioFractura.unity` con `Navegacion.asset` y materiales URP, desbloqueada desde `Nocheosfera` tras entregar `noche.eco`; `FinalBattle.cs` Host-Authoritative con reunión de los 5 aliados reclutados (`roster` replicado y curación periódica), secuencias `Reunión en el Santuario.playable` y `El cierre de la Fractura.playable`, cuatro fases con tope de daño por umbral (`LimitPhaseDamage`), purificación persistente (`finalCompleted`) y `SendWorld` ampliado a `8192 B` con fragmentación fiable automática por encima de `1024 B` (`ProtocolVersion = 4`).
+- **Pruebas.** Secuencia completa y persistencia verificadas en Play Mode, cinco partidas cooperativas LAN independientes de 1 a 5 procesos Windows (`cinematicsObserved == players`, `0` errores de runtime) y prueba de estrés de red con 5 jugadores y 24 NPC. [Guía](FINAL_BATTLE.md) · [Resultados](TEST_RESULTS.md#tarea-12--batalla-final) · [Evidencia](evidence/tarea12/results.json).
+- **Revisión de Antigravity.** `APPROVED` (1 de diciembre de 2026). Verificados en `d4d8b1f` los `905` assets con `0` `.meta` faltantes, materiales URP de `Art/Final/`, las 4 poses en `AnimatorController`, la persistencia en `CampaignSave`, el crecimiento/fragmentación de `FastBufferWriter` y las pruebas locales y LAN de 1 a 5 procesos en [REVIEW_LOG.md](REVIEW_LOG.md#tarea-12--informe-de-supervisión-técnica-antigravity). Autorizada la transición a **TAREA 13**.
 
 ## Tareas siguientes
 

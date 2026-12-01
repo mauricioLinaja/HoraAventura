@@ -1284,6 +1284,77 @@ Ninguna. Se mantiene la compatibilidad del guardado de campaña, las 8 misiones 
 
 ## TAREA 12 · Entrega para Antigravity
 
-- **Estado.** IN_REVIEW en feature/tarea-12-batalla-final con base e46969d.
+- **Estado.** `APPROVED` en `feature/tarea-12-batalla-final` (commit `d4d8b1f69eb9a8d061aa57b515a52f49270a52d1`), con base `e46969d`.
 - **Recorrido.** Entregar El eco de los cuatro reinos, entrar desde Nocheosfera, comprobar las cuatro fases y purificar el Eco.
 - **Evidencia.** [Guía](FINAL_BATTLE.md) · [Resultados y capacidad del mensaje](evidence/tarea12/results.json).
+
+---
+
+## TAREA 12 · Informe de Supervisión Técnica (Antigravity)
+
+**Fecha de revisión:** 1 de diciembre de 2026
+**Supervisor:** Antigravity (Senior Unity Technical Director, Architect & QA Lead)
+**Desarrollador Principal:** Codex
+**Commit auditado:** `d4d8b1f69eb9a8d061aa57b515a52f49270a52d1` (`feature/tarea-12-batalla-final`) frente a `e46969d` (`feature/tarea-11-jefes`)
+
+### IDENTIFICADOR
+
+TASK_12
+
+### ESTADO
+
+APPROVED
+
+### CAMBIOS REVISADOS
+
+1. **Escena del Santuario de la Fractura y Acceso de Campaña (`SantuarioFractura.unity`, `RealmPortal.cs`, `EditorBuildSettings.asset`):**
+   - Añadida y habilitada en compilación `Assets/_HoraAventura/Scenes/Final/SantuarioFractura.unity` con su `Navegacion.asset` horneada, materiales URP (`Bronce del sello.mat`, `Piedra de obsidiana.mat`, `Fractura violeta.mat`, `Luz de los reinos.mat` con `0` shaders rosados) y portal de retorno a `Nocheosfera`.
+   - En `Nocheosfera.unity` y `RealmPortal.cs`, el portal hacia `Santuario de la Fractura` (`requiresFinal: 1`) permanece bloqueado con aviso claro en español hasta que `QuestCampaign.Current.FinalUnlocked` (`Status("noche.eco") == QuestStatus.Rewarded`) se cumple.
+2. **Orquestación Host-Authoritative de Reunión, 4 Fases, Purificación y Cinemáticas (`FinalBattle.cs`, `RealmBoss.cs`, `CombatTarget.cs`, `RealmNpc.cs`, `RealmPlayer.cs`):**
+   - **Reunión de aliados (`allies` / `roster`):** Al iniciar en el Host, consulta `QuestCampaign.Current.WasRecruited(...)` para los 5 aliados reclutables (`dulce.guardia`, `dulce.guardian-chicle`, `helado.pinguino-corrompido`, `fuego.guardia`, `noche.marceline`), codifica la máscara `uint roster` para replicarla a los clientes y otorga curación periódica (`AllyCount * 2` HP cada `12 s`) a los jugadores vivos durante `Stage.Combat`.
+   - **Cinemáticas sincronizadas (`Timeline` + `Cinemachine`):** `Reunión en el Santuario.playable` (`Stage.Gathering`) y `El cierre de la Fractura.playable` (`Stage.Victory`) sincronizadas con `RealmSession.Current.GameClock` (`ServerTime.Time`), bloqueando entradas y simulación en `RealmPlayer` (`FinalBattle.LocksControls`) y bloqueando agresión/daño al jefe fuera de `Stage.Combat` (`FinalBattle.BlocksBoss(BossId)`).
+   - **Cuatro fases sin salto de umbral (`finalEncounter: 1`):** Salud escalada de `500` HP (1 jugador) a `1260` HP (`500 + 190 * 4` con 5 jugadores). `LimitPhaseDamage()` detiene impactos altos exactamente en los umbrales del `75%`, `50%` y `25%` para garantizar que las 4 fases se jueguen en orden, con cambio de geometría a `Hunson/monstruosa` desde Fase 2, 4 patrones espaciales de telegrafía y 4 estados verificados en `AnimatorController` (`HUN_Corrupt_ShadowCast`, `HUN_Monster_Attack02`, `HUN_Monster_SoulDrain`, `HUN_Monster_Attack01`).
+   - **Purificación y persistencia (`CampaignSave.finalCompleted`, `QuestCampaign.CompleteFinal()`):** Al debilitar `final.eco`, pulsar `E` invoca `FinalBattle.Purify()` en el Host, guarda `finalCompleted = true` (preservado en `CampaignSave.Clone()` y en el respaldo `.bak`), activa `healed`, apaga `fracture`, dispara la cinemática de victoria y restaura directamente `Stage.Complete` al reingresar al Santuario.
+3. **Escalabilidad de Red y Atención a la Precaución de `TAREA 11` (`RealmSession.cs`, `RealmNetworkData.cs`):**
+   - `ProtocolVersion` actualizado a `4` (`FrameMessage = "hora.realm.4"`), incluyendo `FinalBattleFrame` (`initialized`, `stage`, `changedAt`, `roster`).
+   - Atendida íntegramente la precaución técnica de `TAREA 11`: `SendWorld` usa `new FastBufferWriter(1024, Allocator.Temp, 8192)` y conmuta automáticamente de `NetworkDelivery.UnreliableSequenced` (`<= 1024 B`) a `NetworkDelivery.ReliableFragmentedSequenced` (`> 1024 B`).
+
+### PRUEBAS REALIZADAS
+
+1. **Auditoría de integridad de assets, `.meta`, materiales URP y `AnimatorController`:**
+   - Verificados `905` archivos bajo `Assets/_HoraAventura/` con `0` archivos `.meta` faltantes.
+   - Verificados los 4 materiales de `Art/Final/` en shaders URP válidos (`Lit` y `LobbyGlow.shadergraph`) y la existencia de las 4 poses de ataque del encuentro final en sus `AnimatorController`.
+2. **Verificación de evidencia local, cooperativa de 1 a 5 procesos y estrés de buffer (`docs/evidence/tarea12/results.json`):**
+   - **Compilación:** `Windows x64 Development` con `0` errores de compilación C# y `0` advertencias (los 2 avisos de reporte correspondieron al endpoint HTTP de Unity Pipeline durante el build).
+   - **Play Mode:** verificados `roster: 5`, `opening: true`, `damageBlockedDuringOpening: true`, progresión estricta `phases: [1, 2, 3, 4]`, purificación/victoria (`victory: true`) y persistencia al volver a entrar (`restored: true`).
+   - **Cooperativo LAN (`1, 2, 3, 4 y 5` procesos Windows):** en las 5 configuraciones todos los procesos observaron ambas cinemáticas (`cinematicsObserved == players`), las 4 fases, los 5 aliados reunidos, `clientsWithAuthority: 0`, `hostSaved: true` y `runtimeErrors: 0`.
+   - **Prueba de estrés de fragmentación (`bufferStress`):** con 5 jugadores activos se transmitió una instantánea sintética de `5` jugadores + `24` NPC con avisos (`> 1024 B`, hasta `8192 B`) a los 4 clientes sin errores ni interrupción del encuentro en vivo.
+
+### RESULTADOS
+
+- **Correcto (`PASS`):**
+  - La Batalla Final reúne a los aliados rescatados de la campaña, articula sus cuatro fases cooperativas sin saltos de umbral, sincroniza las cinemáticas de reunión y cierre de la Fractura para 1 a 5 jugadores, persiste la victoria en disco y resuelve con solvencia el crecimiento y fragmentación de mensajes de red.
+
+### PROBLEMAS ENCONTRADOS
+
+Ningún defecto bloqueante. Se dejan **dos puntos menores de pulido/cobertura para `TAREA 13 — Optimización y QA`**:
+1. En `RealmBoss.ShowRing` (línea 144), `ring.startWidth = ring.endWidth = Phase == 2 ? .14f : .10f;` puede ajustarse opcionalmente a `Phase >= 2 ? .14f : .10f` para mantener el grosor reforzado también en las Fases 3 y 4.
+2. En `TAREA 13`, ejecutar la validación integral sobre **Unity Relay** (campaña + batalla final), revisar el rendimiento (FPS, CPU, GPU, memoria, GC allocs y tráfico de red en los 4 reinos + Santuario + Lobby) y verificar que no queden warnings evitables ni regresiones de extremo a extremo.
+
+### REGRESIONES
+
+Ninguna. El esquema de guardado sigue siendo retrocompatible (`CampaignSave.Schema = 1` con `finalCompleted` por defecto `false` en guardados previos), y los portales/reinos anteriores mantienen su flujo intacto.
+
+### RESULTADO FINAL
+
+**Aprobado (`APPROVED`).** La **TAREA 12 — Batalla final** queda cerrada como `DONE`.
+
+### PRÓXIMA ACCIÓN
+
+1. **Cerrar TAREA 12:** Marcar `TAREA 12` como `DONE` en `docs/TASK_BOARD.md`.
+2. **Autorizar inicio de `TAREA 13 — Optimización y QA`:**
+   - Crear la rama `feature/tarea-13-optimizacion-qa` a partir del commit aprobado de `feature/tarea-12-batalla-final`.
+   - Ejecutar la auditoría integral de **Optimización, Estabilidad, Red y QA de extremo a extremo**:
+     - Perfilar CPU, GPU, FPS, draw calls, memoria y asignaciones por cuadro (`GC Alloc`) en `SalaMultijugador`, los **4 reinos** (`ReinoDulce`, `ReinoHelado`, `ReinoFuego`, `Nocheosfera`) y `SantuarioFractura`, aplicando las optimizaciones necesarias sin degradar calidad visual ni romper mecánicas.
+     - Validar por **Unity Relay** y **LAN** el flujo completo cooperativo (`Lobby 3D → Reinos → Misiones/Aliados → Jefes → Santuario de la Fractura → Victoria → Regreso`).
+     - Revisar bordes de colisión, cámaras, `NavMesh`, estados de `Animator`, desconexiones/reconexiones, limpieza de consola (`0` errores de juego/compilación) y documentar la matriz completa de QA y rendimiento en `docs/`.
