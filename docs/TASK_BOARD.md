@@ -125,8 +125,13 @@ Estados válidos: `PENDING`, `IN_PROGRESS`, `BLOCKED`, `IN_REVIEW`, `CHANGES_REQ
 - **Pruebas.** Perfilado antes/después en las 6 escenas (`80.4` a `204.5 FPS` en GTX 1650, `p95 <= 14.79 ms`), comprobación de suelo, cámara, colisión y `NavMesh` en Play Mode (`0` errores) y 4 recorridos cooperativos completos (`LAN` y `Unity Relay` con `2` y `5` jugadores, incluyendo desconexión y reingreso por código) desde el Lobby 3D hasta la victoria y regreso (`0` errores). [Matriz y método](OPTIMIZACION_QA.md) · [Métricas](evidence/tarea13/rendimiento.csv) · [Resultados](TEST_RESULTS.md#tarea-13--optimización-y-qa) · [Evidencia](evidence/tarea13/resultados.json).
 - **Revisión de Antigravity.** `APPROVED` (1 de diciembre de 2026). Verificados en `0af5215` los `905` assets con `0` `.meta` faltantes, las optimizaciones de `GC`/red, la eliminación de los 8 avisos de `NavMesh`, las métricas de las 6 escenas y las 4 suites cooperativas completas en LAN y Relay en [REVIEW_LOG.md](REVIEW_LOG.md#tarea-13--informe-de-supervisión-técnica-y-qa-antigravity). Autorizada la transición al hito final **TAREA 14**.
 
-## Tareas siguientes
+## Tareas siguientes (Expansión Mayor v2 previa al Ejecutable — [`EXPANSION_WORLD_GAMEPLAY_SPEC.md`](EXPANSION_WORLD_GAMEPLAY_SPEC.md))
 
-La dependencia de cada tarea es la aprobación de la anterior según el orden del plan.
+La dependencia de cada tarea es la aprobación de la anterior según el orden del plan actualizado. El ejecutable final de Windows se pospone a `TAREA 19` hasta completar y aprobar la expansión solicitada por el usuario.
 
-- **TAREA 14 · PENDING.** Build Windows.
+- **TAREA 14 · PENDING.** Mundo conectado sin costuras (`MundoOoo.unity` con los 4 reinos unidos), spawns simultáneos por reino, barreras fronterizas bloqueadas por misiones, atmósfera regional y culling/interés espacial.
+- **TAREA 15 · PENDING.** Población del 100 % de modelos Blender (`37/37` prefabs en partida, incluidos los 9 aún no usados), IA viva con el banco completo de 561 animaciones, combos enemigos, aliados que pelean y sistema cooperativo `Downed`/`Revive`.
+- **TAREA 16 · PENDING.** Mecánicas profundas inspiradas en referentes cooperativos 3D: Grietas de la Fractura por oleadas (12 arenas), niveles de héroe (1–20), 12 Reliquias de Ooo, puzles regionales, carreras contrarreloj, balizas y 20 coleccionables del Enchiridión.
+- **TAREA 17 · PENDING.** Gran campaña expandida (28+ misiones multi-etapa en español) y reemplazo total de `OnGUI` en partida por HUD estilizado en `uGUI` + `TextMeshPro` con mapa del continente e inventario de reliquias.
+- **TAREA 18 · PENDING.** Optimización integral del continente conectado y QA cooperativo de 1 a 5 jugadores activos simultáneamente en distintos reinos por LAN y Unity Relay (`>= 60 FPS`, `0` errores).
+- **TAREA 19 · PENDING.** Build Final Release para Windows x64 y documentación de entrega.

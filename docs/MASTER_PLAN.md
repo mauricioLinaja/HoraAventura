@@ -28,8 +28,13 @@ Las fuentes de personajes y sus variantes están en [ASSET_INVENTORY.md](ASSET_I
 10. **TAREA 10 · Campaña.** Integrar las misiones de los cuatro reinos.
 11. **TAREA 11 · Jefes.** Crear los enfrentamientos cooperativos con los gobernantes corrompidos.
 12. **TAREA 12 · Batalla final.** Reunir los aliados rescatados, integrar la cinemática, cuatro fases y purificación.
-13. **TAREA 13 · Optimización y QA.** Revisar rendimiento, errores, red y estabilidad.
-14. **TAREA 14 · Build.** Preparar el ejecutable Windows y la documentación de entrega.
+13. **TAREA 13 · Optimización y QA (Base).** Revisar rendimiento, errores, red y estabilidad del prototipo por escenas.
+14. **TAREA 14 · Mundo conectado y barreras.** Unir los cuatro reinos en una sola escena continua (`MundoOoo.unity`) con puentes transitables, aparición simultánea por reino para los jugadores, barreras fronterizas desbloqueables por misiones, atmósfera regional y culling/interés espacial (`docs/EXPANSION_WORLD_GAMEPLAY_SPEC.md`).
+15. **TAREA 15 · Todos los modelos y vida animada.** Integrar el 100 % de los 37 prefabs de Blender (incluidos los 9 prefabs aún sin usar), rutinas vivas con el repertorio completo de los 561 clips exportados, combos enemigos multi-ataque, aliados reclutados que combaten activamente y sistema cooperativo Abatido/Reanimar.
+16. **TAREA 16 · Mecánicas rejugables y progresión RPG.** Grietas de la Fractura por oleadas, niveles de héroe (1–20), 12 Reliquias de Ooo equipables, puzles ambientales por reino, desafíos contrarreloj de anillos, balizas de viaje rápido entre reinos abiertos y coleccionables del Enchiridión.
+17. **TAREA 17 · Gran campaña expandida y HUD `uGUI`.** Ampliar a 28+ misiones principales y secundarias multi-etapa en español y reemplazar todos los paneles `OnGUI` de partida por un HUD moderno en `uGUI` + `TextMeshPro` con mapa del mundo conectado.
+18. **TAREA 18 · Optimización y QA del mundo conectado.** Perfilar FPS, CPU, GPU, draw calls, memoria, GC y ancho de banda en `MundoOoo.unity` con 1 a 5 jugadores repartidos en distintos reinos simultáneamente por LAN y Unity Relay.
+19. **TAREA 19 · Build Windows.** Preparar el ejecutable Release final para Windows x64 y la documentación integral de entrega únicamente tras aprobar `TAREAS 14–18`.
 
 ## Flujo de desarrollo
 

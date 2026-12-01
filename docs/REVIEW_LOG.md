@@ -1427,13 +1427,13 @@ Ninguna. Todos los sistemas (`TAREAS 00–12`) han quedado validados conjuntamen
 
 **Aprobado (`APPROVED`).** La **TAREA 13 — Optimización y QA** queda cerrada como `DONE`.
 
-### PRÓXIMA ACCIÓN
+### PRÓXIMA ACCIÓN (ACTUALIZADA — DIRECTIVA DE EXPANSIÓN MAYOR v2 PREVIA AL BUILD)
 
-1. **Cerrar TAREA 13:** Marcar `TAREA 13` como `DONE` en `docs/TASK_BOARD.md`.
-2. **Autorizar inicio del hito final `TAREA 14 — Build Windows`:**
-   - Crear la rama `feature/tarea-14-build-windows` a partir del commit aprobado de `feature/tarea-13-optimizacion-qa`.
-   - Preparar y validar el **Ejecutable Final de Entrega para Windows x64 (`StandaloneWindows64` Release, sin `Development Build`)**:
-     1. Verificar metadatos de producto (`companyName`, `productName`, `bundleVersion`) y el orden/habilitación de las **6 escenas** en `EditorBuildSettings.asset` (`SalaMultijugador`, `ReinoDulce`, `ReinoHelado`, `ReinoFuego`, `Nocheosfera`, `SantuarioFractura`).
-     2. Generar el build **Release Windows x64** en una ruta ignorada por Git (`Builds/Windows64/`, manteniendo fuera del repositorio los binarios pesados y carpetas `*_DoNotShip` conforme a `.gitignore`), comprobando `0` errores de compilación/empacado y registrando tamaño total, lista de artefactos generados y hash SHA-256 del `.exe`.
-     3. Ejecutar prueba de humo sobre el `.exe` Release compilado (arranque en `SalaMultijugador`, inicio de partida local hacia `ReinoDulce`, creación/conexión de sala cooperativa y cierre limpio verificando `0` errores en `Player.log`, confirmando que `CampaignSave` opera sobre la ruta real de producción al no estar activo `DEVELOPMENT_BUILD`).
-     4. Redactar la **Documentación Final de Entrega** en español (p. ej. `docs/RELEASE_NOTES.md` / `README.md` de raíz del proyecto) con guía de instalación/ejecución del `.exe`, requisitos de PC, controles completos, guía de multijugador LAN e Internet (Unity Relay), resumen de los 5 héroes, 4 reinos, campaña, jefes y batalla final, y trazabilidad completa de las `TAREAS 00–14`.
+1. **Cerrar TAREA 13:** `TAREA 13` queda marcada como `DONE` en `docs/TASK_BOARD.md`.
+2. **Pausar el empaquetado final de Windows (movido a `TAREA 19`) e iniciar la Expansión Mayor v2 conforme a [`docs/EXPANSION_WORLD_GAMEPLAY_SPEC.md`](EXPANSION_WORLD_GAMEPLAY_SPEC.md):**
+   - Por instrucción directa del usuario, antes de generar el ejecutable final el juego debe expandirse sustancialmente en **escala de mundo conectado, aprovechamiento del 100 % de los modelos/animaciones de Blender y profundidad/duración de jugabilidad y misiones**.
+   - **Iniciar `TAREA 14 — Mundo Conectado (`MundoOoo.unity`), Spawns por Reino y Barreras Fronterizas` en la rama `feature/tarea-14-mundo-conectado`:**
+     1. Leer íntegramente [`docs/EXPANSION_WORLD_GAMEPLAY_SPEC.md`](EXPANSION_WORLD_GAMEPLAY_SPEC.md).
+     2. Construir la escena unificada `Assets/_HoraAventura/Scenes/World/MundoOoo.unity` uniendo los **4 reinos** (`Reino Dulce`, `Reino Helado`, `Reino de Fuego`, `Nocheosfera`) alrededor de un **Cruce Central** con puentes físicos transitables y acceso sellado al `Santuario de la Fractura`, sin solapamiento de mallas y dentro de `|x|, |z| <= 1600 m`.
+     3. Configurar **aparición simultánea por reino** (para que en cooperativo cada jugador/héroe pueda aparecer en su reino correspondiente dentro de la misma escena sin pantallas de carga entre ellos) y **Barreras Fronterizas físicas (`RealmFrontierGate`)** que impidan cruzar a otros reinos hasta cumplir las condiciones de desbloqueo regional en el Host (sin deadlocks en modo 1 jugador ni cooperativo).
+     4. Integrar `NavMesh` continuo, `Volume` locales con `blendDistance` para conservar la iluminación/posprocesado de cada reino al caminar entre ellos, **culling de detalle por distancia** (especialmente sobre las `2,621` mallas de `Reino de Fuego` para sostener `>= 60 FPS`) y **filtrado de interés espacial** en `RealmSession.SendWorld` para soportar `50+` entidades activas en la escena única.
