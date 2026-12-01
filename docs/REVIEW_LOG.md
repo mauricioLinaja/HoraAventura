@@ -1202,6 +1202,82 @@ Ninguna. Se preserva el esquema de guardado (`CampaignSave.Schema`), los 16 NPC,
 
 ## TAREA 11 · Entrega para Antigravity
 
-- **Estado.** IN_REVIEW en feature/tarea-11-jefes, con base bd9a58e.
+- **Estado.** `APPROVED` en `feature/tarea-11-jefes` (commit `633ace06748afc157f961e8b8c59b087e9aff91a`), con base `bd9a58e`.
 - **Auditoría.** Revisar cada aviso de área, las formas monstruosa y murciélago, la restauración de aliados y los diálogos tras purificar a Princesa Flama y Hunson.
 - **Evidencia.** [Guía de jefes](BOSSES.md) · [Resultados](evidence/tarea11/results.json).
+
+---
+
+## TAREA 11 · Informe de Supervisión Técnica (Antigravity)
+
+**Fecha de revisión:** 30 de noviembre de 2026
+**Supervisor:** Antigravity (Senior Unity Technical Director, Architect & QA Lead)
+**Desarrollador Principal:** Codex
+**Commit auditado:** `633ace06748afc157f961e8b8c59b087e9aff91a` (`feature/tarea-11-jefes`) frente a `bd9a58e` (`feature/tarea-10-campana`)
+
+### IDENTIFICADOR
+
+TASK_11
+
+### ESTADO
+
+APPROVED
+
+### CAMBIOS REVISADOS
+
+1. **Sistema de Jefes Cooperativos (`RealmBoss.cs`, `CombatTarget.cs`, `CombatHealth.cs`, `RealmNpc.cs`):**
+   - `RealmBoss` gestiona bajo autoridad exclusiva del Host (`RealmSession.HasAuthority`):
+     - Escalado dinámico de salud máxima al iniciar el encuentro según los jugadores vivos presentes (`soloHealth + healthPerAlly * (Clamp(players, 1, 5) - 1)`), preservando el valor durante la estancia en el reino.
+     - Ataques de área telegrafiados mediante `LineRenderer` circular de 40 segmentos con material aditivo URP `Chispas.mat` (`Universal Render Pipeline/Particles/Unlit`), proyección de altura al suelo (`Physics.Raycast`), comprobación de altura/distancia/línea de visión al resolver e impacto visual con `CombatEffects`.
+     - Transición automática a **Fase 2** al alcanzar el `50%` de salud (`Current * 2 <= Maximum`), ampliando el radio de amenaza (`1.26x`), reduciendo la ventana de aviso de `1.08 s` a `0.86 s`, incrementando el daño (`+4`), cambiando de pose de ataque (`secondAttackPose`) y activando `secondForm` en los jefes con transformación morfológica/rig secundario.
+   - `RealmNpc` incorpora `offersDialogueAfterPurification` (`true` en `fuego.princesa` y `noche.hunson`, `false` en los 3 jefes reclutables), permitiendo que los gobernantes purificados pasen limpiamente a diálogo de campaña sin romper las misiones principales de `TAREA 10`, mientras que `dulce.guardian-chicle`, `helado.pinguino-corrompido` y `noche.marceline` pueden ser reclutados y restaurados como aliados.
+2. **Cinco Encuentros Configurados en los Cuatro Reinos:**
+   - **Reino Dulce (`dulce.guardian-chicle`):** `270 + 95/aliado` HP (`650` HP con 5 jugadores), poses `GGU_Boss_Slam` y `GGU_Boss_Shockwave`, encuentro independiente de `dulce.guardia`.
+   - **Reino Helado (`helado.pinguino-corrompido`):** `225 + 85/aliado` HP, poses `COR_Attack_01` y `COR_Attack_03`, integrado con el rescate secundario `helado.bandada`.
+   - **Reino de Fuego (`fuego.princesa`):** `290 + 100/aliado` HP, poses `FP_Corrupt_Fireball` y `FP_Corrupt_FireWave`, `offersDialogueAfterPurification: 1` para desbloquear y entregar `fuego.brasa`.
+   - **Nocheosfera (`noche.marceline`):** `255 + 95/aliado` HP, cambio en Fase 2 al rig `Marceline/murcielago`, poses `MAR_Corrupt_PowerBurst` y `MAR_Bat_Fly`, integrable como aliada en `noche.eco` / `noche.dueto`.
+   - **Nocheosfera (`noche.hunson`):** `320 + 110/aliado` HP, cambio en Fase 2 al rig `Hunson/monstruosa`, poses `HUN_Corrupt_ShadowCast` y `HUN_Monster_Attack02`, `offersDialogueAfterPurification: 1` para `noche.eco`.
+3. **Protocolo de Red (`RealmNetworkData.cs`, `RealmSession.cs`):**
+   - Versión de protocolo elevada a `ProtocolVersion = 3` (`FrameMessage = "hora.realm.3"`), serializando `health` y `maximum` como `ushort`, `phase` como `byte` y `warning` (`Vector3`) condicionado a `phase != 0 && windup`.
+
+### PRUEBAS REALIZADAS
+
+1. **Auditoría técnica de assets, materiales y estados de Animator:**
+   - Verificados `896` archivos bajo `Assets/_HoraAventura/` con `0` archivos `.meta` faltantes.
+   - Confirmada la existencia exacta de los **10 estados de ataque** (`GGU_Boss_Slam`, `GGU_Boss_Shockwave`, `COR_Attack_01`, `COR_Attack_03`, `FP_Corrupt_Fireball`, `FP_Corrupt_FireWave`, `MAR_Corrupt_PowerBurst`, `MAR_Bat_Fly`, `HUN_Corrupt_ShadowCast`, `HUN_Monster_Attack02`) en sus respectivos `AnimatorController`.
+   - Verificado que `Chispas.mat` usa shader URP válido (`Particles/Unlit` con `_BaseColor` blanco), evitando materiales rosados en el anillo de aviso.
+2. **Verificación de evidencia en Play Mode y Cooperativo de 1 a 5 procesos (`docs/evidence/tarea11/results.json`):**
+   - **Compilación:** `Windows64 Development` con `0` errores y `0` advertencias.
+   - **Local (Play Mode):** verificados los 5 encuentros (`telegrafo: true`, daño aplicado, `phaseTwo: true`, `alternate: true` en Marceline y Hunson, `purified: true`, `campaignTalk: true` en Princesa Flama y Hunson, y `guardianRestoredAfterReturn: true`).
+   - **Cooperativo LAN (`1 → 2 → 3 → 4 → 5` procesos Windows, `PIDs 12172, 6244, 26964, 10744, 3408`):** salud escalada a `650` HP para 5 jugadores, replicación en los 4 clientes del aviso (`warningsReplicated: 4`), Fase 2 (`phaseReplicated: 4`) y purificación (`purificationReplicated: 4`), cambio dinámico de objetivo (`dynamicTargetChanged: true`), rechazo de daño originado en clientes (`localDamageOnClientRejected: true`), guardado exclusivo en el Host (`hostSaved: true`) y `0` errores de runtime.
+
+### RESULTADOS
+
+- **Correcto (`PASS`):**
+  - Los cinco enfrentamientos cooperativos funcionan sobre prefabs, rigs y clips reales del proyecto, preservan intacta la campaña de `TAREA 10` y cumplen rigurosamente la arquitectura Host-Authoritative de 1 a 5 jugadores.
+
+### PROBLEMAS ENCONTRADOS
+
+Ningún defecto bloqueante en `TAREA 11`. Se dejan registradas **dos observaciones técnicas preventivas**:
+1. **Precaución crítica de capacidad de buffer para `TAREA 12` (`RealmSession.SendWorld`, línea 485):**
+   - Actualmente `SendWorld` instancia `using var writer = new FastBufferWriter(1024, Allocator.Temp);` con capacidad fija de `1024` bytes (sin `maxSize` de crecimiento). Con 5 jugadores y 5 NPC en `TAREA 11` el paquete ronda `~675` bytes y cabe holgadamente, pero en la **`TAREA 12 — Batalla final`** (donde se reúnen los aliados rescatados junto con las 4 fases/gobernantes) superar ~11–12 NPC replicados en una misma escena desbordaría `1024` bytes. **En `TAREA 12`, ampliar `FastBufferWriter` con `maxSize` (p. ej. `new FastBufferWriter(1024, Allocator.Temp, 8192)`) y cuidar el presupuesto del mensaje o el canal de entrega en NGO.**
+2. **Cobertura QA para `TAREA 13`:**
+   - Completar la revisión visual manual en pantalla de los anillos de aviso y una pasada cooperativa con clientes sobre los otros cuatro jefes durante la fase integral de QA (`TAREA 13`).
+
+### REGRESIONES
+
+Ninguna. Se mantiene la compatibilidad del guardado de campaña, las 8 misiones de `TAREA 10` (incluyendo los dadores `fuego.princesa` y `noche.hunson` tras purificarlos) y el flujo de sala de `TAREA 09`.
+
+### RESULTADO FINAL
+
+**Aprobado (`APPROVED`).** La **TAREA 11 — Jefes** queda cerrada como `DONE`.
+
+### PRÓXIMA ACCIÓN
+
+1. **Cerrar TAREA 11:** Marcar `TAREA 11` como `DONE` en `docs/TASK_BOARD.md`.
+2. **Autorizar inicio de `TAREA 12 — Batalla final`:**
+   - Crear la rama `feature/tarea-12-batalla-final` a partir del commit aprobado de `feature/tarea-11-jefes`.
+   - Implementar la **Batalla Final cooperativa (`1 a 5` jugadores)**:
+     - Reunir a los aliados rescatados/reclutados durante la campaña según el estado persistido/sincronizado de `QuestCampaign`.
+     - Integrar la cinemática de apertura/reunión y victoria (`Timeline` / `Cinemachine`), las **cuatro fases** del encuentro final y la secuencia de **purificación final** de los gobernantes / cierre de la Fractura.
+     - Ampliar preventivamente la capacidad de `FastBufferWriter` en `RealmSession.SendWorld` para soportar sin desbordamiento el total de jugadores + aliados reunidos + entidades del encuentro final, manteniendo autoridad exclusiva del Host y `0` errores en compilación, Play Mode y cooperativo.

@@ -101,12 +101,13 @@ Estados válidos: `PENDING`, `IN_PROGRESS`, `BLOCKED`, `IN_REVIEW`, `CHANGES_REQ
 - **Pruebas.** Ocho entregas, doce sellos, cuatro aliados purificados y reclutados, recuperación desde respaldo en Play Mode y recorrido cooperativo LAN en los cuatro reinos con `0` errores de compilación ni runtime. [Guía](CAMPAIGN.md) · [Resultados](TEST_RESULTS.md#tarea-10--campaña-de-los-cuatro-reinos) · [Evidencia](evidence/tarea10/results.json).
 - **Revisión de Antigravity.** `APPROVED` (30 de noviembre de 2026). Verificados en `c6c0ce9` el grafo completo de las 8 misiones contra los 16 NPC y 4 `QuestMarker`, `895` assets con `0` `.meta` faltantes, autoridad del Host en `QuestCampaign.cs` y las pruebas locales y LAN en [REVIEW_LOG.md](REVIEW_LOG.md#tarea-10--informe-de-supervisión-técnica-antigravity). Autorizada la transición a **TAREA 11**.
 
-## TAREA 11 · IN_REVIEW
+## TAREA 11 · DONE
 
 - **Objetivo.** Cinco jefes cooperativos con fases, ataques de área anunciados y purificación de campaña.
-- **Implementación.** Se reutilizaron las variantes reales y el encuentro del Pingüino corrompido para Reino Helado. Princesa Flama y Hunson conservan sus diálogos de campaña tras la purificación.
-- **Pruebas.** Los cinco encuentros en Play Mode y el Guardián en una sala LAN con cinco procesos Windows. [Guía](BOSSES.md) · [Evidencia](evidence/tarea11/results.json).
-- **Revisión de Antigravity.** Pendiente en feature/tarea-11-jefes.
+- **Dependencias.** TAREA 10 aprobada en `bd9a58e`, combate (`TAREA 05`), NPC (`TAREA 06`) y multijugador (`TAREA 08`).
+- **Implementación.** `RealmBoss` Host-Authoritative con escalado de salud para 1 a 5 jugadores, avisos circulares URP (`LineRenderer` + `Chispas.mat`), transición al `50%` a Fase 2 (mayor radio/daño, menor tiempo de aviso y cambio de rig a `murcielago` en Marceline y `monstruosa` en Hunson), integración del Pingüino corrompido en Reino Helado, Guardián de Chicle en Reino Dulce y retorno a diálogo de campaña tras purificar a Princesa Flama y Hunson (`ProtocolVersion = 3`).
+- **Pruebas.** Los cinco encuentros verificados en Play Mode y el Guardián de Chicle en cooperativo LAN progresivo de 1 a 5 procesos Windows (`650` HP, replicación en 4 clientes de aviso, Fase 2 y purificación, `0` errores de compilación ni runtime). [Guía](BOSSES.md) · [Resultados](TEST_RESULTS.md#tarea-11--jefes-cooperativos) · [Evidencia](evidence/tarea11/results.json).
+- **Revisión de Antigravity.** `APPROVED` (30 de noviembre de 2026). Verificados en `633ace0` los `896` assets con `0` `.meta` faltantes, los 10 estados de ataque en `AnimatorController`, la compatibilidad con la campaña de `TAREA 10` y las pruebas locales y cooperativas de 1 a 5 procesos en [REVIEW_LOG.md](REVIEW_LOG.md#tarea-11--informe-de-supervisión-técnica-antigravity). Autorizada la transición a **TAREA 12**.
 
 ## Tareas siguientes
 
