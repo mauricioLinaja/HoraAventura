@@ -148,24 +148,26 @@ Cada uno de los **4 Reinos** debe contar con **al menos 7 misiones (4 de Histori
   - *Nocheosfera:* Las cuerdas perdidas del bajo de Marceline (concierto al completarla), Ecos del Enchiridión en la prisión sombría, Juicio de las Sombras de Hunson.
 - **Clímax Final (Cruce Central → Santuario de la Fractura):** Una vez abiertos los 4 Sellos Regionales, se desbloquea la entrada central para la **Reunión de Todos los Aliados Reclutados** y la **Batalla Final de 4 Fases**.
 
-### 5.3 Interfaz In-Game Moderna (`uGUI` + `TextMeshPro`)
-Eliminar los paneles `OnGUI` de depuración/prototipo en partida y construir un `Canvas` limpio coherente con el Lobby 3D:
-- **Esquina superior izquierda:** Retrato del héroe, Nivel, barra de Salud, barra de XP y ranuras de Reliquias activas.
-- **Esquina superior derecha:** Rastreador de Misión activa (con selector rápido), Sellos Regionales (`0/4`), contador de Aliados y % de progreso del Reino actual.
-- **Centro superior (contextual):** Barra de Salud y Fase de Jefe / Progreso de Oleada de Grieta / Temporizador de Contrarreloj / Anuncio al entrar a un Reino.
-- **Inferior central:** Iconos de habilidades (`Clic`, `Q`, `F`, `G`, `Esquiva`, `V` gesto) con barrido radial de enfriamiento.
-- **Panel de Diálogo estilizado** en la parte inferior con nombre, retrato/rol e indicador `E`.
-- **Pantalla desplegable (`Tab` / `M`):** Inventario de Reliquias + Diario completo de las 28+ misiones + Mapa Esquemático de Ooo mostrando los 4 reinos, el estado de las Barreras Fronterizas, Balizas desbloqueadas y la posición en vivo de los `1–5` jugadores.
+### 5.3 Interfaz In-Game Premium (`uGUI` + `TextMeshPro` — Especificación Dedicada)
+Eliminar todos los paneles `OnGUI` de partida y construir el prefab reutilizable `Assets/_HoraAventura/UI/GameplayHUD/` siguiendo estrictamente [`docs/GAMEPLAY_HUD_REDESIGN_SPEC.md`](GAMEPLAY_HUD_REDESIGN_SPEC.md) y la referencia visual [`docs/evidence/hud/gameplay_hud_reference.jpg`](evidence/hud/gameplay_hud_reference.jpg):
+- **Superior izquierda (`PlayerStatusHUD`):** cinta del Reino actual con icono y distancia real al objetivo (`Reino Dulce — 281 m`), retrato circular con marco dorado, nombre, nivel (`Niv. X`), barra verde de salud (`85 / 100`), sub-barra cian segmentada de energía/esquiva y carga violeta de definitiva (`Definitiva 0%..100%`).
+- **Centro superior (`CompassHUD`):** brújula horizontal dinámica (`N, NE, E, SE, S, SO, O, NO`) sincronizada con la cámara y marcadores reales de objetivos, misiones, puertas y compañeros.
+- **Superior derecha (`MinimapController` + `MinimapWorldMapper`):** minimapa circular con borde dorado, mapa 2D propio por reino, zoom `+`/`-`, tecla `[M]` y **la cara/retrato del personaje local como marcador central orientado**, más iconos de compañeros, portales y objetivos.
+- **Debajo del minimapa (`MissionTrackerHUD`):** tarjeta azul marino semitransparente con bordes dorados, título, descripción breve y lista de objetivos con casillas y contadores reales `(0/1)`.
+- **Inferior izquierda (`ControlsHintHUD`):** recordatorio discreto y ocultable de controles reales desde `Input System`.
+- **Inferior central (`PartyHealthHUD`):** retratos, nombres, barras de salud (`100 / 100`) y estados (`Abatido` / desconectado) en tiempo real de hasta **4 compañeros conectados**.
+- **Inferior derecha (`AbilityBarHUD` + `InteractionPromptHUD`):** 4 medallones grandes de habilidades con barrido circular de cooldown, definitiva con marco dorado luminoso, teclas reales de `RealmControls`, prompt contextual `[E] Interactuar / Hablar con ...` e indicador de cargas curativas (`x3`), validado en `1920×1080`, `2560×1440` y `1366×768`.
 
 ---
 
-## 6. Hoja de Ruta por Hitos Verificables (`TAREAS 14 a 19`)
+## 6. Hoja de Ruta por Hitos Verificables (`TAREAS 14 a 20`)
 
-Para mantener ingeniería limpia, revisiones estrictas de Antigravity y cero regresiones, la expansión se divide en **5 tareas previas al Build Final**:
+Para mantener ingeniería limpia, revisiones estrictas de Antigravity y cero regresiones, la expansión se divide en **6 tareas previas al Build Final**:
 
 1. **`TAREA 14` · Mundo Conectado (`MundoOoo.unity`), Spawns por Reino y Barreras Fronterizas.**
 2. **`TAREA 15` · Población Total de Modelos Blender (`37/37` Prefabs), Vida Animada (`561` Clips) y Aliados Combatientes.**
 3. **`TAREA 16` · Mecánicas Rejugables (Grietas de Oleadas, Niveles/Reliquias, Puzles, Contrarreloj, Reanimación Cooperativa y Coleccionables).**
-4. **`TAREA 17` · Gran Campaña de 28+ Misiones Multi-Etapa y Nuevo HUD In-Game en `uGUI`/`TMP`.**
-5. **`TAREA 18` · Optimización Integral del Continente Conectado y QA Cooperativo (`1–5` Jugadores en Distintos Reinos por LAN y Relay).**
-6. **`TAREA 19` · Build Final Release para Windows x64 y Documentación de Entrega.**
+4. **`TAREA 17` · Gran Campaña de 28+ Misiones Multi-Etapa en Español.**
+5. **`TAREA 18` · Rediseño Completo del HUD Premium (`GameplayHUD` — Etapas A a K según [`GAMEPLAY_HUD_REDESIGN_SPEC.md`](GAMEPLAY_HUD_REDESIGN_SPEC.md) y [`gameplay_hud_reference.jpg`](evidence/hud/gameplay_hud_reference.jpg)).**
+6. **`TAREA 19` · Optimización Integral del Continente Conectado + HUD y QA Cooperativo (`1–5` Jugadores en Distintos Reinos por LAN y Relay).**
+7. **`TAREA 20` · Build Final Release para Windows x64 y Documentación de Entrega.**
