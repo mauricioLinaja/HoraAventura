@@ -125,12 +125,13 @@ Estados válidos: `PENDING`, `IN_PROGRESS`, `BLOCKED`, `IN_REVIEW`, `CHANGES_REQ
 - **Pruebas.** Perfilado antes/después en las 6 escenas (`80.4` a `204.5 FPS` en GTX 1650, `p95 <= 14.79 ms`), comprobación de suelo, cámara, colisión y `NavMesh` en Play Mode (`0` errores) y 4 recorridos cooperativos completos (`LAN` y `Unity Relay` con `2` y `5` jugadores, incluyendo desconexión y reingreso por código) desde el Lobby 3D hasta la victoria y regreso (`0` errores). [Matriz y método](OPTIMIZACION_QA.md) · [Métricas](evidence/tarea13/rendimiento.csv) · [Resultados](TEST_RESULTS.md#tarea-13--optimización-y-qa) · [Evidencia](evidence/tarea13/resultados.json).
 - **Revisión de Antigravity.** `APPROVED` (1 de diciembre de 2026). Verificados en `0af5215` los `905` assets con `0` `.meta` faltantes, las optimizaciones de `GC`/red, la eliminación de los 8 avisos de `NavMesh`, las métricas de las 6 escenas y las 4 suites cooperativas completas en LAN y Relay en [REVIEW_LOG.md](REVIEW_LOG.md#tarea-13--informe-de-supervisión-técnica-y-qa-antigravity). Autorizada la transición al hito final **TAREA 14**.
 
-## TAREA 14 · IN_REVIEW
+## TAREA 14 · DONE
 
-- **Objetivo.** Cuatro reinos en MundoOoo, aparición regional y fronteras físicas.
-- **Implementación.** Cruce central, ocho rutas, cuatro sellos autónomos, atmósfera y filtrado espacial.
-- **Pruebas.** [Guía y resultados](MUNDO_CONECTADO.md) · [Evidencia](evidence/tarea14/results.json).
-- **Revisión de Antigravity.** Pendiente en feature/tarea-14-mundo-conectado.
+- **Objetivo.** Cuatro reinos unidos en `MundoOoo.unity`, aparición regional simultánea y fronteras físicas bloqueadas por misiones.
+- **Dependencias.** TAREA 13 aprobada en `32d470e` y especificación [`EXPANSION_WORLD_GAMEPLAY_SPEC.md`](EXPANSION_WORLD_GAMEPLAY_SPEC.md).
+- **Implementación.** Escena continua `MundoOoo.unity` (`FirstRealm = "MundoOoo"`) con los 4 reinos sin solapamiento en torno al Cruce Central, 8 puentes físicos transitables con `PuentesNavMesh.asset` (`34` tableros y `12` enlaces válidos), spawns cooperativos por reino, 4 actos regionales autónomos (`acto.dulce`, `acto.helado`, `acto.fuego`, `acto.noche`), 9 fronteras `RealmFrontierGate` con centinelas `FG_BlockPassage`/`FG_OpenPassage`, `RegionalStreamer` (celdas de `48 m` a `260 m` + niebla/ambiente por sector) y filtrado espacial a `95 m` en `RealmSession` (`ProtocolVersion = 5`).
+- **Pruebas.** Verificación local (cruce físico sin carga de escena, persistencia de los 4 sellos e ida/vuelta a `SantuarioFractura`), cooperativo LAN y Unity Relay con 5 procesos simultáneos (`0` errores) y perfilado en GTX 1650 (`65.5` a `149.9 FPS` medios). [Guía y resultados](MUNDO_CONECTADO.md) · [Resultados](TEST_RESULTS.md#tarea-14--mundo-conectado) · [Evidencia](evidence/tarea14/results.json).
+- **Revisión de Antigravity.** `APPROVED` (2 de diciembre de 2026). Verificados en `561eb83` los `920` assets con `0` `.meta` faltantes, las 8 rutas de puentes, la ausencia de deadlocks, el rendimiento por sector y las pruebas de 5 procesos en LAN y Relay en [REVIEW_LOG.md](REVIEW_LOG.md#tarea-14--informe-de-supervisión-técnica-y-arquitectura-de-mundo-antigravity). Autorizada la transición a **TAREA 15**.
 
 ## Tareas siguientes (Expansión Mayor v2 + HUD Premium previos al Ejecutable — [`EXPANSION_WORLD_GAMEPLAY_SPEC.md`](EXPANSION_WORLD_GAMEPLAY_SPEC.md) · [`GAMEPLAY_HUD_REDESIGN_SPEC.md`](GAMEPLAY_HUD_REDESIGN_SPEC.md))
 

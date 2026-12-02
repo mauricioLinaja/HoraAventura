@@ -1436,5 +1436,80 @@ Ninguna. Todos los sistemas (`TAREAS 00–12`) han quedado validados conjuntamen
 
 ## TAREA 14 · Entrega para Antigravity
 
-- **Estado.** IN_REVIEW con base acea4f5.
-- **Verificación.** [Recorrido y evidencia](MUNDO_CONECTADO.md).
+- **Estado.** `APPROVED` en `feature/tarea-14-mundo-conectado` (commit `561eb83efd8ab58d6ba7b599a63335b1940504d8`), con base `acea4f5`.
+- **Verificación.** [Recorrido y evidencia](MUNDO_CONECTADO.md) · [Resultados](evidence/tarea14/results.json).
+
+---
+
+## TAREA 14 · Informe de Supervisión Técnica y Arquitectura de Mundo (Antigravity)
+
+**Fecha de revisión:** 2 de diciembre de 2026
+**Supervisor:** Antigravity (Senior Unity Technical Director, Environment Architect & QA Lead)
+**Desarrollador Principal:** Codex
+**Commit auditado:** `561eb83efd8ab58d6ba7b599a63335b1940504d8` (`feature/tarea-14-mundo-conectado`) frente a `acea4f5`
+
+### IDENTIFICADOR
+
+TASK_14
+
+### ESTADO
+
+APPROVED
+
+### CAMBIOS REVISADOS
+
+1. **Escena Continua `MundoOoo.unity` y Ocho Rutas Físicas (`Assets/_HoraAventura/Scenes/World/MundoOoo.unity`, `PuentesNavMesh.asset`, `EditorBuildSettings.asset`):**
+   - Integrados en una sola escena sin solapamientos y dentro del rango `[-1205, +1309] m` los cuatro reinos (`ReinoDulce`, `ReinoHelado`, `ReinoFuego`, `Nocheosfera`) en torno al **Cruce de los Cuatro Reinos `(0, 0, 0)`**, configurando `FirstRealm = "MundoOoo"` y actualizando el portal de regreso de `SantuarioFractura.unity` hacia `MundoOoo`.
+   - Construidos **4 puentes radiales** (*Puente de Caramelo*, *Calzada de Escarcha*, *Viaducto de Brasas*, *Puente del Umbral*) y **4 pasos perimetrales** (*Paso Dulce-Helado*, *Paso Térmico*, *Abismo Ígneo*, *Sendero Sombrío*) con colisión continua, superficie horneada `PuentesNavMesh.asset` (`34` tableros verificados con `missing: 0`) y `12` `NavMeshLink` válidos (`invalid: 0`).
+2. **Spawns Simultáneos por Reino, Actos Regionales sin Deadlocks y Barreras Fronterizas (`RealmPlayer.cs`, `RealmFrontierGate.cs`, `QuestCampaign.cs`, `CampaignSave.cs`, `acto.*.asset`):**
+   - En solitario (`!RealmSession.InRoom`), `soloSpawn` ubica al jugador en `Reino Dulce`; en cooperativo (`1–5` jugadores), cada héroe aparece simultáneamente en su reino asignado dentro de la misma escena (`Dulce Princesa` y `Finn` en Dulce, `Rey Helado` en Helado, `Jake` en Fuego, `BMO` en Nocheosfera).
+   - Cuatro encargos autónomos (`acto.dulce`, `acto.helado`, `acto.fuego`, `acto.noche`) cuyos objetivos residen al `100 %` dentro de su propio reino otorgan los flags `RegionalSeal` (`Dulce`, `Helado`, `Fuego`, `Nocheosfera`) persistidos en `CampaignSave.regionalSeals`.
+   - `RealmFrontierGate` bloquea físicamente con `Collider` + campo `Campo de la Fractura.mat` + `NavMeshObstacle` + centinelas animados en `FG_BlockPassage`, y al restaurarse el sello correspondiente reproduce `FG_OpenPassage`, abre el paso físico y activa los `NavMeshLink` (los pasos laterales abren con cualquiera de sus dos reinos vecinos para permitir rescate mutuo; el Portal Mayor exige los 4 sellos).
+3. **Culling Celular, Atmósfera Regional y Filtrado de Interés Espacial (`RegionalStreamer.cs`, `RealmSession.cs`):**
+   - `RegionalStreamer` agrupa renderizadores menores (`< 32 m`) en celdas de `48 m` con ocultación a `260 m` (histéresis de `8 m`, preservando física y `NavMesh` intactos para todos los jugadores remotos) e interpola suavemente niebla y luz ambiental en un margen de `35 m` al cambiar de sector.
+   - `RealmSession` (`ProtocolVersion = 5`, `FrameMessage = "hora.realm.5"`) envía todos los jugadores a `30 Hz`, replica a `30 Hz` los NPC dentro de `95 m` de cada cliente y reparte los NPC lejanos en `12` lotes rotativos (`2.5 Hz`) mediante índices `ushort` estables.
+
+### PRUEBAS REALIZADAS
+
+1. **Integridad de Assets, `.meta` y Shaders URP:**
+   - Verificados `920` archivos bajo `Assets/_HoraAventura/` con `0` archivos `.meta` faltantes y los 3 materiales nuevos de `Art/World/` sobre shaders URP válidos (`Lit` y `LobbyGlow.shadergraph`).
+2. **Validación Local, LAN (`5` procesos) y Unity Relay (`5` procesos) (`docs/evidence/tarea14/results.json`):**
+   - **Local (`1` proceso):** spawn en Dulce, 9 fronteras selladas inicialmente, obtención y persistencia de sello, apertura de los 3 accesos de Dulce, cruce físico sin cambio de escena y viaje de ida/vuelta al `SantuarioFractura` tras reunir los 4 sellos (`portal_roundtrip: PASS`, `errors: []`).
+   - **LAN (`5` procesos simultáneos) y Unity Relay (`5` procesos simultáneos):** spawns verificados simultáneamente en los 4 reinos (`Dulce`, `Fuego`, `Nocheosfera`, `Dulce`, `Helado`), replicación de fronteras selladas, desbloqueo sincronizado de los 3 accesos de Dulce, cruce físico sin cambio de escena y `0` errores de runtime (`errors: []` en los 10 procesos).
+3. **Perfilado Antes vs. Después en `MundoOoo` (`1280×720`, GTX 1650):**
+   - `ReinoDulce`: `77.9 → 104.0 FPS` (`p95: 25.58 → 11.27 ms`).
+   - `ReinoHelado`: `120.0 → 149.9 FPS` (`p95: 12.25 → 7.86 ms`).
+   - `ReinoFuego`: `43.5 → 65.5 FPS` (`p95: 44.89 → 18.24 ms`).
+   - `Nocheosfera`: `79.7 → 113.3 FPS` (`p95: 25.57 → 10.33 ms`).
+   - `Cruce Central`: `80.2 → 96.2 FPS` (`p95: 15.56 → 11.54 ms`).
+
+### RESULTADOS
+
+- **Correcto (`PASS`):**
+  - El continente conectado `MundoOoo.unity` cumple íntegramente con la arquitectura de escena única, aparición simultánea por reino para 1 a 5 jugadores, barreras fronterizas sin deadlocks y >60 FPS medios en las cinco zonas medidas tanto en local como en LAN y Unity Relay.
+
+### PROBLEMAS ENCONTRADOS
+
+Ningún defecto bloqueante en `TAREA 14`. Se dejan registradas **dos directrices técnicas importantes**:
+1. **Para `TAREA 19` (Optimización Integral):** En `Reino de Fuego` la media ya subió a `65.5 FPS`, pero el `p95` (`18.24 ms`, CPU `15.31 ms` vs. GPU `5.42 ms`) queda `1.57 ms` por encima de `16.67 ms` por recuento de draw calls en CPU. Aplicar en `TAREA 19` combinación/agrupación estática (`StaticBatchingUtility` o mallas fusionadas por celda) sobre las `498` mallas estáticas opacas identificadas.
+2. **Precaución obligatoria para `TAREA 15` (`npcId` únicos y límite de `byte`):**
+   - En `RealmSession.OnSceneLoaded`, los NPC de la escena se registran en un diccionario `npcs.Add(npc.NpcId, npc)` y `SendWorld` escribe `byte npcCount`. Al poblar `MundoOoo.unity` con los `50–65` NPC en `TAREA 15`, **cada instancia de `RealmNpc` debe tener un `npcId` estrictamente único y no vacío** (p. ej. `dulce.gomita-azul-01`, `fuego.lobo-corrupto-02`) y el total de `RealmNpc` replicados debe mantenerse `< 250` (o elevar `npcCount` a `ushort`).
+
+### REGRESIONES
+
+Ninguna. El guardado conserva retrocompatibilidad y el flujo desde `SalaMultijugador` hacia `MundoOoo` y `SantuarioFractura` opera sin errores.
+
+### RESULTADO FINAL
+
+**Aprobado (`APPROVED`).** La **TAREA 14 — Mundo Conectado, Spawns por Reino y Barreras Fronterizas** queda cerrada como `DONE`.
+
+### PRÓXIMA ACCIÓN
+
+1. **Cerrar TAREA 14:** Marcar `TAREA 14` como `DONE` en `docs/TASK_BOARD.md`.
+2. **Autorizar inicio de `TAREA 15 — Población Total de Modelos Blender (37/37 Prefabs), Vida Animada (561 Clips), Aliados Combatientes y Reanimación Cooperativa`:**
+   - Crear la rama `feature/tarea-15-modelos-vida-animada` a partir del commit aprobado de `feature/tarea-14-mundo-conectado`.
+   - Siguiendo la **Sección 4 de [`docs/EXPANSION_WORLD_GAMEPLAY_SPEC.md`](EXPANSION_WORLD_GAMEPLAY_SPEC.md)**:
+     1. Instanciar en `MundoOoo.unity` el **100 % de los 37 prefabs de personajes/NPC** (incluidos los **9 prefabs aún sin usar**: `CiudadanosGomita` amarillo/azul/rojo `normal` y `corrompida`, verde `corrompida`, `Flambo/corrompida` y `LoboFuego/corrompida`), alcanzando **50–65 entidades activas** con `npcId` únicos.
+     2. Ampliar `RealmNpc` y sus controladores para que ningún NPC permanezca estático: rutinas `ambientClips[]` (`MAR_Bass_Play`, `REG_Dance`, `IPN_Slide`, `PB_Read`/`PB_RitualLoop`, `FW_Sniff`/`FW_TailWag`/`FW_Howl`, `FL_Excited`/`FL_FlameForm`, `FP_Idle_Royal`/`FP_Throne_Idle`, `FG_GuardIdle`/`FG_Inspect`, `GG_Talk`/`GG_Celebrate`), saludos por proximidad (`Greet`/`Salute`) y celebraciones (`Celebrate`/`Happy`).
+     3. Dotar a los enemigos corruptos de rotación de **múltiples clips de ataque** (`Attack01..03`, `Pounce`, `FireBreath`, `FlameBurst`, `FireCast`, `Special`) y transiciones animadas de jefes (`GGU_Boss_PhaseTransition`, `FP_Corrupt_Transformation`, `MAR_Corrupt_Transformation`, `HUN_Transform_RevealMonstrous`).
+     4. Hacer que los **Aliados Reclutados (`NpcState.Ally`) combatan activamente** contra enemigos corruptos cercanos y añadir el estado cooperativo **`Abatido` (`Downed`) + `Reanimar` (`Revive`)** y los clips completos de los 5 héroes jugables (incluidos los hechizos de `Rey Helado` y gesto de victoria).
