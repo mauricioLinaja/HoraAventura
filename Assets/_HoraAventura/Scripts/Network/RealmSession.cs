@@ -20,7 +20,7 @@ namespace HoraAventura
     public sealed partial class RealmSession : MonoBehaviour
     {
         public const string RoomScene = "SalaMultijugador";
-        public const string FirstRealm = "ReinoDulce";
+        public const string FirstRealm = "MundoOoo";
         public const int Capacity = 5;
         public static RealmSession Current { get; private set; }
         public static bool InRoom => Current && (Current.starting || Current.internetConnecting || Current.manager.IsListening);
@@ -28,7 +28,7 @@ namespace HoraAventura
         public static PlayerCombat LocalActor => Current && Current.local ? Current.local.Combat : null;
 
         private const string InputMessage = "hora.input.1";
-        private const string FrameMessage = "hora.realm.4";
+        private const string FrameMessage = "hora.realm.5";
         private const string CampaignMessage = "hora.campaign.1";
         private const string DialogueMessage = "hora.dialogue.1";
         private readonly Dictionary<ulong, Peer> peers = new Dictionary<ulong, Peer>(Capacity);
@@ -60,6 +60,8 @@ namespace HoraAventura
         private bool internetConnecting, leaveAfterConnect;
         private byte[] secret;
         private int prefer, realm = -1;
+        private bool connectedWorld;
+        private const float InterestRadiusSquared = 95f * 95f;
         private float sendAt;
         private uint sequence, received, inputSequence;
         private RealmInput pending;
@@ -90,7 +92,7 @@ namespace HoraAventura
                 EnableSceneManagement = true,
                 TickRate = 30,
                 PlayerPrefab = null,
-                ProtocolVersion = 4
+                ProtocolVersion = 5
             };
             manager.ConnectionApprovalCallback += Approve;
             manager.OnServerStarted += RegisterServer;
@@ -316,6 +318,8 @@ namespace HoraAventura
         {
             if (!InRoom) return;
             realm = scene.buildIndex;
+            connectedWorld = scene.name == FirstRealm;
+            sendAt = 0;
             local = null;
             template = null;
             received = 0;
@@ -386,7 +390,8 @@ namespace HoraAventura
                     if (changing) break;
                 }
                 if (changing || Time.unscaledTime < sendAt) return;
-                sendAt = Time.unscaledTime + .08f;
+                sendAt += connectedWorld ? 1f / 30f : .08f;
+                sendAt = Mathf.Max(sendAt, Time.unscaledTime);
                 Publish();
             }
             else if (local && manager.IsConnectedClient)
@@ -468,7 +473,7 @@ namespace HoraAventura
                     continue;
                 }
                 frame.ownSlot = peer.slot;
-                SendWorld(client, frame);
+                SendWorld(client, frame, actor.transform.position);
                 if (campaign != peer.campaign)
                 {
                     SendJson(CampaignMessage, client, campaign);
@@ -496,7 +501,7 @@ namespace HoraAventura
             return true;
         }
 
-        private void SendWorld(ulong client, RealmFrame frame)
+        private void SendWorld(ulong client, RealmFrame frame, Vector3 viewer)
         {
             using var writer = new FastBufferWriter(1024, Allocator.Temp, 8192);
             writer.WriteValueSafe(frame.realm);
@@ -514,9 +519,16 @@ namespace HoraAventura
                 writer.WriteValueSafe(player.ultimate);
                 writer.WriteValueSafe(player.action);
             }
-            writer.WriteValueSafe((byte)frame.npcs.Length);
-            foreach (var npc in frame.npcs)
+            int countPosition = writer.Position;
+            writer.WriteValueSafe((byte)0);
+            byte npcCount = 0;
+            for (int i = 0; i < frame.npcs.Length; i++)
             {
+                var npc = frame.npcs[i];
+                bool nearby = (npc.motion.position - viewer).sqrMagnitude <= InterestRadiusSquared;
+                if (connectedWorld && !nearby && (frame.sequence + (uint)i) % 12u != 0u) continue;
+                writer.WriteValueSafe((ushort)i);
+                ++npcCount;
                 writer.WriteValueSafe((byte)npc.state);
                 writer.WriteValueSafe((ushort)npc.health);
                 writer.WriteValueSafe((ushort)npc.maximum);
@@ -525,6 +537,10 @@ namespace HoraAventura
                 if (npc.phase != 0 && npc.windup) writer.WriteValueSafe(npc.warning);
                 WriteMotion(writer, npc.motion);
             }
+            int afterNpcs = writer.Position;
+            writer.Seek(countPosition);
+            writer.WriteValueSafe(npcCount);
+            writer.Seek(afterNpcs);
             var battle = FinalBattle.Current;
             writer.WriteValueSafe(battle != null);
             if (battle)
@@ -593,9 +609,11 @@ namespace HoraAventura
                 if ((visible & (1 << slot)) == 0 && models.Remove(slot, out var old)) Destroy(old.gameObject);
             }
             reader.ReadValueSafe(out byte npcCount);
-            if (npcCount != orderedNpcs.Length) return;
+            if (npcCount > orderedNpcs.Length) return;
             for (int i = 0; i < npcCount; i++)
             {
+                reader.ReadValueSafe(out ushort npcIndex);
+                if (npcIndex >= orderedNpcs.Length) return;
                 reader.ReadValueSafe(out byte state);
                 reader.ReadValueSafe(out ushort health);
                 reader.ReadValueSafe(out ushort maximum);
@@ -604,7 +622,7 @@ namespace HoraAventura
                 Vector3 warning = default;
                 if (phase != 0 && windup) reader.ReadValueSafe(out warning);
                 var motion = ReadMotion(reader);
-                orderedNpcs[i].ApplyFrame(new NpcFrame { state = state, health = health, maximum = maximum,
+                orderedNpcs[npcIndex].ApplyFrame(new NpcFrame { state = state, health = health, maximum = maximum,
                     phase = phase, warning = warning, windup = windup, motion = motion });
             }
             reader.ReadValueSafe(out bool final);

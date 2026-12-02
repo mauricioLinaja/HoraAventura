@@ -21,7 +21,13 @@ namespace HoraAventura
         public bool RecoveredBackup => storage.WasRecovered;
         public string SaveMessage => storage.Error;
         public bool FinalCompleted => state.finalCompleted;
-        internal bool FinalUnlocked => Status("noche.eco") == QuestStatus.Rewarded;
+        internal bool FinalUnlocked => HasRegionalSeal(RegionalSeal.All, true) || Status("noche.eco") == QuestStatus.Rewarded;
+
+        internal bool HasRegionalSeal(RegionalSeal required, bool all)
+        {
+            var unlocked = state.regionalSeals & required;
+            return all ? unlocked == required : unlocked != RegionalSeal.None;
+        }
 
         internal bool CompleteFinal()
         {
@@ -218,6 +224,10 @@ namespace HoraAventura
 
         private bool Commit(CampaignSave next)
         {
+            if (Entry(next, "acto.dulce")?.rewarded == true) next.regionalSeals |= RegionalSeal.Dulce;
+            if (Entry(next, "acto.helado")?.rewarded == true) next.regionalSeals |= RegionalSeal.Helado;
+            if (Entry(next, "acto.fuego")?.rewarded == true) next.regionalSeals |= RegionalSeal.Fuego;
+            if (Entry(next, "acto.noche")?.rewarded == true) next.regionalSeals |= RegionalSeal.Nocheosfera;
             if (!storage.Save(next)) return false;
             state = next;
             cachedSnapshot = null;

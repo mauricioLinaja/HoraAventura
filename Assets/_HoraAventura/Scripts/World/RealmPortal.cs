@@ -10,11 +10,14 @@ namespace HoraAventura
         [SerializeField] private string destinationName;
 
         [SerializeField] private bool requiresFinal;
+        [SerializeField] private bool requiresRegionalSeals;
+        private bool Locked => (requiresFinal && !QuestCampaign.Current.FinalUnlocked)
+            || (requiresRegionalSeals && !QuestCampaign.Current.HasRegionalSeal(RegionalSeal.All, true));
         private static AsyncOperation loading;
 
         public string DestinationScene => destinationScene;
         public string DestinationName => destinationName;
-        public override string InteractionLabel => requiresFinal && !QuestCampaign.Current.FinalUnlocked
+        public override string InteractionLabel => Locked && requiresRegionalSeals ? "Reúne los cuatro Sellos Mayores" : Locked
             ? "Completa El eco de los cuatro reinos para entrar"
             : $"Viajar a {destinationName}";
 
@@ -22,7 +25,7 @@ namespace HoraAventura
 
         public override void Interact(GameObject actor)
         {
-            if (!RealmSession.HasAuthority || (requiresFinal && !QuestCampaign.Current.FinalUnlocked)) return;
+            if (!RealmSession.HasAuthority || Locked) return;
             if (RealmSession.InRoom)
             {
                 RealmSession.Current.Travel(actor, this);

@@ -1433,3 +1433,8 @@ Ninguna. Todos los sistemas (`TAREAS 00–12`) han quedado validados conjuntamen
 2. **Pausar el empaquetado final de Windows (movido a `TAREA 20`) e iniciar la hoja de ruta `TAREAS 14 a 19` conforme a [`docs/EXPANSION_WORLD_GAMEPLAY_SPEC.md`](EXPANSION_WORLD_GAMEPLAY_SPEC.md) y [`docs/GAMEPLAY_HUD_REDESIGN_SPEC.md`](GAMEPLAY_HUD_REDESIGN_SPEC.md) (referencia visual: [`docs/evidence/hud/gameplay_hud_reference.jpg`](evidence/hud/gameplay_hud_reference.jpg)):**
    - **Nota sobre el nuevo hito dedicado `TAREA 18 — Rediseño Completo del HUD Premium`:** El HUD de gameplay se desacopla en su propio hito (`TAREA 18`, Etapas A–K) para garantizar fidelidad visual máxima frente a `gameplay_hud_reference.jpg` (cinta del reino + distancia real, retrato y barras personales, brújula dinámica, minimapa circular funcional con retrato del jugador local y mapas propios por reino, panel de misión activa con casillas, salud en tiempo real de hasta 4 compañeros, 4 medallones de habilidades con cooldown circular, controles ocultables y prompt `[E]`, validado en `1920×1080`, `2560×1440` y `1366×768`).
    - **Iniciar ahora `TAREA 14 — Mundo Conectado (`MundoOoo.unity`), Spawns por Reino y Barreras Fronterizas` en la rama `feature/tarea-14-mundo-conectado`** (o si el equipo prefiere abordar primero el HUD sobre los reinos existentes, puede ejecutarse siguiendo `docs/GAMEPLAY_HUD_REDESIGN_SPEC.md`, pero el orden recomendado `T14 → T15 → T16 → T17 → T18 → T19 → T20` permite conectar directamente niveles `Niv. X`, estado `Abatido`, pociones/cargas, los 4 sectores del minimapa y las 28+ misiones sin adaptadores temporales).
+
+## TAREA 14 · Entrega para Antigravity
+
+- **Estado.** IN_REVIEW con base acea4f5.
+- **Verificación.** [Recorrido y evidencia](MUNDO_CONECTADO.md).

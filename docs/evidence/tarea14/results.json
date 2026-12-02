@@ -1,0 +1,464 @@
+{
+  "build": "Succeeded:0:1",
+  "portal_roundtrip": "PASS",
+  "bounds": [
+    "ReinoDulce bounds (-680.15, -9.00, 428.11) â†’ (-419.85, 74.58, 642.12)",
+    "ReinoHelado bounds (301.65, -7.00, 387.71) â†’ (948.35, 168.00, 952.29)",
+    "ReinoFuego bounds (-1205.00, -16.00, -1185.00) â†’ (-305.00, 190.23, -285.00)",
+    "Nocheosfera bounds (312.37, -69.00, -1279.32) â†’ (1308.79, 242.06, -286.54)"
+  ],
+  "routes": [
+    {
+      "title": "Puente de Caramelo",
+      "metres": 598,
+      "from": "-433.45,0.06,442.06",
+      "to": "-14.98,0.00,14.71",
+      "gate": "-224.22,0.03,228.39"
+    },
+    {
+      "title": "Calzada de Escarcha",
+      "metres": 682,
+      "from": "470.68,14.09,522.20",
+      "to": "14.32,0.00,15.36",
+      "gate": "242.50,7.04,268.78"
+    },
+    {
+      "title": "Viaducto de Brasas",
+      "metres": 572,
+      "from": "-422.95,54.76,-411.20",
+      "to": "-15.05,0.00,-14.65",
+      "gate": "-219.00,27.38,-212.92"
+    },
+    {
+      "title": "Puente del Umbral",
+      "metres": 579,
+      "from": "428.50,48.87,-416.80",
+      "to": "15.08,0.00,-14.61",
+      "gate": "221.79,24.44,-215.71"
+    },
+    {
+      "title": "Paso Dulce-Helado",
+      "metres": 1032,
+      "from": "-492.32,0.08,637.93",
+      "to": "377.18,8.04,742.11",
+      "gate": "-341.16,9.54,768.96"
+    },
+    {
+      "title": "Paso Térmico",
+      "metres": 1356,
+      "from": "-453.20,67.91,-379.93",
+      "to": "390.73,12.88,593.41",
+      "gate": "282.86,46.44,424.21"
+    },
+    {
+      "title": "Abismo Ígneo",
+      "metres": 1002,
+      "from": "-489.46,66.78,-920.94",
+      "to": "363.51,65.72,-794.66",
+      "gate": "-10.00,60.00,-1050.00"
+    },
+    {
+      "title": "Sendero Sombrío",
+      "metres": 1467,
+      "from": "339.77,48.75,-505.07",
+      "to": "-551.08,0.06,442.18",
+      "gate": "-385.54,20.03,291.09"
+    }
+  ],
+  "playground": null,
+  "prior_local_profile": [
+    {
+      "x": -543.0,
+      "z": 594.0,
+      "fps": 77.93299877969422,
+      "p95": 25.581199675798416,
+      "cpu": 12.871119166666665,
+      "gpu": 2.6517247999999993,
+      "gc": 44597.03333333333,
+      "memMiB": 675.8141582727433
+    },
+    {
+      "x": 625.0,
+      "z": 836.0,
+      "fps": 119.96836442263383,
+      "p95": 12.252799235284328,
+      "cpu": 8.388364166666666,
+      "gpu": 3.2535445333333333,
+      "gc": 59762.34166666667,
+      "memMiB": 679.5517937819163
+    },
+    {
+      "x": -755.0,
+      "z": -663.0,
+      "fps": 43.48773510978399,
+      "p95": 44.89309713244438,
+      "cpu": 20.39138416666667,
+      "gpu": 10.165226666666666,
+      "gc": 45047.816666666666,
+      "memMiB": 694.414289633433
+    },
+    {
+      "x": 807.0,
+      "z": -754.0,
+      "fps": 79.68446578938898,
+      "p95": 25.567099452018738,
+      "cpu": 12.768660833333326,
+      "gpu": 2.592309333333334,
+      "gc": 56872.53333333333,
+      "memMiB": 688.7981558322906
+    },
+    {
+      "x": 0.0,
+      "z": -12.0,
+      "fps": 80.19737665144827,
+      "p95": 15.561203472316265,
+      "cpu": 12.353332500000004,
+      "gpu": 4.419788800000001,
+      "gc": 49164.833333333336,
+      "memMiB": 691.3791154464086
+    }
+  ],
+  "runs": {
+    "local": {
+      "passed": true,
+      "players": 1,
+      "peers": [
+        {
+          "seat": 0,
+          "failure": null,
+          "steps": [
+            "MundoOoo",
+            "Spawn: Dulce",
+            "Nueve fronteras selladas",
+            "fronteras iniciales observadas",
+            "sello compartido",
+            "Tres accesos de Dulce abiertos",
+            "Cruce físico sin cambio de escena",
+            "Cuatro sellos y portal mayor abiertos"
+          ],
+          "errors": [],
+          "metrics": [
+            {
+              "x": -543.0,
+              "z": 594.0,
+              "fps": 104.03420323138735,
+              "p95": 11.272704228758812,
+              "cpu": 9.567734999999999,
+              "gpu": 2.1153450666666664,
+              "gc": 44273.666666666664,
+              "memMiB": 676.0600987593333
+            },
+            {
+              "x": 625.0,
+              "z": 836.0,
+              "fps": 149.90424801101523,
+              "p95": 7.856398820877075,
+              "cpu": 6.6609333333333325,
+              "gpu": 2.5306581333333327,
+              "gc": 42819.833333333336,
+              "memMiB": 679.4993738333384
+            },
+            {
+              "x": -755.0,
+              "z": -663.0,
+              "fps": 65.46841287440488,
+              "p95": 18.24280060827732,
+              "cpu": 15.312669999999997,
+              "gpu": 5.422508800000001,
+              "gc": 44624.666666666664,
+              "memMiB": 694.0560830354691
+            },
+            {
+              "x": 807.0,
+              "z": -754.0,
+              "fps": 113.28637703710471,
+              "p95": 10.331200435757637,
+              "cpu": 8.790940833333336,
+              "gpu": 1.913297066666666,
+              "gc": 44680.066666666666,
+              "memMiB": 690.5699775060018
+            },
+            {
+              "x": 0.0,
+              "z": -12.0,
+              "fps": 96.16679920010377,
+              "p95": 11.53890322893858,
+              "cpu": 10.303920000000007,
+              "gpu": 2.4715541333333335,
+              "gc": 41024.0,
+              "memMiB": 690.5216453870138
+            }
+          ],
+          "navAudit": [
+            {
+              "route": "Puente de Caramelo",
+              "decks": 3,
+              "missing": 0,
+              "links": 1,
+              "invalid": 0
+            },
+            {
+              "route": "Calzada de Escarcha",
+              "decks": 3,
+              "missing": 0,
+              "links": 1,
+              "invalid": 0
+            },
+            {
+              "route": "Viaducto de Brasas",
+              "decks": 3,
+              "missing": 0,
+              "links": 1,
+              "invalid": 0
+            },
+            {
+              "route": "Puente del Umbral",
+              "decks": 3,
+              "missing": 0,
+              "links": 1,
+              "invalid": 0
+            },
+            {
+              "route": "Paso Dulce-Helado",
+              "decks": 5,
+              "missing": 0,
+              "links": 2,
+              "invalid": 0
+            },
+            {
+              "route": "Paso Térmico",
+              "decks": 6,
+              "missing": 0,
+              "links": 2,
+              "invalid": 0
+            },
+            {
+              "route": "Abismo Ígneo",
+              "decks": 5,
+              "missing": 0,
+              "links": 2,
+              "invalid": 0
+            },
+            {
+              "route": "Sendero Sombrío",
+              "decks": 6,
+              "missing": 0,
+              "links": 2,
+              "invalid": 0
+            }
+          ],
+          "device": "NVIDIA GeForce GTX 1650",
+          "resolution": "1280x720"
+        }
+      ],
+      "build": "optimizado"
+    },
+    "lan": {
+      "passed": true,
+      "players": 5,
+      "peers": [
+        {
+          "seat": 0,
+          "failure": null,
+          "steps": [
+            "apertura",
+            "lobby",
+            "preparación",
+            "MundoOoo",
+            "Spawn: Dulce",
+            "Nueve fronteras selladas",
+            "fronteras iniciales observadas",
+            "sello compartido",
+            "Tres accesos de Dulce abiertos",
+            "Cruce físico sin cambio de escena",
+            "réplicas verificadas"
+          ],
+          "errors": [],
+          "metrics": [],
+          "navAudit": null,
+          "device": "Null Device",
+          "resolution": "1422x693"
+        },
+        {
+          "seat": 1,
+          "failure": null,
+          "steps": [
+            "código de sala",
+            "lobby",
+            "MundoOoo",
+            "Spawn: Fuego",
+            "Nueve fronteras selladas",
+            "sello compartido",
+            "Tres accesos de Dulce abiertos"
+          ],
+          "errors": [],
+          "metrics": [],
+          "navAudit": null,
+          "device": "Null Device",
+          "resolution": "1422x693"
+        },
+        {
+          "seat": 2,
+          "failure": null,
+          "steps": [
+            "código de sala",
+            "lobby",
+            "MundoOoo",
+            "Spawn: Nocheosfera",
+            "Nueve fronteras selladas",
+            "sello compartido",
+            "Tres accesos de Dulce abiertos"
+          ],
+          "errors": [],
+          "metrics": [],
+          "navAudit": null,
+          "device": "Null Device",
+          "resolution": "1422x693"
+        },
+        {
+          "seat": 3,
+          "failure": null,
+          "steps": [
+            "código de sala",
+            "lobby",
+            "MundoOoo",
+            "Spawn: Dulce",
+            "Nueve fronteras selladas",
+            "sello compartido",
+            "Tres accesos de Dulce abiertos"
+          ],
+          "errors": [],
+          "metrics": [],
+          "navAudit": null,
+          "device": "Null Device",
+          "resolution": "1422x693"
+        },
+        {
+          "seat": 4,
+          "failure": null,
+          "steps": [
+            "código de sala",
+            "lobby",
+            "MundoOoo",
+            "Spawn: Helado",
+            "Nueve fronteras selladas",
+            "sello compartido",
+            "Tres accesos de Dulce abiertos"
+          ],
+          "errors": [],
+          "metrics": [],
+          "navAudit": null,
+          "device": "Null Device",
+          "resolution": "1422x693"
+        }
+      ],
+      "build": "optimizado"
+    },
+    "relay": {
+      "passed": true,
+      "players": 5,
+      "peers": [
+        {
+          "seat": 0,
+          "failure": null,
+          "steps": [
+            "UGS",
+            "apertura",
+            "lobby",
+            "preparación",
+            "MundoOoo",
+            "Spawn: Dulce",
+            "Nueve fronteras selladas",
+            "fronteras iniciales observadas",
+            "sello compartido",
+            "Tres accesos de Dulce abiertos",
+            "Cruce físico sin cambio de escena",
+            "réplicas verificadas"
+          ],
+          "errors": [],
+          "metrics": [],
+          "navAudit": null,
+          "device": "Null Device",
+          "resolution": "1422x693"
+        },
+        {
+          "seat": 1,
+          "failure": null,
+          "steps": [
+            "UGS",
+            "código de sala",
+            "lobby",
+            "MundoOoo",
+            "Spawn: Fuego",
+            "Nueve fronteras selladas",
+            "sello compartido",
+            "Tres accesos de Dulce abiertos"
+          ],
+          "errors": [],
+          "metrics": [],
+          "navAudit": null,
+          "device": "Null Device",
+          "resolution": "1422x693"
+        },
+        {
+          "seat": 2,
+          "failure": null,
+          "steps": [
+            "UGS",
+            "código de sala",
+            "lobby",
+            "MundoOoo",
+            "Spawn: Nocheosfera",
+            "Nueve fronteras selladas",
+            "sello compartido",
+            "Tres accesos de Dulce abiertos"
+          ],
+          "errors": [],
+          "metrics": [],
+          "navAudit": null,
+          "device": "Null Device",
+          "resolution": "1422x693"
+        },
+        {
+          "seat": 3,
+          "failure": null,
+          "steps": [
+            "UGS",
+            "código de sala",
+            "lobby",
+            "MundoOoo",
+            "Spawn: Dulce",
+            "Nueve fronteras selladas",
+            "sello compartido",
+            "Tres accesos de Dulce abiertos"
+          ],
+          "errors": [],
+          "metrics": [],
+          "navAudit": null,
+          "device": "Null Device",
+          "resolution": "1422x693"
+        },
+        {
+          "seat": 4,
+          "failure": null,
+          "steps": [
+            "UGS",
+            "código de sala",
+            "lobby",
+            "MundoOoo",
+            "Spawn: Helado",
+            "Nueve fronteras selladas",
+            "sello compartido",
+            "Tres accesos de Dulce abiertos"
+          ],
+          "errors": [],
+          "metrics": [],
+          "navAudit": null,
+          "device": "Null Device",
+          "resolution": "1422x693"
+        }
+      ],
+      "build": "optimizado"
+    }
+  }
+}

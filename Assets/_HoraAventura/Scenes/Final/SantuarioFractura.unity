@@ -8271,6 +8271,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HoraAventura.RealmPlayer
   realmName: Santuario de la Fractura
+  soloSpawn: {fileID: 0}
   characters:
   - label: Finn
     spawn: {fileID: 191055839}
@@ -11029,9 +11030,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3988613c12ff83842878c6e519bd6e0d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HoraAventura.RealmPortal
-  destinationScene: Assets/_HoraAventura/Scenes/Realms/Nocheosfera/Nocheosfera.unity
-  destinationName: Nocheosfera
+  destinationScene: Assets/_HoraAventura/Scenes/World/MundoOoo.unity
+  destinationName: Mundo Ooo
   requiresFinal: 0
+  requiresRegionalSeals: 0
 --- !u!54 &2016709149
 Rigidbody:
   m_ObjectHideFlags: 0

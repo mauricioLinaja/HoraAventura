@@ -3,7 +3,7 @@
 **Proyecto:** `Hora Aventura: Fractured Realms`  
 **Dirección Técnica y Diseño de Juego:** Antigravity (Senior Unity Technical Director, Game Designer & QA Lead)  
 **Implementación:** Codex  
-**Estado:** `MANDATORY BEFORE WINDOWS RELEASE BUILD` (el ejecutable final pasa de `TAREA 14` a **`TAREA 19`**)
+**Estado:** `MANDATORY BEFORE WINDOWS RELEASE BUILD` (el ejecutable final pasa de `TAREA 14` a **`TAREA 20`**)
 
 ---
 

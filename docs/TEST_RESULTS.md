@@ -158,3 +158,15 @@ Verificación mediante Unity MCP `script eval` en Play Mode y `console status`. 
 - **Lobby en reposo.** GC mediano de 1386 a 556 B/cuadro. Las métricas del ejecutable pertenecen a una sola pasada por revisión y pueden variar por la carga del equipo.
 - **Draw calls.** La mediana más alta de UnityStats en Play Mode fue 9947 en ReinoFuego, a 1920 × 1080.
 - **Play Mode.** 0 errores registrados en el recorrido del Editor. El suelo, la cámara y el NavMesh se comprobaron al aparecer en las cinco escenas de juego. La sonda de pared del Santuario ejercitó la colisión lateral y el acercamiento de la cámara.
+
+## TAREA 14 · Mundo conectado
+
+- **Windows local.** PASS con 1 proceso(s) en el build optimizado.
+- **LAN.** PASS con 5 proceso(s) en el build optimizado.
+- **Unity Relay.** PASS con 5 proceso(s) en el build optimizado.
+- **Viaje al Santuario y regreso.** PASS en Play Mode con la campaña de cuatro sellos.
+- **Reintento de Relay.** Una primera conexión del ejecutable optimizado agotó el tiempo en el lobby. El reintento completo con cinco procesos pasó.
+- **Compilación.** Succeeded:0:1. El Editor en modo batch registró un aviso de autenticación de Unity Services durante la compilación.
+- **FPS medios.** Dulce 104.0, Helado 149.9, Fuego 65.5, Nocheosfera 113.3, Cruce 96.2. Ventanas de 120 cuadros a 1280 × 720 con GTX 1650, VSync desactivado y 48 cuadros de calentamiento en cada punto. CPU, GPU, GC, memoria y p95 se registran por punto.
+- **Presupuesto de 60 FPS estables.** Queda pendiente en Fuego. El criterio combina media ≥ 60 FPS y p95 ≤ 16,67 ms.
+- **Puentes.** Enlaces y puntos centrales de los tableros muestreados en el ejecutable. El informe registra cualquier punto que haya quedado fuera de la superficie.

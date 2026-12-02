@@ -19,6 +19,8 @@ namespace HoraAventura
         }
 
         [SerializeField] private string realmName;
+        [SerializeField] private Transform soloSpawn;
+        private Transform ActiveSpawn => !RealmSession.InRoom && soloSpawn ? soloSpawn : characters[characterIndex].spawn;
         [SerializeField] private Character[] characters;
         [SerializeField] private Transform presentation;
         [SerializeField] private ThirdPersonCamera orbitCamera;
@@ -231,7 +233,7 @@ namespace HoraAventura
             presentation.localRotation = Quaternion.identity;
             if (enablePhysics)
             {
-                motor.Place(entry.spawn, animator, presentation, entry.splitJump, entry.proceduralJump);
+                motor.Place(ActiveSpawn, animator, presentation, entry.splitJump, entry.proceduralJump);
                 combat.Equip(characterIndex);
             }
             else
@@ -239,7 +241,7 @@ namespace HoraAventura
                 GetComponent<CharacterController>().enabled = false;
                 transform.SetPositionAndRotation(entry.spawn.position, entry.spawn.rotation);
             }
-            if (localActor) orbitCamera.Snap(entry.spawn.eulerAngles.y);
+            if (localActor) orbitCamera.Snap(ActiveSpawn.eulerAngles.y);
             target = null;
             nextTargetRefresh = 0f;
         }
@@ -269,7 +271,8 @@ namespace HoraAventura
         {
             if (!localActor || !animator) return;
             GUILayout.BeginArea(new Rect(16, 16, 390, combat ? 206 : 170), GUI.skin.box);
-            GUILayout.Label($"{realmName} · {characters[characterIndex].label}");
+            var streamer = orbitCamera.GetComponent<RegionalStreamer>();
+            GUILayout.Label($"{(streamer ? streamer.CurrentRealm : realmName)} · {characters[characterIndex].label}");
             GUILayout.Label("WASD mover  ·  Mayús correr  ·  Espacio saltar  ·  Ctrl esquivar");
             GUILayout.Label("Ratón derecho / flechas cámara  ·  R reaparecer");
             foreach (var portal in portals)

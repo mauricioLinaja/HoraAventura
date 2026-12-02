@@ -125,11 +125,17 @@ Estados válidos: `PENDING`, `IN_PROGRESS`, `BLOCKED`, `IN_REVIEW`, `CHANGES_REQ
 - **Pruebas.** Perfilado antes/después en las 6 escenas (`80.4` a `204.5 FPS` en GTX 1650, `p95 <= 14.79 ms`), comprobación de suelo, cámara, colisión y `NavMesh` en Play Mode (`0` errores) y 4 recorridos cooperativos completos (`LAN` y `Unity Relay` con `2` y `5` jugadores, incluyendo desconexión y reingreso por código) desde el Lobby 3D hasta la victoria y regreso (`0` errores). [Matriz y método](OPTIMIZACION_QA.md) · [Métricas](evidence/tarea13/rendimiento.csv) · [Resultados](TEST_RESULTS.md#tarea-13--optimización-y-qa) · [Evidencia](evidence/tarea13/resultados.json).
 - **Revisión de Antigravity.** `APPROVED` (1 de diciembre de 2026). Verificados en `0af5215` los `905` assets con `0` `.meta` faltantes, las optimizaciones de `GC`/red, la eliminación de los 8 avisos de `NavMesh`, las métricas de las 6 escenas y las 4 suites cooperativas completas en LAN y Relay en [REVIEW_LOG.md](REVIEW_LOG.md#tarea-13--informe-de-supervisión-técnica-y-qa-antigravity). Autorizada la transición al hito final **TAREA 14**.
 
+## TAREA 14 · IN_REVIEW
+
+- **Objetivo.** Cuatro reinos en MundoOoo, aparición regional y fronteras físicas.
+- **Implementación.** Cruce central, ocho rutas, cuatro sellos autónomos, atmósfera y filtrado espacial.
+- **Pruebas.** [Guía y resultados](MUNDO_CONECTADO.md) · [Evidencia](evidence/tarea14/results.json).
+- **Revisión de Antigravity.** Pendiente en feature/tarea-14-mundo-conectado.
+
 ## Tareas siguientes (Expansión Mayor v2 + HUD Premium previos al Ejecutable — [`EXPANSION_WORLD_GAMEPLAY_SPEC.md`](EXPANSION_WORLD_GAMEPLAY_SPEC.md) · [`GAMEPLAY_HUD_REDESIGN_SPEC.md`](GAMEPLAY_HUD_REDESIGN_SPEC.md))
 
 La dependencia de cada tarea es la aprobación de la anterior según el orden del plan actualizado. El ejecutable final de Windows se pospone a `TAREA 20` hasta completar y aprobar toda la expansión y el HUD Premium solicitados por el usuario.
 
-- **TAREA 14 · PENDING.** Mundo conectado sin costuras (`MundoOoo.unity` con los 4 reinos unidos), spawns simultáneos por reino, barreras fronterizas bloqueadas por misiones, atmósfera regional y culling/interés espacial.
 - **TAREA 15 · PENDING.** Población del 100 % de modelos Blender (`37/37` prefabs en partida, incluidos los 9 aún no usados), IA viva con el banco completo de 561 animaciones, combos enemigos, aliados que pelean y sistema cooperativo `Downed`/`Revive`.
 - **TAREA 16 · PENDING.** Mecánicas profundas inspiradas en referentes cooperativos 3D: Grietas de la Fractura por oleadas (12 arenas), niveles de héroe (1–20), 12 Reliquias de Ooo, puzles regionales, carreras contrarreloj, balizas y 20 coleccionables del Enchiridión.
 - **TAREA 17 · PENDING.** Gran campaña expandida (28+ misiones multi-etapa en español conectando los 4 reinos, las grietas, los puzles y las barreras fronterizas).
