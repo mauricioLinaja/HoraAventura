@@ -11,6 +11,9 @@ namespace HoraAventura
         [SerializeField] private GameObject purifiedModel;
         [SerializeField] private CombatEffects effects;
         [SerializeField] private AnimationClip attackClip;
+        [SerializeField] private string[] attackClips;
+        private int attackIndex;
+        private float stageUntil;
         [SerializeField] private AnimationClip hurtClip;
         private Animator animator;
         private float attackAt, readyAt, poseUntil;
@@ -46,14 +49,16 @@ namespace HoraAventura
                 if (target == windupTarget && InRange(target)) target.ReceiveHit(12);
                 windupTarget = null;
             }
-            if (Time.time < readyAt || !InRange(target)) return;
+            if (Time.time < readyAt || Time.time < stageUntil || !InRange(target)) return;
             var direction = Vector3.ProjectOnPlane(target.transform.position - transform.position, Vector3.up);
             if (direction.sqrMagnitude > .01f) transform.rotation = Quaternion.LookRotation(direction);
             windupTarget = target;
             attackAt = Time.time + .64f;
             readyAt = Time.time + 1.85f;
             poseUntil = attackAt + .23f;
-            Play(attackClip, .09f);
+            string state = NextAttackPose(null);
+            if (state != null) PlayBossPose(state);
+            else Play(attackClip, .09f);
             effects.Burst(transform.position + Vector3.up * .32f, new Color(1f, .64f, .26f), 13);
         }
 
@@ -75,6 +80,21 @@ namespace HoraAventura
         {
             int hash = Animator.StringToHash(pose);
             if (animator.HasState(0, hash)) animator.CrossFadeInFixedTime(hash, .08f);
+        }
+
+        internal string NextAttackPose(string fallback)
+        {
+            if (attackClips == null || attackClips.Length < (fallback == null ? 1 : 2)) return fallback;
+            if (fallback != null && attackIndex++ % 2 == 0) return fallback;
+            int index = fallback == null ? attackIndex++ : attackIndex / 2 - 1;
+            return attackClips[index % attackClips.Length];
+        }
+
+        internal void TransitionPose(string clip)
+        {
+            if (string.IsNullOrEmpty(clip)) return;
+            stageUntil = poseUntil = Time.time + 1.05f;
+            PlayBossPose(clip);
         }
 
         internal void ShowBossImpact(Vector3 center, Color tint) => effects.Burst(center + Vector3.up * .4f, tint, 16);
@@ -100,8 +120,8 @@ namespace HoraAventura
                 return;
             }
 
-            Play(hurtClip, .06f);
-            if (!Boss || !Boss.TelegraphActive) poseUntil = Time.time + .32f;
+            if (Time.time >= stageUntil) Play(hurtClip, .06f);
+            if (!Boss || !Boss.TelegraphActive) poseUntil = Mathf.Max(poseUntil, Time.time + .32f);
         }
 
         public void Purify(bool showEffects = true)

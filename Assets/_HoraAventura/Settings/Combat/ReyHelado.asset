@@ -40,7 +40,7 @@ MonoBehaviour:
     damage: 28
     cooldown: 3.4
   ability:
-    label: Suelo helado
+    label: Escudo de hielo
     state: Ability
     duration: 0.69
     impactAt: 0.33

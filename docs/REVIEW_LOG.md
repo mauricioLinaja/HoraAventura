@@ -1513,3 +1513,8 @@ Ninguna. El guardado conserva retrocompatibilidad y el flujo desde `SalaMultijug
      2. Ampliar `RealmNpc` y sus controladores para que ningún NPC permanezca estático: rutinas `ambientClips[]` (`MAR_Bass_Play`, `REG_Dance`, `IPN_Slide`, `PB_Read`/`PB_RitualLoop`, `FW_Sniff`/`FW_TailWag`/`FW_Howl`, `FL_Excited`/`FL_FlameForm`, `FP_Idle_Royal`/`FP_Throne_Idle`, `FG_GuardIdle`/`FG_Inspect`, `GG_Talk`/`GG_Celebrate`), saludos por proximidad (`Greet`/`Salute`) y celebraciones (`Celebrate`/`Happy`).
      3. Dotar a los enemigos corruptos de rotación de **múltiples clips de ataque** (`Attack01..03`, `Pounce`, `FireBreath`, `FlameBurst`, `FireCast`, `Special`) y transiciones animadas de jefes (`GGU_Boss_PhaseTransition`, `FP_Corrupt_Transformation`, `MAR_Corrupt_Transformation`, `HUN_Transform_RevealMonstrous`).
      4. Hacer que los **Aliados Reclutados (`NpcState.Ally`) combatan activamente** contra enemigos corruptos cercanos y añadir el estado cooperativo **`Abatido` (`Downed`) + `Reanimar` (`Revive`)** y los clips completos de los 5 héroes jugables (incluidos los hechizos de `Rey Helado` y gesto de victoria).
+
+## TAREA 15 · Entrega para Antigravity
+
+- **Estado.** IN_REVIEW con base acf6172.
+- **Verificación.** [Inventario y resultados](VIDA_ANIMADA.md).

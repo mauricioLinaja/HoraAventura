@@ -16,11 +16,12 @@ namespace HoraAventura
         [SerializeField] private string attackPose, secondAttackPose;
         [SerializeField] private bool finalEncounter;
         [SerializeField] private string thirdAttackPose, fourthAttackPose;
+        [SerializeField] private string transitionPose, revealPose;
         private CombatTarget encounter;
         private LineRenderer ring;
         private Vector3 center;
         private float resolvesAt, readyAt;
-        private bool engaged;
+        private bool engaged, pendingForm;
         private Vector3 renderedCenter;
         private byte renderedPhase;
 
@@ -50,7 +51,16 @@ namespace HoraAventura
                 if (Time.time >= resolvesAt) Resolve();
                 return;
             }
-            if (!target || Time.time < readyAt || !encounter.InRange(target)) return;
+            if (Time.time < readyAt) return;
+            if (pendingForm)
+            {
+                pendingForm = false;
+                encounter.SwitchCorruptedVisual(secondForm);
+                encounter.TransitionPose(revealPose);
+                readyAt = Time.time + 1.05f;
+                return;
+            }
+            if (!target || !encounter.InRange(target)) return;
             Begin();
             center = Phase switch
             {
@@ -63,7 +73,8 @@ namespace HoraAventura
                 center.y = floor.point.y;
             resolvesAt = Time.time + (Phase == 1 ? 1.08f : Phase == 2 ? .86f : Phase == 3 ? 1.13f : 1.33f);
             ShowRing(true, center);
-            encounter.PlayBossPose(Phase switch { 2 => secondAttackPose, 3 => thirdAttackPose, 4 => fourthAttackPose, _ => attackPose });
+            var authored = Phase switch { 2 => secondAttackPose, 3 => thirdAttackPose, 4 => fourthAttackPose, _ => attackPose };
+            encounter.PlayBossPose(!finalEncounter && !InSecondForm ? encounter.NextAttackPose(authored) : authored);
         }
 
         internal int LimitPhaseDamage(int damage)
@@ -79,16 +90,29 @@ namespace HoraAventura
             if (encounter.Health.Depleted) { Cancel(); return; }
             int phases = finalEncounter ? 4 : 2;
             if (Phase >= phases || encounter.Health.Current > encounter.Health.Maximum * (phases - Phase) / phases) return;
+            if (Phase == 1 && secondForm && !string.IsNullOrEmpty(transitionPose))
+            {
+                pendingForm = true;
+                encounter.TransitionPose(transitionPose);
+            }
             SetPhase((byte)(Phase + 1));
+            if (!pendingForm && Phase == 2) encounter.TransitionPose(transitionPose);
             Cancel();
-            readyAt = Time.time + .7f;
+            readyAt = Time.time + (pendingForm ? 1.05f : .85f);
         }
 
-        internal void SetPhase(byte phase)
+        internal bool InSecondForm => secondForm && secondForm.activeSelf;
+        internal void ApplyPhase(byte phase, bool switched)
+        {
+            Phase = phase;
+            if (switched && secondForm && !secondForm.activeSelf) encounter.SwitchCorruptedVisual(secondForm);
+        }
+
+        private void SetPhase(byte phase)
         {
             if (phase == Phase) return;
             Phase = phase;
-            if (secondForm && phase >= 2 && encounter.State != CorruptionState.Purified)
+            if (secondForm && phase >= 2 && !pendingForm && encounter.State != CorruptionState.Purified)
                 encounter.SwitchCorruptedVisual(secondForm);
         }
 

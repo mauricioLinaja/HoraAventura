@@ -12,6 +12,14 @@ namespace HoraAventura
         [SerializeField] private LayerMask walls = 1;
         private static readonly int Hit = Animator.StringToHash("Base Layer.Hurt");
         private static readonly int Down = Animator.StringToHash("Base Layer.Down");
+        private static readonly int Fall = Animator.StringToHash("Base Layer.DownedStart");
+        private static readonly int DownIdle = Animator.StringToHash("Base Layer.DownedIdle");
+        private static readonly int Revive = Animator.StringToHash("Base Layer.Revive");
+        private static readonly int Victory = Animator.StringToHash("Base Layer.Victory");
+        private float downedUntil, downedLoopAt, shieldUntil;
+        private string gesture = "";
+        public bool IsDowned => downedUntil > 0f || replicaDowned;
+        private bool replicaDowned;
         private readonly float[] readyAt = new float[4];
         private readonly HashSet<CombatTarget> hitTargets = new HashSet<CombatTarget>();
         private static readonly List<PlayerCombat> activePlayers = new List<PlayerCombat>(5);
@@ -31,7 +39,8 @@ namespace HoraAventura
         private float elapsed, stun;
         public CombatHealth Health { get; private set; }
         public bool Locked => Health.Depleted || stun > 0f || striking;
-        public string Action => striking ? active.label : Health.Depleted ? "Fuera de combate" : stun > 0f ? "Impacto" : "";
+        public string Action => IsDowned ? "Abatido" : striking ? active.label :
+            Health.Depleted ? "Fuera de combate" : stun > 0f ? (gesture.Length > 0 ? gesture : "Impacto") : "";
         public float Remaining(CombatCommand command) => Mathf.Max(0f, readyAt[(int)command] - Time.time);
 
         public void Equip(int index)
@@ -42,13 +51,25 @@ namespace HoraAventura
             Health.Restore();
             System.Array.Clear(readyAt, 0, readyAt.Length);
             striking = buffered = false;
-            stun = 0f;
+            stun = downedUntil = downedLoopAt = shieldUntil = 0f;
+            gesture = "";
+            replicaDowned = false;
             motor.ReleaseCombatPose();
         }
 
         public void Tick(float dt)
         {
-            if (Health.Depleted) return;
+            if (Health.Depleted)
+            {
+                if (downedUntil <= 0f) return;
+                if (Time.time >= downedUntil) downedUntil = 0f;
+                else if (downedLoopAt > 0f && Time.time >= downedLoopAt)
+                {
+                    downedLoopAt = 0f;
+                    if (motor.SupportsPose(DownIdle)) motor.PlayCombatPose(DownIdle);
+                }
+                return;
+            }
             if (stun > 0f)
             {
                 stun -= dt;
@@ -100,12 +121,55 @@ namespace HoraAventura
 
         public bool ReceiveHit(int amount)
         {
-            if (!RealmSession.HasAuthority || motor.IsDodging || !Health.Damage(amount)) return false;
+            if (!RealmSession.HasAuthority || motor.IsDodging || amount <= 0) return false;
+            if (Time.time < shieldUntil) amount = Mathf.Max(1, Mathf.CeilToInt(amount * .5f));
+            if (!Health.Damage(amount)) return false;
             striking = buffered = false;
             stun = .36f;
-            motor.PlayCombatPose(Health.Depleted ? Down : Hit);
+            gesture = "";
+            if (Health.Depleted && RealmSession.InRoom && ActivePlayers.Count > 1)
+            {
+                downedUntil = Time.time + 22f;
+                downedLoopAt = Time.time + .65f;
+                if (motor.SupportsPose(Fall)) motor.PlayCombatPose(Fall);
+                else motor.PlayCombatPose(Down);
+            }
+            else motor.PlayCombatPose(Health.Depleted ? Down : Hit);
             effects.Burst(transform.position + Vector3.up * .75f, new Color(1f, .5f, .32f), 7);
             return true;
+        }
+
+        internal void ApplyDowned(bool value) => replicaDowned = value;
+
+        internal bool TryReviveFrom(Vector3 helper)
+        {
+            if (!RealmSession.HasAuthority || !IsDowned || !Health.Depleted || Time.time >= downedUntil ||
+                (transform.position - helper).sqrMagnitude > 2.8f * 2.8f ||
+                Physics.Linecast(helper + Vector3.up * .7f, transform.position + Vector3.up * .5f, walls,
+                    QueryTriggerInteraction.Ignore)) return false;
+            downedUntil = downedLoopAt = 0f;
+            Health.ApplyReplica(Mathf.CeilToInt(Health.Maximum * .4f));
+            PlayGesture(Revive, "Reanimado", .9f);
+            return true;
+        }
+
+        internal bool TryHelpAlly()
+        {
+            foreach (var ally in ActivePlayers)
+                if (ally != this && ally.TryReviveFrom(transform.position)) return true;
+            return false;
+        }
+
+        internal void Celebrate()
+        {
+            if (RealmSession.HasAuthority && !Locked && motor.OnGround) PlayGesture(Victory, "Victoria", 1.4f);
+        }
+
+        private void PlayGesture(int state, string label, float duration)
+        {
+            gesture = label;
+            stun = duration;
+            if (motor.SupportsPose(state)) motor.PlayCombatPose(state);
         }
 
         private void Begin(CombatProfile.Strike strike, bool canChain)
@@ -121,6 +185,12 @@ namespace HoraAventura
         private void ResolveStrike()
         {
             var origin = transform.position + Vector3.up * .8f;
+            if (active.label == "Escudo de hielo")
+            {
+                shieldUntil = Time.time + 2.5f;
+                effects.Burst(origin, profile.tint, 15);
+                return;
+            }
             var forward = transform.forward;
             hitTargets.Clear();
             float dotLimit = Mathf.Cos(active.halfAngle * Mathf.Deg2Rad);

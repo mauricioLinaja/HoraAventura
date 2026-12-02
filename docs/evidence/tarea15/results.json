@@ -1,0 +1,2240 @@
+{
+  "population": {
+    "count": 55,
+    "models": 37,
+    "report": [
+      {
+        "id": "dulce.gomita-amarillo-01",
+        "normal": "CiudadanosGomita/amarillo/normal",
+        "corrupt": null,
+        "x": -552.299,
+        "y": 0.0599889755,
+        "z": 597.203857
+      },
+      {
+        "id": "dulce.gomita-amarillo-02",
+        "normal": "CiudadanosGomita/amarillo/normal",
+        "corrupt": null,
+        "x": -555.9308,
+        "y": 0.0599889755,
+        "z": 589.996033
+      },
+      {
+        "id": "dulce.gomita-amarillo-corrupta",
+        "normal": "CiudadanosGomita/amarillo/normal",
+        "corrupt": "CiudadanosGomita/amarillo/corrompida",
+        "x": -556.406738,
+        "y": -0.717360139,
+        "z": 625.7562
+      },
+      {
+        "id": "dulce.gomita-azul-01",
+        "normal": "CiudadanosGomita/azul/normal",
+        "corrupt": null,
+        "x": -558.6808,
+        "y": 0.0599889755,
+        "z": 596.359863
+      },
+      {
+        "id": "dulce.gomita-azul-02",
+        "normal": "CiudadanosGomita/azul/normal",
+        "corrupt": null,
+        "x": -558.834839,
+        "y": 0.0599889755,
+        "z": 583.774048
+      },
+      {
+        "id": "dulce.gomita-azul-corrupta",
+        "normal": "CiudadanosGomita/azul/normal",
+        "corrupt": "CiudadanosGomita/azul/corrompida",
+        "x": -548.4725,
+        "y": 0.0599889755,
+        "z": 558.8209
+      },
+      {
+        "id": "dulce.gomita-rojo-01",
+        "normal": "CiudadanosGomita/rojo/normal",
+        "corrupt": null,
+        "x": -547.543152,
+        "y": 0.159720927,
+        "z": 601.4324
+      },
+      {
+        "id": "dulce.gomita-rojo-02",
+        "normal": "CiudadanosGomita/rojo/normal",
+        "corrupt": null,
+        "x": -542.9746,
+        "y": 0.0599889755,
+        "z": 580.926758
+      },
+      {
+        "id": "dulce.gomita-rojo-corrupta",
+        "normal": "CiudadanosGomita/rojo/normal",
+        "corrupt": "CiudadanosGomita/rojo/corrompida",
+        "x": -531.121033,
+        "y": -2.03545523,
+        "z": 625.6077
+      },
+      {
+        "id": "dulce.gomita-verde-01",
+        "normal": "CiudadanosGomita/verde/normal",
+        "corrupt": null,
+        "x": -553.550354,
+        "y": 0.7373669,
+        "z": 604.7581
+      },
+      {
+        "id": "dulce.gomita-verde-02",
+        "normal": "CiudadanosGomita/verde/normal",
+        "corrupt": null,
+        "x": -552.0939,
+        "y": 0.0599889755,
+        "z": 586.180359
+      },
+      {
+        "id": "dulce.gomita-verde-corrupta",
+        "normal": "CiudadanosGomita/verde/normal",
+        "corrupt": "CiudadanosGomita/verde/corrompida",
+        "x": -570.1002,
+        "y": 0.0599889755,
+        "z": 567.8419
+      },
+      {
+        "id": "dulce.banana-vigilia",
+        "normal": "GuardiaBanana/normal",
+        "corrupt": null,
+        "x": -536.4251,
+        "y": 0.0599889755,
+        "z": 586.2808
+      },
+      {
+        "id": "dulce.banana-corrupto-02",
+        "normal": "GuardiaBanana/normal",
+        "corrupt": "GuardiaBanana/corrompida",
+        "x": -513.7251,
+        "y": 0.0599889755,
+        "z": 574.2284
+      },
+      {
+        "id": "helado.pinguino-colonia-1",
+        "normal": "Pinguino/normal",
+        "corrupt": null,
+        "x": 635.0199,
+        "y": 3.87694836,
+        "z": 840.040649
+      },
+      {
+        "id": "helado.pinguino-colonia-2",
+        "normal": "Pinguino/normal",
+        "corrupt": null,
+        "x": 615.0999,
+        "y": 3.96149516,
+        "z": 829.136353
+      },
+      {
+        "id": "helado.pinguino-colonia-3",
+        "normal": "Pinguino/normal",
+        "corrupt": null,
+        "x": 615.1903,
+        "y": 3.85497,
+        "z": 841.0805
+      },
+      {
+        "id": "helado.pinguino-colonia-4",
+        "normal": "Pinguino/normal",
+        "corrupt": null,
+        "x": 610.2362,
+        "y": 3.85497,
+        "z": 832.8916
+      },
+      {
+        "id": "helado.pinguino-colonia-5",
+        "normal": "Pinguino/normal",
+        "corrupt": "Pinguino/corrompida",
+        "x": 601.959961,
+        "y": 3.50996971,
+        "z": 806.117859
+      },
+      {
+        "id": "helado.pinguino-colonia-6",
+        "normal": "Pinguino/normal",
+        "corrupt": "Pinguino/corrompida",
+        "x": 635.821533,
+        "y": 3.50996971,
+        "z": 869.8996
+      },
+      {
+        "id": "helado.nieve-protectora",
+        "normal": "CriaturaNieve/normal",
+        "corrupt": null,
+        "x": 620.1031,
+        "y": 3.68327212,
+        "z": 825.9412
+      },
+      {
+        "id": "fuego.flambo-manada-1",
+        "normal": "Flambo/normal",
+        "corrupt": null,
+        "x": -768.0619,
+        "y": 52.41094,
+        "z": -664.3408
+      },
+      {
+        "id": "fuego.lobo-manada-1",
+        "normal": "LoboFuego/normal",
+        "corrupt": null,
+        "x": -758.5234,
+        "y": 50.76083,
+        "z": -653.8007
+      },
+      {
+        "id": "fuego.flambo-manada-2",
+        "normal": "Flambo/normal",
+        "corrupt": "Flambo/corrompida",
+        "x": -788.349731,
+        "y": 52.4658356,
+        "z": -643.3043
+      },
+      {
+        "id": "fuego.lobo-manada-2",
+        "normal": "LoboFuego/normal",
+        "corrupt": "LoboFuego/corrompida",
+        "x": -795.4967,
+        "y": 51.4905434,
+        "z": -676.569946
+      },
+      {
+        "id": "fuego.flambo-manada-3",
+        "normal": "Flambo/normal",
+        "corrupt": "Flambo/corrompida",
+        "x": -769.2134,
+        "y": 52.17893,
+        "z": -695.3177
+      },
+      {
+        "id": "fuego.lobo-manada-3",
+        "normal": "LoboFuego/normal",
+        "corrupt": "LoboFuego/corrompida",
+        "x": -784.7827,
+        "y": 51.46618,
+        "z": -686.1677
+      },
+      {
+        "id": "fuego.guardia-patrulla",
+        "normal": "GuardiaFuego/normal",
+        "corrupt": null,
+        "x": -766.344543,
+        "y": 51.67087,
+        "z": -657.024231
+      },
+      {
+        "id": "fuego.guardia-corrupto-02",
+        "normal": "GuardiaFuego/normal",
+        "corrupt": "GuardiaFuego/corrompida",
+        "x": -795.192,
+        "y": 52.3059578,
+        "z": -669.970642
+      },
+      {
+        "id": "noche.explorador-flambo-1",
+        "normal": "Flambo/normal",
+        "corrupt": null,
+        "x": 807.748047,
+        "y": 50.7978363,
+        "z": -741.384644
+      },
+      {
+        "id": "noche.explorador-flambo-2",
+        "normal": "Flambo/normal",
+        "corrupt": null,
+        "x": 814.329346,
+        "y": 51.24531,
+        "z": -763.119263
+      },
+      {
+        "id": "noche.explorador-flambo-3",
+        "normal": "Flambo/normal",
+        "corrupt": "Flambo/corrompida",
+        "x": 781.771851,
+        "y": 50.86096,
+        "z": -772.3998
+      },
+      {
+        "id": "noche.explorador-flambo-4",
+        "normal": "Flambo/normal",
+        "corrupt": "Flambo/corrompida",
+        "x": 806.6141,
+        "y": 51.11661,
+        "z": -790.9147
+      },
+      {
+        "id": "noche.sombras-1",
+        "normal": "GuardiaFuego/normal",
+        "corrupt": null,
+        "x": 820.5122,
+        "y": 51.2636261,
+        "z": -764.91156
+      },
+      {
+        "id": "noche.sombras-2",
+        "normal": "GuardiaFuego/normal",
+        "corrupt": null,
+        "x": 825.712036,
+        "y": 51.0233955,
+        "z": -753.4491
+      },
+      {
+        "id": "noche.sombras-3",
+        "normal": "GuardiaFuego/normal",
+        "corrupt": "GuardiaFuego/corrompida",
+        "x": 825.9502,
+        "y": 50.2902946,
+        "z": -727.454468
+      },
+      {
+        "id": "noche.sombras-4",
+        "normal": "GuardiaFuego/normal",
+        "corrupt": "GuardiaFuego/corrompida",
+        "x": 796.56,
+        "y": 50.3109665,
+        "z": -725.398132
+      },
+      {
+        "id": "noche.menta-vigilia",
+        "normal": "MayordomoMenta/normal",
+        "corrupt": null,
+        "x": 799.9183,
+        "y": 51.25049,
+        "z": -753.5799
+      }
+    ],
+    "behavior": [
+      {
+        "id": "fuego.guardia-patrulla",
+        "ambient": [
+          "FG_Greet",
+          "FG_GuardIdle",
+          "FG_Inspect",
+          "FG_Salute",
+          "FG_Talk"
+        ],
+        "normal": [
+          "FG_Greet",
+          "FG_GuardIdle",
+          "FG_Inspect",
+          "FG_Salute",
+          "FG_Talk"
+        ],
+        "attacks": []
+      },
+      {
+        "id": "dulce.gomita-azul-02",
+        "ambient": [
+          "GG_Celebrate",
+          "GG_Greet",
+          "GG_Talk"
+        ],
+        "normal": [
+          "GG_Celebrate",
+          "GG_Greet",
+          "GG_Talk"
+        ],
+        "attacks": []
+      },
+      {
+        "id": "helado.pinguino-corrompido",
+        "ambient": [
+          "COR_Idle",
+          "COR_Walk"
+        ],
+        "normal": [
+          "IPN_Happy",
+          "IPN_Slide"
+        ],
+        "attacks": [
+          "COR_Attack_01",
+          "COR_Attack_02",
+          "COR_Attack_03"
+        ]
+      },
+      {
+        "id": "helado.pinguino-colonia-5",
+        "ambient": [
+          "COR_Idle",
+          "COR_Walk"
+        ],
+        "normal": [
+          "IPN_Happy",
+          "IPN_Slide"
+        ],
+        "attacks": [
+          "COR_Attack_01",
+          "COR_Attack_02",
+          "COR_Attack_03"
+        ]
+      },
+      {
+        "id": "noche.sombras-4",
+        "ambient": [
+          "FG_Corrupt_Idle",
+          "FG_Corrupt_Walk"
+        ],
+        "normal": [
+          "FG_Greet",
+          "FG_GuardIdle",
+          "FG_Inspect",
+          "FG_Salute",
+          "FG_Talk"
+        ],
+        "attacks": [
+          "FG_Corrupt_Attack01",
+          "FG_Corrupt_Attack02",
+          "FG_Corrupt_Attack03",
+          "FG_Corrupt_FireCast"
+        ]
+      },
+      {
+        "id": "fuego.princesa",
+        "ambient": [
+          "FP_Corrupt_Idle",
+          "FP_Corrupt_Walk"
+        ],
+        "normal": [
+          "FP_Celebrate",
+          "FP_Float_End",
+          "FP_Float_Idle",
+          "FP_Float_Start",
+          "FP_Greet",
+          "FP_Happy",
+          "FP_Idle_Royal",
+          "FP_Talk",
+          "FP_Throne_Idle",
+          "FP_Throne_Sit",
+          "FP_Throne_Stand"
+        ],
+        "attacks": [
+          "FP_Corrupt_FlameBurst"
+        ]
+      },
+      {
+        "id": "fuego.flambo-manada-1",
+        "ambient": [
+          "FL_Celebrate",
+          "FL_Excited",
+          "FL_FlameForm",
+          "FL_FlameForm_Return",
+          "FL_Greet",
+          "FL_Happy",
+          "FL_Laugh",
+          "FL_Talk"
+        ],
+        "normal": [
+          "FL_Celebrate",
+          "FL_Excited",
+          "FL_FlameForm",
+          "FL_FlameForm_Return",
+          "FL_Greet",
+          "FL_Happy",
+          "FL_Laugh",
+          "FL_Talk"
+        ],
+        "attacks": []
+      },
+      {
+        "id": "dulce.gomita-amarillo-corrupta",
+        "ambient": [
+          "GG_Corrupt_Idle",
+          "GG_Corrupt_Walk"
+        ],
+        "normal": [
+          "GG_Celebrate",
+          "GG_Greet",
+          "GG_Talk"
+        ],
+        "attacks": [
+          "GG_Corrupt_Attack01",
+          "GG_Corrupt_Attack02",
+          "GG_Corrupt_Attack03"
+        ]
+      },
+      {
+        "id": "helado.criatura",
+        "ambient": [
+          "Idle",
+          "Walk"
+        ],
+        "normal": [
+          "Idle",
+          "Walk"
+        ],
+        "attacks": []
+      },
+      {
+        "id": "noche.sombras-2",
+        "ambient": [
+          "FG_Greet",
+          "FG_GuardIdle",
+          "FG_Inspect",
+          "FG_Salute",
+          "FG_Talk"
+        ],
+        "normal": [
+          "FG_Greet",
+          "FG_GuardIdle",
+          "FG_Inspect",
+          "FG_Salute",
+          "FG_Talk"
+        ],
+        "attacks": []
+      },
+      {
+        "id": "dulce.gomita-amarillo-01",
+        "ambient": [
+          "GG_Celebrate",
+          "GG_Greet",
+          "GG_Talk"
+        ],
+        "normal": [
+          "GG_Celebrate",
+          "GG_Greet",
+          "GG_Talk"
+        ],
+        "attacks": []
+      },
+      {
+        "id": "dulce.banana-vigilia",
+        "ambient": [
+          "BG_Celebrate",
+          "BG_Talk"
+        ],
+        "normal": [
+          "BG_Celebrate",
+          "BG_Talk"
+        ],
+        "attacks": []
+      },
+      {
+        "id": "helado.pinguino-colonia-1",
+        "ambient": [
+          "IPN_Happy",
+          "IPN_Slide"
+        ],
+        "normal": [
+          "IPN_Happy",
+          "IPN_Slide"
+        ],
+        "attacks": []
+      },
+      {
+        "id": "noche.hunson",
+        "ambient": [
+          "HUN_Corrupt_Idle",
+          "HUN_Corrupt_Walk"
+        ],
+        "normal": [
+          "HUN_Float_End",
+          "HUN_Float_Idle",
+          "HUN_Float_Move",
+          "HUN_Float_Start",
+          "HUN_Greet",
+          "HUN_Idle_Royal",
+          "HUN_Inspect",
+          "HUN_Laugh",
+          "HUN_Talk"
+        ],
+        "attacks": [
+          "HUN_Corrupt_PowerBurst",
+          "HUN_Corrupt_ShadowCast"
+        ]
+      },
+      {
+        "id": "helado.pinguino-colonia-4",
+        "ambient": [
+          "IPN_Happy",
+          "IPN_Slide"
+        ],
+        "normal": [
+          "IPN_Happy",
+          "IPN_Slide"
+        ],
+        "attacks": []
+      },
+      {
+        "id": "noche.marceline",
+        "ambient": [
+          "MAR_Corrupt_Idle",
+          "MAR_Corrupt_Walk"
+        ],
+        "normal": [
+          "MAR_Bass_Expressive",
+          "MAR_Bass_Hold",
+          "MAR_Bass_Play",
+          "MAR_Bass_Stop",
+          "MAR_Celebrate",
+          "MAR_Float_End",
+          "MAR_Float_Idle",
+          "MAR_Float_Move",
+          "MAR_Float_Start",
+          "MAR_Greet",
+          "MAR_Happy",
+          "MAR_Laugh",
+          "MAR_Talk",
+          "MAR_Vampire_Float"
+        ],
+        "attacks": [
+          "MAR_Corrupt_PowerBurst"
+        ]
+      },
+      {
+        "id": "dulce.gomita-verde-01",
+        "ambient": [
+          "GG_Celebrate",
+          "GG_Greet",
+          "GG_Talk"
+        ],
+        "normal": [
+          "GG_Celebrate",
+          "GG_Greet",
+          "GG_Talk"
+        ],
+        "attacks": []
+      },
+      {
+        "id": "dulce.gomita-verde-corrupta",
+        "ambient": [
+          "GG_Corrupt_Idle",
+          "GG_Corrupt_Walk"
+        ],
+        "normal": [
+          "GG_Celebrate",
+          "GG_Greet",
+          "GG_Talk"
+        ],
+        "attacks": [
+          "GG_Corrupt_Attack01",
+          "GG_Corrupt_Attack02",
+          "GG_Corrupt_Attack03"
+        ]
+      },
+      {
+        "id": "fuego.lobo-manada-1",
+        "ambient": [
+          "FW_Bark",
+          "FW_Howl",
+          "FW_Play",
+          "FW_Sniff",
+          "FW_TailWag"
+        ],
+        "normal": [
+          "FW_Bark",
+          "FW_Howl",
+          "FW_Play",
+          "FW_Sniff",
+          "FW_TailWag"
+        ],
+        "attacks": []
+      },
+      {
+        "id": "dulce.canela",
+        "ambient": [
+          "CB_Celebrate",
+          "CB_Greet",
+          "CB_Talk"
+        ],
+        "normal": [
+          "CB_Celebrate",
+          "CB_Greet",
+          "CB_Talk"
+        ],
+        "attacks": []
+      },
+      {
+        "id": "fuego.flambo-manada-3",
+        "ambient": [
+          "FL_Corrupt_Idle",
+          "FL_Corrupt_Walk"
+        ],
+        "normal": [
+          "FL_Celebrate",
+          "FL_Excited",
+          "FL_FlameForm",
+          "FL_FlameForm_Return",
+          "FL_Greet",
+          "FL_Happy",
+          "FL_Laugh",
+          "FL_Talk"
+        ],
+        "attacks": [
+          "FL_Corrupt_Attack01",
+          "FL_Corrupt_Attack02",
+          "FL_Corrupt_Attack03",
+          "FL_Corrupt_FlameBurst"
+        ]
+      },
+      {
+        "id": "fuego.lobo-manada-3",
+        "ambient": [
+          "FW_Corrupt_Idle",
+          "FW_Corrupt_Walk"
+        ],
+        "normal": [
+          "FW_Bark",
+          "FW_Howl",
+          "FW_Play",
+          "FW_Sniff",
+          "FW_TailWag"
+        ],
+        "attacks": [
+          "FW_Corrupt_Bite",
+          "FW_Corrupt_FireBreath",
+          "FW_Corrupt_FlameBurst",
+          "FW_Corrupt_Pounce"
+        ]
+      },
+      {
+        "id": "fuego.guardia",
+        "ambient": [
+          "FG_Corrupt_Idle",
+          "FG_Corrupt_Walk"
+        ],
+        "normal": [
+          "FG_Greet",
+          "FG_GuardIdle",
+          "FG_Inspect",
+          "FG_Salute",
+          "FG_Talk"
+        ],
+        "attacks": [
+          "FG_Corrupt_Attack01",
+          "FG_Corrupt_Attack02",
+          "FG_Corrupt_Attack03",
+          "FG_Corrupt_FireCast"
+        ]
+      },
+      {
+        "id": "dulce.menta",
+        "ambient": [
+          "PB_Celebrate",
+          "PB_Greet",
+          "PB_Read",
+          "PB_RitualEnd",
+          "PB_RitualLoop",
+          "PB_RitualStart",
+          "PB_Talk"
+        ],
+        "normal": [
+          "PB_Celebrate",
+          "PB_Greet",
+          "PB_Read",
+          "PB_RitualEnd",
+          "PB_RitualLoop",
+          "PB_RitualStart",
+          "PB_Talk"
+        ],
+        "attacks": []
+      },
+      {
+        "id": "dulce.gomita-rojo-01",
+        "ambient": [
+          "GG_Celebrate",
+          "GG_Greet",
+          "GG_Talk"
+        ],
+        "normal": [
+          "GG_Celebrate",
+          "GG_Greet",
+          "GG_Talk"
+        ],
+        "attacks": []
+      },
+      {
+        "id": "dulce.guardian-chicle",
+        "ambient": [
+          "GGU_Boss_Idle",
+          "GGU_Boss_Walk"
+        ],
+        "normal": [
+          "GGU_Greet"
+        ],
+        "attacks": []
+      },
+      {
+        "id": "dulce.gomita-azul-corrupta",
+        "ambient": [
+          "GG_Corrupt_Idle",
+          "GG_Corrupt_Walk"
+        ],
+        "normal": [
+          "GG_Celebrate",
+          "GG_Greet",
+          "GG_Talk"
+        ],
+        "attacks": [
+          "GG_Corrupt_Attack01",
+          "GG_Corrupt_Attack02",
+          "GG_Corrupt_Attack03"
+        ]
+      },
+      {
+        "id": "fuego.guardia-corrupto-02",
+        "ambient": [
+          "FG_Corrupt_Idle",
+          "FG_Corrupt_Walk"
+        ],
+        "normal": [
+          "FG_Greet",
+          "FG_GuardIdle",
+          "FG_Inspect",
+          "FG_Salute",
+          "FG_Talk"
+        ],
+        "attacks": [
+          "FG_Corrupt_Attack01",
+          "FG_Corrupt_Attack02",
+          "FG_Corrupt_Attack03",
+          "FG_Corrupt_FireCast"
+        ]
+      },
+      {
+        "id": "dulce.gomita",
+        "ambient": [
+          "GG_Celebrate",
+          "GG_Greet",
+          "GG_Talk"
+        ],
+        "normal": [
+          "GG_Celebrate",
+          "GG_Greet",
+          "GG_Talk"
+        ],
+        "attacks": []
+      },
+      {
+        "id": "dulce.guardia",
+        "ambient": [
+          "BG_Corrupt_Idle",
+          "BG_Corrupt_Walk"
+        ],
+        "normal": [
+          "BG_Celebrate",
+          "BG_Talk"
+        ],
+        "attacks": [
+          "BG_Corrupt_Attack01",
+          "BG_Corrupt_Attack02",
+          "BG_Corrupt_Attack03",
+          "BG_Corrupt_Special"
+        ]
+      },
+      {
+        "id": "fuego.flambo-manada-2",
+        "ambient": [
+          "FL_Corrupt_Idle",
+          "FL_Corrupt_Walk"
+        ],
+        "normal": [
+          "FL_Celebrate",
+          "FL_Excited",
+          "FL_FlameForm",
+          "FL_FlameForm_Return",
+          "FL_Greet",
+          "FL_Happy",
+          "FL_Laugh",
+          "FL_Talk"
+        ],
+        "attacks": [
+          "FL_Corrupt_Attack01",
+          "FL_Corrupt_Attack02",
+          "FL_Corrupt_Attack03",
+          "FL_Corrupt_FlameBurst"
+        ]
+      },
+      {
+        "id": "dulce.gomita-azul-01",
+        "ambient": [
+          "GG_Celebrate",
+          "GG_Greet",
+          "GG_Talk"
+        ],
+        "normal": [
+          "GG_Celebrate",
+          "GG_Greet",
+          "GG_Talk"
+        ],
+        "attacks": []
+      },
+      {
+        "id": "noche.menta-vigilia",
+        "ambient": [
+          "PB_Celebrate",
+          "PB_Greet",
+          "PB_Read",
+          "PB_RitualEnd",
+          "PB_RitualLoop",
+          "PB_RitualStart",
+          "PB_Talk"
+        ],
+        "normal": [
+          "PB_Celebrate",
+          "PB_Greet",
+          "PB_Read",
+          "PB_RitualEnd",
+          "PB_RitualLoop",
+          "PB_RitualStart",
+          "PB_Talk"
+        ],
+        "attacks": []
+      },
+      {
+        "id": "dulce.gomita-verde-02",
+        "ambient": [
+          "GG_Celebrate",
+          "GG_Greet",
+          "GG_Talk"
+        ],
+        "normal": [
+          "GG_Celebrate",
+          "GG_Greet",
+          "GG_Talk"
+        ],
+        "attacks": []
+      },
+      {
+        "id": "noche.explorador-flambo-3",
+        "ambient": [
+          "FL_Corrupt_Idle",
+          "FL_Corrupt_Walk"
+        ],
+        "normal": [
+          "FL_Celebrate",
+          "FL_Excited",
+          "FL_FlameForm",
+          "FL_FlameForm_Return",
+          "FL_Greet",
+          "FL_Happy",
+          "FL_Laugh",
+          "FL_Talk"
+        ],
+        "attacks": [
+          "FL_Corrupt_Attack01",
+          "FL_Corrupt_Attack02",
+          "FL_Corrupt_Attack03",
+          "FL_Corrupt_FlameBurst"
+        ]
+      },
+      {
+        "id": "dulce.gomita-rojo-corrupta",
+        "ambient": [
+          "GG_Corrupt_Idle",
+          "GG_Corrupt_Walk"
+        ],
+        "normal": [
+          "GG_Celebrate",
+          "GG_Greet",
+          "GG_Talk"
+        ],
+        "attacks": [
+          "GG_Corrupt_Attack01",
+          "GG_Corrupt_Attack02",
+          "GG_Corrupt_Attack03"
+        ]
+      },
+      {
+        "id": "fuego.lobo-manada-2",
+        "ambient": [
+          "FW_Corrupt_Idle",
+          "FW_Corrupt_Walk"
+        ],
+        "normal": [
+          "FW_Bark",
+          "FW_Howl",
+          "FW_Play",
+          "FW_Sniff",
+          "FW_TailWag"
+        ],
+        "attacks": [
+          "FW_Corrupt_Bite",
+          "FW_Corrupt_FireBreath",
+          "FW_Corrupt_FlameBurst",
+          "FW_Corrupt_Pounce"
+        ]
+      },
+      {
+        "id": "noche.flambo",
+        "ambient": [
+          "FL_Celebrate",
+          "FL_Excited",
+          "FL_FlameForm",
+          "FL_FlameForm_Return",
+          "FL_Greet",
+          "FL_Happy",
+          "FL_Laugh",
+          "FL_Talk"
+        ],
+        "normal": [
+          "FL_Celebrate",
+          "FL_Excited",
+          "FL_FlameForm",
+          "FL_FlameForm_Return",
+          "FL_Greet",
+          "FL_Happy",
+          "FL_Laugh",
+          "FL_Talk"
+        ],
+        "attacks": []
+      },
+      {
+        "id": "helado.nieve-protectora",
+        "ambient": [
+          "Idle",
+          "Walk"
+        ],
+        "normal": [
+          "Idle",
+          "Walk"
+        ],
+        "attacks": []
+      },
+      {
+        "id": "noche.menta",
+        "ambient": [
+          "PB_Celebrate",
+          "PB_Greet",
+          "PB_Read",
+          "PB_RitualEnd",
+          "PB_RitualLoop",
+          "PB_RitualStart",
+          "PB_Talk"
+        ],
+        "normal": [
+          "PB_Celebrate",
+          "PB_Greet",
+          "PB_Read",
+          "PB_RitualEnd",
+          "PB_RitualLoop",
+          "PB_RitualStart",
+          "PB_Talk"
+        ],
+        "attacks": []
+      },
+      {
+        "id": "dulce.gomita-rojo-02",
+        "ambient": [
+          "GG_Celebrate",
+          "GG_Greet",
+          "GG_Talk"
+        ],
+        "normal": [
+          "GG_Celebrate",
+          "GG_Greet",
+          "GG_Talk"
+        ],
+        "attacks": []
+      },
+      {
+        "id": "helado.explorador",
+        "ambient": [
+          "IPN_Happy",
+          "IPN_Slide"
+        ],
+        "normal": [
+          "IPN_Happy",
+          "IPN_Slide"
+        ],
+        "attacks": []
+      },
+      {
+        "id": "dulce.gomita-amarillo-02",
+        "ambient": [
+          "GG_Celebrate",
+          "GG_Greet",
+          "GG_Talk"
+        ],
+        "normal": [
+          "GG_Celebrate",
+          "GG_Greet",
+          "GG_Talk"
+        ],
+        "attacks": []
+      },
+      {
+        "id": "noche.explorador-flambo-1",
+        "ambient": [
+          "FL_Celebrate",
+          "FL_Excited",
+          "FL_FlameForm",
+          "FL_FlameForm_Return",
+          "FL_Greet",
+          "FL_Happy",
+          "FL_Laugh",
+          "FL_Talk"
+        ],
+        "normal": [
+          "FL_Celebrate",
+          "FL_Excited",
+          "FL_FlameForm",
+          "FL_FlameForm_Return",
+          "FL_Greet",
+          "FL_Happy",
+          "FL_Laugh",
+          "FL_Talk"
+        ],
+        "attacks": []
+      },
+      {
+        "id": "helado.pinguino-colonia-6",
+        "ambient": [
+          "COR_Idle",
+          "COR_Walk"
+        ],
+        "normal": [
+          "IPN_Happy",
+          "IPN_Slide"
+        ],
+        "attacks": [
+          "COR_Attack_01",
+          "COR_Attack_02",
+          "COR_Attack_03"
+        ]
+      },
+      {
+        "id": "fuego.lobo",
+        "ambient": [
+          "FW_Bark",
+          "FW_Howl",
+          "FW_Play",
+          "FW_Sniff",
+          "FW_TailWag"
+        ],
+        "normal": [
+          "FW_Bark",
+          "FW_Howl",
+          "FW_Play",
+          "FW_Sniff",
+          "FW_TailWag"
+        ],
+        "attacks": []
+      },
+      {
+        "id": "dulce.banana-corrupto-02",
+        "ambient": [
+          "BG_Corrupt_Idle",
+          "BG_Corrupt_Walk"
+        ],
+        "normal": [
+          "BG_Celebrate",
+          "BG_Talk"
+        ],
+        "attacks": [
+          "BG_Corrupt_Attack01",
+          "BG_Corrupt_Attack02",
+          "BG_Corrupt_Attack03",
+          "BG_Corrupt_Special"
+        ]
+      },
+      {
+        "id": "noche.explorador-flambo-2",
+        "ambient": [
+          "FL_Celebrate",
+          "FL_Excited",
+          "FL_FlameForm",
+          "FL_FlameForm_Return",
+          "FL_Greet",
+          "FL_Happy",
+          "FL_Laugh",
+          "FL_Talk"
+        ],
+        "normal": [
+          "FL_Celebrate",
+          "FL_Excited",
+          "FL_FlameForm",
+          "FL_FlameForm_Return",
+          "FL_Greet",
+          "FL_Happy",
+          "FL_Laugh",
+          "FL_Talk"
+        ],
+        "attacks": []
+      },
+      {
+        "id": "fuego.flambo",
+        "ambient": [
+          "FL_Celebrate",
+          "FL_Excited",
+          "FL_FlameForm",
+          "FL_FlameForm_Return",
+          "FL_Greet",
+          "FL_Happy",
+          "FL_Laugh",
+          "FL_Talk"
+        ],
+        "normal": [
+          "FL_Celebrate",
+          "FL_Excited",
+          "FL_FlameForm",
+          "FL_FlameForm_Return",
+          "FL_Greet",
+          "FL_Happy",
+          "FL_Laugh",
+          "FL_Talk"
+        ],
+        "attacks": []
+      },
+      {
+        "id": "noche.explorador-flambo-4",
+        "ambient": [
+          "FL_Corrupt_Idle",
+          "FL_Corrupt_Walk"
+        ],
+        "normal": [
+          "FL_Celebrate",
+          "FL_Excited",
+          "FL_FlameForm",
+          "FL_FlameForm_Return",
+          "FL_Greet",
+          "FL_Happy",
+          "FL_Laugh",
+          "FL_Talk"
+        ],
+        "attacks": [
+          "FL_Corrupt_Attack01",
+          "FL_Corrupt_Attack02",
+          "FL_Corrupt_Attack03",
+          "FL_Corrupt_FlameBurst"
+        ]
+      },
+      {
+        "id": "noche.sombras-1",
+        "ambient": [
+          "FG_Greet",
+          "FG_GuardIdle",
+          "FG_Inspect",
+          "FG_Salute",
+          "FG_Talk"
+        ],
+        "normal": [
+          "FG_Greet",
+          "FG_GuardIdle",
+          "FG_Inspect",
+          "FG_Salute",
+          "FG_Talk"
+        ],
+        "attacks": []
+      },
+      {
+        "id": "helado.reggaeton",
+        "ambient": [
+          "REG_Dance",
+          "REG_Happy"
+        ],
+        "normal": [
+          "REG_Dance",
+          "REG_Happy"
+        ],
+        "attacks": []
+      },
+      {
+        "id": "helado.pinguino-colonia-2",
+        "ambient": [
+          "IPN_Happy",
+          "IPN_Slide"
+        ],
+        "normal": [
+          "IPN_Happy",
+          "IPN_Slide"
+        ],
+        "attacks": []
+      },
+      {
+        "id": "helado.pinguino-colonia-3",
+        "ambient": [
+          "IPN_Happy",
+          "IPN_Slide"
+        ],
+        "normal": [
+          "IPN_Happy",
+          "IPN_Slide"
+        ],
+        "attacks": []
+      },
+      {
+        "id": "noche.sombras-3",
+        "ambient": [
+          "FG_Corrupt_Idle",
+          "FG_Corrupt_Walk"
+        ],
+        "normal": [
+          "FG_Greet",
+          "FG_GuardIdle",
+          "FG_Inspect",
+          "FG_Salute",
+          "FG_Talk"
+        ],
+        "attacks": [
+          "FG_Corrupt_Attack01",
+          "FG_Corrupt_Attack02",
+          "FG_Corrupt_Attack03",
+          "FG_Corrupt_FireCast"
+        ]
+      }
+    ]
+  },
+  "clips": {
+    "models": 37,
+    "bindings": 561,
+    "heroes": [
+      {
+        "hero": "Finn",
+        "showcaseClips": 13,
+        "victory": "Finn_Victory",
+        "nativeRevive": true
+      },
+      {
+        "hero": "Jake",
+        "showcaseClips": 13,
+        "victory": "Jake_Victory",
+        "nativeRevive": false
+      },
+      {
+        "hero": "BMO",
+        "showcaseClips": 14,
+        "victory": "EXPORT_BMO_Victory",
+        "nativeRevive": false
+      },
+      {
+        "hero": "DulcePrincesa",
+        "showcaseClips": 12,
+        "victory": "Princess_Victory",
+        "nativeRevive": true
+      },
+      {
+        "hero": "ReyHelado",
+        "showcaseClips": 16,
+        "victory": "IK_Victory",
+        "nativeRevive": false
+      }
+    ],
+    "library": [
+      {
+        "path": "Assets/_HoraAventura/Art/Animations/Jugables/BMO/Showcase.controller",
+        "clips": [
+          "EXPORT_BMO_Attack_01",
+          "EXPORT_BMO_Attack_02",
+          "EXPORT_BMO_Death",
+          "EXPORT_BMO_Dodge",
+          "EXPORT_BMO_Hit",
+          "EXPORT_BMO_Idle",
+          "EXPORT_BMO_Interact",
+          "EXPORT_BMO_Jump_Land",
+          "EXPORT_BMO_Jump_Loop",
+          "EXPORT_BMO_Jump_Start",
+          "EXPORT_BMO_Run",
+          "EXPORT_BMO_Sprint",
+          "EXPORT_BMO_Victory",
+          "EXPORT_BMO_Walk"
+        ]
+      },
+      {
+        "path": "Assets/_HoraAventura/Art/Animations/Jugables/DulcePrincesa/Showcase.controller",
+        "clips": [
+          "Princess_Attack_Area",
+          "Princess_Attack_Cast",
+          "Princess_Death",
+          "Princess_Dodge",
+          "Princess_Downed_Idle",
+          "Princess_Downed_Start",
+          "Princess_Hit",
+          "Princess_Idle",
+          "Princess_Revive",
+          "Princess_Run",
+          "Princess_Victory",
+          "Princess_Walk"
+        ]
+      },
+      {
+        "path": "Assets/_HoraAventura/Art/Animations/Jugables/Finn/Showcase.controller",
+        "clips": [
+          "Finn_Attack_Slash",
+          "Finn_Attack_Spin",
+          "Finn_Death",
+          "Finn_Dodge",
+          "Finn_Downed_Idle",
+          "Finn_Downed_Start",
+          "Finn_Hit",
+          "Finn_Idle",
+          "Finn_Jump",
+          "Finn_Revive",
+          "Finn_Run",
+          "Finn_Victory",
+          "Finn_Walk"
+        ]
+      },
+      {
+        "path": "Assets/_HoraAventura/Art/Animations/Jugables/Jake/Showcase.controller",
+        "clips": [
+          "Jake_Attack_01",
+          "Jake_Attack_02",
+          "Jake_Death",
+          "Jake_Dodge",
+          "Jake_Hit",
+          "Jake_Idle",
+          "Jake_Jump_Land",
+          "Jake_Jump_Loop",
+          "Jake_Jump_Start",
+          "Jake_Run",
+          "Jake_Sprint",
+          "Jake_Victory",
+          "Jake_Walk"
+        ]
+      },
+      {
+        "path": "Assets/_HoraAventura/Art/Animations/Jugables/ReyHelado/Showcase.controller",
+        "clips": [
+          "IK_Blizzard",
+          "IK_Death",
+          "IK_Dodge",
+          "IK_FreezeGround",
+          "IK_Hit",
+          "IK_IceBeam",
+          "IK_IceBolt",
+          "IK_IceShield",
+          "IK_IceSpikes",
+          "IK_Idle",
+          "IK_Jump_Land",
+          "IK_Jump_Loop",
+          "IK_Jump_Start",
+          "IK_Run",
+          "IK_Victory",
+          "IK_Walk"
+        ]
+      },
+      {
+        "path": "Assets/_HoraAventura/Art/Animations/NPC/Canela/normal/Showcase.controller",
+        "clips": [
+          "CB_Attack01",
+          "CB_Attack02",
+          "CB_Block",
+          "CB_BraveIdle",
+          "CB_Celebrate",
+          "CB_Confused",
+          "CB_Death",
+          "CB_Dodge",
+          "CB_Fall",
+          "CB_GetUp",
+          "CB_Greet",
+          "CB_Hit",
+          "CB_Idle",
+          "CB_Interact",
+          "CB_Protect",
+          "CB_Push",
+          "CB_Rescue",
+          "CB_Run",
+          "CB_Surprised",
+          "CB_Talk",
+          "CB_Victory",
+          "CB_Walk"
+        ]
+      },
+      {
+        "path": "Assets/_HoraAventura/Art/Animations/NPC/CiudadanosGomita/amarillo/corrompida/Showcase.controller",
+        "clips": [
+          "GG_Corrupt_Alert",
+          "GG_Corrupt_Attack01",
+          "GG_Corrupt_Attack02",
+          "GG_Corrupt_Attack03",
+          "GG_Corrupt_Chase",
+          "GG_Corrupt_Death",
+          "GG_Corrupt_Hit",
+          "GG_Corrupt_Idle",
+          "GG_Corrupt_Stun",
+          "GG_Corrupt_Walk"
+        ]
+      },
+      {
+        "path": "Assets/_HoraAventura/Art/Animations/NPC/CiudadanosGomita/amarillo/normal/Showcase.controller",
+        "clips": [
+          "GG_Celebrate",
+          "GG_Fall",
+          "GG_Flee",
+          "GG_GetUp",
+          "GG_Greet",
+          "GG_Hit",
+          "GG_Idle",
+          "GG_Interact",
+          "GG_Run",
+          "GG_Scared",
+          "GG_Talk",
+          "GG_Walk"
+        ]
+      },
+      {
+        "path": "Assets/_HoraAventura/Art/Animations/NPC/CiudadanosGomita/azul/corrompida/Showcase.controller",
+        "clips": [
+          "GG_Corrupt_Alert",
+          "GG_Corrupt_Attack01",
+          "GG_Corrupt_Attack02",
+          "GG_Corrupt_Attack03",
+          "GG_Corrupt_Chase",
+          "GG_Corrupt_Death",
+          "GG_Corrupt_Hit",
+          "GG_Corrupt_Idle",
+          "GG_Corrupt_Stun",
+          "GG_Corrupt_Walk"
+        ]
+      },
+      {
+        "path": "Assets/_HoraAventura/Art/Animations/NPC/CiudadanosGomita/azul/normal/Showcase.controller",
+        "clips": [
+          "GG_Celebrate",
+          "GG_Fall",
+          "GG_Flee",
+          "GG_GetUp",
+          "GG_Greet",
+          "GG_Hit",
+          "GG_Idle",
+          "GG_Interact",
+          "GG_Run",
+          "GG_Scared",
+          "GG_Talk",
+          "GG_Walk"
+        ]
+      },
+      {
+        "path": "Assets/_HoraAventura/Art/Animations/NPC/CiudadanosGomita/rojo/corrompida/Showcase.controller",
+        "clips": [
+          "GG_Corrupt_Alert",
+          "GG_Corrupt_Attack01",
+          "GG_Corrupt_Attack02",
+          "GG_Corrupt_Attack03",
+          "GG_Corrupt_Chase",
+          "GG_Corrupt_Death",
+          "GG_Corrupt_Hit",
+          "GG_Corrupt_Idle",
+          "GG_Corrupt_Stun",
+          "GG_Corrupt_Walk"
+        ]
+      },
+      {
+        "path": "Assets/_HoraAventura/Art/Animations/NPC/CiudadanosGomita/rojo/normal/Showcase.controller",
+        "clips": [
+          "GG_Celebrate",
+          "GG_Fall",
+          "GG_Flee",
+          "GG_GetUp",
+          "GG_Greet",
+          "GG_Hit",
+          "GG_Idle",
+          "GG_Interact",
+          "GG_Run",
+          "GG_Scared",
+          "GG_Talk",
+          "GG_Walk"
+        ]
+      },
+      {
+        "path": "Assets/_HoraAventura/Art/Animations/NPC/CiudadanosGomita/verde/corrompida/Showcase.controller",
+        "clips": [
+          "GG_Corrupt_Alert",
+          "GG_Corrupt_Attack01",
+          "GG_Corrupt_Attack02",
+          "GG_Corrupt_Attack03",
+          "GG_Corrupt_Chase",
+          "GG_Corrupt_Death",
+          "GG_Corrupt_Hit",
+          "GG_Corrupt_Idle",
+          "GG_Corrupt_Stun",
+          "GG_Corrupt_Walk"
+        ]
+      },
+      {
+        "path": "Assets/_HoraAventura/Art/Animations/NPC/CiudadanosGomita/verde/normal/Showcase.controller",
+        "clips": [
+          "GG_Celebrate",
+          "GG_Fall",
+          "GG_Flee",
+          "GG_GetUp",
+          "GG_Greet",
+          "GG_Hit",
+          "GG_Idle",
+          "GG_Interact",
+          "GG_Run",
+          "GG_Scared",
+          "GG_Talk",
+          "GG_Walk"
+        ]
+      },
+      {
+        "path": "Assets/_HoraAventura/Art/Animations/NPC/CriaturaNieve/normal/Showcase.controller",
+        "clips": [
+          "Attack_01",
+          "Attack_02",
+          "Attack_03",
+          "Death",
+          "Hurt",
+          "Idle",
+          "Protect",
+          "Run",
+          "Stunned",
+          "Walk"
+        ]
+      },
+      {
+        "path": "Assets/_HoraAventura/Art/Animations/NPC/Flambo/corrompida/Showcase.controller",
+        "clips": [
+          "FL_Corrupt_Alert",
+          "FL_Corrupt_Attack01",
+          "FL_Corrupt_Attack02",
+          "FL_Corrupt_Attack03",
+          "FL_Corrupt_Defeated",
+          "FL_Corrupt_FlameBurst",
+          "FL_Corrupt_Hit",
+          "FL_Corrupt_Idle",
+          "FL_Corrupt_QuadrupedRun",
+          "FL_Corrupt_Run",
+          "FL_Corrupt_Stun",
+          "FL_Corrupt_Walk"
+        ]
+      },
+      {
+        "path": "Assets/_HoraAventura/Art/Animations/NPC/Flambo/normal/Showcase.controller",
+        "clips": [
+          "FL_Angry",
+          "FL_Celebrate",
+          "FL_Combat_Alert",
+          "FL_Combat_Idle",
+          "FL_Defeated",
+          "FL_Dodge",
+          "FL_Excited",
+          "FL_FireAttack",
+          "FL_FireBurst",
+          "FL_FlameDash",
+          "FL_FlameForm",
+          "FL_FlameForm_Return",
+          "FL_Greet",
+          "FL_Happy",
+          "FL_Hit",
+          "FL_Idle",
+          "FL_Interact",
+          "FL_Jump",
+          "FL_Laugh",
+          "FL_Listen",
+          "FL_Point",
+          "FL_Quadruped_Enter",
+          "FL_Quadruped_Exit",
+          "FL_Quadruped_Run",
+          "FL_Run",
+          "FL_Sad",
+          "FL_Scared",
+          "FL_ShieldCast",
+          "FL_Sly",
+          "FL_Stun",
+          "FL_Surprised",
+          "FL_Talk",
+          "FL_Turn_Left",
+          "FL_Turn_Right",
+          "FL_Walk"
+        ]
+      },
+      {
+        "path": "Assets/_HoraAventura/Art/Animations/NPC/GuardiaBanana/corrompida/Showcase.controller",
+        "clips": [
+          "BG_Corrupt_Alert",
+          "BG_Corrupt_Attack01",
+          "BG_Corrupt_Attack02",
+          "BG_Corrupt_Attack03",
+          "BG_Corrupt_Chase",
+          "BG_Corrupt_Death",
+          "BG_Corrupt_Hit",
+          "BG_Corrupt_Idle",
+          "BG_Corrupt_Special",
+          "BG_Corrupt_Stun",
+          "BG_Corrupt_Walk"
+        ]
+      },
+      {
+        "path": "Assets/_HoraAventura/Art/Animations/NPC/GuardiaBanana/normal/Showcase.controller",
+        "clips": [
+          "BG_Alert",
+          "BG_Celebrate",
+          "BG_Idle",
+          "BG_Interact",
+          "BG_Patrol",
+          "BG_Run",
+          "BG_Talk",
+          "BG_Walk"
+        ]
+      },
+      {
+        "path": "Assets/_HoraAventura/Art/Animations/NPC/GuardiaFuego/corrompida/Showcase.controller",
+        "clips": [
+          "FG_Corrupt_Alert",
+          "FG_Corrupt_Attack01",
+          "FG_Corrupt_Attack02",
+          "FG_Corrupt_Attack03",
+          "FG_Corrupt_Defeated",
+          "FG_Corrupt_FireCast",
+          "FG_Corrupt_Hit",
+          "FG_Corrupt_Idle",
+          "FG_Corrupt_Run",
+          "FG_Corrupt_Stun",
+          "FG_Corrupt_Walk"
+        ]
+      },
+      {
+        "path": "Assets/_HoraAventura/Art/Animations/NPC/GuardiaFuego/normal/Showcase.controller",
+        "clips": [
+          "FG_Alert",
+          "FG_BlockPassage",
+          "FG_CombatAlert",
+          "FG_CombatIdle",
+          "FG_Defeated",
+          "FG_FireCast",
+          "FG_Greet",
+          "FG_GuardIdle",
+          "FG_Hit",
+          "FG_Idle",
+          "FG_Inspect",
+          "FG_Kneel",
+          "FG_Listen",
+          "FG_OpenPassage",
+          "FG_Patrol",
+          "FG_Point",
+          "FG_Run",
+          "FG_Salute",
+          "FG_ShieldStance",
+          "FG_SpearOverhead",
+          "FG_SpearRaise",
+          "FG_SpearSweep",
+          "FG_SpearThrust",
+          "FG_StandUp",
+          "FG_Stun",
+          "FG_Talk",
+          "FG_Walk"
+        ]
+      },
+      {
+        "path": "Assets/_HoraAventura/Art/Animations/NPC/GuardianChicle/corrompida/Showcase.controller",
+        "clips": [
+          "GGU_Boss_Charge",
+          "GGU_Boss_Chase",
+          "GGU_Boss_Death",
+          "GGU_Boss_GumballBarrage",
+          "GGU_Boss_Hit",
+          "GGU_Boss_Idle",
+          "GGU_Boss_PhaseTransition",
+          "GGU_Boss_Roar",
+          "GGU_Boss_Shockwave",
+          "GGU_Boss_Slam",
+          "GGU_Boss_Stun",
+          "GGU_Boss_Sweep",
+          "GGU_Boss_Walk"
+        ]
+      },
+      {
+        "path": "Assets/_HoraAventura/Art/Animations/NPC/GuardianChicle/normal/Showcase.controller",
+        "clips": [
+          "GGU_Alert",
+          "GGU_Attack01",
+          "GGU_Attack02",
+          "GGU_Defend",
+          "GGU_Greet",
+          "GGU_GumballShot",
+          "GGU_Hit",
+          "GGU_Idle",
+          "GGU_Patrol",
+          "GGU_Run",
+          "GGU_Shutdown",
+          "GGU_Walk"
+        ]
+      },
+      {
+        "path": "Assets/_HoraAventura/Art/Animations/NPC/Hunson/corrompida/Showcase.controller",
+        "clips": [
+          "HUN_Corrupt_Alert",
+          "HUN_Corrupt_Defeated",
+          "HUN_Corrupt_Float",
+          "HUN_Corrupt_Hit",
+          "HUN_Corrupt_Idle",
+          "HUN_Corrupt_PowerBurst",
+          "HUN_Corrupt_ShadowCast",
+          "HUN_Corrupt_SoulDrain",
+          "HUN_Corrupt_Stun",
+          "HUN_Corrupt_Walk",
+          "HUN_Transform_RevealCorrupted"
+        ]
+      },
+      {
+        "path": "Assets/_HoraAventura/Art/Animations/NPC/Hunson/monstruosa/Showcase.controller",
+        "clips": [
+          "HUN_Monster_Attack01",
+          "HUN_Monster_Attack02",
+          "HUN_Monster_Defeated",
+          "HUN_Monster_Float",
+          "HUN_Monster_Hit",
+          "HUN_Monster_Idle",
+          "HUN_Monster_Roar",
+          "HUN_Monster_SoulDrain",
+          "HUN_Transform_RevealMonstrous"
+        ]
+      },
+      {
+        "path": "Assets/_HoraAventura/Art/Animations/NPC/Hunson/normal/Showcase.controller",
+        "clips": [
+          "HUN_Amused",
+          "HUN_Angry",
+          "HUN_ArmsOpen",
+          "HUN_Command",
+          "HUN_Confident",
+          "HUN_DarkBurst",
+          "HUN_Dash",
+          "HUN_Defeated",
+          "HUN_Displeased",
+          "HUN_Float_End",
+          "HUN_Float_Idle",
+          "HUN_Float_Move",
+          "HUN_Float_Start",
+          "HUN_Greet",
+          "HUN_Hit",
+          "HUN_Idle",
+          "HUN_Idle_Royal",
+          "HUN_Inspect",
+          "HUN_Laugh",
+          "HUN_Listen",
+          "HUN_Point",
+          "HUN_Power_Alert",
+          "HUN_Power_Idle",
+          "HUN_Run",
+          "HUN_ShadowCast",
+          "HUN_Smirk",
+          "HUN_SoulDrain_Gesture",
+          "HUN_Stun",
+          "HUN_Surprised",
+          "HUN_Talk",
+          "HUN_Threaten",
+          "HUN_Transform_ToCorrupted",
+          "HUN_Transform_ToMonstrous",
+          "HUN_Turn_Left",
+          "HUN_Turn_Right",
+          "HUN_Walk"
+        ]
+      },
+      {
+        "path": "Assets/_HoraAventura/Art/Animations/NPC/LoboFuego/corrompida/Showcase.controller",
+        "clips": [
+          "FW_Corrupt_Alert",
+          "FW_Corrupt_Bite",
+          "FW_Corrupt_Claw",
+          "FW_Corrupt_Defeated",
+          "FW_Corrupt_FireBreath",
+          "FW_Corrupt_FlameBurst",
+          "FW_Corrupt_Hit",
+          "FW_Corrupt_Idle",
+          "FW_Corrupt_Pounce",
+          "FW_Corrupt_Run",
+          "FW_Corrupt_Stun",
+          "FW_Corrupt_Walk"
+        ]
+      },
+      {
+        "path": "Assets/_HoraAventura/Art/Animations/NPC/LoboFuego/normal/Showcase.controller",
+        "clips": [
+          "FW_AlertIdle",
+          "FW_Bark",
+          "FW_Bite",
+          "FW_BiteAttack",
+          "FW_ClawAttack",
+          "FW_CombatAlert",
+          "FW_CombatIdle",
+          "FW_Curious",
+          "FW_Defeated",
+          "FW_Dodge",
+          "FW_FireBreath",
+          "FW_FlameBurst",
+          "FW_Growl",
+          "FW_Hit",
+          "FW_Howl",
+          "FW_Idle",
+          "FW_Jump",
+          "FW_Play",
+          "FW_Pounce",
+          "FW_PounceAttack",
+          "FW_Run",
+          "FW_Sniff",
+          "FW_Sprint",
+          "FW_Stun",
+          "FW_TailWag",
+          "FW_Turn_Left",
+          "FW_Turn_Right",
+          "FW_Walk"
+        ]
+      },
+      {
+        "path": "Assets/_HoraAventura/Art/Animations/NPC/Marceline/corrompida/Showcase.controller",
+        "clips": [
+          "MAR_Corrupt_Alert",
+          "MAR_Corrupt_Dash",
+          "MAR_Corrupt_Defeated",
+          "MAR_Corrupt_Float",
+          "MAR_Corrupt_Hit",
+          "MAR_Corrupt_Idle",
+          "MAR_Corrupt_PowerBurst",
+          "MAR_Corrupt_ShadowGesture",
+          "MAR_Corrupt_Stun",
+          "MAR_Corrupt_Transformation",
+          "MAR_Corrupt_Walk"
+        ]
+      },
+      {
+        "path": "Assets/_HoraAventura/Art/Animations/NPC/Marceline/murcielago/Showcase.controller",
+        "clips": [
+          "MAR_Bat_Fly",
+          "MAR_Bat_Idle"
+        ]
+      },
+      {
+        "path": "Assets/_HoraAventura/Art/Animations/NPC/Marceline/normal/Showcase.controller",
+        "clips": [
+          "MAR_Angry",
+          "MAR_ArmsCrossed",
+          "MAR_Bass_Expressive",
+          "MAR_Bass_Hold",
+          "MAR_Bass_Play",
+          "MAR_Bass_Stop",
+          "MAR_Bat_Return",
+          "MAR_Bat_Transformation",
+          "MAR_Bored",
+          "MAR_Celebrate",
+          "MAR_Confused",
+          "MAR_Defeated",
+          "MAR_Demon_Transformation",
+          "MAR_Determined",
+          "MAR_Float_End",
+          "MAR_Float_Idle",
+          "MAR_Float_Move",
+          "MAR_Float_Start",
+          "MAR_Greet",
+          "MAR_Happy",
+          "MAR_Idle",
+          "MAR_Idle_Casual",
+          "MAR_Interact",
+          "MAR_Laugh",
+          "MAR_Listen",
+          "MAR_Point",
+          "MAR_Power_Alert",
+          "MAR_Power_Idle",
+          "MAR_Reaction",
+          "MAR_Run",
+          "MAR_Sad",
+          "MAR_ShadowGesture",
+          "MAR_Smirk",
+          "MAR_Stun",
+          "MAR_Surprised",
+          "MAR_Talk",
+          "MAR_Turn_Left",
+          "MAR_Turn_Right",
+          "MAR_Vampire_Dash",
+          "MAR_Vampire_Float",
+          "MAR_Walk"
+        ]
+      },
+      {
+        "path": "Assets/_HoraAventura/Art/Animations/NPC/MayordomoMenta/normal/Showcase.controller",
+        "clips": [
+          "PB_Alert",
+          "PB_CastSpell",
+          "PB_Celebrate",
+          "PB_Greet",
+          "PB_Hit",
+          "PB_Idle",
+          "PB_InspectCorruption",
+          "PB_Interact",
+          "PB_MagicShield",
+          "PB_Purify",
+          "PB_Read",
+          "PB_RitualEnd",
+          "PB_RitualLoop",
+          "PB_RitualStart",
+          "PB_Run",
+          "PB_Talk",
+          "PB_Walk"
+        ]
+      },
+      {
+        "path": "Assets/_HoraAventura/Art/Animations/NPC/Pinguino/corrompida/Showcase.controller",
+        "clips": [
+          "COR_Alert",
+          "COR_Attack_01",
+          "COR_Attack_02",
+          "COR_Attack_03",
+          "COR_Death",
+          "COR_Hurt",
+          "COR_Idle",
+          "COR_Run",
+          "COR_Stunned",
+          "COR_Walk"
+        ]
+      },
+      {
+        "path": "Assets/_HoraAventura/Art/Animations/NPC/Pinguino/normal/Showcase.controller",
+        "clips": [
+          "IPN_Death",
+          "IPN_Happy",
+          "IPN_Hurt",
+          "IPN_Idle",
+          "IPN_Run",
+          "IPN_Scared",
+          "IPN_Slide",
+          "IPN_Walk"
+        ]
+      },
+      {
+        "path": "Assets/_HoraAventura/Art/Animations/NPC/Pinguino/reggaeton/Showcase.controller",
+        "clips": [
+          "REG_Dance",
+          "REG_Death",
+          "REG_Happy",
+          "REG_Hurt",
+          "REG_Idle",
+          "REG_Run",
+          "REG_Scared",
+          "REG_Walk"
+        ]
+      },
+      {
+        "path": "Assets/_HoraAventura/Art/Animations/NPC/PrincesaFlama/corrompida/Showcase.controller",
+        "clips": [
+          "FP_Corrupt_Alert",
+          "FP_Corrupt_Defeated",
+          "FP_Corrupt_Fireball",
+          "FP_Corrupt_FireStream",
+          "FP_Corrupt_FireWave",
+          "FP_Corrupt_FlameBurst",
+          "FP_Corrupt_Hit",
+          "FP_Corrupt_Idle",
+          "FP_Corrupt_Run",
+          "FP_Corrupt_Stun",
+          "FP_Corrupt_Transformation",
+          "FP_Corrupt_Walk"
+        ]
+      },
+      {
+        "path": "Assets/_HoraAventura/Art/Animations/NPC/PrincesaFlama/normal/Showcase.controller",
+        "clips": [
+          "FP_Angry",
+          "FP_Celebrate",
+          "FP_Combat_Alert",
+          "FP_Combat_Idle",
+          "FP_Confused",
+          "FP_Defeated",
+          "FP_Dodge",
+          "FP_Explain",
+          "FP_Fireball_Charge",
+          "FP_Fireball_Release",
+          "FP_FireBurst",
+          "FP_FireShield",
+          "FP_FireStream",
+          "FP_FireWave",
+          "FP_FlameTransformation",
+          "FP_Float_End",
+          "FP_Float_Idle",
+          "FP_Float_Start",
+          "FP_Greet",
+          "FP_Happy",
+          "FP_Hit",
+          "FP_Idle",
+          "FP_Idle_Royal",
+          "FP_Interact",
+          "FP_Jump",
+          "FP_Listen",
+          "FP_Rap_Gesture",
+          "FP_Royal_Command",
+          "FP_Run",
+          "FP_Sad",
+          "FP_Stun",
+          "FP_Surprised",
+          "FP_Talk",
+          "FP_Throne_Idle",
+          "FP_Throne_Sit",
+          "FP_Throne_Stand",
+          "FP_Turn_Left",
+          "FP_Turn_Right",
+          "FP_Walk"
+        ]
+      }
+    ]
+  },
+  "builds": {
+    "build.txt": "Succeeded:0:1"
+  },
+  "trials": {
+    "local": {
+      "passed": true,
+      "expected": 1,
+      "checked": 1,
+      "peers": [
+        {
+          "seat": 0,
+          "mode": "local",
+          "error": null,
+          "steps": [
+            "Poblacion-55",
+            "NavMesh",
+            "Victoria",
+            "VidaAmbiental",
+            "RotacionAtaques",
+            "AliadoGolpea"
+          ],
+          "errors": []
+        }
+      ]
+    },
+    "lan": {
+      "passed": true,
+      "expected": 5,
+      "checked": 5,
+      "peers": [
+        {
+          "seat": 0,
+          "mode": "lan",
+          "error": null,
+          "steps": [
+            "Lobby",
+            "Poblacion-55",
+            "NavMesh",
+            "Preparado",
+            "Abatido",
+            "Reanimar",
+            "Reanimado"
+          ],
+          "errors": []
+        },
+        {
+          "seat": 1,
+          "mode": "lan",
+          "error": null,
+          "steps": [
+            "Lobby",
+            "Poblacion-55",
+            "Preparado",
+            "Abatido",
+            "Reanimado"
+          ],
+          "errors": []
+        },
+        {
+          "seat": 2,
+          "mode": "lan",
+          "error": null,
+          "steps": [
+            "Lobby",
+            "Poblacion-55",
+            "Preparado",
+            "Abatido",
+            "Reanimado"
+          ],
+          "errors": []
+        },
+        {
+          "seat": 3,
+          "mode": "lan",
+          "error": null,
+          "steps": [
+            "Lobby",
+            "Poblacion-55",
+            "Preparado",
+            "Abatido",
+            "Reanimado"
+          ],
+          "errors": []
+        },
+        {
+          "seat": 4,
+          "mode": "lan",
+          "error": null,
+          "steps": [
+            "Lobby",
+            "Poblacion-55",
+            "Preparado",
+            "Abatido",
+            "Reanimado"
+          ],
+          "errors": []
+        }
+      ]
+    },
+    "relay": {
+      "passed": true,
+      "expected": 5,
+      "checked": 5,
+      "peers": [
+        {
+          "seat": 0,
+          "mode": "relay",
+          "error": null,
+          "steps": [
+            "Lobby",
+            "Poblacion-55",
+            "NavMesh",
+            "Preparado",
+            "Abatido",
+            "Reanimar",
+            "Reanimado"
+          ],
+          "errors": []
+        },
+        {
+          "seat": 1,
+          "mode": "relay",
+          "error": null,
+          "steps": [
+            "Lobby",
+            "Poblacion-55",
+            "Preparado",
+            "Abatido",
+            "Reanimado"
+          ],
+          "errors": []
+        },
+        {
+          "seat": 2,
+          "mode": "relay",
+          "error": null,
+          "steps": [
+            "Lobby",
+            "Poblacion-55",
+            "Preparado",
+            "Abatido",
+            "Reanimado"
+          ],
+          "errors": []
+        },
+        {
+          "seat": 3,
+          "mode": "relay",
+          "error": null,
+          "steps": [
+            "Lobby",
+            "Poblacion-55",
+            "Preparado",
+            "Abatido",
+            "Reanimado"
+          ],
+          "errors": []
+        },
+        {
+          "seat": 4,
+          "mode": "relay",
+          "error": null,
+          "steps": [
+            "Lobby",
+            "Poblacion-55",
+            "Preparado",
+            "Abatido",
+            "Reanimado"
+          ],
+          "errors": []
+        }
+      ]
+    }
+  }
+}

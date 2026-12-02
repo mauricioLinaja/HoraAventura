@@ -31,6 +31,8 @@ namespace HoraAventura
         public bool OnGround => grounded;
         public bool IsDodging => dodgeTime > 0f;
 
+        internal bool SupportsPose(int pose) => animator && animator.HasState(0, pose);
+
         public void PlayCombatPose(int combatState)
         {
             combatPose = true;

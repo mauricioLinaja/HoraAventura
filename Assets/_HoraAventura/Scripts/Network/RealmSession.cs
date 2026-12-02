@@ -28,7 +28,7 @@ namespace HoraAventura
         public static PlayerCombat LocalActor => Current && Current.local ? Current.local.Combat : null;
 
         private const string InputMessage = "hora.input.1";
-        private const string FrameMessage = "hora.realm.5";
+        private const string FrameMessage = "hora.realm.6";
         private const string CampaignMessage = "hora.campaign.1";
         private const string DialogueMessage = "hora.dialogue.1";
         private readonly Dictionary<ulong, Peer> peers = new Dictionary<ulong, Peer>(Capacity);
@@ -92,7 +92,7 @@ namespace HoraAventura
                 EnableSceneManagement = true,
                 TickRate = 30,
                 PlayerPrefab = null,
-                ProtocolVersion = 5
+                ProtocolVersion = 6
             };
             manager.ConnectionApprovalCallback += Approve;
             manager.OnServerStarted += RegisterServer;
@@ -431,7 +431,7 @@ namespace HoraAventura
             reader.ReadValueSafe(out ushort buttons);
             if (scene != realm || !float.IsFinite(horizontal) || !float.IsFinite(vertical) || !float.IsFinite(yaw)) return;
             // Edge actions use reliable delivery. A newer movement sample may arrive first.
-            var edges = (PlayerButtons)(buttons & 510);
+            var edges = (PlayerButtons)(buttons & 1022);
             if (edges != PlayerButtons.None)
             {
                 if (number <= peer.edgeSequence) edges = PlayerButtons.None;
@@ -513,6 +513,7 @@ namespace HoraAventura
                 var player = frame.players[i];
                 writer.WriteValueSafe((byte)player.slot);
                 writer.WriteValueSafe((byte)player.health);
+                writer.WriteValueSafe(player.downed);
                 WriteMotion(writer, player.motion);
                 writer.WriteValueSafe(player.special);
                 writer.WriteValueSafe(player.ability);
@@ -534,6 +535,7 @@ namespace HoraAventura
                 writer.WriteValueSafe((ushort)npc.maximum);
                 writer.WriteValueSafe(npc.phase);
                 writer.WriteValueSafe(npc.windup);
+                writer.WriteValueSafe(npc.secondForm);
                 if (npc.phase != 0 && npc.windup) writer.WriteValueSafe(npc.warning);
                 WriteMotion(writer, npc.motion);
             }
@@ -591,6 +593,7 @@ namespace HoraAventura
             {
                 reader.ReadValueSafe(out byte slot);
                 reader.ReadValueSafe(out byte health);
+                reader.ReadValueSafe(out bool downed);
                 var motion = ReadMotion(reader);
                 reader.ReadValueSafe(out float special);
                 reader.ReadValueSafe(out float ability);
@@ -600,7 +603,7 @@ namespace HoraAventura
                 visible |= 1 << slot;
                 Actor(slot, slot == ownSlot, false).ApplyFrame(new PlayerFrame
                 {
-                    slot = slot, health = health, motion = motion, action = action,
+                    slot = slot, health = health, motion = motion, action = action, downed = downed,
                     special = special, ability = ability, ultimate = ultimate
                 });
             }
@@ -619,11 +622,12 @@ namespace HoraAventura
                 reader.ReadValueSafe(out ushort maximum);
                 reader.ReadValueSafe(out byte phase);
                 reader.ReadValueSafe(out bool windup);
+                reader.ReadValueSafe(out bool secondForm);
                 Vector3 warning = default;
                 if (phase != 0 && windup) reader.ReadValueSafe(out warning);
                 var motion = ReadMotion(reader);
                 orderedNpcs[npcIndex].ApplyFrame(new NpcFrame { state = state, health = health, maximum = maximum,
-                    phase = phase, warning = warning, windup = windup, motion = motion });
+                    phase = phase, warning = warning, windup = windup, secondForm = secondForm, motion = motion });
             }
             reader.ReadValueSafe(out bool final);
             if (final)

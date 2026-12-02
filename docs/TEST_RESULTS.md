@@ -170,3 +170,10 @@ Verificación mediante Unity MCP `script eval` en Play Mode y `console status`. 
 - **FPS medios.** Dulce 104.0, Helado 149.9, Fuego 65.5, Nocheosfera 113.3, Cruce 96.2. Ventanas de 120 cuadros a 1280 × 720 con GTX 1650, VSync desactivado y 48 cuadros de calentamiento en cada punto. CPU, GPU, GC, memoria y p95 se registran por punto.
 - **Presupuesto de 60 FPS estables.** Queda pendiente en Fuego. El criterio combina media ≥ 60 FPS y p95 ≤ 16,67 ms.
 - **Puentes.** Enlaces y puntos centrales de los tableros muestreados en el ejecutable. El informe registra cualquier punto que haya quedado fuera de la superficie.
+
+## TAREA 15 · Vida animada
+
+- **Windows local.** PASS con 1 proceso(s) y cero errores de juego registrados. Hitos del Host: Poblacion-55, NavMesh, Victoria, VidaAmbiental, RotacionAtaques, AliadoGolpea.
+- **LAN.** PASS con 5 proceso(s) y cero errores de juego registrados. Hitos del Host: Lobby, Poblacion-55, NavMesh, Preparado, Abatido, Reanimar, Reanimado.
+- **Unity Relay.** PASS con 5 proceso(s) y cero errores de juego registrados. Hitos del Host: Lobby, Poblacion-55, NavMesh, Preparado, Abatido, Reanimar, Reanimado.
+- **Compilación (build.txt).** Succeeded:0:1.

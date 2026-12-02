@@ -47,7 +47,7 @@ namespace HoraAventura
         private InputActionAsset localControls;
         private InputAction move, mouse, orbit, aim, sprint, jump, dodge, interact, reset;
         private InputAction[] select;
-        private InputAction basic, special, ability, ultimate;
+        private InputAction basic, special, ability, ultimate, celebrate;
         private PlayerCombat combat;
         private readonly Collider[] nearby = new Collider[12];
         private WorldInteractable target;
@@ -91,6 +91,7 @@ namespace HoraAventura
             special = map.FindAction("Special");
             ability = map.FindAction("Ability");
             ultimate = map.FindAction("Ultimate");
+            celebrate = map.FindAction("Celebrate");
             select = new InputAction[characters.Length];
             for (int i = 0; i < select.Length; i++)
                 select[i] = map.FindAction($"Character{i + 1}");
@@ -128,6 +129,7 @@ namespace HoraAventura
             if (ability.WasPressedThisFrame()) frame.Buttons |= PlayerButtons.Ability;
             if (ultimate.WasPressedThisFrame()) frame.Buttons |= PlayerButtons.Ultimate;
             if (interact.WasPressedThisFrame()) frame.Buttons |= PlayerButtons.Interact;
+            if (celebrate != null && celebrate.WasPressedThisFrame()) frame.Buttons |= PlayerButtons.Celebrate;
             return frame;
         }
 
@@ -160,13 +162,14 @@ namespace HoraAventura
         {
             if (!authority) return;
             if (FinalBattle.LocksControls) input = default;
-            if ((input.Pressed(PlayerButtons.Reset) && (!RealmSession.InRoom || combat.Health.Depleted)) ||
+            if ((input.Pressed(PlayerButtons.Reset) && (!RealmSession.InRoom || (combat.Health.Depleted && !combat.IsDowned))) ||
                 transform.position.y < voidHeight)
                 Place(true);
 
             motor.Step(input.Move, input.Yaw, input.Pressed(PlayerButtons.Sprint),
                 input.Pressed(PlayerButtons.Jump), input.Pressed(PlayerButtons.Dodge), dt);
             combat.Tick(dt);
+            if (input.Pressed(PlayerButtons.Celebrate)) combat.Celebrate();
             if (input.Pressed(PlayerButtons.Basic)) combat.TryCommand(CombatCommand.Basic);
             else if (input.Pressed(PlayerButtons.Special)) combat.TryCommand(CombatCommand.Special);
             else if (input.Pressed(PlayerButtons.Ability)) combat.TryCommand(CombatCommand.Ability);
@@ -175,7 +178,7 @@ namespace HoraAventura
             if (input.Pressed(PlayerButtons.Interact) && !combat.Health.Depleted)
             {
                 RefreshTarget();
-                if (target) target.Interact(gameObject);
+                if (!combat.TryHelpAlly() && target) target.Interact(gameObject);
             }
             else if (localActor && Time.unscaledTime >= nextTargetRefresh)
                 RefreshTarget();
@@ -187,6 +190,7 @@ namespace HoraAventura
             {
                 slot = characterIndex,
                 health = combat.Health.Current,
+                downed = combat.IsDowned,
                 action = combat.Action,
                 special = combat.Remaining(CombatCommand.Special),
                 ability = combat.Remaining(CombatCommand.Ability),
@@ -204,6 +208,7 @@ namespace HoraAventura
         {
             replica = frame;
             combat.GetComponent<CombatHealth>().ApplyReplica(frame.health);
+            combat.ApplyDowned(frame.downed);
             if (!hasFrame) transform.SetPositionAndRotation(frame.motion.position, Quaternion.Euler(0,frame.motion.yaw,0));
             hasFrame = true;
             RealmAnimation.Apply(animator, frame.motion, ref replicatedPose);
@@ -267,6 +272,14 @@ namespace HoraAventura
             }
         }
 
+        private bool NearbyDowned()
+        {
+            foreach (var actor in PlayerCombat.ActivePlayers)
+                if (actor != combat && actor.IsDowned &&
+                    (actor.transform.position - transform.position).sqrMagnitude <= 2.8f * 2.8f) return true;
+            return false;
+        }
+
         private void OnGUI()
         {
             if (!localActor || !animator) return;
@@ -290,7 +303,8 @@ namespace HoraAventura
                 GUILayout.Label($"Clic izq. básico/ combo · Q especial {status.special:0.0}");
                 GUILayout.Label($"F habilidad {status.ability:0.0} · G definitiva {status.ultimate:0.0}");
             }
-            if (target) GUILayout.Label($"E / X (mando) · {target.InteractionLabel}");
+            if (NearbyDowned()) GUILayout.Label("E / X (mando) · Reanimar compañero");
+            else if (target) GUILayout.Label($"E / X (mando) · {target.InteractionLabel}");
             GUILayout.EndArea();
             QuestCampaign.Current.DrawJournal();
         }

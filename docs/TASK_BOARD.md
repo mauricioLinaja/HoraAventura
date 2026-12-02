@@ -133,11 +133,17 @@ Estados válidos: `PENDING`, `IN_PROGRESS`, `BLOCKED`, `IN_REVIEW`, `CHANGES_REQ
 - **Pruebas.** Verificación local (cruce físico sin carga de escena, persistencia de los 4 sellos e ida/vuelta a `SantuarioFractura`), cooperativo LAN y Unity Relay con 5 procesos simultáneos (`0` errores) y perfilado en GTX 1650 (`65.5` a `149.9 FPS` medios). [Guía y resultados](MUNDO_CONECTADO.md) · [Resultados](TEST_RESULTS.md#tarea-14--mundo-conectado) · [Evidencia](evidence/tarea14/results.json).
 - **Revisión de Antigravity.** `APPROVED` (2 de diciembre de 2026). Verificados en `561eb83` los `920` assets con `0` `.meta` faltantes, las 8 rutas de puentes, la ausencia de deadlocks, el rendimiento por sector y las pruebas de 5 procesos en LAN y Relay en [REVIEW_LOG.md](REVIEW_LOG.md#tarea-14--informe-de-supervisión-técnica-y-arquitectura-de-mundo-antigravity). Autorizada la transición a **TAREA 15**.
 
+## TAREA 15 · IN_REVIEW
+
+- **Objetivo.** Poblar Mundo Ooo, dar vida a sus NPC y añadir apoyo y reanimación cooperativos.
+- **Implementación.** 55 NPC de ID único, cobertura de los 37 prefabs y sus bancos de clips, rutinas, golpes de aliados y acciones de los héroes.
+- **Verificación.** [Guía](VIDA_ANIMADA.md) · [Evidencia](evidence/tarea15/results.json).
+- **Revisión de Antigravity.** Pendiente en feature/tarea-15-modelos-vida-animada.
+
 ## Tareas siguientes (Expansión Mayor v2 + HUD Premium previos al Ejecutable — [`EXPANSION_WORLD_GAMEPLAY_SPEC.md`](EXPANSION_WORLD_GAMEPLAY_SPEC.md) · [`GAMEPLAY_HUD_REDESIGN_SPEC.md`](GAMEPLAY_HUD_REDESIGN_SPEC.md))
 
 La dependencia de cada tarea es la aprobación de la anterior según el orden del plan actualizado. El ejecutable final de Windows se pospone a `TAREA 20` hasta completar y aprobar toda la expansión y el HUD Premium solicitados por el usuario.
 
-- **TAREA 15 · PENDING.** Población del 100 % de modelos Blender (`37/37` prefabs en partida, incluidos los 9 aún no usados), IA viva con el banco completo de 561 animaciones, combos enemigos, aliados que pelean y sistema cooperativo `Downed`/`Revive`.
 - **TAREA 16 · PENDING.** Mecánicas profundas inspiradas en referentes cooperativos 3D: Grietas de la Fractura por oleadas (12 arenas), niveles de héroe (1–20), 12 Reliquias de Ooo, puzles regionales, carreras contrarreloj, balizas y 20 coleccionables del Enchiridión.
 - **TAREA 17 · PENDING.** Gran campaña expandida (28+ misiones multi-etapa en español conectando los 4 reinos, las grietas, los puzles y las barreras fronterizas).
 - **TAREA 18 · PENDING.** Rediseño completo del **HUD Premium en `uGUI` + `TMP`** (`Assets/_HoraAventura/UI/GameplayHUD/`, Etapas A–K) fiel a [`gameplay_hud_reference.jpg`](evidence/hud/gameplay_hud_reference.jpg) y [`GAMEPLAY_HUD_REDESIGN_SPEC.md`](GAMEPLAY_HUD_REDESIGN_SPEC.md): banner del reino + distancia real, retrato y barras del jugador, brújula superior, minimapa circular funcional por reino con cara del héroe local, misión activa con casillas, vida en vivo de 4 compañeros, 4 medallones de habilidad con cooldown radial, controles ocultables e interacción `[E]`, validado en `1920×1080`, `2560×1440` y `1366×768`.

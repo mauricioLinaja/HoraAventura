@@ -31,6 +31,15 @@ namespace HoraAventura
         [SerializeField] private RealmNpc localThreat;
         [SerializeField] private bool offersDialogueAfterPurification;
         [SerializeField] private bool bindAgentAfterLoad;
+        [SerializeField] private string[] ambientClips;
+        [SerializeField] private string[] normalAmbientClips;
+        [SerializeField] private string greetClip, celebrateClip, allyAttackClip;
+        private int ambientIndex;
+        private bool viewerNear;
+        private float nextAmbient, flavorUntil, allyReady;
+        private RealmNpc supportTarget;
+        private float supportImpact;
+        private readonly Collider[] supportHits = new Collider[32];
         private RealmBoss Boss => encounter ? encounter.Boss : null;
 
         [SerializeField] private string npcId;
@@ -65,6 +74,7 @@ namespace HoraAventura
                 windup = encounter && encounter.WindingUp,
                 maximum = encounter ? encounter.Health.Maximum : 0,
                 phase = Boss ? Boss.Phase : (byte)0,
+                secondForm = Boss && Boss.InSecondForm,
                 warning = Boss && Boss.TelegraphActive ? Boss.WarningCenter : Vector3.zero,
                 motion = new MotionFrame { position = transform.position, yaw = transform.eulerAngles.y, pitch = hover }
             };
@@ -83,7 +93,7 @@ namespace HoraAventura
             {
                 bool purified = State == NpcState.Purified || State == NpcState.Ally ||
                     (offersDialogueAfterPurification && IsDialogueState(State));
-                if (Boss && !purified) Boss.SetPhase(frame.phase);
+                if (Boss && !purified) Boss.ApplyPhase(frame.phase, frame.secondForm);
                 encounter.ApplyReplica(frame, purified);
                 if (purified && !usesPurifiedPoses)
                 {
@@ -133,6 +143,7 @@ namespace HoraAventura
 
         private void Start()
         {
+            nextAmbient = Time.time + UnityEngine.Random.Range(6f, 14f);
             route = new NavMeshPath();
             agent = GetComponent<NavMeshAgent>();
             hurtbox = GetComponent<CapsuleCollider>();
@@ -182,6 +193,13 @@ namespace HoraAventura
             }
 
             if (State == NpcState.Combat && target) encounter.TickAttack(target);
+            if (supportTarget && Time.time >= supportImpact)
+            {
+                if (State == NpcState.Ally && Living(leader) && CanSupport(supportTarget) &&
+                    Vector3.SqrMagnitude(supportTarget.transform.position - transform.position) < 3.2f * 3.2f)
+                    supportTarget.encounter.TakeStrike(10, new Color(.47f, 1f, .82f));
+                supportTarget = null;
+            }
             if (dormant && hover < .015f) return;
             UpdateHover();
             if (encounter && !usesPurifiedPoses && animator != encounter.CurrentAnimator)
@@ -203,6 +221,10 @@ namespace HoraAventura
 
             var viewer = FindNearest(32f, false);
             dormant = !viewer;
+            bool close = viewer && Vector3.SqrMagnitude(viewer.transform.position - transform.position) < 25f;
+            if (close && !viewerNear && (State == NpcState.Idle || State == NpcState.Patrol || State == NpcState.Purified))
+                PlayFlavor(greetClip, 1.2f);
+            viewerNear = close;
             if (dormant && State != NpcState.Ally && State != NpcState.Purified && State != NpcState.Weakened)
             {
                 target = conversation = null;
@@ -228,10 +250,19 @@ namespace HoraAventura
                 }
             }
 
-            if (State == NpcState.Purified && !offersDialogueAfterPurification) return;
+            if (State == NpcState.Purified && !offersDialogueAfterPurification)
+            {
+                if (viewer && Time.time >= nextAmbient && normalAmbientClips != null && normalAmbientClips.Length > 0)
+                {
+                    nextAmbient = Time.time + UnityEngine.Random.Range(6f,14f);
+                    PlayFlavor(normalAmbientClips[ambientIndex++ % normalAmbientClips.Length], 2f);
+                }
+                return;
+            }
             if (State == NpcState.Ally)
             {
                 if (!Living(leader)) leader = FindNearest(32f, false);
+                if (Living(leader) && SupportLeader()) return;
                 if (leader && (leader.transform.position - transform.position).sqrMagnitude > 3.1f * 3.1f)
                     Go(leader.transform.position, 3.65f, 2.6f);
                 else Halt();
@@ -258,7 +289,53 @@ namespace HoraAventura
                 }
                 conversation = null;
             }
+            if (Time.time < flavorUntil) { Halt(); return; }
+            if (viewer && State == NpcState.Idle && Time.time >= nextAmbient)
+            {
+                var bank = usesPurifiedPoses ? normalAmbientClips : ambientClips;
+                nextAmbient = Time.time + UnityEngine.Random.Range(6f, 14f);
+                if (bank != null && bank.Length > 0 && PlayFlavor(bank[ambientIndex++ % bank.Length], 2f))
+                {
+                    Halt();
+                    return;
+                }
+            }
             Patrol(false);
+        }
+
+        private bool CanSupport(RealmNpc enemy) =>
+            enemy && enemy.encounter && enemy.encounter.State == CorruptionState.Corrupted &&
+            Vector3.SqrMagnitude(enemy.transform.position - leader.transform.position) <= 81f &&
+            !Physics.Linecast(transform.position + Vector3.up, enemy.encounter.AimPoint, worldMask, QueryTriggerInteraction.Ignore);
+
+        private bool SupportLeader()
+        {
+            if (supportTarget) { Halt(); return true; }
+            RealmNpc best = null;
+            float distance = 81f;
+            int count = Physics.OverlapSphereNonAlloc(leader.transform.position, 9f, supportHits, 1 << 6,
+                QueryTriggerInteraction.Collide);
+            for (int i = 0; i < count; i++)
+            {
+                var npc = supportHits[i].GetComponentInParent<RealmNpc>();
+                if (!CanSupport(npc)) continue;
+                float sqr = Vector3.SqrMagnitude(npc.transform.position - transform.position);
+                if (sqr >= distance) continue;
+                distance = sqr;
+                best = npc;
+            }
+            if (!best) return false;
+            if (distance > 7.3f) { Go(best.transform.position, 3.4f, 2.3f); return true; }
+            Halt();
+            Face(best.transform.position);
+            if (Time.time >= allyReady)
+            {
+                allyReady = Time.time + 2.8f;
+                supportImpact = Time.time + .42f;
+                supportTarget = best;
+                PlayFlavor(allyAttackClip, .95f);
+            }
+            return true;
         }
 
         private void ThinkHostile()
@@ -274,6 +351,12 @@ namespace HoraAventura
             {
                 target = null;
                 encounter.CancelAttack();
+                bool resting = (home - transform.position).sqrMagnitude < .75f * .75f;
+                if (resting && !dormant && Time.time >= nextAmbient && ambientClips != null && ambientClips.Length > 0)
+                {
+                    nextAmbient = Time.time + UnityEngine.Random.Range(6f, 14f);
+                    PlayFlavor(ambientClips[ambientIndex++ % ambientClips.Length], 1.65f);
+                }
                 Patrol(true);
                 return;
             }
@@ -429,7 +512,11 @@ namespace HoraAventura
                 case NpcState.Talk:
                     if (conversation != player || dialogue == null) break;
                     if (line + 1 < dialogue.Lines.Length) ++line;
-                    else if (QuestCampaign.Current.FinishDialogue(npcId, dialogue)) SetState(NpcState.Interact, 1.4f);
+                    else if (QuestCampaign.Current.FinishDialogue(npcId, dialogue))
+                    {
+                        SetState(NpcState.Interact, 1.4f);
+                        if (dialogue.Action == DialogueAction.Claim) PlayFlavor(celebrateClip, 1.4f);
+                    }
                     holdUntil = Time.time + (State == NpcState.Talk ? 24f : 1.4f);
                     break;
                 default:
@@ -448,6 +535,7 @@ namespace HoraAventura
             usesPurifiedPoses = true;
             pose = 0;
             SetState(NpcState.Purified);
+            if (showEffects) PlayFlavor(celebrateClip, 1.5f);
         }
 
         private void SetState(NpcState next, float hold = 0f)
@@ -490,6 +578,17 @@ namespace HoraAventura
         }
         private float nextClearance;
 
+        private bool PlayFlavor(string clip, float duration)
+        {
+            if (string.IsNullOrEmpty(clip) || !animator) return false;
+            int hash = Animator.StringToHash(clip);
+            if (!animator.HasState(0, hash)) return false;
+            flavorUntil = Time.time + duration;
+            pose = 0;
+            animator.CrossFadeInFixedTime(hash, .1f);
+            return true;
+        }
+
         private void Animate()
         {
             if (encounter && (encounter.HoldsPose || (Boss && Boss.TelegraphActive)))
@@ -498,6 +597,8 @@ namespace HoraAventura
                 return;
             }
 
+            if (Time.time < flavorUntil && State != NpcState.Alert && State != NpcState.Combat &&
+                State != NpcState.Talk && State != NpcState.Flee && State != NpcState.Weakened) return;
             var set = usesPurifiedPoses ? purifiedPoses : currentPoses;
             bool moving = agent.velocity.sqrMagnitude > .0225f;
             string name = State switch
