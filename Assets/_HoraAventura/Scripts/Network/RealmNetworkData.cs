@@ -7,7 +7,7 @@ namespace HoraAventura
     internal enum PlayerButtons : ushort
     {
         None = 0, Sprint = 1, Jump = 2, Dodge = 4, Reset = 8, Basic = 16, Special = 32,
-        Ability = 64, Ultimate = 128, Interact = 256, Celebrate = 512
+        Ability = 64, Ultimate = 128, Interact = 256, Celebrate = 512, Heal = 1024
     }
 
     [Serializable]
@@ -33,7 +33,8 @@ namespace HoraAventura
     internal struct PlayerFrame
     {
         public int slot;
-        public int health;
+        public int health, maxHealth, charges;
+        public float energy;
         public MotionFrame motion;
         public string action;
         public bool downed;
@@ -48,7 +49,7 @@ namespace HoraAventura
         public byte phase;
         public Vector3 warning;
         public MotionFrame motion;
-        public bool windup, secondForm;
+        public bool windup, secondForm, riftActive;
     }
 
     [Serializable]

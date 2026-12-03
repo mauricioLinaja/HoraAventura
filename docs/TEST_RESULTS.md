@@ -177,3 +177,12 @@ Verificación mediante Unity MCP `script eval` en Play Mode y `console status`. 
 - **LAN.** PASS con 5 proceso(s) y cero errores de juego registrados. Hitos del Host: Lobby, Poblacion-55, NavMesh, Preparado, Abatido, Reanimar, Reanimado.
 - **Unity Relay.** PASS con 5 proceso(s) y cero errores de juego registrados. Hitos del Host: Lobby, Poblacion-55, NavMesh, Preparado, Abatido, Reanimar, Reanimado.
 - **Compilación (build.txt).** Succeeded:0:1.
+
+## TAREA 16 · Mecánicas y progresión RPG
+
+- **Windows local.** PASS con 1 participantes en el build compacto. Cero errores de juego registrados.
+- **LAN.** PASS con 2 participantes en el build compacto. Cero errores de juego registrados.
+- **Unity Relay.** PASS con 2 participantes en el build compacto. Cero errores de juego registrados.
+- **Compilación.** `Succeeded:0:0` en build-compact.txt.
+- **Compilación.** `Succeeded:0:0` en build-final.txt.
+- **Migración.** La sonda buscó JSON compacto y el guardado usa formato indentado. El análisis estructurado verificó el esquema 2, la purificación anterior, nuevos sellos y todos los registros de exploración.

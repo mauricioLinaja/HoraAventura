@@ -18,6 +18,26 @@ namespace HoraAventura
         private Animator animator;
         private float attackAt, readyAt, poseUntil;
         private PlayerCombat windupTarget;
+        private float slowUntil, burnAt;
+        private Color burnColor;
+        internal float SpeedMultiplier => Time.time < slowUntil ? .60f : 1f;
+        internal void Slow() => slowUntil = Time.time + 2f;
+        internal void Burn(Color color) { if (burnAt == 0) { burnColor = color; burnAt = Time.time + 1f; } }
+
+        private void Update()
+        {
+            if (!RealmSession.HasAuthority || burnAt == 0 || Time.time < burnAt) return;
+            burnAt = 0;
+            TakeStrike(6,burnColor);
+        }
+
+        internal void ResetRiftHealth(int maximum)
+        {
+            CancelAttack();
+            attackAt = readyAt = poseUntil = stageUntil = slowUntil = burnAt = 0;
+            State = CorruptionState.Corrupted;
+            Health.SetMaximum(maximum,true);
+        }
 
         public RealmBoss Boss { get; private set; }
         internal Animator CurrentAnimator => animator;
@@ -148,9 +168,10 @@ namespace HoraAventura
             State = next;
             if (Boss)
             {
-                Health.SetMaximum(frame.maximum, false);
+
                 Boss.ApplyWarning(frame.windup && !purified, frame.warning);
             }
+            Health.SetMaximum(frame.maximum, false);
             Health.ApplyReplica(frame.health);
         }
 

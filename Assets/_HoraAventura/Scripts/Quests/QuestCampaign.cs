@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace HoraAventura
 {
-    public sealed class QuestCampaign
+    public sealed partial class QuestCampaign
     {
         private static QuestCampaign instance;
         internal const string ResourceFolder = "Quests";
@@ -207,7 +207,7 @@ namespace HoraAventura
 
         private bool Validate(CampaignSave data)
         {
-            if (data.quests == null || data.purified == null || data.recruited == null) return false;
+            if (!ValidateRpg(data.rpg) || data.quests == null || data.purified == null || data.recruited == null) return false;
             var ids = new HashSet<string>();
             foreach (var entry in data.quests)
             {

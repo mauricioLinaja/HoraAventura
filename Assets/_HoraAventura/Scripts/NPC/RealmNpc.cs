@@ -31,6 +31,24 @@ namespace HoraAventura
         [SerializeField] private RealmNpc localThreat;
         [SerializeField] private bool offersDialogueAfterPurification;
         [SerializeField] private bool bindAgentAfterLoad;
+        [SerializeField] private bool riftFighter;
+        public bool RiftActive { get; private set; }
+        internal void SetRiftFighter(bool active, int health)
+        {
+            ShowRiftFighter(active);
+            if (!active) return;
+            if (agent.isOnNavMesh) agent.Warp(home);
+            encounter.ResetRiftHealth(health);
+            SetState(NpcState.Corrupted);
+            target = null;
+        }
+        private void ShowRiftFighter(bool active)
+        {
+            RiftActive = active;
+            visual.gameObject.SetActive(active);
+            hurtbox.enabled = active;
+            if (!active && agent.enabled) Halt();
+        }
         [SerializeField] private string[] ambientClips;
         [SerializeField] private string[] normalAmbientClips;
         [SerializeField] private string greetClip, celebrateClip, allyAttackClip;
@@ -75,10 +93,11 @@ namespace HoraAventura
                 maximum = encounter ? encounter.Health.Maximum : 0,
                 phase = Boss ? Boss.Phase : (byte)0,
                 secondForm = Boss && Boss.InSecondForm,
+                riftActive = RiftActive,
                 warning = Boss && Boss.TelegraphActive ? Boss.WarningCenter : Vector3.zero,
                 motion = new MotionFrame { position = transform.position, yaw = transform.eulerAngles.y, pitch = hover }
             };
-            RealmAnimation.Capture(animator, ref frame.motion);
+            if (!riftFighter || RiftActive) RealmAnimation.Capture(animator, ref frame.motion);
             return frame;
         }
 
@@ -86,6 +105,8 @@ namespace HoraAventura
         {
             if (RealmSession.HasAuthority) return;
             State = (NpcState)frame.state;
+            if (riftFighter && RiftActive != frame.riftActive) ShowRiftFighter(frame.riftActive);
+            if (riftFighter && !RiftActive) return;
             replicatedWindup = frame.windup;
             replicaMotion = frame.motion;
             if (replicaFrames++ == 0) transform.SetPositionAndRotation(frame.motion.position, Quaternion.Euler(0,frame.motion.yaw,0));
@@ -127,7 +148,8 @@ namespace HoraAventura
         private static bool IsDialogueState(NpcState state) => state == NpcState.Idle || state == NpcState.Patrol ||
             state == NpcState.Talk || state == NpcState.Interact;
 
-        public override bool CanInteract => npcId != FinalBattle.BossId || State == NpcState.Weakened
+        public override bool CanInteract => !riftFighter && CanInteractNpc;
+        private bool CanInteractNpc => npcId != FinalBattle.BossId || State == NpcState.Weakened
             ? CanInteractNormally : false;
 
         private bool CanInteractNormally => State == NpcState.Weakened || State == NpcState.Purified ||
@@ -148,6 +170,7 @@ namespace HoraAventura
             agent = GetComponent<NavMeshAgent>();
             hurtbox = GetComponent<CapsuleCollider>();
             baseCenter = hurtbox.center;
+            if (riftFighter) ShowRiftFighter(false);
             home = transform.position;
             if (!RealmSession.HasAuthority)
             {
@@ -186,6 +209,7 @@ namespace HoraAventura
                 hurtbox.center = baseCenter + Vector3.up * hover;
                 return;
             }
+            if (riftFighter && !RiftActive) return;
             if (Time.time >= nextThink)
             {
                 using (Decisions.Auto()) Decide();
@@ -197,7 +221,7 @@ namespace HoraAventura
             {
                 if (State == NpcState.Ally && Living(leader) && CanSupport(supportTarget) &&
                     Vector3.SqrMagnitude(supportTarget.transform.position - transform.position) < 3.2f * 3.2f)
-                    supportTarget.encounter.TakeStrike(10, new Color(.47f, 1f, .82f));
+                    supportTarget.encounter.TakeStrike(leader.GetComponent<RealmPlayer>().Progress.Has(OooRelic.RoyalSeal) ? 17 : 10, new Color(.47f, 1f, .82f));
                 supportTarget = null;
             }
             if (dormant && hover < .015f) return;
@@ -378,7 +402,7 @@ namespace HoraAventura
                 Halt();
                 if (!encounter.WindingUp) Face(target.transform.position);
             }
-            else Go(target.transform.position, 3.35f, 1.70f);
+            else Go(target.transform.position, 3.35f * encounter.SpeedMultiplier, 1.70f);
         }
 
         private void Patrol(bool corrupted)
@@ -619,6 +643,7 @@ namespace HoraAventura
 
         private void OnGUI()
         {
+            if (riftFighter && !RiftActive) return;
             if (Event.current.type != EventType.Repaint && Event.current.type != EventType.Layout) return;
             var player = RealmSession.InRoom ? RealmSession.LocalActor : PlayerCombat.ActivePlayers.Count > 0 ? PlayerCombat.ActivePlayers[0] : null;
             if (!player) return;

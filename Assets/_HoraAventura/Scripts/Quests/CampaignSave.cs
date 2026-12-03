@@ -9,7 +9,7 @@ namespace HoraAventura
     [Serializable]
     internal sealed class CampaignSave
     {
-        public const int Schema = 1;
+        public const int Schema = 2;
 
         [Serializable]
         public sealed class QuestEntry
@@ -20,6 +20,7 @@ namespace HoraAventura
         }
 
         public int version;
+        public RpgSave rpg = new RpgSave();
         public bool finalCompleted;
         public RegionalSeal regionalSeals;
         public List<QuestEntry> quests = new List<QuestEntry>();
@@ -82,6 +83,7 @@ namespace HoraAventura
             {
                 var state = JsonUtility.FromJson<CampaignSave>(File.ReadAllText(file));
                 if (state == null) return null;
+                if (state.version == 1) { state.rpg = new RpgSave(); state.version = CampaignSave.Schema; }
                 newer = state.version > CampaignSave.Schema;
                 return !newer && state.version == CampaignSave.Schema && validate(state) ? state : null;
             }

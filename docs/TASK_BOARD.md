@@ -141,11 +141,17 @@ Estados válidos: `PENDING`, `IN_PROGRESS`, `BLOCKED`, `IN_REVIEW`, `CHANGES_REQ
 - **Pruebas.** Validación local de rutinas, combos y daño de aliado, y pruebas cooperativas con 5 procesos simultáneos en LAN y Unity Relay verificando caída y reanimación con `0` errores. [Guía](VIDA_ANIMADA.md) · [Resultados](TEST_RESULTS.md#tarea-15--vida-animada) · [Evidencia](evidence/tarea15/results.json).
 - **Revisión de Antigravity.** `APPROVED` (3 de diciembre de 2026). Verificados independientemente en `b5578c5` los `37 / 37` prefabs en `MundoOoo.unity`, los `55` `npcId` únicos, `920` assets con `0` `.meta` faltantes y las pruebas de 5 procesos en LAN y Relay en [REVIEW_LOG.md](REVIEW_LOG.md#tarea-15--informe-de-supervisión-técnica-y-sistemas-de-animaciónia-antigravity). Autorizada la transición a **TAREA 16**.
 
+## TAREA 16 · IN_REVIEW
+
+- **Objetivo.** Actividades rejugables, progresión RPG, exploración y datos reales para el HUD.
+- **Implementación.** Grietas, reliquias, niveles, curación, energía, balizas, puzles, circuitos y coleccionables.
+- **Verificación.** [Guía](MECANICAS_PROGRESION.md) · [Evidencia](evidence/tarea16/results.json).
+- **Revisión de Antigravity.** Pendiente en feature/tarea-16-mecanicas-progresion.
+
 ## Tareas siguientes (Expansión Mayor v2 + HUD Premium previos al Ejecutable — [`EXPANSION_WORLD_GAMEPLAY_SPEC.md`](EXPANSION_WORLD_GAMEPLAY_SPEC.md) · [`GAMEPLAY_HUD_REDESIGN_SPEC.md`](GAMEPLAY_HUD_REDESIGN_SPEC.md))
 
 La dependencia de cada tarea es la aprobación de la anterior según el orden del plan actualizado. El ejecutable final de Windows se pospone a `TAREA 20` hasta completar y aprobar toda la expansión y el HUD Premium solicitados por el usuario.
 
-- **TAREA 16 · PENDING.** Mecánicas profundas inspiradas en referentes cooperativos 3D: Grietas de la Fractura por oleadas (12 arenas), niveles de héroe (1–20), 12 Reliquias de Ooo, puzles regionales, carreras contrarreloj, balizas y 20 coleccionables del Enchiridión.
 - **TAREA 17 · PENDING.** Gran campaña expandida (28+ misiones multi-etapa en español conectando los 4 reinos, las grietas, los puzles y las barreras fronterizas).
 - **TAREA 18 · PENDING.** Rediseño completo del **HUD Premium en `uGUI` + `TMP`** (`Assets/_HoraAventura/UI/GameplayHUD/`, Etapas A–K) fiel a [`gameplay_hud_reference.jpg`](evidence/hud/gameplay_hud_reference.jpg) y [`GAMEPLAY_HUD_REDESIGN_SPEC.md`](GAMEPLAY_HUD_REDESIGN_SPEC.md): banner del reino + distancia real, retrato y barras del jugador, brújula superior, minimapa circular funcional por reino con cara del héroe local, misión activa con casillas, vida en vivo de 4 compañeros, 4 medallones de habilidad con cooldown radial, controles ocultables e interacción `[E]`, validado en `1920×1080`, `2560×1440` y `1366×768`.
 - **TAREA 19 · PENDING.** Optimización integral del continente conectado + HUD Premium y QA cooperativo de 1 a 5 jugadores activos simultáneamente en distintos reinos por LAN y Unity Relay (`>= 60 FPS`, `0` errores).

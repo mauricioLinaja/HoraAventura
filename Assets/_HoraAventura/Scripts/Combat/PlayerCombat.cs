@@ -33,6 +33,15 @@ namespace HoraAventura
         private void OnDisable() => activePlayers.Remove(this);
 
         private PlayerMotor motor;
+        private RealmPlayer hero;
+        private int identity;
+        internal float UltimateCharge(float ultimateRemaining)
+        {
+            var settings = profiles[hero ? identity : GetComponent<RealmPlayer>().CharacterIndex];
+            float cooldown = settings.ultimate.cooldown *
+                (QuestCampaign.Current.Progress(hero ? identity : GetComponent<RealmPlayer>().CharacterIndex).Has(OooRelic.TurboBattery) ? .75f : 1f);
+            return Mathf.Clamp01(1f - ultimateRemaining / Mathf.Max(.01f, cooldown));
+        }
         private CombatProfile profile;
         private CombatProfile.Strike active;
         private bool striking, impacted, chainFirst, buffered;
@@ -47,7 +56,10 @@ namespace HoraAventura
         {
             motor = GetComponent<PlayerMotor>();
             Health = GetComponent<CombatHealth>();
+            hero = GetComponent<RealmPlayer>();
+            identity = index;
             profile = profiles[index];
+            Health.SetMaximum(hero.Progress.MaximumHealth, true);
             Health.Restore();
             System.Array.Clear(readyAt, 0, readyAt.Length);
             striking = buffered = false;
@@ -114,7 +126,7 @@ namespace HoraAventura
                 CombatCommand.Ultimate => profile.ultimate,
                 _ => profile.basic
             };
-            readyAt[(int)command] = Time.time + strike.cooldown;
+            readyAt[(int)command] = Time.time + strike.cooldown * (hero.Progress.Has(OooRelic.TurboBattery) ? .75f : 1f);
             Begin(strike, command == CombatCommand.Basic);
             return true;
         }
@@ -123,6 +135,7 @@ namespace HoraAventura
         {
             if (!RealmSession.HasAuthority || motor.IsDodging || amount <= 0) return false;
             if (Time.time < shieldUntil) amount = Mathf.Max(1, Mathf.CeilToInt(amount * .5f));
+            if (hero.Progress.Has(OooRelic.CandyShield)) amount = Mathf.Max(1,amount * 4/5);
             if (!Health.Damage(amount)) return false;
             striking = buffered = false;
             stun = .36f;
@@ -148,7 +161,7 @@ namespace HoraAventura
                 Physics.Linecast(helper + Vector3.up * .7f, transform.position + Vector3.up * .5f, walls,
                     QueryTriggerInteraction.Ignore)) return false;
             downedUntil = downedLoopAt = 0f;
-            Health.ApplyReplica(Mathf.CeilToInt(Health.Maximum * .4f));
+            Health.ApplyReplica(Mathf.CeilToInt(Health.Maximum * (QuestCampaign.Current.Progress(identity).Has(OooRelic.MintGrimoire) ? .6f : .4f)));
             PlayGesture(Revive, "Reanimado", .9f);
             return true;
         }
@@ -213,7 +226,14 @@ namespace HoraAventura
                     (planar.sqrMagnitude > .001f && Vector3.Dot(forward, planar.normalized) < dotLimit) ||
                     Physics.Linecast(origin, aim, walls, QueryTriggerInteraction.Ignore))
                     continue;
-                enemy.TakeStrike(active.damage, profile.tint);
+                if (enemy.State != CorruptionState.Corrupted) continue;
+                var load = hero.Progress;
+                int damage = active.damage + load.Level - 1 + (load.Has(OooRelic.GrassSword) ? 4 : 0);
+                enemy.TakeStrike(damage, profile.tint);
+                if (load.Has(OooRelic.FireFang)) Health.Recover(3);
+                if (load.Has(OooRelic.FrostCrown)) enemy.Slow();
+                if (load.Has(OooRelic.LavaCore)) enemy.Burn(profile.tint);
+                if (load.Has(OooRelic.BassAxe) && active.halfAngle > 90) enemy.TakeStrike(4,profile.tint);
             }
             effects.Burst(origin + forward * Mathf.Min(active.range * .44f, 1.65f), profile.tint, 11);
         }

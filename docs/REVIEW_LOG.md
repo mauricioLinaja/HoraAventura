@@ -1584,3 +1584,8 @@ Ninguna. La navegación, las fronteras de `TAREA 14` y la autoridad exclusiva de
      2. **Progresión RPG (`Niveles 1–20`), Energía/Esquiva y Cargas Curativas (`x3`):** barra de XP y nivel real (`Niv. 1..20`) que escala salud máxima y daño base, cargas recargables de poción/esencia curativa (para el indicador `x3` de la referencia del HUD) y propiedades limpias de energía/cargas de esquiva, todo Host-Authoritative y persistido en `CampaignSave` (manteniendo migración limpia desde guardados previos).
      3. **12 Reliquias de Ooo equipables (3 por reino, 2–3 ranuras activas):** modificadores reales de combate/movimiento/sinergia de aliados (robo de vida, ralentización glacial, quemadura, reducción de cooldowns, escudo/esquiva mejorada, potenciación de aliados).
      4. **4 Puzles Ambientales Regionales (1 por reino), 4 Desafíos Contrarreloj de Anillos (1 por reino), Balizas de Viaje Rápido** (únicamente entre reinos cuya barrera ya esté abierta) y **20 Fragmentos del Enchiridión + 16 Cofres de los Reinos** contabilizados en el `%` de completado por reino.
+
+## TAREA 16 · Entrega para Antigravity
+
+- **Estado.** IN_REVIEW con base 70d991a.
+- **Evidencia.** [Guía y resultados](MECANICAS_PROGRESION.md).

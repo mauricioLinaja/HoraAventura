@@ -1,0 +1,940 @@
+{
+  "builds": {
+    "build-compact.txt": "Succeeded:0:0",
+    "build-final.txt": "Succeeded:0:0"
+  },
+  "runs": {
+    "local": {
+      "players": 1,
+      "passed": true,
+      "build": "compacto",
+      "migrationVerifiedByParsingSave": true,
+      "peers": [
+        {
+          "mode": "local",
+          "seat": 0,
+          "failure": "guardado migrado",
+          "steps": [
+            "Inventario 12/4/4/4/20/16 y 103 NPC únicos",
+            "Tres oleadas, campeón y recompensa",
+            "Reliquia, carga y energía",
+            "Baliza bloqueada y luego habilitada"
+          ],
+          "errors": []
+        }
+      ]
+    },
+    "lan": {
+      "players": 2,
+      "passed": true,
+      "build": "compacto",
+      "migrationVerifiedByParsingSave": null,
+      "peers": [
+        {
+          "mode": "lan",
+          "seat": 0,
+          "failure": null,
+          "steps": [
+            "Inventario 12/4/4/4/20/16 y 103 NPC únicos",
+            "Tres oleadas, campeón y recompensa",
+            "Reliquia, carga y energía"
+          ],
+          "errors": []
+        },
+        {
+          "mode": "lan",
+          "seat": 1,
+          "failure": null,
+          "steps": [
+            "Inventario 12/4/4/4/20/16 y 103 NPC únicos",
+            "Cliente sin autoridad, XP y recursos replicados"
+          ],
+          "errors": []
+        }
+      ]
+    },
+    "relay": {
+      "players": 2,
+      "passed": true,
+      "build": "compacto",
+      "migrationVerifiedByParsingSave": null,
+      "peers": [
+        {
+          "mode": "relay",
+          "seat": 0,
+          "failure": null,
+          "steps": [
+            "Inventario 12/4/4/4/20/16 y 103 NPC únicos",
+            "Tres oleadas, campeón y recompensa",
+            "Reliquia, carga y energía"
+          ],
+          "errors": []
+        },
+        {
+          "mode": "relay",
+          "seat": 1,
+          "failure": null,
+          "steps": [
+            "Inventario 12/4/4/4/20/16 y 103 NPC únicos",
+            "Cliente sin autoridad, XP y recursos replicados"
+          ],
+          "errors": []
+        }
+      ]
+    }
+  },
+  "placement": [
+    {
+      "kind": "Rift",
+      "id": 0,
+      "name": "Grieta Reino Dulce 1",
+      "x": -591.9618,
+      "y": 0.0599889755,
+      "z": 598.297363
+    },
+    {
+      "kind": "Rift",
+      "id": 1,
+      "name": "Grieta Reino Dulce 2",
+      "x": -529.0237,
+      "y": 0.0599889755,
+      "z": 557.590332
+    },
+    {
+      "kind": "Rift",
+      "id": 2,
+      "name": "Grieta Reino Dulce 3",
+      "x": -574.449158,
+      "y": -0.319123149,
+      "z": 628.9278
+    },
+    {
+      "kind": "Beacon",
+      "id": 0,
+      "name": "Baliza · Reino Dulce",
+      "step": 0,
+      "x": -532.639343,
+      "y": 0.0599889755,
+      "z": 594.9035
+    },
+    {
+      "kind": "Relic",
+      "id": 0,
+      "name": "Espada de Pasto · Equipar o retirar",
+      "step": 0,
+      "x": -532.639343,
+      "y": 0.0599889755,
+      "z": 597.9035
+    },
+    {
+      "kind": "Relic",
+      "id": 1,
+      "name": "Escudo Dulce · Equipar o retirar",
+      "step": 0,
+      "x": -533.487366,
+      "y": 0.0599889755,
+      "z": 590.3315
+    },
+    {
+      "kind": "Relic",
+      "id": 2,
+      "name": "Sello Real · Equipar o retirar",
+      "step": 0,
+      "x": -529.755554,
+      "y": 0.0599889755,
+      "z": 594.0766
+    },
+    {
+      "kind": "Fragment",
+      "id": 0,
+      "name": "Fragmento del Enchiridión 1",
+      "step": 0,
+      "x": -529.5649,
+      "y": -1.00634933,
+      "z": 609.1951
+    },
+    {
+      "kind": "Fragment",
+      "id": 1,
+      "name": "Fragmento del Enchiridión 2",
+      "step": 0,
+      "x": -538.362732,
+      "y": 0.0599889755,
+      "z": 639.13
+    },
+    {
+      "kind": "Fragment",
+      "id": 2,
+      "name": "Fragmento del Enchiridión 3",
+      "step": 0,
+      "x": -523.7016,
+      "y": 0.0599889755,
+      "z": 567.9122
+    },
+    {
+      "kind": "Fragment",
+      "id": 3,
+      "name": "Fragmento del Enchiridión 4",
+      "step": 0,
+      "x": -518.999268,
+      "y": 0.08598222,
+      "z": 608.421
+    },
+    {
+      "kind": "Fragment",
+      "id": 4,
+      "name": "Fragmento del Enchiridión 5",
+      "step": 0,
+      "x": -511.4757,
+      "y": 0.0599889755,
+      "z": 581.2635
+    },
+    {
+      "kind": "Chest",
+      "id": 0,
+      "name": "Cofre de Reino Dulce 1",
+      "step": 0,
+      "x": -587.8235,
+      "y": -1.68775022,
+      "z": 612.5885
+    },
+    {
+      "kind": "Chest",
+      "id": 1,
+      "name": "Cofre de Reino Dulce 2",
+      "step": 0,
+      "x": -564.171631,
+      "y": 0.145426154,
+      "z": 602.986755
+    },
+    {
+      "kind": "Chest",
+      "id": 2,
+      "name": "Cofre de Reino Dulce 3",
+      "step": 0,
+      "x": -549.7738,
+      "y": 1.56705892,
+      "z": 621.1683
+    },
+    {
+      "kind": "Chest",
+      "id": 3,
+      "name": "Cofre de Reino Dulce 4",
+      "step": 0,
+      "x": -540.3701,
+      "y": 0.0599889755,
+      "z": 550.905151
+    },
+    {
+      "kind": "Puzzle",
+      "id": 0,
+      "name": "Pilares de azúcar · 1/3",
+      "step": 0,
+      "x": -560.2747,
+      "y": 0.0599889755,
+      "z": 587.8853
+    },
+    {
+      "kind": "Puzzle",
+      "id": 0,
+      "name": "Pilares de azúcar · 2/3",
+      "step": 1,
+      "x": -562.720459,
+      "y": 0.0599889755,
+      "z": 583.7348
+    },
+    {
+      "kind": "Puzzle",
+      "id": 0,
+      "name": "Pilares de azúcar · 3/3",
+      "step": 2,
+      "x": -559.6462,
+      "y": 0.0599889755,
+      "z": 581.5013
+    },
+    {
+      "kind": "Trial",
+      "id": 0,
+      "name": "Circuito de anillos · 1/5",
+      "step": 0,
+      "x": -546.32,
+      "y": 1.67309666,
+      "z": 612.197144
+    },
+    {
+      "kind": "Trial",
+      "id": 0,
+      "name": "Circuito de anillos · 2/5",
+      "step": 1,
+      "x": -550.711365,
+      "y": 0.823071241,
+      "z": 604.744751
+    },
+    {
+      "kind": "Trial",
+      "id": 0,
+      "name": "Circuito de anillos · 3/5",
+      "step": 2,
+      "x": -559.3059,
+      "y": 0.161571592,
+      "z": 603.7666
+    },
+    {
+      "kind": "Trial",
+      "id": 0,
+      "name": "Circuito de anillos · 4/5",
+      "step": 3,
+      "x": -565.241455,
+      "y": -0.211175114,
+      "z": 607.214233
+    },
+    {
+      "kind": "Trial",
+      "id": 0,
+      "name": "Circuito de anillos · 5/5",
+      "step": 4,
+      "x": -570.757446,
+      "y": 0.122475147,
+      "z": 602.9045
+    },
+    {
+      "kind": "Rift",
+      "id": 3,
+      "name": "Grieta Reino Helado 1",
+      "x": 650.2212,
+      "y": 3.50996971,
+      "z": 824.9263
+    },
+    {
+      "kind": "Rift",
+      "id": 4,
+      "name": "Grieta Reino Helado 2",
+      "x": 583.8136,
+      "y": 3.50996971,
+      "z": 843.076538
+    },
+    {
+      "kind": "Rift",
+      "id": 5,
+      "name": "Grieta Reino Helado 3",
+      "x": 688.010742,
+      "y": 3.27996922,
+      "z": 788.764954
+    },
+    {
+      "kind": "Beacon",
+      "id": 1,
+      "name": "Baliza · Reino Helado",
+      "step": 0,
+      "x": 622.672668,
+      "y": 3.86096239,
+      "z": 847.199646
+    },
+    {
+      "kind": "Relic",
+      "id": 3,
+      "name": "Corona Escarchada · Equipar o retirar",
+      "step": 0,
+      "x": 622.672668,
+      "y": 3.89763951,
+      "z": 850.199646
+    },
+    {
+      "kind": "Relic",
+      "id": 4,
+      "name": "Botas Pingüino · Equipar o retirar",
+      "step": 0,
+      "x": 621.824646,
+      "y": 3.85497,
+      "z": 842.6276
+    },
+    {
+      "kind": "Relic",
+      "id": 5,
+      "name": "Guantelete Elástico · Equipar o retirar",
+      "step": 0,
+      "x": 625.556458,
+      "y": 3.85650754,
+      "z": 846.372742
+    },
+    {
+      "kind": "Fragment",
+      "id": 5,
+      "name": "Fragmento del Enchiridión 1",
+      "step": 0,
+      "x": 612.7519,
+      "y": 3.85497,
+      "z": 837.2634
+    },
+    {
+      "kind": "Fragment",
+      "id": 6,
+      "name": "Fragmento del Enchiridión 2",
+      "step": 0,
+      "x": 610.8983,
+      "y": 3.89213133,
+      "z": 849.9119
+    },
+    {
+      "kind": "Fragment",
+      "id": 7,
+      "name": "Fragmento del Enchiridión 3",
+      "step": 0,
+      "x": 624.899658,
+      "y": 3.56220627,
+      "z": 860.8794
+    },
+    {
+      "kind": "Fragment",
+      "id": 8,
+      "name": "Fragmento del Enchiridión 4",
+      "step": 0,
+      "x": 647.148438,
+      "y": 3.50996971,
+      "z": 853.8122
+    },
+    {
+      "kind": "Fragment",
+      "id": 9,
+      "name": "Fragmento del Enchiridión 5",
+      "step": 0,
+      "x": 581.4779,
+      "y": 3.5385313,
+      "z": 823.6316
+    },
+    {
+      "kind": "Chest",
+      "id": 4,
+      "name": "Cofre de Reino Helado 1",
+      "step": 0,
+      "x": 607.011536,
+      "y": 3.70480442,
+      "z": 829.9999
+    },
+    {
+      "kind": "Chest",
+      "id": 5,
+      "name": "Cofre de Reino Helado 2",
+      "step": 0,
+      "x": 601.428345,
+      "y": 3.94661,
+      "z": 847.9867
+    },
+    {
+      "kind": "Chest",
+      "id": 6,
+      "name": "Cofre de Reino Helado 3",
+      "step": 0,
+      "x": 615.8262,
+      "y": 3.50996971,
+      "z": 866.1682
+    },
+    {
+      "kind": "Chest",
+      "id": 7,
+      "name": "Cofre de Reino Helado 4",
+      "step": 0,
+      "x": 643.367554,
+      "y": 3.50996971,
+      "z": 864.645752
+    },
+    {
+      "kind": "Puzzle",
+      "id": 1,
+      "name": "Runas de hielo · 1/3",
+      "step": 0,
+      "x": 633.646057,
+      "y": 3.86061263,
+      "z": 834.3112
+    },
+    {
+      "kind": "Puzzle",
+      "id": 1,
+      "name": "Runas de hielo · 2/3",
+      "step": 1,
+      "x": 632.222656,
+      "y": 3.85788345,
+      "z": 837.834534
+    },
+    {
+      "kind": "Puzzle",
+      "id": 1,
+      "name": "Runas de hielo · 3/3",
+      "step": 2,
+      "x": 639.031433,
+      "y": 3.88960886,
+      "z": 838.6076
+    },
+    {
+      "kind": "Trial",
+      "id": 1,
+      "name": "Circuito de anillos · 1/5",
+      "step": 0,
+      "x": 621.802856,
+      "y": 3.71942,
+      "z": 857.3076
+    },
+    {
+      "kind": "Trial",
+      "id": 1,
+      "name": "Circuito de anillos · 2/5",
+      "step": 1,
+      "x": 619.1807,
+      "y": 3.50996971,
+      "z": 863.798
+    },
+    {
+      "kind": "Trial",
+      "id": 1,
+      "name": "Circuito de anillos · 3/5",
+      "step": 2,
+      "x": 622.7859,
+      "y": 3.50996971,
+      "z": 869.7982
+    },
+    {
+      "kind": "Trial",
+      "id": 1,
+      "name": "Circuito de anillos · 4/5",
+      "step": 3,
+      "x": 629.747559,
+      "y": 3.50996971,
+      "z": 870.529846
+    },
+    {
+      "kind": "Trial",
+      "id": 1,
+      "name": "Circuito de anillos · 5/5",
+      "step": 4,
+      "x": 634.521667,
+      "y": 3.50996971,
+      "z": 865.4105
+    },
+    {
+      "kind": "Rift",
+      "id": 6,
+      "name": "Grieta Reino de Fuego 1",
+      "x": -744.604858,
+      "y": 50.7763252,
+      "z": -623.7307
+    },
+    {
+      "kind": "Rift",
+      "id": 7,
+      "name": "Grieta Reino de Fuego 2",
+      "x": -799.791565,
+      "y": 49.17642,
+      "z": -626.108765
+    },
+    {
+      "kind": "Rift",
+      "id": 8,
+      "name": "Grieta Reino de Fuego 3",
+      "x": -685.0428,
+      "y": 54.91777,
+      "z": -683.675
+    },
+    {
+      "kind": "Beacon",
+      "id": 2,
+      "name": "Baliza · Reino de Fuego",
+      "step": 0,
+      "x": -746.0077,
+      "y": 52.319046,
+      "z": -658.1234
+    },
+    {
+      "kind": "Relic",
+      "id": 6,
+      "name": "Núcleo de Lava · Equipar o retirar",
+      "step": 0,
+      "x": -746.0077,
+      "y": 52.12685,
+      "z": -655.1234
+    },
+    {
+      "kind": "Relic",
+      "id": 7,
+      "name": "Colmillo de Lobo Ígneo · Equipar o retirar",
+      "step": 0,
+      "x": -746.8557,
+      "y": 52.2975655,
+      "z": -662.695435
+    },
+    {
+      "kind": "Relic",
+      "id": 8,
+      "name": "Batería Turbo de BMO · Equipar o retirar",
+      "step": 0,
+      "x": -743.1239,
+      "y": 52.5367661,
+      "z": -658.9503
+    },
+    {
+      "kind": "Fragment",
+      "id": 10,
+      "name": "Fragmento del Enchiridión 1",
+      "step": 0,
+      "x": -762.448059,
+      "y": 52.1627541,
+      "z": -664.7366
+    },
+    {
+      "kind": "Fragment",
+      "id": 11,
+      "name": "Fragmento del Enchiridión 2",
+      "step": 0,
+      "x": -764.301636,
+      "y": 50.3156929,
+      "z": -652.0881
+    },
+    {
+      "kind": "Fragment",
+      "id": 12,
+      "name": "Fragmento del Enchiridión 3",
+      "step": 0,
+      "x": -750.3003,
+      "y": 49.10173,
+      "z": -641.1206
+    },
+    {
+      "kind": "Fragment",
+      "id": 13,
+      "name": "Fragmento del Enchiridión 4",
+      "step": 0,
+      "x": -728.599243,
+      "y": 53.0421829,
+      "z": -648.579041
+    },
+    {
+      "kind": "Fragment",
+      "id": 14,
+      "name": "Fragmento del Enchiridión 5",
+      "step": 0,
+      "x": -721.0757,
+      "y": 51.6280746,
+      "z": -675.7366
+    },
+    {
+      "kind": "Chest",
+      "id": 8,
+      "name": "Cofre de Reino de Fuego 1",
+      "step": 0,
+      "x": -768.1884,
+      "y": 52.36914,
+      "z": -672.0001
+    },
+    {
+      "kind": "Chest",
+      "id": 9,
+      "name": "Cofre de Reino de Fuego 2",
+      "step": 0,
+      "x": -773.7716,
+      "y": 52.33906,
+      "z": -654.0133
+    },
+    {
+      "kind": "Chest",
+      "id": 10,
+      "name": "Cofre de Reino de Fuego 3",
+      "step": 0,
+      "x": -720.7692,
+      "y": 51.59913,
+      "z": -684.0746
+    },
+    {
+      "kind": "Chest",
+      "id": 11,
+      "name": "Cofre de Reino de Fuego 4",
+      "step": 0,
+      "x": -790.9664,
+      "y": 49.0423622,
+      "z": -625.92926
+    },
+    {
+      "kind": "Puzzle",
+      "id": 2,
+      "name": "Braseros de fuego · 1/3",
+      "step": 0,
+      "x": -741.5539,
+      "y": 52.7200241,
+      "z": -667.6888
+    },
+    {
+      "kind": "Puzzle",
+      "id": 2,
+      "name": "Braseros de fuego · 2/3",
+      "step": 1,
+      "x": -744.939758,
+      "y": 52.61336,
+      "z": -669.4139
+    },
+    {
+      "kind": "Puzzle",
+      "id": 2,
+      "name": "Braseros de fuego · 3/3",
+      "step": 2,
+      "x": -748.3552,
+      "y": 52.3948631,
+      "z": -667.7481
+    },
+    {
+      "kind": "Trial",
+      "id": 2,
+      "name": "Circuito de anillos · 1/5",
+      "step": 0,
+      "x": -760.3133,
+      "y": 52.40185,
+      "z": -672.1927
+    },
+    {
+      "kind": "Trial",
+      "id": 2,
+      "name": "Circuito de anillos · 2/5",
+      "step": 1,
+      "x": -766.5504,
+      "y": 52.4852676,
+      "z": -675.3705
+    },
+    {
+      "kind": "Trial",
+      "id": 2,
+      "name": "Circuito de anillos · 3/5",
+      "step": 2,
+      "x": -772.842041,
+      "y": 52.4746742,
+      "z": -672.302
+    },
+    {
+      "kind": "Trial",
+      "id": 2,
+      "name": "Circuito de anillos · 4/5",
+      "step": 3,
+      "x": -774.1776,
+      "y": 52.6786652,
+      "z": -665.4306
+    },
+    {
+      "kind": "Trial",
+      "id": 2,
+      "name": "Circuito de anillos · 5/5",
+      "step": 4,
+      "x": -769.493835,
+      "y": 52.26245,
+      "z": -660.228455
+    },
+    {
+      "kind": "Rift",
+      "id": 9,
+      "name": "Grieta Nocheosfera 1",
+      "x": 835.9595,
+      "y": 50.1065445,
+      "z": -778.95166
+    },
+    {
+      "kind": "Rift",
+      "id": 10,
+      "name": "Grieta Nocheosfera 2",
+      "x": 756.877136,
+      "y": 50.1493568,
+      "z": -739.5462
+    },
+    {
+      "kind": "Rift",
+      "id": 11,
+      "name": "Grieta Nocheosfera 3",
+      "x": 768.0741,
+      "y": 50.3691673,
+      "z": -724.421936
+    },
+    {
+      "kind": "Beacon",
+      "id": 3,
+      "name": "Baliza · Nocheosfera",
+      "step": 0,
+      "x": 801.509766,
+      "y": 51.2923737,
+      "z": -748.857
+    },
+    {
+      "kind": "Relic",
+      "id": 9,
+      "name": "Bajo-Hacha de Marceline · Equipar o retirar",
+      "step": 0,
+      "x": 801.509766,
+      "y": 51.1413,
+      "z": -745.857
+    },
+    {
+      "kind": "Relic",
+      "id": 10,
+      "name": "Grimorio de Menta · Equipar o retirar",
+      "step": 0,
+      "x": 798.1728,
+      "y": 50.7873878,
+      "z": -743.513367
+    },
+    {
+      "kind": "Relic",
+      "id": 11,
+      "name": "Corazón de Ooo · Equipar o retirar",
+      "step": 0,
+      "x": 804.393555,
+      "y": 51.27152,
+      "z": -749.6839
+    },
+    {
+      "kind": "Fragment",
+      "id": 15,
+      "name": "Fragmento del Enchiridión 1",
+      "step": 0,
+      "x": 794.7519,
+      "y": 51.2708054,
+      "z": -755.7365
+    },
+    {
+      "kind": "Fragment",
+      "id": 16,
+      "name": "Fragmento del Enchiridión 2",
+      "step": 0,
+      "x": 792.8983,
+      "y": 50.479126,
+      "z": -743.088
+    },
+    {
+      "kind": "Fragment",
+      "id": 17,
+      "name": "Fragmento del Enchiridión 3",
+      "step": 0,
+      "x": 806.899658,
+      "y": 50.31549,
+      "z": -732.120544
+    },
+    {
+      "kind": "Fragment",
+      "id": 18,
+      "name": "Fragmento del Enchiridión 4",
+      "step": 0,
+      "x": 828.6007,
+      "y": 50.30183,
+      "z": -739.579
+    },
+    {
+      "kind": "Fragment",
+      "id": 19,
+      "name": "Fragmento del Enchiridión 5",
+      "step": 0,
+      "x": 836.124268,
+      "y": 50.39258,
+      "z": -766.7365
+    },
+    {
+      "kind": "Chest",
+      "id": 12,
+      "name": "Cofre de Nocheosfera 1",
+      "step": 0,
+      "x": 789.011536,
+      "y": 51.2793655,
+      "z": -763.000061
+    },
+    {
+      "kind": "Chest",
+      "id": 13,
+      "name": "Cofre de Nocheosfera 2",
+      "step": 0,
+      "x": 783.428345,
+      "y": 50.3114,
+      "z": -745.013245
+    },
+    {
+      "kind": "Chest",
+      "id": 14,
+      "name": "Cofre de Nocheosfera 3",
+      "step": 0,
+      "x": 756.84314,
+      "y": 49.9193535,
+      "z": -761.5503
+    },
+    {
+      "kind": "Chest",
+      "id": 15,
+      "name": "Cofre de Nocheosfera 4",
+      "step": 0,
+      "x": 807.229858,
+      "y": 50.4072838,
+      "z": -797.094849
+    },
+    {
+      "kind": "Puzzle",
+      "id": 3,
+      "name": "Campanas de almas · 1/3",
+      "step": 0,
+      "x": 815.646057,
+      "y": 51.2095833,
+      "z": -758.6887
+    },
+    {
+      "kind": "Puzzle",
+      "id": 3,
+      "name": "Campanas de almas · 2/3",
+      "step": 1,
+      "x": 817.659668,
+      "y": 51.2355728,
+      "z": -761.9114
+    },
+    {
+      "kind": "Puzzle",
+      "id": 3,
+      "name": "Campanas de almas · 3/3",
+      "step": 2,
+      "x": 816.2979,
+      "y": 51.26418,
+      "z": -765.459
+    },
+    {
+      "kind": "Trial",
+      "id": 3,
+      "name": "Circuito de anillos · 1/5",
+      "step": 0,
+      "x": 796.886658,
+      "y": 51.2202568,
+      "z": -763.1926
+    },
+    {
+      "kind": "Trial",
+      "id": 3,
+      "name": "Circuito de anillos · 2/5",
+      "step": 1,
+      "x": 800.595947,
+      "y": 51.29541,
+      "z": -769.129
+    },
+    {
+      "kind": "Trial",
+      "id": 3,
+      "name": "Circuito de anillos · 3/5",
+      "step": 2,
+      "x": 798.087463,
+      "y": 53.8706741,
+      "z": -775.6641
+    },
+    {
+      "kind": "Trial",
+      "id": 3,
+      "name": "Circuito de anillos · 4/5",
+      "step": 3,
+      "x": 791.358643,
+      "y": 51.25278,
+      "z": -777.5935
+    },
+    {
+      "kind": "Trial",
+      "id": 3,
+      "name": "Circuito de anillos · 5/5",
+      "step": 4,
+      "x": 785.768066,
+      "y": 51.2690468,
+      "z": -773.381
+    }
+  ]
+}

@@ -43,11 +43,38 @@ namespace HoraAventura
         internal PlayerFrame CurrentFrame => authority ? CaptureFrame() : replica;
 
         private PlayerMotor motor;
+        private float energy = 3f;
+        private int charges = 3;
+        private bool energyChanged;
+        public HeroProgress Progress => QuestCampaign.Current.Progress(characterIndex);
+        public float DodgeEnergy => authority ? energy : replica.energy;
+        public int HealingCharges => authority ? charges : replica.charges;
+        public int MaximumHealth => authority ? combat.Health.Maximum : replica.maxHealth;
+        public int CurrentHealth => CurrentFrame.health;
+        public const int EnergySegments = 3;
+        public float UltimateCharge => combat.UltimateCharge(ultimateRemaining: CurrentFrame.ultimate);
+        internal void RefillSupplies()
+        {
+            if (!RealmSession.HasAuthority) return;
+            if (QuestCampaign.Current.SetSupplies(characterIndex,3,3))
+            {
+                charges = 3;
+                energy = 3;
+                energyChanged = false;
+            }
+        }
+
+        internal void TravelToBeacon(Vector3 position)
+        {
+            if (!RealmSession.HasAuthority || !authority) return;
+            if (!UnityEngine.AI.NavMesh.SamplePosition(position, out var floor, 2.5f, UnityEngine.AI.NavMesh.AllAreas)) return;
+            motor.Relocate(floor.position + Vector3.up * .08f);
+        }
         private Animator animator;
         private InputActionAsset localControls;
         private InputAction move, mouse, orbit, aim, sprint, jump, dodge, interact, reset;
         private InputAction[] select;
-        private InputAction basic, special, ability, ultimate, celebrate;
+        private InputAction basic, special, ability, ultimate, celebrate, heal;
         private PlayerCombat combat;
         private readonly Collider[] nearby = new Collider[12];
         private WorldInteractable target;
@@ -92,6 +119,7 @@ namespace HoraAventura
             ability = map.FindAction("Ability");
             ultimate = map.FindAction("Ultimate");
             celebrate = map.FindAction("Celebrate");
+            heal = map.FindAction("Heal");
             select = new InputAction[characters.Length];
             for (int i = 0; i < select.Length; i++)
                 select[i] = map.FindAction($"Character{i + 1}");
@@ -130,6 +158,7 @@ namespace HoraAventura
             if (ultimate.WasPressedThisFrame()) frame.Buttons |= PlayerButtons.Ultimate;
             if (interact.WasPressedThisFrame()) frame.Buttons |= PlayerButtons.Interact;
             if (celebrate != null && celebrate.WasPressedThisFrame()) frame.Buttons |= PlayerButtons.Celebrate;
+            if (heal != null && heal.WasPressedThisFrame()) frame.Buttons |= PlayerButtons.Heal;
             return frame;
         }
 
@@ -166,8 +195,27 @@ namespace HoraAventura
                 transform.position.y < voidHeight)
                 Place(true);
 
+            var progress = Progress;
+            combat.Health.SetMaximum(progress.MaximumHealth, false);
+            float chargeTime = progress.Has(OooRelic.PenguinBoots) ? 1.8f : 2.6f;
+            energy = Mathf.Min(3f, energy + dt / chargeTime);
+            if (energyChanged && energy >= 3f && QuestCampaign.Current.SetSupplies(characterIndex, charges, 3f))
+                energyChanged = false;
+            bool dodge = input.Pressed(PlayerButtons.Dodge) && motor.CanDodge && !combat.Locked && energy >= 1f;
+            if (dodge)
+            {
+                dodge = QuestCampaign.Current.SetSupplies(characterIndex, charges, energy - 1f);
+                if (dodge) { energy -= 1f; energyChanged = true; }
+            }
+            if (input.Pressed(PlayerButtons.Heal) && charges > 0 && !combat.Health.Depleted &&
+                combat.Health.Current < combat.Health.Maximum && QuestCampaign.Current.SetSupplies(characterIndex, charges - 1, energy))
+            {
+                charges--;
+                combat.Health.Recover(35);
+            }
+
             motor.Step(input.Move, input.Yaw, input.Pressed(PlayerButtons.Sprint),
-                input.Pressed(PlayerButtons.Jump), input.Pressed(PlayerButtons.Dodge), dt);
+                input.Pressed(PlayerButtons.Jump), dodge, dt, progress.Has(OooRelic.ElasticGlove) ? 1.12f : 1f);
             combat.Tick(dt);
             if (input.Pressed(PlayerButtons.Celebrate)) combat.Celebrate();
             if (input.Pressed(PlayerButtons.Basic)) combat.TryCommand(CombatCommand.Basic);
@@ -191,6 +239,8 @@ namespace HoraAventura
                 slot = characterIndex,
                 health = combat.Health.Current,
                 downed = combat.IsDowned,
+                maxHealth = combat.Health.Maximum,
+                energy = energy, charges = charges,
                 action = combat.Action,
                 special = combat.Remaining(CombatCommand.Special),
                 ability = combat.Remaining(CombatCommand.Ability),
@@ -207,9 +257,11 @@ namespace HoraAventura
         internal void ApplyFrame(PlayerFrame frame)
         {
             replica = frame;
-            combat.GetComponent<CombatHealth>().ApplyReplica(frame.health);
+            var health = combat.GetComponent<CombatHealth>();
+            health.SetMaximum(frame.maxHealth, false);
+            health.ApplyReplica(frame.health);
             combat.ApplyDowned(frame.downed);
-            if (!hasFrame) transform.SetPositionAndRotation(frame.motion.position, Quaternion.Euler(0,frame.motion.yaw,0));
+            if (!hasFrame || (transform.position-frame.motion.position).sqrMagnitude > 64f) transform.SetPositionAndRotation(frame.motion.position, Quaternion.Euler(0,frame.motion.yaw,0));
             hasFrame = true;
             RealmAnimation.Apply(animator, frame.motion, ref replicatedPose);
         }
@@ -239,6 +291,10 @@ namespace HoraAventura
             if (enablePhysics)
             {
                 motor.Place(ActiveSpawn, animator, presentation, entry.splitJump, entry.proceduralJump);
+                var progress = Progress;
+                charges = progress.Charges;
+                energy = progress.Energy;
+                energyChanged = energy < 3f;
                 combat.Equip(characterIndex);
             }
             else
@@ -299,7 +355,8 @@ namespace HoraAventura
             if (combat)
             {
                 var status = authority ? CaptureFrame() : replica;
-                GUILayout.Label($"Salud {status.health}/100 · {status.action}");
+                GUILayout.Label($"Salud {status.health}/{status.maxHealth} · {status.action}");
+                GUILayout.Label($"Niv. {Progress.Level} · XP {Progress.CurrentLevelExperience}/100 · H curar x{HealingCharges} · Energía {DodgeEnergy:0.0}/3");
                 GUILayout.Label($"Clic izq. básico/ combo · Q especial {status.special:0.0}");
                 GUILayout.Label($"F habilidad {status.ability:0.0} · G definitiva {status.ultimate:0.0}");
             }

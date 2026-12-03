@@ -30,6 +30,15 @@ namespace HoraAventura
         private bool combatPose;
         public bool OnGround => grounded;
         public bool IsDodging => dodgeTime > 0f;
+        internal bool CanDodge => grounded && dodgeCooldown <= 0 && !combatPose;
+        internal void Relocate(Vector3 position)
+        {
+            body.enabled = false;
+            transform.position = position;
+            body.enabled = true;
+            velocity = Vector3.zero;
+            verticalSpeed = 0;
+        }
 
         internal bool SupportsPose(int pose) => animator && animator.HasState(0, pose);
 
@@ -70,7 +79,7 @@ namespace HoraAventura
             animator.Play(state);
         }
 
-        public void Step(Vector2 move, float cameraYaw, bool sprint, bool jump, bool dodge, float dt)
+        public void Step(Vector2 move, float cameraYaw, bool sprint, bool jump, bool dodge, float dt, float speed = 1f)
         {
             var desired = Quaternion.AngleAxis(cameraYaw, Vector3.up) *
                 new Vector3(move.x, 0f, move.y);
@@ -107,7 +116,7 @@ namespace HoraAventura
             }
 
             velocity = dodging ? dodgeDirection * (9.2f * Mathf.Min(1f, dodgeTime / Mathf.Max(.0001f, dt))) :
-                Vector3.MoveTowards(velocity, desired * (sprint ? 6.2f : 3.1f), (grounded ? 27f : 12f) * dt);
+                Vector3.MoveTowards(velocity, desired * (sprint ? 6.2f : 3.1f) * speed, (grounded ? 27f : 12f) * dt);
             verticalSpeed = grounded && !jumped ? -5f : Mathf.Max(-26f, verticalSpeed - 22f * dt);
             bool wasGrounded = grounded;
             var flags = body.Move((velocity + Vector3.up * verticalSpeed) * dt);
