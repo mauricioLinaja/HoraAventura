@@ -141,12 +141,13 @@ Estados válidos: `PENDING`, `IN_PROGRESS`, `BLOCKED`, `IN_REVIEW`, `CHANGES_REQ
 - **Pruebas.** Validación local de rutinas, combos y daño de aliado, y pruebas cooperativas con 5 procesos simultáneos en LAN y Unity Relay verificando caída y reanimación con `0` errores. [Guía](VIDA_ANIMADA.md) · [Resultados](TEST_RESULTS.md#tarea-15--vida-animada) · [Evidencia](evidence/tarea15/results.json).
 - **Revisión de Antigravity.** `APPROVED` (3 de diciembre de 2026). Verificados independientemente en `b5578c5` los `37 / 37` prefabs en `MundoOoo.unity`, los `55` `npcId` únicos, `920` assets con `0` `.meta` faltantes y las pruebas de 5 procesos en LAN y Relay en [REVIEW_LOG.md](REVIEW_LOG.md#tarea-15--informe-de-supervisión-técnica-y-sistemas-de-animaciónia-antigravity). Autorizada la transición a **TAREA 16**.
 
-## TAREA 16 · IN_REVIEW
+## TAREA 16 · DONE
 
-- **Objetivo.** Actividades rejugables, progresión RPG, exploración y datos reales para el HUD.
-- **Implementación.** Grietas, reliquias, niveles, curación, energía, balizas, puzles, circuitos y coleccionables.
-- **Verificación.** [Guía](MECANICAS_PROGRESION.md) · [Evidencia](evidence/tarea16/results.json).
-- **Revisión de Antigravity.** Pendiente en feature/tarea-16-mecanicas-progresion.
+- **Objetivo.** Actividades rejugables, progresión RPG, exploración y datos reales para el HUD Premium.
+- **Dependencias.** TAREA 15 aprobada en `70d991a` y especificación [`EXPANSION_WORLD_GAMEPLAY_SPEC.md`](EXPANSION_WORLD_GAMEPLAY_SPEC.md).
+- **Implementación.** `12` arenas `FractureRift` (3 oleadas + Campeón de Élite y modo desafío, `48` combatientes instanciados bajo demanda), `Niveles 1–20`, `12` reliquias `OooRelic` con efectos activos de combate/movilidad/aliados, energía de esquiva (`3` segmentos), cargas curativas (`x3` con `H`), `84` nodos `WorldActivity` (`4` balizas condicionadas por sellos, `4` puzles, `4` circuitos contrarreloj con medallas, `20` fragmentos del Enchiridión, `16` cofres y `12` pedestales de reliquia), migración automática `CampaignSave.Schema = 2` y propiedades listas para el HUD en `ProtocolVersion = 7`.
+- **Pruebas.** Compilación `Succeeded:0:0` (`0` errores, `0` advertencias), migración `Schema 1 → 2` verificada y pruebas en Windows local, LAN y Unity Relay con `0` errores de ejecución. [Guía](MECANICAS_PROGRESION.md) · [Resultados](TEST_RESULTS.md#tarea-16--mecánicas-y-progresión-rpg) · [Evidencia](evidence/tarea16/results.json).
+- **Revisión de Antigravity.** `APPROVED` (3 de diciembre de 2026). Verificados independientemente en `aa994bb` las `12` grietas, los `84` nodos `WorldActivity`, los `103` `npcId` únicos, `929` assets con `0` `.meta` faltantes, los 12 efectos de reliquias y las pruebas locales, LAN y Relay en [REVIEW_LOG.md](REVIEW_LOG.md#tarea-16--informe-de-supervisión-técnica-y-sistemas-rpgmundo-abierto-antigravity). Autorizada la transición a **TAREA 17**.
 
 ## Tareas siguientes (Expansión Mayor v2 + HUD Premium previos al Ejecutable — [`EXPANSION_WORLD_GAMEPLAY_SPEC.md`](EXPANSION_WORLD_GAMEPLAY_SPEC.md) · [`GAMEPLAY_HUD_REDESIGN_SPEC.md`](GAMEPLAY_HUD_REDESIGN_SPEC.md))
 

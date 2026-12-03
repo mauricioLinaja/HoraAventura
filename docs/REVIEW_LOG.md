@@ -1587,5 +1587,74 @@ Ninguna. La navegación, las fronteras de `TAREA 14` y la autoridad exclusiva de
 
 ## TAREA 16 · Entrega para Antigravity
 
-- **Estado.** IN_REVIEW con base 70d991a.
-- **Evidencia.** [Guía y resultados](MECANICAS_PROGRESION.md).
+- **Estado.** `APPROVED` en `feature/tarea-16-mecanicas-progresion` (commit `aa994bbad00569a8ca6c9458563d9942fc6ab022`), con base `70d991a`.
+- **Evidencia.** [Guía y resultados](MECANICAS_PROGRESION.md) · [Resultados](evidence/tarea16/results.json).
+
+---
+
+## TAREA 16 · Informe de Supervisión Técnica y Sistemas RPG/Mundo Abierto (Antigravity)
+
+**Fecha de revisión:** 3 de diciembre de 2026
+**Supervisor:** Antigravity (Senior Unity Technical Director, Game Systems Architect & QA Lead)
+**Desarrollador Principal:** Codex
+**Commit auditado:** `aa994bbad00569a8ca6c9458563d9942fc6ab022` (`feature/tarea-16-mecanicas-progresion`) frente a `70d991a` (`feature/tarea-15-modelos-vida-animada`)
+
+### IDENTIFICADOR
+
+TASK_16
+
+### ESTADO
+
+APPROVED
+
+### CAMBIOS REVISADOS
+
+1. **12 Grietas de la Fractura (`FractureRift.cs`, `RealmNpc.cs`, `MundoOoo.unity`):**
+   - Integradas **12 arenas `FractureRift`** (3 por reino) con 3 oleadas progresivas (`2, 3 y 3` combatientes) seguidas de un **Campeón de Élite**, escalado cooperativo de salud (`+18 HP` por jugador adicional cercano), reinicio automático si la arena queda vacía `12 s`, recompensa inicial (`125 XP`, `12 Esencia` y desbloqueo de reliquia) y modo desafío rejugable (`+24 HP`, `70 XP`, `6 Esencia`).
+   - Los 48 combatientes de grieta (`riftFighter: 1`) permanecen desactivados/sin simular mientras su arena está en reposo y se instancian desde prefabs (reduciendo el peso de `MundoOoo.unity` a `6.21 MB`), manteniendo **103 `RealmNpc` con 103 `npcId` estrictamente únicos y 0 duplicados**.
+2. **Progresión RPG (`Niveles 1–20`), Energía, Cargas Curativas y las 12 Reliquias de Ooo (`RpgProgress.cs`, `PlayerCombat.cs`, `PlayerMotor.cs`, `RealmPlayer.cs`, `CombatTarget.cs`):**
+   - Niveles `1 a 20` (`+5 HP` máximos y `+1` daño base por nivel, desbloqueando la 3.ª ranura de reliquia en `Niv. 10`).
+   - Verificado que **las 12 reliquias de `OooRelic`** tienen efectos reales y diferenciados bajo autoridad del Host: `GrassSword` (`+4` daño), `CandyShield` (`-20 %` daño recibido), `RoyalSeal` (aliados golpean `17` en vez de `10`), `FrostCrown` (`Slow()` al `60 %` por `2 s`), `PenguinBoots` (recarga de esquiva `2.6 s → 1.8 s`), `ElasticGlove` (`+12 %` velocidad), `LavaCore` (`Burn()` `6` daño tras `1 s`), `FireFang` (`+3 HP` por impacto), `TurboBattery` (`-25 %` cooldowns), `BassAxe` (`+4` daño en barridos amplios), `MintGrimoire` (reanimación al `60 %` HP) y `HeartOfOoo` (`+20 HP` máx.).
+   - Esquiva vinculada a `3` segmentos recargables (`DodgeEnergy`) y acción `Heal` (`H` / cruceta arriba) que consume `1` de `3` cargas (`HealingCharges`, `+35 HP`, recargables en balizas).
+   - Propiedades listas para el HUD Premium de `TAREA 18`: `RealmPlayer.Progress`, `CurrentHealth`, `MaximumHealth`, `HealingCharges`, `DodgeEnergy`, `EnergySegments`, `UltimateCharge` y `QuestCampaign.Exploration(region)`, replicadas en `ProtocolVersion = 7` (`FrameMessage = "hora.realm.7"`).
+3. **Puzles Regionales, Contrarreloj, Balizas y Coleccionables + Esquema de Guardado v2 (`WorldActivity.cs`, `CampaignSave.cs`):**
+   - Verificados en `MundoOoo.unity` **84 nodos `WorldActivity`**: `4` Balizas (viaje rápido condicionado estrictamente a tener desbloqueados los sellos de origen y destino), `12` pedestales de Reliquia, `4` Puzles de 3 pasos con límite de tiempo (`12 s` en braseros de Fuego, `32 s` en los demás), `4` Circuitos Contrarreloj de 5 anillos con medallas Bronce/Plata/Oro (`< 16 s` Oro, `< 27 s` Plata), `20` Fragmentos del Enchiridión y `16` Cofres de los Reinos.
+   - `CampaignSave.Schema = 2` migra automáticamente archivos `version == 1` preservando misiones, purificados, reclutados, `regionalSeals` y `finalCompleted`, con validación bit a bit en `ValidateRpg()`.
+
+### PRUEBAS REALIZADAS
+
+1. **Auditoría independiente de escena, `.meta` y shaders URP:**
+   - Contabilizados en `MundoOoo.unity`: `12` `FractureRift`, `84` componentes `WorldActivity` (`4` Beacons, `16` Chests, `20` Fragments, `12` nodos Puzzle, `20` nodos Trial, `12` Relics), `103 / 103` `npcId` únicos, `929` assets bajo `Assets/_HoraAventura/` con `0` `.meta` faltantes y los 6 materiales nuevos sobre shader URP `Lit` válido.
+2. **Verificación de compilación, migración y pruebas locales + LAN + Unity Relay (`docs/evidence/tarea16/results.json`):**
+   - **Compilación:** `Succeeded:0:0` tanto en `build-compact.txt` como en `build-final.txt` (`0` errores, `0` advertencias).
+   - **Local (`1` jugador):** verificado inventario completo `12/4/4/4/20/16`, limpieza de grieta (3 oleadas + campeón + repetición en desafío), equipamiento de reliquia, curación, energía, bloqueo/apertura de viaje por baliza según sellos y migración real `Schema 1 → Schema 2` (`migrationVerifiedByParsingSave: true`, `errors: []`).
+   - **LAN (`2` procesos) y Unity Relay (`2` procesos):** verificada autoridad exclusiva del Host, replicación de XP/recursos/salud máxima/energía/cargas en cliente y `0` errores (`errors: []`).
+
+### RESULTADOS
+
+- **Correcto (`PASS`):**
+  - Todas las mecánicas rejugables, la progresión de niveles 1–20, las 12 reliquias, los puzles, contrarrelojes, balizas, coleccionables y propiedades observables para el HUD Premium operan de forma determinista y Host-Authoritative.
+
+### PROBLEMAS ENCONTRADOS
+
+Ningún defecto bloqueante. Se registra **una mejora de rendimiento recomendada para `TAREA 17 / TAREA 19`**:
+1. **Evitar escritura síncrona a disco en cada esquiva (`RealmPlayer.Simulate`, líneas 199–205):**
+   - Actualmente al pulsar esquivar (`Dodge`) y al recargarse `energy >= 3f`, `RealmPlayer` llama a `QuestCampaign.Current.SetSupplies(...)`, lo cual ejecuta `Commit()` → `FileStream.Flush(true)` en disco y reenvía el JSON completo de `CampaignMessage`. Dado que `DodgeEnergy` ya se replica a `30 Hz` en `PlayerFrame` y se regenera en `1.8–2.6 s`, mantener `energy` en memoria del Host y persistir suministros únicamente al consumir/recargar `HealingCharges` (o al guardar misiones/actividades) evitará micro-tirones de E/S en disco cuando 5 jugadores esquiven simultáneamente en `TAREA 19`.
+
+### REGRESIONES
+
+Ninguna. Los guardados previos migran automáticamente a `Schema = 2` sin pérdida de progreso.
+
+### RESULTADO FINAL
+
+**Aprobado (`APPROVED`).** La **TAREA 16 — Mecánicas Rejugables y Progresión RPG** queda cerrada como `DONE`.
+
+### PRÓXIMA ACCIÓN
+
+1. **Cerrar TAREA 16:** Marcar `TAREA 16` como `DONE` en `docs/TASK_BOARD.md`.
+2. **Autorizar inicio de `TAREA 17 — Gran Campaña Expandida (28+ Misiones Multi-Etapa en Español)`:**
+   - Crear la rama `feature/tarea-17-gran-campana` a partir del commit aprobado de `feature/tarea-16-mecanicas-progresion`.
+   - Siguiendo la **Sección 5.2 de [`docs/EXPANSION_WORLD_GAMEPLAY_SPEC.md`](EXPANSION_WORLD_GAMEPLAY_SPEC.md)**:
+     1. Expandir el repertorio y sistema de misiones (`QuestDefinition` / `QuestCampaign`) para alcanzar **al menos 28 misiones ricas y variadas en español** (**4 misiones principales de Historia Regional + 3 misiones secundarias/de personaje por cada uno de los 4 reinos = 28+ misiones**), añadiendo descripciones breves de misión y objetivos compuestos reales (`Talk`, `Explore`, `ClearRift`, `SolvePuzzle`, `TimeTrial`, `CollectFragment`/`OpenChest`, `Purify`, `Recruit`, defensa/ritual y apertura de fronteras) sin deadlocks entre reinos cerrados.
+     2. Asegurar que cada `QuestDefinition` exponga título, resumen breve narrativo, lista de objetivos con contadores `(actual/requerido)` y posición/referencia del objetivo activo en `MundoOoo` para que en la siguiente tarea (`TAREA 18 — HUD Premium`) `MissionTrackerHUD`, `PlayerStatusHUD` (`distancia en metros`), `CompassHUD` y `MinimapController` se conecten directamente a datos reales.
+     3. Aplicar de paso el desacoplamiento de `DodgeEnergy` respecto a `Commit()` en disco anotado arriba, manteniendo `0` errores en compilación, Play Mode, LAN y Unity Relay.
