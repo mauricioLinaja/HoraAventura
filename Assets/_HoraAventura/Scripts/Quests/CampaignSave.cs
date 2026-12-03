@@ -26,6 +26,7 @@ namespace HoraAventura
         public List<QuestEntry> quests = new List<QuestEntry>();
         public List<string> purified = new List<string>();
         public List<string> recruited = new List<string>();
+        public List<string> fieldOperations = new List<string>();
 
         public CampaignSave Clone() => JsonUtility.FromJson<CampaignSave>(JsonUtility.ToJson(this));
     }

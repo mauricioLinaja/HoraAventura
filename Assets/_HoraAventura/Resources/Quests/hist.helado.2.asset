@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b37df110d1e499a4884c436bb7e84a9d, type: 3}
+  m_Name: hist.helado.2
+  m_EditorClassIdentifier: Assembly-CSharp::HoraAventura.QuestDefinition
+  id: hist.helado.2
+  title: El hielo resuena
+  summary: "Las grietas desv\xEDan el agua bajo la colonia. Los pedestales vibran
+    cuando cambia el cauce."
+  connectedWorld: 1
+  grantsSeal: 0
+  completionAnimation: 
+  completionNpc: 
+  secondary: 0
+  giverId: helado.criatura
+  prerequisiteId: hist.helado.1
+  reward: 0
+  objectives:
+  - eventType: 5
+    targetId: 1
+    description: Resuelve el puzle de Reino Helado
+    required: 1
+  - eventType: 4
+    targetId: 3
+    description: Cierra las dos primeras grietas del hielo
+    required: 2
+  offer:
+  - "Las grietas desv\xEDan el agua bajo la colonia. Los pedestales vibran cuando
+    cambia el cauce."
+  reminder:
+  - "Las grietas desv\xEDan el agua bajo la colonia. Los pedestales vibran cuando
+    cambia el cauce."
+  turnIn:
+  - El cauce vuelve a su sitio. Podemos preparar el ritual.
+  completed:
+  - El cauce vuelve a su sitio. Podemos preparar el ritual.

@@ -10,16 +10,31 @@ namespace HoraAventura
         private int wave;
         private float nextWave, emptySince;
         private bool challenge;
+        [SerializeField] private RealmNpc ritualKeeper;
+        private bool defending;
+        private int keeperHealth;
+        private string QuestTarget => index.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        internal Vector3 DefenderPosition => ritualKeeper.transform.position;
+        internal void DamageDefender(int damage)
+        {
+            if (!RealmSession.HasAuthority || !defending) return;
+            keeperHealth -= damage;
+            if (keeperHealth <= 0) ResetArena();
+        }
         public int Index => index;
         public int Wave => wave;
         private bool Cleared => QuestCampaign.Current.RiftCleared(index);
         public override bool CanInteract => wave == 0;
-        public override string InteractionLabel => title + (Cleared ? " · Repetir desafío" : " · Abrir grieta");
+        public override string InteractionLabel => ritualKeeper && QuestCampaign.Current.IsObjectiveActive(QuestEvent.DefendNpc, QuestTarget)
+            ? title + " · Iniciar defensa del ritual" : title + (Cleared ? " · Repetir desafío" : " · Abrir grieta");
 
         public override void Interact(GameObject actor)
         {
             if (!RealmSession.HasAuthority || wave != 0 || !actor.TryGetComponent<PlayerCombat>(out var player) ||
                 player.Health.Depleted || (actor.transform.position-transform.position).sqrMagnitude > 10f) return;
+            defending = ritualKeeper && QuestCampaign.Current.IsObjectiveActive(QuestEvent.DefendNpc, QuestTarget);
+            if (defending && !ritualKeeper.BeginRitual(this)) { defending = false; return; }
+            keeperHealth = 105;
             challenge = Cleared;
             emptySince = 0;
             Advance();
@@ -31,7 +46,8 @@ namespace HoraAventura
             nextWave = 0;
             if (wave == 5)
             {
-                if (QuestCampaign.Current.ClearRift(index, challenge)) ResetArena();
+                if (defending ? QuestCampaign.Current.Record(QuestEvent.DefendNpc, QuestTarget)
+                    : QuestCampaign.Current.ClearRift(index, challenge)) ResetArena();
                 else { wave = 4; nextWave = Time.time + 3; }
                 return;
             }
@@ -43,13 +59,22 @@ namespace HoraAventura
             {
                 var fighter = fighters[i];
                 bool active = wave == 4 ? i == fighters.Length-1 : i < fighters.Length-1 && i < wave + 1;
-                fighter.GetComponent<RealmNpc>().SetRiftFighter(active, health);
+                var npc = fighter.GetComponent<RealmNpc>();
+                npc.SetRiftFighter(active, health);
+                npc.RitualTarget = defending && active ? this : null;
             }
         }
 
         private void ResetArena()
         {
-            foreach (var fighter in fighters) fighter.GetComponent<RealmNpc>().SetRiftFighter(false, 1);
+            foreach (var fighter in fighters)
+            {
+                var npc = fighter.GetComponent<RealmNpc>();
+                npc.RitualTarget = null;
+                npc.SetRiftFighter(false, 1);
+            }
+            if (defending) ritualKeeper.EndRitual();
+            defending = false;
             nextWave = emptySince = 0;
             wave = 0;
         }

@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b37df110d1e499a4884c436bb7e84a9d, type: 3}
+  m_Name: hist.noche.4
+  m_EditorClassIdentifier: Assembly-CSharp::HoraAventura.QuestDefinition
+  id: hist.noche.4
+  title: Romper el pacto
+  summary: La Fractura usa el poder de Hunson para cerrar el Umbral. Espera tu oportunidad
+    cuando cambie de forma.
+  connectedWorld: 1
+  grantsSeal: 8
+  completionAnimation: 
+  completionNpc: 
+  secondary: 0
+  giverId: noche.menta
+  prerequisiteId: hist.noche.3
+  reward: 1
+  objectives:
+  - eventType: 2
+    targetId: noche.hunson
+    description: Debilita y purifica a Hunson
+    required: 1
+  - eventType: 11
+    targetId: 8
+    description: Abre el Puente del Umbral
+    required: 1
+  offer:
+  - La Fractura usa el poder de Hunson para cerrar el Umbral. Espera tu oportunidad
+    cuando cambie de forma.
+  reminder:
+  - La Fractura usa el poder de Hunson para cerrar el Umbral. Espera tu oportunidad
+    cuando cambie de forma.
+  turnIn:
+  - "El Puente del Umbral est\xE1 abierto. Con los cuatro sellos podremos reunir
+    a los aliados en el Santuario."
+  completed:
+  - "El Puente del Umbral est\xE1 abierto. Con los cuatro sellos podremos reunir
+    a los aliados en el Santuario."

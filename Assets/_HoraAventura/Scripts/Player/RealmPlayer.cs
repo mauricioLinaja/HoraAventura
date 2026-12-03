@@ -45,7 +45,7 @@ namespace HoraAventura
         private PlayerMotor motor;
         private float energy = 3f;
         private int charges = 3;
-        private bool energyChanged;
+        internal bool IsAuthoritative => authority;
         public HeroProgress Progress => QuestCampaign.Current.Progress(characterIndex);
         public float DodgeEnergy => authority ? energy : replica.energy;
         public int HealingCharges => authority ? charges : replica.charges;
@@ -55,12 +55,11 @@ namespace HoraAventura
         public float UltimateCharge => combat.UltimateCharge(ultimateRemaining: CurrentFrame.ultimate);
         internal void RefillSupplies()
         {
-            if (!RealmSession.HasAuthority) return;
-            if (QuestCampaign.Current.SetSupplies(characterIndex,3,3))
+            if (!authority || (charges == 3 && energy >= 3f)) return;
+            if (QuestCampaign.Current.SetSupplies(characterIndex, 3, 3))
             {
                 charges = 3;
                 energy = 3;
-                energyChanged = false;
             }
         }
 
@@ -199,14 +198,8 @@ namespace HoraAventura
             combat.Health.SetMaximum(progress.MaximumHealth, false);
             float chargeTime = progress.Has(OooRelic.PenguinBoots) ? 1.8f : 2.6f;
             energy = Mathf.Min(3f, energy + dt / chargeTime);
-            if (energyChanged && energy >= 3f && QuestCampaign.Current.SetSupplies(characterIndex, charges, 3f))
-                energyChanged = false;
             bool dodge = input.Pressed(PlayerButtons.Dodge) && motor.CanDodge && !combat.Locked && energy >= 1f;
-            if (dodge)
-            {
-                dodge = QuestCampaign.Current.SetSupplies(characterIndex, charges, energy - 1f);
-                if (dodge) { energy -= 1f; energyChanged = true; }
-            }
+            if (dodge) energy -= 1f;
             if (input.Pressed(PlayerButtons.Heal) && charges > 0 && !combat.Health.Depleted &&
                 combat.Health.Current < combat.Health.Maximum && QuestCampaign.Current.SetSupplies(characterIndex, charges - 1, energy))
             {
@@ -294,7 +287,6 @@ namespace HoraAventura
                 var progress = Progress;
                 charges = progress.Charges;
                 energy = progress.Energy;
-                energyChanged = energy < 3f;
                 combat.Equip(characterIndex);
             }
             else

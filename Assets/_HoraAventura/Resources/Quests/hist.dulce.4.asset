@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b37df110d1e499a4884c436bb7e84a9d, type: 3}
+  m_Name: hist.dulce.4
+  m_EditorClassIdentifier: Assembly-CSharp::HoraAventura.QuestDefinition
+  id: hist.dulce.4
+  title: El juramento de caramelo
+  summary: "La corrupci\xF3n del Guardi\xE1n de Chicle mantiene cerrado el puente.
+    El sello responder\xE1 cuando lo liberes."
+  connectedWorld: 1
+  grantsSeal: 1
+  completionAnimation: 
+  completionNpc: 
+  secondary: 0
+  giverId: dulce.gomita
+  prerequisiteId: hist.dulce.3
+  reward: 1
+  objectives:
+  - eventType: 2
+    targetId: dulce.guardian-chicle
+    description: "Debilita y purifica al Guardi\xE1n de Chicle"
+    required: 1
+  - eventType: 11
+    targetId: 1
+    description: Abre el Puente de Caramelo
+    required: 1
+  offer:
+  - "La corrupci\xF3n del Guardi\xE1n de Chicle mantiene cerrado el puente. El sello
+    responder\xE1 cuando lo liberes."
+  reminder:
+  - "La corrupci\xF3n del Guardi\xE1n de Chicle mantiene cerrado el puente. El sello
+    responder\xE1 cuando lo liberes."
+  turnIn:
+  - "El Puente de Caramelo est\xE1 abierto. Lleva la noticia al Cruce Central."
+  completed:
+  - "El Puente de Caramelo est\xE1 abierto. Lleva la noticia al Cruce Central."

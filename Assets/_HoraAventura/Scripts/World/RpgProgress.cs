@@ -122,7 +122,7 @@ namespace HoraAventura
             var next = state.Clone();
             next.rpg.charges[hero] = Mathf.Clamp(charges, 0, HeroProgress.MaxCharges);
             next.rpg.energy[hero] = Mathf.Clamp(energy, 0, 3);
-            return Commit(next);
+            return Commit(next, hero);
         }
 
         private static void Reward(RpgSave save, int xp, int essence)

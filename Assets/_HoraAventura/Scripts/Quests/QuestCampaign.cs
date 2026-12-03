@@ -21,7 +21,7 @@ namespace HoraAventura
         public bool RecoveredBackup => storage.WasRecovered;
         public string SaveMessage => storage.Error;
         public bool FinalCompleted => state.finalCompleted;
-        internal bool FinalUnlocked => HasRegionalSeal(RegionalSeal.All, true) || Status("noche.eco") == QuestStatus.Rewarded;
+        internal bool FinalUnlocked => HasRegionalSeal(RegionalSeal.All, true) || (!InConnectedWorld && Status("noche.eco") == QuestStatus.Rewarded);
 
         internal bool HasRegionalSeal(RegionalSeal required, bool all)
         {
@@ -47,7 +47,7 @@ namespace HoraAventura
         private QuestCampaign()
         {
             definitions = Resources.LoadAll<QuestDefinition>(ResourceFolder)
-                .OrderBy(q => q.secondary).ThenBy(q => q.id, StringComparer.Ordinal).ToArray();
+                .OrderByDescending(q => q.connectedWorld).ThenBy(q => q.secondary).ThenBy(q => q.id, StringComparer.Ordinal).ToArray();
             byId = definitions.ToDictionary(q => q.id, StringComparer.Ordinal);
             state = RealmSession.HasAuthority ? storage.Load(Validate) : new CampaignSave { version = CampaignSave.Schema };
         }
@@ -83,7 +83,7 @@ namespace HoraAventura
                 switch (Status(q, state))
                 {
                     case QuestStatus.Ready:
-                        return new QuestDialogue(q.turnIn, q.id, DialogueAction.Claim);
+                        return new QuestDialogue(q.turnIn, q.id, DialogueAction.Claim, q.completionAnimation, q.completionNpc);
                     case QuestStatus.Available:
                         available ??= q;
                         break;
@@ -96,10 +96,11 @@ namespace HoraAventura
                 }
             }
 
+            if (definitions.Any(q => NeedsTalk(q, npcId))) return new QuestDialogue(residentLines);
             if (available) return new QuestDialogue(available.offer, available.id, DialogueAction.Accept);
             if (active) return new QuestDialogue(active.reminder);
             // An earlier reward should never replace a briefing for another mission.
-            if (rewarded && !definitions.Any(q => NeedsTalk(q, npcId)))
+            if (rewarded)
                 return new QuestDialogue(rewarded.completed);
             return new QuestDialogue(residentLines);
         }
@@ -130,6 +131,7 @@ namespace HoraAventura
                 {
                     if (Status(q, updated) != QuestStatus.Ready) return false;
                     Entry(updated, q.id).rewarded = true;
+                    if (q.connectedWorld) Reward(updated.rpg, q.secondary ? 60 : 95, q.secondary ? 3 : 6);
                 }
             }
 
@@ -153,6 +155,16 @@ namespace HoraAventura
                 updated.recruited.Add(subjectId);
                 changed = true;
             }
+            if (type == QuestEvent.DefendNpc || type == QuestEvent.Escort)
+            {
+                if (!IsObjectiveActive(type, subjectId)) return false;
+                string operation = OperationKey(type, subjectId);
+                if (!updated.fieldOperations.Contains(operation))
+                {
+                    updated.fieldOperations.Add(operation);
+                    changed = true;
+                }
+            }
             changed |= Advance(updated, type, subjectId);
             return !changed || Commit(updated);
         }
@@ -165,10 +177,15 @@ namespace HoraAventura
                 var entry = Entry(progress, q.id);
                 if (entry == null || entry.rewarded || entry.objectives >= q.objectives.Length) continue;
                 var objective = q.objectives[entry.objectives];
-                if (objective.eventType != type || objective.targetId != id) continue;
-                ++entry.objectives;
+                if (type == QuestEvent.Talk || type == QuestEvent.Explore)
+                {
+                    if (objective.eventType != type || objective.targetId != id) continue;
+                    ++entry.objectives;
+                    changed = true;
+                }
+                int before = entry.objectives;
                 AdvanceKnown(q, entry, progress);
-                changed = true;
+                changed |= before != entry.objectives;
             }
             return changed;
         }
@@ -178,8 +195,9 @@ namespace HoraAventura
             while (entry.objectives < q.objectives.Length)
             {
                 var objective = q.objectives[entry.objectives];
-                if ((objective.eventType == QuestEvent.Purify && progress.purified.Contains(objective.targetId)) ||
-                    (objective.eventType == QuestEvent.Recruit && progress.recruited.Contains(objective.targetId)))
+                if (objective.eventType == QuestEvent.UnlockGate && q.grantsSeal != RegionalSeal.None)
+                    progress.regionalSeals |= q.grantsSeal;
+                if (ObjectiveCount(objective, progress) >= objective.Required)
                     ++entry.objectives;
                 else
                     return;
@@ -193,6 +211,8 @@ namespace HoraAventura
             var entry = Entry(save, q.id);
             if (entry != null)
                 return entry.rewarded ? QuestStatus.Rewarded : entry.objectives == q.objectives.Length ? QuestStatus.Ready : QuestStatus.Active;
+            if (q.connectedWorld && !InConnectedWorld) return QuestStatus.Locked;
+            if (q.id.StartsWith("acto.", StringComparison.Ordinal) && InConnectedWorld) return QuestStatus.Locked;
             return string.IsNullOrEmpty(q.prerequisiteId) || Entry(save, q.prerequisiteId)?.rewarded == true
                 ? QuestStatus.Available : QuestStatus.Locked;
         }
@@ -208,6 +228,7 @@ namespace HoraAventura
         private bool Validate(CampaignSave data)
         {
             if (!ValidateRpg(data.rpg) || data.quests == null || data.purified == null || data.recruited == null) return false;
+            data.fieldOperations ??= new List<string>();
             var ids = new HashSet<string>();
             foreach (var entry in data.quests)
             {
@@ -222,12 +243,17 @@ namespace HoraAventura
                 data.recruited.All(x => !string.IsNullOrEmpty(x) && data.purified.Contains(x));
         }
 
-        private bool Commit(CampaignSave next)
+        private bool Commit(CampaignSave next, int explicitSupplyHero = -1)
         {
             if (Entry(next, "acto.dulce")?.rewarded == true) next.regionalSeals |= RegionalSeal.Dulce;
             if (Entry(next, "acto.helado")?.rewarded == true) next.regionalSeals |= RegionalSeal.Helado;
             if (Entry(next, "acto.fuego")?.rewarded == true) next.regionalSeals |= RegionalSeal.Fuego;
             if (Entry(next, "acto.noche")?.rewarded == true) next.regionalSeals |= RegionalSeal.Nocheosfera;
+            Reconcile(next);
+            foreach (var combat in PlayerCombat.ActivePlayers)
+                if (combat && combat.TryGetComponent<RealmPlayer>(out var player) &&
+                    player.IsAuthoritative && player.CharacterIndex != explicitSupplyHero)
+                    next.rpg.energy[player.CharacterIndex] = player.DodgeEnergy;
             if (!storage.Save(next)) return false;
             state = next;
             cachedSnapshot = null;
@@ -249,7 +275,7 @@ namespace HoraAventura
                 GUILayout.Label((q.secondary ? "Secundaria · " : "Principal · ") + q.title);
                 string text = status switch
                 {
-                    QuestStatus.Active => q.objectives[ObjectiveIndex(q.id)].description,
+                    QuestStatus.Active => JournalObjective(q),
                     QuestStatus.Ready => "Vuelve con quien te dio la misión.",
                     QuestStatus.Rewarded => "Recompensa recibida",
                     _ => q.reminder[0]

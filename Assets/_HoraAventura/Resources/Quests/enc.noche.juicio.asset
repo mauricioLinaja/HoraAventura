@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b37df110d1e499a4884c436bb7e84a9d, type: 3}
+  m_Name: enc.noche.juicio
+  m_EditorClassIdentifier: Assembly-CSharp::HoraAventura.QuestDefinition
+  id: enc.noche.juicio
+  title: El juicio de las sombras
+  summary: Quiero recuperar el pacto con quienes guardan el Umbral. Una de mis sombras
+    se niega a escucharme.
+  connectedWorld: 1
+  grantsSeal: 0
+  completionAnimation: 
+  completionNpc: 
+  secondary: 1
+  giverId: noche.hunson
+  prerequisiteId: hist.noche.4
+  reward: 0
+  objectives:
+  - eventType: 6
+    targetId: 3
+    description: Consigue una medalla en el contrarreloj de Nocheosfera
+    required: 1
+  - eventType: 2
+    targetId: noche.sombras-3
+    description: "Purifica a la sombra de la prisi\xF3n"
+    required: 1
+  offer:
+  - Quiero recuperar el pacto con quienes guardan el Umbral. Una de mis sombras se
+    niega a escucharme.
+  reminder:
+  - Quiero recuperar el pacto con quienes guardan el Umbral. Una de mis sombras se
+    niega a escucharme.
+  turnIn:
+  - "Pasaste. Ninguna de mis sombras se quedar\xE1 vigilando tu espalda."
+  completed:
+  - "Pasaste. Ninguna de mis sombras se quedar\xE1 vigilando tu espalda."

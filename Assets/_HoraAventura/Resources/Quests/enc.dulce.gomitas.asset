@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b37df110d1e499a4884c436bb7e84a9d, type: 3}
+  m_Name: enc.dulce.gomitas
+  m_EditorClassIdentifier: Assembly-CSharp::HoraAventura.QuestDefinition
+  id: enc.dulce.gomitas
+  title: Cuatro colores en casa
+  summary: "Hay una silla vac\xEDa por cada color. Devu\xE9lvelos a la plaza."
+  connectedWorld: 1
+  grantsSeal: 0
+  completionAnimation: 
+  completionNpc: 
+  secondary: 1
+  giverId: dulce.gomita
+  prerequisiteId: 
+  reward: 0
+  objectives:
+  - eventType: 2
+    targetId: dulce.gomita-amarillo-corrupta
+    description: Purifica al Gomita amarillo
+    required: 1
+  - eventType: 2
+    targetId: dulce.gomita-azul-corrupta
+    description: Purifica al Gomita azul
+    required: 1
+  - eventType: 2
+    targetId: dulce.gomita-rojo-corrupta
+    description: Purifica al Gomita rojo
+    required: 1
+  - eventType: 2
+    targetId: dulce.gomita-verde-corrupta
+    description: Purifica al Gomita verde
+    required: 1
+  offer:
+  - "Hay una silla vac\xEDa por cada color. Devu\xE9lvelos a la plaza."
+  reminder:
+  - "Hay una silla vac\xEDa por cada color. Devu\xE9lvelos a la plaza."
+  turnIn:
+  - "Amarillo, azul, rojo y verde. Esta noche est\xE1n todos en casa."
+  completed:
+  - "Amarillo, azul, rojo y verde. Esta noche est\xE1n todos en casa."

@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b37df110d1e499a4884c436bb7e84a9d, type: 3}
+  m_Name: hist.helado.4
+  m_EditorClassIdentifier: Assembly-CSharp::HoraAventura.QuestDefinition
+  id: hist.helado.4
+  title: El Alfa vuelve a casa
+  summary: "El Alfa no reconoce a nadie. Si logras liberarlo, el sello abrir\xE1
+    la Calzada."
+  connectedWorld: 1
+  grantsSeal: 2
+  completionAnimation: 
+  completionNpc: 
+  secondary: 0
+  giverId: helado.reggaeton
+  prerequisiteId: hist.helado.3
+  reward: 1
+  objectives:
+  - eventType: 2
+    targetId: helado.pinguino-corrompido
+    description: "Debilita y purifica al Ping\xFCino Alfa"
+    required: 1
+  - eventType: 11
+    targetId: 2
+    description: Abre la Calzada de Escarcha
+    required: 1
+  offer:
+  - "El Alfa no reconoce a nadie. Si logras liberarlo, el sello abrir\xE1 la Calzada."
+  reminder:
+  - "El Alfa no reconoce a nadie. Si logras liberarlo, el sello abrir\xE1 la Calzada."
+  turnIn:
+  - "El Alfa est\xE1 en casa. La Calzada de Escarcha vuelve a pisarse."
+  completed:
+  - "El Alfa est\xE1 en casa. La Calzada de Escarcha vuelve a pisarse."

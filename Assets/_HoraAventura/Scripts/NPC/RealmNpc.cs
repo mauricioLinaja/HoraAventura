@@ -56,6 +56,66 @@ namespace HoraAventura
         private bool viewerNear;
         private float nextAmbient, flavorUntil, allyReady;
         private RealmNpc supportTarget;
+        private PlayerCombat escortLeader;
+        private Vector3 escortDestination;
+        private FractureRift ritual;
+        internal FractureRift RitualTarget { get; set; }
+        internal bool BeginRitual(FractureRift arena)
+        {
+            if (!agent.isOnNavMesh || escortLeader || ritual) return false;
+            if (!NavMesh.SamplePosition(arena.transform.position, out var floor, 3f, agent.areaMask)) return false;
+            Halt();
+            if (!agent.Warp(floor.position)) return false;
+            ritual = arena;
+            SetState(NpcState.Interact);
+            return true;
+        }
+
+        internal void EndRitual()
+        {
+            ritual = null;
+            if (agent.isOnNavMesh) agent.Warp(home);
+            SetState(NpcState.Idle);
+        }
+
+        private bool BeginEscort(PlayerCombat player)
+        {
+            if (!agent.isOnNavMesh) return false;
+            for (int i = 0; i < 12; ++i)
+            {
+                Vector3 direction = Quaternion.Euler(0f, i * 30f, 0f) * Vector3.forward;
+                if (!NavMesh.SamplePosition(home + direction * 12f, out var floor, 2f, agent.areaMask) ||
+                    (floor.position - home).sqrMagnitude < 64f ||
+                    !agent.CalculatePath(floor.position, route) || route.status != NavMeshPathStatus.PathComplete) continue;
+                escortDestination = floor.position;
+                escortLeader = player;
+                SetState(NpcState.Patrol);
+                return true;
+            }
+            return false;
+        }
+
+        private void UpdateEscort()
+        {
+            if (!Living(escortLeader))
+            {
+                escortLeader = null;
+                if (agent.isOnNavMesh) agent.Warp(home);
+                SetState(NpcState.Idle);
+                return;
+            }
+            float squareDistance = (escortLeader.transform.position - transform.position).sqrMagnitude;
+            if (squareDistance > 49f) { Halt(); return; }
+            if ((escortDestination - transform.position).sqrMagnitude > .8f * .8f)
+            {
+                Go(escortDestination, 2.2f, .5f);
+                return;
+            }
+            if (!QuestCampaign.Current.Record(QuestEvent.Escort, npcId)) return;
+            escortLeader = null;
+            SetState(NpcState.Idle);
+            PlayFlavor(celebrateClip, 1.4f);
+        }
         private float supportImpact;
         private readonly Collider[] supportHits = new Collider[32];
         private RealmBoss Boss => encounter ? encounter.Boss : null;
@@ -148,7 +208,7 @@ namespace HoraAventura
         private static bool IsDialogueState(NpcState state) => state == NpcState.Idle || state == NpcState.Patrol ||
             state == NpcState.Talk || state == NpcState.Interact;
 
-        public override bool CanInteract => !riftFighter && CanInteractNpc;
+        public override bool CanInteract => !riftFighter && !ritual && !escortLeader && CanInteractNpc;
         private bool CanInteractNpc => npcId != FinalBattle.BossId || State == NpcState.Weakened
             ? CanInteractNormally : false;
 
@@ -160,7 +220,7 @@ namespace HoraAventura
             NpcState.Purified when !offersDialogueAfterPurification => "Reclutar " + displayName,
             NpcState.Talk => dialogue != null && line == dialogue.Lines.Length - 1 ?
                 (dialogue.Action == DialogueAction.Accept ? "Aceptar misión" : dialogue.Action == DialogueAction.Claim ? "Recibir recompensa" : "Confirmar") : "Continuar",
-            _ => "Hablar con " + displayName
+            _ => (QuestCampaign.Current.IsObjectiveActive(QuestEvent.Escort, npcId) ? "Escoltar a " : "Hablar con ") + displayName
         };
 
         private void Start()
@@ -217,6 +277,8 @@ namespace HoraAventura
             }
 
             if (State == NpcState.Combat && target) encounter.TickAttack(target);
+            if (RitualTarget && !target && encounter.State == CorruptionState.Corrupted)
+                encounter.TickRitualAttack(RitualTarget);
             if (supportTarget && Time.time >= supportImpact)
             {
                 if (State == NpcState.Ally && Living(leader) && CanSupport(supportTarget) &&
@@ -236,6 +298,8 @@ namespace HoraAventura
 
         private void Decide()
         {
+            if (ritual) return;
+            if (escortLeader) { dormant = false; UpdateEscort(); return; }
             if (encounter && encounter.State == CorruptionState.Corrupted && FinalBattle.BlocksBoss(npcId))
             {
                 target = null;
@@ -249,7 +313,7 @@ namespace HoraAventura
             if (close && !viewerNear && (State == NpcState.Idle || State == NpcState.Patrol || State == NpcState.Purified))
                 PlayFlavor(greetClip, 1.2f);
             viewerNear = close;
-            if (dormant && State != NpcState.Ally && State != NpcState.Purified && State != NpcState.Weakened)
+            if (dormant && !RitualTarget && State != NpcState.Ally && State != NpcState.Purified && State != NpcState.Weakened)
             {
                 target = conversation = null;
                 if (encounter) encounter.CancelAttack();
@@ -374,14 +438,19 @@ namespace HoraAventura
             if (!target || (target.transform.position - home).sqrMagnitude > 17f * 17f)
             {
                 target = null;
-                encounter.CancelAttack();
+                if (!RitualTarget) encounter.CancelAttack();
                 bool resting = (home - transform.position).sqrMagnitude < .75f * .75f;
                 if (resting && !dormant && Time.time >= nextAmbient && ambientClips != null && ambientClips.Length > 0)
                 {
                     nextAmbient = Time.time + UnityEngine.Random.Range(6f, 14f);
                     PlayFlavor(ambientClips[ambientIndex++ % ambientClips.Length], 1.65f);
                 }
-                Patrol(true);
+                if (RitualTarget)
+                {
+                    SetState(NpcState.Combat);
+                    Go(RitualTarget.DefenderPosition, 3f, 1.2f);
+                }
+                else Patrol(true);
                 return;
             }
             if (State != NpcState.Alert && State != NpcState.Combat)
@@ -518,6 +587,11 @@ namespace HoraAventura
         public override void Interact(GameObject actor)
         {
             if (!RealmSession.HasAuthority || !CanInteract || !WithinInteraction(actor) || !actor.TryGetComponent<PlayerCombat>(out var player) || !Living(player)) return;
+            if (State != NpcState.Talk && QuestCampaign.Current.IsObjectiveActive(QuestEvent.Escort, npcId))
+            {
+                BeginEscort(player);
+                return;
+            }
             Halt();
             Face(player.transform.position);
             switch (State)
@@ -539,7 +613,17 @@ namespace HoraAventura
                     else if (QuestCampaign.Current.FinishDialogue(npcId, dialogue))
                     {
                         SetState(NpcState.Interact, 1.4f);
-                        if (dialogue.Action == DialogueAction.Claim) PlayFlavor(celebrateClip, 1.4f);
+                        if (dialogue.Action == DialogueAction.Claim)
+                        {
+                            var performer = string.IsNullOrEmpty(dialogue.CompletionNpc) ? this :
+                                QuestCampaign.Current.FindQuestNpc(dialogue.CompletionNpc);
+                            if (performer)
+                            {
+                                string clip = string.IsNullOrEmpty(dialogue.CompletionAnimation) ?
+                                    performer.celebrateClip : dialogue.CompletionAnimation;
+                                performer.PlayFlavor(clip, performer == this ? 2.6f : 8f);
+                            }
+                        }
                     }
                     holdUntil = Time.time + (State == NpcState.Talk ? 24f : 1.4f);
                     break;

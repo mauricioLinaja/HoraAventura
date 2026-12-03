@@ -186,3 +186,12 @@ Verificación mediante Unity MCP `script eval` en Play Mode y `console status`. 
 - **Compilación.** `Succeeded:0:0` en build-compact.txt.
 - **Compilación.** `Succeeded:0:0` en build-final.txt.
 - **Migración.** La sonda buscó JSON compacto y el guardado usa formato indentado. El análisis estructurado verificó el esquema 2, la purificación anterior, nuevos sellos y todos los registros de exploración.
+
+## TAREA 17 · Gran campaña expandida
+
+- **Compilación Windows en Unity 6.5.** `Succeeded:0:0` con Unity `6000.5.6f1`.
+- **Local.** PASS con un personaje. Se completaron las 28 misiones y se abrieron los cuatro sellos. Las dos escoltas recorrieron el NavMesh y las cuatro defensas pasaron por sus oleadas. Se verificaron migración del guardado v1 y reapertura del v2 con las 28 entregas.
+- **LAN y Unity Relay.** PASS en dos procesos por transporte. El Host completó el arco Dulce. Cada cliente recibió el contador parcial `1/2`, la posición de la grieta pendiente, la entrega y la apertura de la frontera. Los intentos de mutar progreso desde el cliente fueron rechazados.
+- **Energía.** La sonda comparó el contenido y la fecha de modificación del guardado antes de esquivar y después de regenerar. La curación consumió y persistió una carga. Se registraron cero errores de juego en los cinco procesos.
+- **Alcance de la automatización.** El ejecutable de pruebas se ejecutó sin gráficos, acercó al personaje a los puntos de interacción, aceleró el daño de las oleadas y registró algunos eventos de diálogo, purificación y reclutamiento usando la API autoritativa. El ensayo automatizado cubrió la lógica y la sincronización. La puesta en escena del concierto y el recorrido manual quedan para la revisión visual de Antigravity.
+- **Evidencia.** [Resultados por modo y participante](evidence/tarea17/results.json).

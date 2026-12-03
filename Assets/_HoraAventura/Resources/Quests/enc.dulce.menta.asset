@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b37df110d1e499a4884c436bb7e84a9d, type: 3}
+  m_Name: enc.dulce.menta
+  m_EditorClassIdentifier: Assembly-CSharp::HoraAventura.QuestDefinition
+  id: enc.dulce.menta
+  title: Los apuntes de Menta
+  summary: "Dos p\xE1ginas del Enchiridi\xF3n retienen las huellas de los portales.
+    Mis notas est\xE1n guardadas en un cofre."
+  connectedWorld: 1
+  grantsSeal: 0
+  completionAnimation: 
+  completionNpc: 
+  secondary: 1
+  giverId: dulce.menta
+  prerequisiteId: 
+  reward: 0
+  objectives:
+  - eventType: 7
+    targetId: 0
+    description: Recupera los dos primeros fragmentos de Reino Dulce
+    required: 2
+  - eventType: 8
+    targetId: 0
+    description: Abre el cofre de las notas
+    required: 1
+  - eventType: 5
+    targetId: 0
+    description: Comprueba las notas en los pedestales
+    required: 1
+  offer:
+  - "Dos p\xE1ginas del Enchiridi\xF3n retienen las huellas de los portales. Mis
+    notas est\xE1n guardadas en un cofre."
+  reminder:
+  - "Dos p\xE1ginas del Enchiridi\xF3n retienen las huellas de los portales. Mis
+    notas est\xE1n guardadas en un cofre."
+  turnIn:
+  - "Dejar\xE9 una copia de mis notas en la plaza."
+  completed:
+  - "Dejar\xE9 una copia de mis notas en la plaza."

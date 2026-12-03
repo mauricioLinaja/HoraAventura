@@ -28,7 +28,7 @@ namespace HoraAventura
         public static PlayerCombat LocalActor => Current && Current.local ? Current.local.Combat : null;
 
         private const string InputMessage = "hora.input.1";
-        private const string FrameMessage = "hora.realm.7";
+        private const string FrameMessage = "hora.realm.8";
         private const string CampaignMessage = "hora.campaign.1";
         private const string DialogueMessage = "hora.dialogue.1";
         private readonly Dictionary<ulong, Peer> peers = new Dictionary<ulong, Peer>(Capacity);
@@ -92,7 +92,7 @@ namespace HoraAventura
                 EnableSceneManagement = true,
                 TickRate = 30,
                 PlayerPrefab = null,
-                ProtocolVersion = 7
+                ProtocolVersion = 8
             };
             manager.ConnectionApprovalCallback += Approve;
             manager.OnServerStarted += RegisterServer;

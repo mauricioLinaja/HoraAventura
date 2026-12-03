@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b37df110d1e499a4884c436bb7e84a9d, type: 3}
+  m_Name: enc.noche.prision
+  m_EditorClassIdentifier: Assembly-CSharp::HoraAventura.QuestDefinition
+  id: enc.noche.prision
+  title: "Ecos del Enchiridi\xF3n"
+  summary: "La prisi\xF3n retiene p\xE1ginas que describen c\xF3mo resuenan sus pedestales."
+  connectedWorld: 1
+  grantsSeal: 0
+  completionAnimation: 
+  completionNpc: 
+  secondary: 1
+  giverId: noche.menta-vigilia
+  prerequisiteId: 
+  reward: 0
+  objectives:
+  - eventType: 7
+    targetId: 15
+    description: Recupera tres fragmentos de Nocheosfera
+    required: 3
+  - eventType: 5
+    targetId: 3
+    description: "Resuelve los pedestales de la prisi\xF3n"
+    required: 1
+  offer:
+  - "La prisi\xF3n retiene p\xE1ginas que describen c\xF3mo resuenan sus pedestales."
+  reminder:
+  - "La prisi\xF3n retiene p\xE1ginas que describen c\xF3mo resuenan sus pedestales."
+  turnIn:
+  - "Guardar\xE9 esas p\xE1ginas lejos del umbral. Nadie merece quedar atrapado por
+    su eco."
+  completed:
+  - "Guardar\xE9 esas p\xE1ginas lejos del umbral. Nadie merece quedar atrapado por
+    su eco."

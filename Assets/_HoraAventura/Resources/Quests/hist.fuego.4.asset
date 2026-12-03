@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b37df110d1e499a4884c436bb7e84a9d, type: 3}
+  m_Name: hist.fuego.4
+  m_EditorClassIdentifier: Assembly-CSharp::HoraAventura.QuestDefinition
+  id: hist.fuego.4
+  title: La corona entre brasas
+  summary: "La corrupci\xF3n de Princesa Flama amenaza el Viaducto. Busca una apertura
+    en sus ataques para rescatarla."
+  connectedWorld: 1
+  grantsSeal: 4
+  completionAnimation: 
+  completionNpc: 
+  secondary: 0
+  giverId: fuego.lobo
+  prerequisiteId: hist.fuego.3
+  reward: 1
+  objectives:
+  - eventType: 2
+    targetId: fuego.princesa
+    description: Debilita y purifica a Princesa Flama
+    required: 1
+  - eventType: 11
+    targetId: 4
+    description: Abre el Viaducto de Brasas
+    required: 1
+  offer:
+  - "La corrupci\xF3n de Princesa Flama amenaza el Viaducto. Busca una apertura en
+    sus ataques para rescatarla."
+  reminder:
+  - "La corrupci\xF3n de Princesa Flama amenaza el Viaducto. Busca una apertura en
+    sus ataques para rescatarla."
+  turnIn:
+  - "El Viaducto est\xE1 abierto. Podemos llevar ayuda m\xE1s all\xE1 del fuego."
+  completed:
+  - "El Viaducto est\xE1 abierto. Podemos llevar ayuda m\xE1s all\xE1 del fuego."

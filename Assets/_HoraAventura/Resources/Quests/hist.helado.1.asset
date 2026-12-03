@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b37df110d1e499a4884c436bb7e84a9d, type: 3}
+  m_Name: hist.helado.1
+  m_EditorClassIdentifier: Assembly-CSharp::HoraAventura.QuestDefinition
+  id: hist.helado.1
+  title: Huellas sin regreso
+  summary: "La colonia perdi\xF3 a su explorador durante la ventisca. Quiz\xE1 sus
+    huellas sigan visibles."
+  connectedWorld: 1
+  grantsSeal: 0
+  completionAnimation: 
+  completionNpc: 
+  secondary: 0
+  giverId: helado.reggaeton
+  prerequisiteId: 
+  reward: 0
+  objectives:
+  - eventType: 1
+    targetId: helado.huellas
+    description: Inspecciona las huellas
+    required: 1
+  - eventType: 10
+    targetId: helado.explorador
+    description: Escolta al explorador por el camino de hielo
+    required: 1
+  - eventType: 0
+    targetId: helado.criatura
+    description: Comunica el rescate a la Criatura de Nieve
+    required: 1
+  offer:
+  - "La colonia perdi\xF3 a su explorador durante la ventisca. Quiz\xE1 sus huellas
+    sigan visibles."
+  reminder:
+  - "La colonia perdi\xF3 a su explorador durante la ventisca. Quiz\xE1 sus huellas
+    sigan visibles."
+  turnIn:
+  - "El explorador volvi\xF3. La colonia puede ponerse a salvo antes de la siguiente
+    ventisca."
+  completed:
+  - "El explorador volvi\xF3. La colonia puede ponerse a salvo antes de la siguiente
+    ventisca."

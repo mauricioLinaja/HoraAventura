@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b37df110d1e499a4884c436bb7e84a9d, type: 3}
+  m_Name: enc.dulce.patrulla
+  m_EditorClassIdentifier: Assembly-CSharp::HoraAventura.QuestDefinition
+  id: enc.dulce.patrulla
+  title: "La \xFAltima ronda Banana"
+  summary: "Un guardia de la vigilia qued\xF3 aislado. Acomp\xE1\xF1alo hasta salir
+    de la ruta de patrulla."
+  connectedWorld: 1
+  grantsSeal: 0
+  completionAnimation: 
+  completionNpc: 
+  secondary: 1
+  giverId: dulce.canela
+  prerequisiteId: 
+  reward: 0
+  objectives:
+  - eventType: 10
+    targetId: dulce.banana-vigilia
+    description: Escolta al Guardia Banana hasta el punto seguro
+    required: 1
+  - eventType: 2
+    targetId: dulce.banana-corrupto-02
+    description: Rescata al guardia de la segunda patrulla
+    required: 1
+  offer:
+  - "Un guardia de la vigilia qued\xF3 aislado. Acomp\xE1\xF1alo hasta salir de la
+    ruta de patrulla."
+  reminder:
+  - "Un guardia de la vigilia qued\xF3 aislado. Acomp\xE1\xF1alo hasta salir de la
+    ruta de patrulla."
+  turnIn:
+  - "La pr\xF3xima patrulla saldr\xE1 cuando la plaza est\xE9 asegurada."
+  completed:
+  - "La pr\xF3xima patrulla saldr\xE1 cuando la plaza est\xE9 asegurada."

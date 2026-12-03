@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b37df110d1e499a4884c436bb7e84a9d, type: 3}
+  m_Name: hist.dulce.1
+  m_EditorClassIdentifier: Assembly-CSharp::HoraAventura.QuestDefinition
+  id: hist.dulce.1
+  title: La plaza en silencio
+  summary: Canela vio a un Gomita amarillo salir de la plaza cubierto de sombras.
+    Las familias esperan noticias.
+  connectedWorld: 1
+  grantsSeal: 0
+  completionAnimation: 
+  completionNpc: 
+  secondary: 0
+  giverId: dulce.gomita
+  prerequisiteId: 
+  reward: 0
+  objectives:
+  - eventType: 0
+    targetId: dulce.canela
+    description: "Pregunta a Canela por el \xFAltimo aviso"
+    required: 1
+  - eventType: 1
+    targetId: dulce.baliza
+    description: Examina la baliza de la plaza
+    required: 1
+  - eventType: 2
+    targetId: dulce.gomita-amarillo-corrupta
+    description: Rescata al Gomita amarillo
+    required: 1
+  offer:
+  - Canela vio a un Gomita amarillo salir de la plaza cubierto de sombras. Las familias
+    esperan noticias.
+  reminder:
+  - Canela vio a un Gomita amarillo salir de la plaza cubierto de sombras. Las familias
+    esperan noticias.
+  turnIn:
+  - La familia amarilla vuelve a encender su puesto.
+  completed:
+  - La familia amarilla vuelve a encender su puesto.

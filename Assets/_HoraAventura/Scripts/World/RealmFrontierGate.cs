@@ -27,6 +27,7 @@ namespace HoraAventura
         private static readonly int Open = Animator.StringToHash("Base Layer.FG_OpenPassage");
         private QuestCampaign campaign;
         public bool IsOpen { get; private set; }
+        internal RegionalSeal RequiredSeal => required;
         public override bool CanInteract => !IsOpen;
         public override string InteractionLabel => frontier + " · Completa el acto regional y purifica a su jefe";
 

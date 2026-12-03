@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b37df110d1e499a4884c436bb7e84a9d, type: 3}
+  m_Name: enc.fuego.manada
+  m_EditorClassIdentifier: Assembly-CSharp::HoraAventura.QuestDefinition
+  id: enc.fuego.manada
+  title: Los aullidos de la manada
+  summary: "Dos miembros de la manada se volvieron contra los dem\xE1s. Querr\xE1n
+    acompa\xF1arte si recuperas su confianza."
+  connectedWorld: 1
+  grantsSeal: 0
+  completionAnimation: 
+  completionNpc: 
+  secondary: 1
+  giverId: fuego.lobo
+  prerequisiteId: 
+  reward: 0
+  objectives:
+  - eventType: 2
+    targetId: fuego.lobo-manada-2
+    description: Purifica al primer lobo
+    required: 1
+  - eventType: 3
+    targetId: fuego.lobo-manada-2
+    description: Recluta al primer lobo
+    required: 1
+  - eventType: 2
+    targetId: fuego.lobo-manada-3
+    description: Purifica al segundo lobo
+    required: 1
+  - eventType: 3
+    targetId: fuego.lobo-manada-3
+    description: Recluta al segundo lobo
+    required: 1
+  offer:
+  - "Dos miembros de la manada se volvieron contra los dem\xE1s. Querr\xE1n acompa\xF1arte
+    si recuperas su confianza."
+  reminder:
+  - "Dos miembros de la manada se volvieron contra los dem\xE1s. Querr\xE1n acompa\xF1arte
+    si recuperas su confianza."
+  turnIn:
+  - "La manada vuelve a aullar unida. Tus nuevos aliados conocen la se\xF1al."
+  completed:
+  - "La manada vuelve a aullar unida. Tus nuevos aliados conocen la se\xF1al."

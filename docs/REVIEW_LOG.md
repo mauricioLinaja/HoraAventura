@@ -1658,3 +1658,11 @@ Ninguna. Los guardados previos migran automáticamente a `Schema = 2` sin pérdi
      1. Expandir el repertorio y sistema de misiones (`QuestDefinition` / `QuestCampaign`) para alcanzar **al menos 28 misiones ricas y variadas en español** (**4 misiones principales de Historia Regional + 3 misiones secundarias/de personaje por cada uno de los 4 reinos = 28+ misiones**), añadiendo descripciones breves de misión y objetivos compuestos reales (`Talk`, `Explore`, `ClearRift`, `SolvePuzzle`, `TimeTrial`, `CollectFragment`/`OpenChest`, `Purify`, `Recruit`, defensa/ritual y apertura de fronteras) sin deadlocks entre reinos cerrados.
      2. Asegurar que cada `QuestDefinition` exponga título, resumen breve narrativo, lista de objetivos con contadores `(actual/requerido)` y posición/referencia del objetivo activo en `MundoOoo` para que en la siguiente tarea (`TAREA 18 — HUD Premium`) `MissionTrackerHUD`, `PlayerStatusHUD` (`distancia en metros`), `CompassHUD` y `MinimapController` se conecten directamente a datos reales.
      3. Aplicar de paso el desacoplamiento de `DodgeEnergy` respecto a `Commit()` en disco anotado arriba, manteniendo `0` errores en compilación, Play Mode, LAN y Unity Relay.
+
+## TASK_17 — Gran campaña expandida
+
+- **Estado.** `IN_REVIEW`. Rama `feature/tarea-17-gran-campana` sobre `3782c59`.
+- **Alcance.** 16 capítulos regionales, 12 encargos, progreso compartido, posiciones 3D para el HUD y energía en memoria durante la esquiva.
+- **Auditoría de activos.** 28 definiciones, 67 objetivos, cuatro sellos, cero dependencias entre historias de reinos distintos y cero ciclos.
+- **Evidencia.** [Resultados por modo y participante](evidence/tarea17/results.json).
+- **Pruebas.** Local con las 28 entregas y reapertura del guardado. LAN y Unity Relay con Host y un cliente, progreso parcial y sello replicados. Cero errores observados en los registros de la sonda.

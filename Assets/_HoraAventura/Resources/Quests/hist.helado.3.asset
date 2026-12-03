@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b37df110d1e499a4884c436bb7e84a9d, type: 3}
+  m_Name: hist.helado.3
+  m_EditorClassIdentifier: Assembly-CSharp::HoraAventura.QuestDefinition
+  id: hist.helado.3
+  title: Contra la ventisca
+  summary: "El explorador llevar\xE1 el sello a la \xFAltima grieta. C\xFAbrele mientras
+    la nieve nos quita visibilidad."
+  connectedWorld: 1
+  grantsSeal: 0
+  completionAnimation: 
+  completionNpc: 
+  secondary: 0
+  giverId: helado.reggaeton
+  prerequisiteId: hist.helado.2
+  reward: 0
+  objectives:
+  - eventType: 0
+    targetId: helado.criatura
+    description: "Confirma que el sello est\xE1 preparado."
+    required: 1
+  - eventType: 9
+    targetId: 5
+    description: Defiende al explorador durante el ritual
+    required: 1
+  offer:
+  - "El explorador llevar\xE1 el sello a la \xFAltima grieta. C\xFAbrele mientras
+    la nieve nos quita visibilidad."
+  reminder:
+  - "El explorador llevar\xE1 el sello a la \xFAltima grieta. C\xFAbrele mientras
+    la nieve nos quita visibilidad."
+  turnIn:
+  - El sello responde. Ahora podemos liberar al Alfa.
+  completed:
+  - El sello responde. Ahora podemos liberar al Alfa.

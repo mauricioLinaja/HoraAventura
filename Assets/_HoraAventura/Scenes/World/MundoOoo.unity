@@ -8728,6 +8728,7 @@ MonoBehaviour:
   - {fileID: 1395200109}
   - {fileID: 69861947}
   - {fileID: 841832760}
+  ritualKeeper: {fileID: 0}
 --- !u!135 &54270216
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -58530,6 +58531,7 @@ MonoBehaviour:
   - {fileID: 928754332}
   - {fileID: 1093512267}
   - {fileID: 1762846209}
+  ritualKeeper: {fileID: 155816583}
 --- !u!135 &249113708
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -59624,6 +59626,7 @@ MonoBehaviour:
   - {fileID: 608593666}
   - {fileID: 925618226}
   - {fileID: 1912128076}
+  ritualKeeper: {fileID: 1946796653}
 --- !u!135 &270221610
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -62843,6 +62846,7 @@ MonoBehaviour:
   - {fileID: 2035982971}
   - {fileID: 576510459}
   - {fileID: 818325984}
+  ritualKeeper: {fileID: 0}
 --- !u!135 &325016963
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -94408,6 +94412,7 @@ MonoBehaviour:
   - {fileID: 1633194316}
   - {fileID: 1671080698}
   - {fileID: 554000815}
+  ritualKeeper: {fileID: 1962767970}
 --- !u!135 &839383291
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -98387,6 +98392,7 @@ MonoBehaviour:
   - {fileID: 1365480244}
   - {fileID: 1781043723}
   - {fileID: 1739561226}
+  ritualKeeper: {fileID: 0}
 --- !u!135 &881115418
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -111563,6 +111569,7 @@ MonoBehaviour:
   - {fileID: 1386632321}
   - {fileID: 533888402}
   - {fileID: 1533566885}
+  ritualKeeper: {fileID: 0}
 --- !u!135 &1090427548
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -118758,6 +118765,7 @@ MonoBehaviour:
   - {fileID: 434225613}
   - {fileID: 1081769188}
   - {fileID: 45563349}
+  ritualKeeper: {fileID: 0}
 --- !u!135 &1128777709
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -165171,6 +165179,7 @@ MonoBehaviour:
   - {fileID: 2002478964}
   - {fileID: 1340249596}
   - {fileID: 1948935117}
+  ritualKeeper: {fileID: 0}
 --- !u!135 &1817260630
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -168723,6 +168732,7 @@ MonoBehaviour:
   - {fileID: 442202367}
   - {fileID: 1628689673}
   - {fileID: 1296864175}
+  ritualKeeper: {fileID: 0}
 --- !u!135 &1856966696
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -191280,6 +191290,7 @@ MonoBehaviour:
   - {fileID: 308515726}
   - {fileID: 1954144663}
   - {fileID: 1344195699}
+  ritualKeeper: {fileID: 999697240}
 --- !u!135 &2065233431
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -193318,6 +193329,7 @@ MonoBehaviour:
   - {fileID: 2054354702}
   - {fileID: 432966278}
   - {fileID: 2050830829}
+  ritualKeeper: {fileID: 0}
 --- !u!135 &2092720826
 SphereCollider:
   m_ObjectHideFlags: 0

@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b37df110d1e499a4884c436bb7e84a9d, type: 3}
+  m_Name: enc.fuego.flambo
+  m_EditorClassIdentifier: Assembly-CSharp::HoraAventura.QuestDefinition
+  id: enc.fuego.flambo
+  title: La carrera de los hermanos
+  summary: "Mi hermano conoce el camino m\xE1s r\xE1pido entre las brasas. Primero
+    tenemos que traerlo de vuelta."
+  connectedWorld: 1
+  grantsSeal: 0
+  completionAnimation: 
+  completionNpc: 
+  secondary: 1
+  giverId: fuego.flambo
+  prerequisiteId: 
+  reward: 0
+  objectives:
+  - eventType: 2
+    targetId: fuego.flambo-manada-2
+    description: Purifica al hermano Flambo
+    required: 1
+  - eventType: 6
+    targetId: 2
+    description: Consigue una medalla en el contrarreloj de Fuego
+    required: 1
+  offer:
+  - "Mi hermano conoce el camino m\xE1s r\xE1pido entre las brasas. Primero tenemos
+    que traerlo de vuelta."
+  reminder:
+  - "Mi hermano conoce el camino m\xE1s r\xE1pido entre las brasas. Primero tenemos
+    que traerlo de vuelta."
+  turnIn:
+  - "Podremos correr juntos en la pr\xF3xima fiesta de brasas."
+  completed:
+  - "Podremos correr juntos en la pr\xF3xima fiesta de brasas."

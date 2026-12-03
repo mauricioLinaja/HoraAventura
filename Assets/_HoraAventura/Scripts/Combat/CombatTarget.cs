@@ -82,9 +82,34 @@ namespace HoraAventura
             effects.Burst(transform.position + Vector3.up * .32f, new Color(1f, .64f, .26f), 13);
         }
 
+        private float ritualImpact;
+        internal void TickRitualAttack(FractureRift arena)
+        {
+            if (ritualImpact > 0f)
+            {
+                if (Time.time < ritualImpact) return;
+                ritualImpact = 0f;
+                if (RitualInRange(arena)) arena.DamageDefender(7);
+            }
+            if (Time.time < readyAt || !RitualInRange(arena)) return;
+            var direction = Vector3.ProjectOnPlane(arena.DefenderPosition - transform.position, Vector3.up);
+            if (direction.sqrMagnitude > .01f) transform.rotation = Quaternion.LookRotation(direction);
+            ritualImpact = Time.time + .64f;
+            readyAt = Time.time + 1.85f;
+            poseUntil = ritualImpact + .23f;
+            string pose = NextAttackPose(null);
+            if (pose != null) PlayBossPose(pose);
+            else Play(attackClip, .09f);
+            effects.Burst(transform.position + Vector3.up * .32f, new Color(1f, .64f, .26f), 13);
+        }
+
+        private bool RitualInRange(FractureRift arena) => Vector3.Distance(arena.DefenderPosition, transform.position) < 2.4f &&
+            !Physics.Linecast(AimPoint, arena.DefenderPosition + Vector3.up * .8f, 1, QueryTriggerInteraction.Ignore);
+
         public void CancelAttack()
         {
             windupTarget = null;
+            ritualImpact = 0f;
             if (Boss) Boss.Cancel();
         }
 

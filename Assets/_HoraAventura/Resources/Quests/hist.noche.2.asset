@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b37df110d1e499a4884c436bb7e84a9d, type: 3}
+  m_Name: hist.noche.2
+  m_EditorClassIdentifier: Assembly-CSharp::HoraAventura.QuestDefinition
+  id: hist.noche.2
+  title: Las llaves de la sombra
+  summary: "La prisi\xF3n repite tus pasos. Sus pedestales conducen a dos grietas
+    que alimentan el eco de Hunson."
+  connectedWorld: 1
+  grantsSeal: 0
+  completionAnimation: 
+  completionNpc: 
+  secondary: 0
+  giverId: noche.menta
+  prerequisiteId: hist.noche.1
+  reward: 0
+  objectives:
+  - eventType: 5
+    targetId: 3
+    description: Resuelve el puzle de Nocheosfera
+    required: 1
+  - eventType: 4
+    targetId: 9
+    description: Cierra las dos primeras grietas de Nocheosfera
+    required: 2
+  offer:
+  - "La prisi\xF3n repite tus pasos. Sus pedestales conducen a dos grietas que alimentan
+    el eco de Hunson."
+  reminder:
+  - "La prisi\xF3n repite tus pasos. Sus pedestales conducen a dos grietas que alimentan
+    el eco de Hunson."
+  turnIn:
+  - "La prisi\xF3n qued\xF3 en silencio. Ya podemos o\xEDr el ritual."
+  completed:
+  - "La prisi\xF3n qued\xF3 en silencio. Ya podemos o\xEDr el ritual."

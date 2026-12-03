@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b37df110d1e499a4884c436bb7e84a9d, type: 3}
+  m_Name: hist.dulce.3
+  m_EditorClassIdentifier: Assembly-CSharp::HoraAventura.QuestDefinition
+  id: hist.dulce.3
+  title: La guardia de Canela
+  summary: "Canalizar\xE9 el sello en la tercera grieta. No dejes que me rodeen las
+    oleadas."
+  connectedWorld: 1
+  grantsSeal: 0
+  completionAnimation: 
+  completionNpc: 
+  secondary: 0
+  giverId: dulce.canela
+  prerequisiteId: hist.dulce.2
+  reward: 0
+  objectives:
+  - eventType: 0
+    targetId: dulce.menta
+    description: "Confirma que el sello est\xE1 preparado."
+    required: 1
+  - eventType: 9
+    targetId: 2
+    description: Defiende a Canela durante el ritual
+    required: 1
+  offer:
+  - "Canalizar\xE9 el sello en la tercera grieta. No dejes que me rodeen las oleadas."
+  reminder:
+  - "Canalizar\xE9 el sello en la tercera grieta. No dejes que me rodeen las oleadas."
+  turnIn:
+  - "El ritual resisti\xF3. El Guardi\xE1n ya puede o\xEDrnos."
+  completed:
+  - "El ritual resisti\xF3. El Guardi\xE1n ya puede o\xEDrnos."

@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b37df110d1e499a4884c436bb7e84a9d, type: 3}
+  m_Name: enc.helado.anillos
+  m_EditorClassIdentifier: Assembly-CSharp::HoraAventura.QuestDefinition
+  id: enc.helado.anillos
+  title: Al filo del deslizamiento
+  summary: Hemos marcado un recorrido que evita el hielo fino. Un bronce basta para
+    demostrar que es seguro.
+  connectedWorld: 1
+  grantsSeal: 0
+  completionAnimation: 
+  completionNpc: 
+  secondary: 1
+  giverId: helado.pinguino-colonia-2
+  prerequisiteId: 
+  reward: 0
+  objectives:
+  - eventType: 1
+    targetId: helado.huellas
+    description: Reconoce las huellas del sendero
+    required: 1
+  - eventType: 6
+    targetId: 1
+    description: Consigue una medalla en el contrarreloj helado
+    required: 1
+  offer:
+  - Hemos marcado un recorrido que evita el hielo fino. Un bronce basta para demostrar
+    que es seguro.
+  reminder:
+  - Hemos marcado un recorrido que evita el hielo fino. Un bronce basta para demostrar
+    que es seguro.
+  turnIn:
+  - "Marcar\xE9 d\xF3nde hay que tomar la curva."
+  completed:
+  - "Marcar\xE9 d\xF3nde hay que tomar la curva."

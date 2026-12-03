@@ -17,6 +17,8 @@ namespace HoraAventura
         private QuestCampaign campaign;
         public Kind ActivityKind => kind;
         public int Index => index;
+        internal int Step => step;
+        internal int ActiveStep => first ? first.nextStep : nextStep;
 
         public override bool CanInteract => kind switch
         {

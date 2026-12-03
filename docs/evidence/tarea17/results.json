@@ -1,0 +1,89 @@
+{
+  "unity": "6000.5.6f1",
+  "catalog": {
+    "quests": 28,
+    "main": 16,
+    "side": 12,
+    "explicitObjectives": 67,
+    "objectiveKinds": 12,
+    "regionalSeals": 4,
+    "crossRealmPrerequisites": 0,
+    "cycles": 0
+  },
+  "runtime": {
+    "local": {
+      "peers": [
+        {
+          "mode": "local",
+          "seat": 0,
+          "failure": null,
+          "steps": [
+            "28 misiones multietapa, dadores y ubicaciones existentes",
+            "Historia regional y sello dulce",
+            "Historia regional y sello helado",
+            "Historia regional y sello fuego",
+            "Historia regional y sello noche",
+            "12 encargos completados",
+            "Esquiva y recarga en memoria, curación persistida",
+            "28 misiones y cuatro sellos recuperados del guardado"
+          ],
+          "errors": []
+        }
+      ],
+      "validated": true
+    },
+    "lan": {
+      "peers": [
+        {
+          "mode": "lan",
+          "seat": 0,
+          "failure": null,
+          "steps": [
+            "28 misiones multietapa, dadores y ubicaciones existentes",
+            "Campaña Dulce completa, defensa y frontera en red",
+            "Esquiva y recarga en memoria, curación persistida"
+          ],
+          "errors": []
+        },
+        {
+          "mode": "lan",
+          "seat": 1,
+          "failure": null,
+          "steps": [
+            "28 misiones multietapa, dadores y ubicaciones existentes",
+            "Autoridad del Host, contador 1/2, posición y apertura replicadas"
+          ],
+          "errors": []
+        }
+      ],
+      "validated": true
+    },
+    "relay": {
+      "peers": [
+        {
+          "mode": "relay",
+          "seat": 0,
+          "failure": null,
+          "steps": [
+            "28 misiones multietapa, dadores y ubicaciones existentes",
+            "Campaña Dulce completa, defensa y frontera en red",
+            "Esquiva y recarga en memoria, curación persistida"
+          ],
+          "errors": []
+        },
+        {
+          "mode": "relay",
+          "seat": 1,
+          "failure": null,
+          "steps": [
+            "28 misiones multietapa, dadores y ubicaciones existentes",
+            "Autoridad del Host, contador 1/2, posición y apertura replicadas"
+          ],
+          "errors": []
+        }
+      ],
+      "validated": true
+    }
+  },
+  "build": "Succeeded:0:0"
+}
