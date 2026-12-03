@@ -1661,8 +1661,80 @@ Ninguna. Los guardados previos migran automáticamente a `Schema = 2` sin pérdi
 
 ## TASK_17 — Gran campaña expandida
 
-- **Estado.** `IN_REVIEW`. Rama `feature/tarea-17-gran-campana` sobre `3782c59`.
+- **Estado.** `APPROVED` en `feature/tarea-17-gran-campana` (commit `a1ba5e8d292a75cf59775010974c39d7dbb0d7c3`), sobre `3782c59`.
 - **Alcance.** 16 capítulos regionales, 12 encargos, progreso compartido, posiciones 3D para el HUD y energía en memoria durante la esquiva.
 - **Auditoría de activos.** 28 definiciones, 67 objetivos, cuatro sellos, cero dependencias entre historias de reinos distintos y cero ciclos.
-- **Evidencia.** [Resultados por modo y participante](evidence/tarea17/results.json).
+- **Evidencia.** [Guía](GRAN_CAMPANA.md) · [Resultados por modo y participante](evidence/tarea17/results.json).
 - **Pruebas.** Local con las 28 entregas y reapertura del guardado. LAN y Unity Relay con Host y un cliente, progreso parcial y sello replicados. Cero errores observados en los registros de la sonda.
+
+---
+
+## TAREA 17 · Informe de Supervisión Técnica y Arquitectura de Campaña (Antigravity)
+
+**Fecha de revisión:** 3 de diciembre de 2026
+**Supervisor:** Antigravity (Senior Unity Technical Director, Narrative/Quest Architect & QA Lead)
+**Desarrollador Principal:** Codex
+**Commit auditado:** `a1ba5e8d292a75cf59775010974c39d7dbb0d7c3` (`feature/tarea-17-gran-campana`) frente a `3782c59` (`feature/tarea-16-mecanicas-progresion`)
+
+### IDENTIFICADOR
+
+TASK_17
+
+### ESTADO
+
+APPROVED
+
+### CAMBIOS REVISADOS
+
+1. **Catálogo Completo de 28 Misiones Multi-Etapa en Español (`Assets/_HoraAventura/Resources/Quests/hist.*` y `enc.*`):**
+   - Verificadas independientemente las **28 misiones de `MundoOoo`** (`16` capítulos principales: `hist.dulce.1..4`, `hist.helado.1..4`, `hist.fuego.1..4`, `hist.noche.1..4` + `12` encargos secundarios/de personaje: `enc.dulce.gomitas/menta/patrulla`, `enc.helado.anillos/fiesta/golem`, `enc.fuego.centinelas/flambo/manada`, `enc.noche.bajo/juicio/prision`), sumando **67 objetivos explícitos** sobre **12 tipos de evento (`QuestEvent`)**.
+   - **Cero deadlocks (`crossRealmPrerequisites: 0`, `cycles: 0`):** cada arco de 4 capítulos principales se completa íntegramente dentro de su propio reino con las fronteras inicialmente cerradas, otorgando su `RegionalSeal` (`grantsSeal`) y abriendo el paso hacia el Cruce Central.
+   - Integración de eventos vivos de cierre (`completionAnimation` / `completionNpc`, como el concierto `Base Layer.MAR_Bass_Play` de `noche.marceline` al entregar *Las cuerdas del bajo*), **4 defensas de ritual** sobre la tercera grieta de cada reino (`FractureRift.DamageDefender` + `RealmNpc.BeginRitual`) y **escoltas por `NavMesh`** (`RealmNpc.BeginEscort`).
+2. **Contrato de Datos Reales para el HUD Premium (`CampaignTracking.cs`, `QuestCampaign.cs`, `QuestDefinition.cs`):**
+   - `QuestCampaign.QuestIds` y `TryGetQuestProgress(questId, out QuestProgress progress)` exponen de forma limpia y sin duplicar estado: `Title`, `Summary`, `Secondary`, `Status`, `ObjectiveIndex`, `Objectives` (`Description`, `Current`, `Required`, `Position`) y `ActivePosition` (`Vector3?` apuntando dinámicamente al dador, `QuestMarker`, primera grieta/cofre/fragmento pendiente, nodo activo de puzle/contrarreloj o `RealmFrontierGate`).
+3. **Optimización de Suministros en Memoria (`RealmPlayer.cs`, `QuestCampaign.Commit`):**
+   - Atendida íntegramente la recomendación de `TAREA 16`: esquivar y regenerar `DodgeEnergy` ya no disparan escrituras síncronas a disco (`FileStream.Flush(true)`), sino que actualizan la simulación del Host en memoria (`ProtocolVersion = 8`, `FrameMessage = "hora.realm.8"`) y vuelcan el valor actual cuando se persiste un gasto/recarga de curación o un avance de campaña.
+
+### PRUEBAS REALIZADAS
+
+1. **Auditoría automatizada de los 28 assets de misión y `.meta`:**
+   - Verificados los `28` `QuestDefinition` de `MundoOoo` (`40` assets totales en `Resources/Quests` preservando compatibilidad con escenas previas) y `958` archivos bajo `Assets/_HoraAventura/` con `0` archivos `.meta` faltantes.
+2. **Verificación de compilación y pruebas en Local, LAN y Unity Relay (`docs/evidence/tarea17/results.json`):**
+   - **Compilación:** `Succeeded:0:0` (`0` errores y `0` advertencias).
+   - **Local:** completadas las **28 misiones** y los **4 sellos regionales**, verificada persistencia/reapertura del guardado y energía en memoria (`validated: true`, `errors: []`).
+   - **LAN y Unity Relay (Host + Cliente):** verificados en ambos transportes la campaña regional completa de Dulce con defensa de ritual, el contador parcial `1/2`, la resolución de posición 3D de la grieta pendiente, la apertura replicada de frontera y la autoridad exclusiva del Host (`validated: true`, `errors: []`).
+
+### RESULTADOS
+
+- **Correcto (`PASS`):**
+  - La Gran Campaña de 28 misiones multi-etapa dota a los cuatro reinos de contenido variado (reconocimiento, puzles, grietas, escoltas, defensa de rituales, coleccionables, conciertos y purificación de gobernantes), elimina los tirones de disco al esquivar y deja 100 % listos todos los contratos de datos reales para el HUD Premium.
+
+### PROBLEMAS ENCONTRADOS
+
+Ningún defecto bloqueante. La verificación visual en vivo del concierto y de los flujos de misión se integrará con las capturas reales del HUD Premium en `TAREA 18` y el QA gráfico de `TAREA 19`.
+
+### REGRESIONES
+
+Ninguna. `CampaignSave.Schema = 2` mantiene compatibilidad aditiva (`fieldOperations`) con los guardados existentes.
+
+### RESULTADO FINAL
+
+**Aprobado (`APPROVED`).** La **TAREA 17 — Gran Campaña Expandida** queda cerrada como `DONE`.
+
+### PRÓXIMA ACCIÓN
+
+1. **Cerrar TAREA 17:** Marcar `TAREA 17` como `DONE` en `docs/TASK_BOARD.md`.
+2. **Autorizar inicio de `TAREA 18 — Rediseño Completo del HUD Premium (`GameplayHUD` — Etapas A a K)`:**
+   - Crear la rama `feature/tarea-18-hud-premium` a partir del commit aprobado de `feature/tarea-17-gran-campana`.
+   - Leer íntegramente [`docs/GAMEPLAY_HUD_REDESIGN_SPEC.md`](GAMEPLAY_HUD_REDESIGN_SPEC.md) e inspeccionar la imagen de referencia obligatoria [`docs/evidence/hud/gameplay_hud_reference.jpg`](evidence/hud/gameplay_hud_reference.jpg).
+   - Ejecutar las **Etapas A a K** bajo `Assets/_HoraAventura/UI/GameplayHUD/`:
+     1. Reemplazar todos los paneles grises `OnGUI` de gameplay (`RealmPlayer.OnGUI`, `QuestCampaign.DrawJournal`, `RealmNpc.OnGUI`, `FinalBattle.OnGUI`, `RealmSession.OnGUI` en partida) por el prefab modular `GameplayHUD.prefab` en `uGUI` + `TextMeshPro` con paleta azul marino profundo, bordes finos dorados, acentos cian/verde/violeta e iconografía limpia (**cero emojis Unicode** y **`0` advertencias de fuentes TMP**).
+     2. Conectar todos los módulos a los datos 100 % reales ya implementados:
+        - **Superior izquierda (`PlayerStatusHUD`):** cinta del Reino actual (`RegionalStreamer.CurrentRealm`) con emblema del reino + distancia real en metros a `ActivePosition` (`Reino Dulce   281 m`), retrato circular con doble aro dorado, nombre, nivel real (`Niv. X`), barra verde de salud (`CurrentHealth / MaximumHealth`), barra cian segmentada de esquiva (`DodgeEnergy`) y carga violeta de definitiva (`Definitiva 0%..100%`).
+        - **Centro superior (`CompassHUD`):** brújula horizontal dinámica (`O, NO, N, NE, E, SE, S, SO`) conectada a `orbitCamera.Yaw` con marcadores espaciales reales.
+        - **Superior derecha (`MinimapController` + `MinimapWorldMapper`):** minimapa circular con borde dorado, mapa 2D cenital propio para cada uno de los 4 reinos/sectores, zoom `+`/`-`, insignia `[M]` (con vista de mapa del continente) y **la cara/retrato del personaje controlado por el jugador local como marcador central orientado** + cono de visión y marcadores de objetivo (`!`), compañeros, dadores y fronteras.
+        - **Debajo del minimapa (`MissionTrackerHUD`):** tarjeta azul/dorada con `Misión activa`, título dorado, `Summary`, subtítulo `◆ Objetivos` y casillas con contadores reales `(Current/Required)` desde `QuestCampaign.TryGetQuestProgress`.
+        - **Inferior izquierda (`ControlsHintHUD`):** recordatorio discreto y ocultable (`F1`) con teclas reales de `RealmControls`.
+        - **Inferior central (`PartyHealthHUD`):** retratos, nombres y barras verdes en vivo de los **hasta 4 compañeros conectados** (daño, curación, `Abatido` y desconexión sincronizados desde `RealmSession`).
+        - **Inferior derecha (`AbilityBarHUD` + `InteractionPromptHUD`):** 4 medallones circulares grandes con barrido radial de cooldown y marco dorado luminoso en la definitiva, prompt contextual `[E] Interactuar / Hablar con ...`, píldora de cargas curativas (`x3`) y menú compacto `Esc` de sala.
+     3. Entregar **capturas reales desde Unity** en **`1920 × 1080`**, **`2560 × 1440`** y **`1366 × 768`** (incluyendo vista con escuadra conectada y misión activa) en `docs/evidence/tarea18/` para la auditoría visual directa de Antigravity frente a `gameplay_hud_reference.jpg`, junto con pruebas locales, LAN y Relay con `0` errores.
