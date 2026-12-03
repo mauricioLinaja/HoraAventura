@@ -1516,5 +1516,71 @@ Ninguna. El guardado conserva retrocompatibilidad y el flujo desde `SalaMultijug
 
 ## TAREA 15 · Entrega para Antigravity
 
-- **Estado.** IN_REVIEW con base acf6172.
-- **Verificación.** [Inventario y resultados](VIDA_ANIMADA.md).
+- **Estado.** `APPROVED` en `feature/tarea-15-modelos-vida-animada` (commit `b5578c5112baa6c666b1e903135cd844899cc0bd`), con base `acf6172`.
+- **Verificación.** [Inventario y resultados](VIDA_ANIMADA.md) · [Evidencia](evidence/tarea15/results.json).
+
+---
+
+## TAREA 15 · Informe de Supervisión Técnica y Sistemas de Animación/IA (Antigravity)
+
+**Fecha de revisión:** 3 de diciembre de 2026
+**Supervisor:** Antigravity (Senior Unity Technical Director, Character/AI Architect & QA Lead)
+**Desarrollador Principal:** Codex
+**Commit auditado:** `b5578c5112baa6c666b1e903135cd844899cc0bd` (`feature/tarea-15-modelos-vida-animada`) frente a `acf6172` (`feature/tarea-14-mundo-conectado`)
+
+### IDENTIFICADOR
+
+TASK_15
+
+### ESTADO
+
+APPROVED
+
+### CAMBIOS REVISADOS
+
+1. **Integración del 100 % de los Modelos de Blender (`37 / 37` Prefabs) y Población Viva en `MundoOoo.unity`:**
+   - Verificado mediante inspección directa de GUIDs sobre `MundoOoo.unity` que los **37 de 37 prefabs** de `Assets/_HoraAventura/Prefabs/Characters/` están instanciados y activos en el mundo conectado (incluidos los **9 prefabs que faltaban**: `CiudadanosGomita` amarillo, azul y rojo `normal` y `corrompida`, verde `corrompida`, `Flambo/corrompida` y `LoboFuego/corrompida`).
+   - Confirmadas **55 instancias de `RealmNpc` con 55 `npcId` únicos y 0 vacíos**, cumpliendo estrictamente la restricción del diccionario de `RealmSession` y el presupuesto de `50–65` entidades.
+2. **Vida Ambiental, Rotación de Combos Enemigos, Transiciones de Jefes y Aliados Combatientes (`RealmNpc.cs`, `CombatTarget.cs`, `RealmBoss.cs`):**
+   - `RealmNpc` incorpora bancos `ambientClips[]` y `normalAmbientClips[]` cada `6–14 s`, saludos al acercarse un jugador (`greetClip`), celebraciones al purificar o reclamar misión (`celebrateClip`) y soporte ofensivo real en `NpcState.Ally` (`SupportLeader()` + `allyAttackClip`, infligiendo daño Host-Authoritative a enemigos corruptos dentro de `9 m` del líder).
+   - `CombatTarget` alterna múltiples poses de ataque (`attackClips[]` vía `NextAttackPose`), y `RealmBoss` ejecuta `transitionPose` y `revealPose` al cambiar de fase/forma (`secondForm` replicado en red).
+3. **Repertorio Completo de Héroes, Escudo de Rey Helado y Reanimación Cooperativa (`PlayerCombat.cs`, `RealmPlayer.cs`, `RealmControls.inputactions`, `Locomotion.controller`, `RealmSession.cs`):**
+   - Los 5 `Locomotion.controller` incorporan `Victory` (tecla `V` / `PlayerButtons.Celebrate`), `DownedStart`, `DownedIdle` y `Revive`. `Rey Helado` utiliza sus 5 hechizos de hielo incluyendo `Escudo de hielo` (`50 %` de mitigación durante `2.5 s`).
+   - En cooperativo (`ProtocolVersion = 6`, `FrameMessage = "hora.realm.6"`), llegar a `0 HP` con compañeros activos inicia una ventana de `22 s` en estado `Abatido` (`IsDowned` replicado en `PlayerFrame`); cualquier compañero vivo dentro de `2.8 m` y con línea de visión puede pulsar `E` (`TryHelpAlly()` → `TryReviveFrom()`) para reanimarlo al `40 %` de salud.
+
+### PRUEBAS REALIZADAS
+
+1. **Auditoría automatizada independiente sobre `MundoOoo.unity` y `.meta`:**
+   - `37 / 37` prefabs presentes en `MundoOoo.unity`; `55` `RealmNpc` con `55` IDs únicos y `0` duplicados; `920` archivos bajo `Assets/_HoraAventura/` con `0` `.meta` faltantes.
+2. **Verificación de evidencia local y cooperativa de 5 procesos en LAN y Unity Relay (`docs/evidence/tarea15/results.json`):**
+   - **Compilación:** `Succeeded:0:1` (`0` errores de compilación C#).
+   - **Windows local (`1` proceso):** verificados los hitos `Poblacion-55`, `NavMesh`, `Victoria`, `VidaAmbiental`, `RotacionAtaques` y `AliadoGolpea` con `0` errores (`errors: []`).
+   - **LAN (`5` procesos simultáneos) y Unity Relay (`5` procesos simultáneos):** verificados en las 5 instancias `Lobby`, `Poblacion-55`, `Preparado`, caída en estado `Abatido`, acción `Reanimar` desde un cliente y recuperación sincronizada `Reanimado` al `40 %` de salud con `0` errores de ejecución (`errors: []` en los 10 procesos).
+
+### RESULTADOS
+
+- **Correcto (`PASS`):**
+  - El mundo conectado `MundoOoo` aprovecha ya el 100 % de los modelos creados en Blender, dota de rutinas vivas, saludos, celebraciones y combos variados a sus 55 NPC, convierte a los aliados reclutados en compañeros de combate activos e incorpora reanimación cooperativa sincronizada por LAN y Unity Relay.
+
+### PROBLEMAS ENCONTRADOS
+
+Ningún defecto bloqueante. Queda registrado para `TAREA 19` (QA integral con gráficos y 5 jugadores) la verificación visual en pantalla de las transiciones de todos los jefes junto con el HUD Premium.
+
+### REGRESIONES
+
+Ninguna. La navegación, las fronteras de `TAREA 14` y la autoridad exclusiva del Host permanecen intactas.
+
+### RESULTADO FINAL
+
+**Aprobado (`APPROVED`).** La **TAREA 15 — Modelos Blender, Vida Animada, Aliados Combatientes y Reanimación Cooperativa** queda cerrada como `DONE`.
+
+### PRÓXIMA ACCIÓN
+
+1. **Cerrar TAREA 15:** Marcar `TAREA 15` como `DONE` en `docs/TASK_BOARD.md`.
+2. **Autorizar inicio de `TAREA 16 — Mecánicas Rejugables y Progresión RPG (Grietas de Oleadas, Niveles 1–20, 12 Reliquias de Ooo, Puzles, Contrarreloj, Cargas Curativas, Balizas y 20 Coleccionables)`:**
+   - Crear la rama `feature/tarea-16-mecanicas-progresion` a partir del commit aprobado de `feature/tarea-15-modelos-vida-animada`.
+   - Siguiendo la **Sección 5.1 de [`docs/EXPANSION_WORLD_GAMEPLAY_SPEC.md`](EXPANSION_WORLD_GAMEPLAY_SPEC.md)** y preparando las propiedades observables que consumirá el HUD Premium de [`docs/GAMEPLAY_HUD_REDESIGN_SPEC.md`](GAMEPLAY_HUD_REDESIGN_SPEC.md):
+     1. **12 Grietas de la Fractura (`FractureRift` — 3 por reino):** arenas dinámicas de **3 oleadas + Campeón de Élite** (rejugables en modo desafío), otorgando XP, Esencia de Luz y desbloqueo de reliquia en la primera limpieza.
+     2. **Progresión RPG (`Niveles 1–20`), Energía/Esquiva y Cargas Curativas (`x3`):** barra de XP y nivel real (`Niv. 1..20`) que escala salud máxima y daño base, cargas recargables de poción/esencia curativa (para el indicador `x3` de la referencia del HUD) y propiedades limpias de energía/cargas de esquiva, todo Host-Authoritative y persistido en `CampaignSave` (manteniendo migración limpia desde guardados previos).
+     3. **12 Reliquias de Ooo equipables (3 por reino, 2–3 ranuras activas):** modificadores reales de combate/movimiento/sinergia de aliados (robo de vida, ralentización glacial, quemadura, reducción de cooldowns, escudo/esquiva mejorada, potenciación de aliados).
+     4. **4 Puzles Ambientales Regionales (1 por reino), 4 Desafíos Contrarreloj de Anillos (1 por reino), Balizas de Viaje Rápido** (únicamente entre reinos cuya barrera ya esté abierta) y **20 Fragmentos del Enchiridión + 16 Cofres de los Reinos** contabilizados en el `%` de completado por reino.

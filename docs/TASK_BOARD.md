@@ -133,12 +133,13 @@ Estados válidos: `PENDING`, `IN_PROGRESS`, `BLOCKED`, `IN_REVIEW`, `CHANGES_REQ
 - **Pruebas.** Verificación local (cruce físico sin carga de escena, persistencia de los 4 sellos e ida/vuelta a `SantuarioFractura`), cooperativo LAN y Unity Relay con 5 procesos simultáneos (`0` errores) y perfilado en GTX 1650 (`65.5` a `149.9 FPS` medios). [Guía y resultados](MUNDO_CONECTADO.md) · [Resultados](TEST_RESULTS.md#tarea-14--mundo-conectado) · [Evidencia](evidence/tarea14/results.json).
 - **Revisión de Antigravity.** `APPROVED` (2 de diciembre de 2026). Verificados en `561eb83` los `920` assets con `0` `.meta` faltantes, las 8 rutas de puentes, la ausencia de deadlocks, el rendimiento por sector y las pruebas de 5 procesos en LAN y Relay en [REVIEW_LOG.md](REVIEW_LOG.md#tarea-14--informe-de-supervisión-técnica-y-arquitectura-de-mundo-antigravity). Autorizada la transición a **TAREA 15**.
 
-## TAREA 15 · IN_REVIEW
+## TAREA 15 · DONE
 
-- **Objetivo.** Poblar Mundo Ooo, dar vida a sus NPC y añadir apoyo y reanimación cooperativos.
-- **Implementación.** 55 NPC de ID único, cobertura de los 37 prefabs y sus bancos de clips, rutinas, golpes de aliados y acciones de los héroes.
-- **Verificación.** [Guía](VIDA_ANIMADA.md) · [Evidencia](evidence/tarea15/results.json).
-- **Revisión de Antigravity.** Pendiente en feature/tarea-15-modelos-vida-animada.
+- **Objetivo.** Poblar `MundoOoo` con el 100 % de los modelos de Blender, dar vida animada a sus NPC y añadir aliados combatientes y reanimación cooperativa.
+- **Dependencias.** TAREA 14 aprobada en `acf6172` y especificación [`EXPANSION_WORLD_GAMEPLAY_SPEC.md`](EXPANSION_WORLD_GAMEPLAY_SPEC.md).
+- **Implementación.** `37 / 37` prefabs activos en `MundoOoo.unity` y `55` instancias de `RealmNpc` con IDs únicos; bancos contextuales `ambientClips`/`normalAmbientClips`, saludos, celebraciones, combos enemigos multi-clip, transiciones animadas de jefes (`secondForm` replicado), ataque real de aliados reclutados (`SupportLeader`), 5 hechizos de hielo en `Rey Helado` (incluido `Escudo de hielo`), gesto de victoria (`V`) y estado cooperativo `Abatido`/`Reanimar` al `40 %` de salud (`ProtocolVersion = 6`).
+- **Pruebas.** Validación local de rutinas, combos y daño de aliado, y pruebas cooperativas con 5 procesos simultáneos en LAN y Unity Relay verificando caída y reanimación con `0` errores. [Guía](VIDA_ANIMADA.md) · [Resultados](TEST_RESULTS.md#tarea-15--vida-animada) · [Evidencia](evidence/tarea15/results.json).
+- **Revisión de Antigravity.** `APPROVED` (3 de diciembre de 2026). Verificados independientemente en `b5578c5` los `37 / 37` prefabs en `MundoOoo.unity`, los `55` `npcId` únicos, `920` assets con `0` `.meta` faltantes y las pruebas de 5 procesos en LAN y Relay en [REVIEW_LOG.md](REVIEW_LOG.md#tarea-15--informe-de-supervisión-técnica-y-sistemas-de-animaciónia-antigravity). Autorizada la transición a **TAREA 16**.
 
 ## Tareas siguientes (Expansión Mayor v2 + HUD Premium previos al Ejecutable — [`EXPANSION_WORLD_GAMEPLAY_SPEC.md`](EXPANSION_WORLD_GAMEPLAY_SPEC.md) · [`GAMEPLAY_HUD_REDESIGN_SPEC.md`](GAMEPLAY_HUD_REDESIGN_SPEC.md))
 
