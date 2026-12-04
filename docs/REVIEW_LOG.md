@@ -1741,8 +1741,77 @@ Ninguna. `CampaignSave.Schema = 2` mantiene compatibilidad aditiva (`fieldOperat
 
 ## TASK_18 — HUD Premium
 
-- **Estado.** `IN_REVIEW` en `feature/tarea-18-hud-premium`, sobre `edee41b`.
+- **Estado.** `CHANGES_REQUESTED` en `feature/tarea-18-hud-premium` (commit `cf7241d79ee09160d71571ee06259b236006ec64`), sobre `edee41b`.
 - **Alcance.** HUD modular uGUI/TMP con mapas cenitales horneados, datos de campaña y estado de combate replicado. Instalado en Mundo Ooo, las cuatro escenas regionales y el Santuario.
 - **Evidencia.** [Capturas y registros por participante](evidence/tarea18/results.json).
 - **QA.** Windows local, LAN con cinco jugadores y Unity Relay con dos. Cero errores de juego y cero advertencias de fuentes TMP observados por la sonda.
 - **Capturas.** 1366 × 768 local, 1920 × 1080 con cuatro compañeros y 2560 × 1440 renderizada por Unity a 2× con la misma escuadra.
+
+---
+
+## TAREA 18 · Informe de Supervisión Técnica y Dirección Visual de UI/UX (Antigravity)
+
+**Fecha de revisión:** 3 de diciembre de 2026
+**Supervisor:** Antigravity (Senior Unity UI/UX Director, Interface Artist & QA Lead)
+**Desarrollador Principal:** Codex
+**Commit auditado:** `cf7241d79ee09160d71571ee06259b236006ec64` (`feature/tarea-18-hud-premium`) frente a `edee41b`
+**Referencia comparada:** [`docs/evidence/hud/gameplay_hud_reference.jpg`](evidence/hud/gameplay_hud_reference.jpg) vs. `escuadra-1920x1080.png`, `local-1366x768.png`, `escuadra-2560x1440.png` y `menu-1920x1080.png`
+
+### IDENTIFICADOR
+
+TASK_18
+
+### ESTADO
+
+CHANGES_REQUESTED
+
+### CAMBIOS REVISADOS
+
+1. **Arquitectura Modular `GameplayHUD` y Retirada de `OnGUI` (`Assets/_HoraAventura/UI/GameplayHUD/`):**
+   - Excelente estructura y rendimiento: `GameplayHUDController`, `HUDTheme`, `PlayerStatusHUD`, `PartyHealthHUD`, `CompassHUD`, `MinimapController`, `MissionTrackerHUD`, `AbilityBarHUD`, `ControlsHintHUD` e `InteractionPromptHUD`, con `1,015` assets totales y `0` archivos `.meta` faltantes.
+   - `HUD.Update` consume apenas **`~0.28 ms`** (`276,800 ns`) con **`40 B`** de `GC` global por cuadro y **`0` advertencias de fuentes TMP**.
+   - Los 6 mapas cenitales horneados (`Map_Dulce.png`, `Map_Helado.png`, `Map_Fuego.png`, `Map_Nocheosfera.png`, `Map_Santuario.png` y `Map_Ooo.png` con los 4 reinos + 8 puentes) y la replicación multijugador en `ProtocolVersion = 9` funcionan con datos 100 % reales en Local, LAN (5 jugadores) y Unity Relay (2 jugadores).
+
+### PROBLEMAS ENCONTRADOS (PULIDO VISUAL QUIRÚRGICO FRENTE A `gameplay_hud_reference.jpg`)
+
+Al cotejar píxel a píxel las 4 capturas reales (`escuadra-1920x1080.png`, `local-1366x768.png`, `escuadra-2560x1440.png` y `menu-1920x1080.png`) contra [`gameplay_hud_reference.jpg`](evidence/hud/gameplay_hud_reference.jpg), la distribución general es sobresaliente (~92 % de fidelidad), pero se detectaron **3 ajustes visuales concretos** que deben pulirse antes de dar `APPROVED`:
+
+#### 1. `[HIGH]` Finn aparece en **T-Pose** tanto en el modelo 3D en partida como en el retrato `Finn.png` (esquina superior izquierda y centro del minimapa)
+- **Archivos afectados:** `Assets/_HoraAventura/Art/Animations/Jugables/Finn/Locomotion.controller`, `Assets/_HoraAventura/Art/Lobby/Finn_Idle_Lobby.anim` y `Assets/_HoraAventura/Art/Lobby/Portraits/Finn.png` (más encuadre de `Dulce Princesa.png`).
+- **Descripción:**
+  1. En las 4 capturas de `Reino Dulce`, Finn está de pie con los brazos extendidos horizontalmente en **T-pose**, porque el estado `Idle` de `Finn/Locomotion.controller` sigue apuntando al clip base `Finn_Idle` (que tiene los brazos en T en el FBX) en lugar de usar **`Finn_Idle_Lobby.anim`** (creado en `TAREA 09` con los brazos relajados hacia abajo).
+  2. Además, el retrato `Finn.png` muestra el torso de Finn en T-pose con los brazos cortados por el aro dorado, mientras que en `gameplay_hud_reference.jpg` el retrato superior izquierdo y el icono central del minimapa muestran **un primer plano limpio de la cara/gorro de Finn** (igual que `Jake.png` y `BMO.png`).
+- **Corrección requerida:**
+  - Asignar `Finn_Idle_Lobby.anim` como motion del estado `Idle` (y reposo del BlendTree si aplica) en `Finn/Locomotion.controller`.
+  - Re-renderizar `Finn.png` (evaluando `Finn_Idle_Lobby` y encuadrando cabeza/hombros de cerca como en `gameplay_hud_reference.jpg`) y acercar ligeramente el encuadre de rostro/corona en `Dulce Princesa.png` para que los 5 retratos tengan escala facial consistente tanto en las tarjetas como en el marcador central del minimapa.
+
+#### 2. `[MEDIUM]` Escalones de píxel visibles (aliasing) en el aro dorado circular `Sprites/Ring.png` del Minimapa (`288×288`) y Medallones
+- **Archivos afectados:** `Assets/_HoraAventura/UI/GameplayHUD/Sprites/Ring.png`, `Disc.png` y `Mask.png`.
+- **Descripción:** `Ring.png` (`256×256`) presenta bordes dentados visibles al escalarse a `288×288` px en 1080p y `576×576` px en 1440p, restando acabado premium al minimapa circular y al retrato principal.
+- **Corrección requerida:** Regenerar `Ring.png`, `Disc.png` y `Mask.png` a **`512 × 512` px** con suavizado sub-píxel (`smoothstep` de `±1.5 px` en el canal alfa y bisel dorado suave) para que todos los aros circulares se vean completamente nítidos y sin dientes de sierra en 1080p y 1440p.
+
+#### 3. `[MEDIUM]` Colisiones leves de texto/bordes en `HudStatus.cs` y `HudActions.cs` + captura del prompt `[E]`
+- **Archivos afectados:** `Assets/_HoraAventura/UI/GameplayHUD/Scripts/HudStatus.cs` y `HudActions.cs`.
+- **Descripción y ajustes exactos:**
+  1. **`PlayerStatusHUD` (`HudStatus.cs` líneas 24–36):**
+     - El texto `health` (`"100 / 100"`, `TR, -5, -25`) pisa la esquina inferior derecha del marco dorado de `Identity` (`TL, 111, -8, 411, 38`). Reubicar `health` limpiamente dentro de la mitad derecha de `Identity` (p. ej. `TR, -16, -9`, ajustando el ancho/posición de `level` a `TL, 290, -10`) o justo encima de la barra verde sin tocar el bisel dorado.
+     - En `Ultimate channel` (`líneas 34–36`), convertir el fondo en barra de progreso violeta (`Meter` con `ui.Theme.violet` y `fillAmount = player.UltimateCharge`) y teñir `Ultimate icon` en lavanda claro/blanco (`#EFE3FF`) para que tenga contraste real y refleje visualmente el llenado `0%..100%` como en la referencia.
+  2. **Pastillas de tecla `"Clic izq."` (`HudActions.cs` líneas 80–81 y 127–129):**
+     - En `ControlsHintHUD` (`chip` ancho `77`) y `AbilityBarHUD` (`cap` ancho `83`), la cadena `"Clic izq."` toca ambos bordes laterales del marco. Ampliar el ancho de la pastilla (`77 → 96` en `ControlsHintHUD` desplazando `Action` a `x = 136`, y `83 → 96` en `AbilityBarHUD`) o activar `enableAutoSizing` (`12..16`) con margen horizontal interno de `8 px`.
+  3. **Tarjetas de Escuadra (`PartyHealthHUD`, `HudStatus.cs` líneas 88–90):**
+     - Activar `enableAutoSizing = true` (`fontSizeMin = 13, fontSizeMax = 17`) en `Name` para que `"Dulce Princesa"` respire sin tocar el borde derecho, y añadir `outlineWidth = 0.2f` oscuro en `State` (`"65 / 100"` / `"30 / 100"`) para máxima legibilidad cuando la barra verde está parcialmente vacía.
+  4. **Evidencia visual complementaria:**
+     - En las nuevas capturas, situar al jugador dentro del rango de un NPC interactuable (p. ej. Canela o Gomita) en al menos una captura `1920 × 1080` para verificar visualmente en pantalla la píldora contextual **`[E] ✋ Hablar con ...`**, e incluir una captura mostrando el modal **`Mapa de Ooo` (`[M]`)** o la transición a otro reino.
+
+### REGRESIONES
+
+Ninguna en lógica de red, combate ni campaña (`0` errores de compilación y `0` errores de runtime en Local, LAN 5p y Relay 2p).
+
+### RESULTADO FINAL
+
+**Ajustes visuales solicitados (`CHANGES_REQUESTED`).** La arquitectura y sincronización del HUD Premium están excelentes; tras aplicar estos 3 pulidos puntuales quedará listo para `APPROVED` y pasar a `TAREA 19`.
+
+### PRÓXIMA ACCIÓN
+
+1. Aplicar en `feature/tarea-18-hud-premium` los 3 puntos anteriores (`Finn_Idle_Lobby` + encuadre facial de `Finn.png`/`Dulce Princesa.png`, sprites circulares `512×512` con antialiasing suave y ajustes de márgenes/barra violeta en `HudStatus.cs` y `HudActions.cs`).
+2. Regenerar las capturas reales en `docs/evidence/tarea18/` (`1366×768`, `1920×1080` con escuadra + prompt `[E]` visible, `2560×1440` y vista de `Mapa de Ooo` `[M]`), verificar `0` errores y notificar a Antigravity para cierre de `TAREA 18`.
