@@ -1,0 +1,73 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15fd2ce7143b90d4eaeb67413a104919, type: 3}
+  m_Name: HUDTheme
+  m_EditorClassIdentifier: Assembly-CSharp::HoraAventura.HUDTheme
+  font: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  panel: {fileID: 21300000, guid: 9b605328777dbf94e880fea4ee391bbd, type: 3}
+  ribbon: {fileID: 21300000, guid: 4642dc6955a5e2f48b76ea3cff0327c9, type: 3}
+  disc: {fileID: 21300000, guid: e82de8d14e3d447408b722ad94114668, type: 3}
+  ring: {fileID: 21300000, guid: 9cb2b0d66f5430b46a18a9a607201a57, type: 3}
+  mask: {fileID: 21300000, guid: 523e2c8fad064254387617ef998c7d66, type: 3}
+  bar: {fileID: 21300000, guid: 44e0f1e4534ee6a4b9e14866f93ed1df, type: 3}
+  ornament: {fileID: 21300000, guid: ef3334e2ea1ae4a48af96863f85db85a, type: 3}
+  cone: {fileID: 21300000, guid: a1d3f1a2191d0904fafb1c84039afa2a, type: 3}
+  solid: {fileID: 21300000, guid: 51f82c5408e415843a2c359065ab1dd3, type: 3}
+  portraits:
+  - {fileID: 21300000, guid: 1c7ec0a5afaa50242ab85535aa936136, type: 3}
+  - {fileID: 21300000, guid: b76a6ec2104ffe44181c7b4f3dbc2260, type: 3}
+  - {fileID: 21300000, guid: fceb8286bc293914aab8f4e8bee147aa, type: 3}
+  - {fileID: 21300000, guid: e97b1e70320403b4a955a70f989591b3, type: 3}
+  - {fileID: 21300000, guid: 6bbde475ae1d6c84e9d50afaf09dbc08, type: 3}
+  abilities:
+  - {fileID: 21300000, guid: 87985147fd020a84b8cf154d68875250, type: 3}
+  - {fileID: 21300000, guid: 9f91144ef3b710b41834f52bf180a133, type: 3}
+  - {fileID: 21300000, guid: 6b4880d49a0ea5f4890d17f75ce9aaeb, type: 3}
+  - {fileID: 21300000, guid: 8b56a63c39e8b374498a673a2265ed01, type: 3}
+  - {fileID: 21300000, guid: 5f1f20e3219b2d8429e6eab877b7464f, type: 3}
+  - {fileID: 21300000, guid: bc0761406b64bbb40a2818031e4ab637, type: 3}
+  - {fileID: 21300000, guid: 08feb774dcda8c5489c0d06648fa753e, type: 3}
+  emblems:
+  - {fileID: 21300000, guid: 8c61222b42862294d91c8d9a4afcb6b8, type: 3}
+  - {fileID: 21300000, guid: 9ef93de9da7a09047af6a7920226106d, type: 3}
+  - {fileID: 21300000, guid: 9b298ee5f75e3e148be13e7dcee10f8d, type: 3}
+  - {fileID: 21300000, guid: 2ff273ff105c2e347a2693610f87115a, type: 3}
+  - {fileID: 21300000, guid: 864300053ea819344ae9e08acc1032c9, type: 3}
+  - {fileID: 21300000, guid: 94793947ee85ab24fa6e6178c2347ab4, type: 3}
+  markers:
+  - {fileID: 21300000, guid: d5c6164bcac6a5e4ea2b0b63e537b189, type: 3}
+  - {fileID: 21300000, guid: 02a34c0a560349a4aaedd6239495c15f, type: 3}
+  - {fileID: 21300000, guid: 2c5de7fbd4885474f8e26454d65f1420, type: 3}
+  - {fileID: 21300000, guid: 024ae2943edb0314197630cb67abb99b, type: 3}
+  - {fileID: 21300000, guid: d73bd0dc9f308df44a4d72297ad080ff, type: 3}
+  - {fileID: 21300000, guid: 49be046005503e04b9657a30c3a67844, type: 3}
+  - {fileID: 21300000, guid: c0f17370da7664e4a90c940ee89d43a7, type: 3}
+  - {fileID: 21300000, guid: f58f86b69c042be449e57bb05fc29a89, type: 3}
+  - {fileID: 21300000, guid: 6433950a1d01f5543accd30a79bae487, type: 3}
+  partySlot: {fileID: 8927369540317972349, guid: 2d4f704ade15db645b6197271f088afd, type: 3}
+  objectiveRow: {fileID: 2319779638150731870, guid: a91b2aecd3cb8e04eb9c1e6058b63581, type: 3}
+  abilitySlot: {fileID: 5995326697398089101, guid: 4c85a9d1ed9bb3b48a58fc8f810c9bff, type: 3}
+  minimapMarker: {fileID: 7133054780247680365, guid: 713ad60e5b274754ab642d0910cad584, type: 3}
+  maps:
+  - {fileID: 11400000, guid: 683c5507cfc5af24e8b9f9c99b2816bc, type: 2}
+  - {fileID: 11400000, guid: 588803acec73ae342b5f255daa70d2e3, type: 2}
+  - {fileID: 11400000, guid: 92339360e3231bb4c8cdcc161bda6296, type: 2}
+  - {fileID: 11400000, guid: b2a5a5556c059ae4cb2f40ce358f4027, type: 2}
+  - {fileID: 11400000, guid: e2ae719137acae846b806452be225e04, type: 2}
+  - {fileID: 11400000, guid: 5bf8d17a8e98e2c4a802873928b0d911, type: 2}
+  gold: {r: 0.8901961, g: 0.7137255, b: 0.35686275, a: 1}
+  paper: {r: 0.9372549, g: 0.9490196, b: 0.9882353, a: 1}
+  muted: {r: 0.7137255, g: 0.78039217, b: 0.8784314, a: 1}
+  green: {r: 0.22352941, g: 0.8627451, b: 0.39607844, a: 1}
+  cyan: {r: 0.17254902, g: 0.8862745, b: 1, a: 1}
+  violet: {r: 0.56078434, g: 0.26666668, b: 0.99215686, a: 1}
+  danger: {r: 0.9764706, g: 0.3137255, b: 0.35686275, a: 1}

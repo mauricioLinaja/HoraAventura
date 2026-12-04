@@ -23,6 +23,16 @@ namespace HoraAventura
         }
         public int Index => index;
         public int Wave => wave;
+        internal bool HasVisibleFighters
+        {
+            get
+            {
+                if (RealmSession.HasAuthority) return wave > 0;
+                foreach (var fighter in fighters)
+                    if (fighter && fighter.GetComponent<RealmNpc>().RiftActive) return true;
+                return false;
+            }
+        }
         private bool Cleared => QuestCampaign.Current.RiftCleared(index);
         public override bool CanInteract => wave == 0;
         public override string InteractionLabel => ritualKeeper && QuestCampaign.Current.IsObjectiveActive(QuestEvent.DefendNpc, QuestTarget)

@@ -16,7 +16,6 @@ namespace HoraAventura
         private readonly Dictionary<string, QuestDefinition> byId;
         private CampaignSave state;
         private string cachedSnapshot;
-        private Vector2 journalScroll;
         public event Action Changed;
         public bool RecoveredBackup => storage.WasRecovered;
         public string SaveMessage => storage.Error;
@@ -261,32 +260,5 @@ namespace HoraAventura
             return true;
         }
 
-        public void DrawJournal()
-        {
-            float width = Mathf.Min(320f, Screen.width * .36f);
-            GUILayout.BeginArea(new Rect(Screen.width - width - 16, 16, width, 295f), GUI.skin.box);
-            GUILayout.Label($"Misiones · Sellos de Luz {Seals}");
-            GUILayout.Label($"Aliados rescatados y reclutados: {state.recruited.Count}");
-            journalScroll = GUILayout.BeginScrollView(journalScroll);
-            foreach (var q in definitions.OrderBy(q => Status(q, state) == QuestStatus.Rewarded))
-            {
-                var status = Status(q, state);
-                if (status == QuestStatus.Locked) continue;
-                GUILayout.Label((q.secondary ? "Secundaria · " : "Principal · ") + q.title);
-                string text = status switch
-                {
-                    QuestStatus.Active => JournalObjective(q),
-                    QuestStatus.Ready => "Vuelve con quien te dio la misión.",
-                    QuestStatus.Rewarded => "Recompensa recibida",
-                    _ => q.reminder[0]
-                };
-                GUILayout.Label(text, GUILayout.ExpandWidth(true));
-            }
-            if (Status("noche.eco") == QuestStatus.Rewarded) GUILayout.Label("Los cuatro reinos están avisados.");
-            GUILayout.EndScrollView();
-            if (storage.Error != null) GUILayout.Label(storage.Error);
-            else if (storage.WasRecovered) GUILayout.Label("Progreso recuperado de la copia de respaldo.");
-            GUILayout.EndArea();
-        }
     }
 }

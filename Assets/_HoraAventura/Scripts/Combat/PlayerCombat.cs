@@ -42,6 +42,18 @@ namespace HoraAventura
                 (QuestCampaign.Current.Progress(hero ? identity : GetComponent<RealmPlayer>().CharacterIndex).Has(OooRelic.TurboBattery) ? .75f : 1f);
             return Mathf.Clamp01(1f - ultimateRemaining / Mathf.Max(.01f, cooldown));
         }
+        internal float CooldownDuration(CombatCommand command)
+        {
+            var p = profiles[GetComponent<RealmPlayer>().CharacterIndex];
+            var strike = command switch
+            {
+                CombatCommand.Basic => p.basic,
+                CombatCommand.Special => p.special,
+                CombatCommand.Ability => p.ability,
+                _ => p.ultimate
+            };
+            return Mathf.Max(.01f, strike.cooldown * (GetComponent<RealmPlayer>().Progress.Has(OooRelic.TurboBattery) ? .75f : 1f));
+        }
         private CombatProfile profile;
         private CombatProfile.Strike active;
         private bool striking, impacted, chainFirst, buffered;

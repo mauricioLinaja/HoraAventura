@@ -90,6 +90,15 @@ namespace HoraAventura
             return true;
         }
 
+        internal QuestDefinition[] HudDefinitions => definitions;
+
+        internal Vector3? HudAnchor(QuestDefinition definition, QuestStatus status)
+        {
+            if (status == QuestStatus.Active)
+                return ResolvePosition(definition.objectives[ObjectiveIndex(definition.id)]);
+            return FindQuestNpc(definition.giverId)?.transform.position;
+        }
+
         internal bool IsObjectiveActive(QuestEvent type, string id)
         {
             foreach (var entry in state.quests)

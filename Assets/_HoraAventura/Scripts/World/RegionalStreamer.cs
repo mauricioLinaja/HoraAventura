@@ -41,6 +41,19 @@ namespace HoraAventura
 
         public string CurrentRealm { get; private set; } = "Cruce de los Cuatro Reinos";
 
+        internal const string Crossing = "Cruce de los Cuatro Reinos";
+        internal string RealmAt(Vector3 position)
+        {
+            foreach (var sector in sectors)
+            {
+                var area = sector.area;
+                var p = area.transform.InverseTransformPoint(position) - area.center;
+                if (Mathf.Abs(p.x) <= area.size.x * .5f && Mathf.Abs(p.z) <= area.size.z * .5f)
+                    return sector.title;
+            }
+            return Crossing;
+        }
+
         private void OnEnable()
         {
             view = GetComponent<Camera>();
@@ -83,7 +96,7 @@ namespace HoraAventura
             var ambient = neutralAmbient;
             float density = .0018f;
             float closest = 35f;
-            CurrentRealm = "Cruce de los Cuatro Reinos";
+            CurrentRealm = RealmAt(position);
             foreach (var sector in sectors)
             {
                 float distance = Vector3.Distance(position, sector.area.ClosestPoint(position));
@@ -93,7 +106,6 @@ namespace HoraAventura
                 fog = Color.Lerp(neutralFog, sector.fog, weight);
                 ambient = Color.Lerp(neutralAmbient, sector.ambient, weight);
                 density = Mathf.Lerp(.0018f, sector.density, weight);
-                if (distance < .1f) CurrentRealm = sector.title;
             }
             float t = 1f - Mathf.Exp(-2.5f * Time.unscaledDeltaTime);
             RenderSettings.fogColor = Color.Lerp(RenderSettings.fogColor, fog, t);

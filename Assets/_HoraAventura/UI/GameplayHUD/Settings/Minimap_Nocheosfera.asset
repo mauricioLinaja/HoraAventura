@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a552f73499513f4598875dffa816253, type: 3}
+  m_Name: Minimap_Nocheosfera
+  m_EditorClassIdentifier: Assembly-CSharp::HoraAventura.MinimapRealmConfig
+  realm: Nocheosfera
+  world:
+    serializedVersion: 2
+    x: 268.36743
+    y: -1325.1406
+    width: 1084.4258
+    height: 1084.4258
+  map: {fileID: 2800000, guid: e769e3767a2e5bc44a79c4cc3c8c85a2, type: 3}
+  emblem: 3

@@ -125,6 +125,10 @@ namespace HoraAventura
         private QuestDialogue dialogue;
         private int line;
         public string NpcId => npcId;
+        internal string HudName => displayName;
+        internal CombatTarget HudEncounter => encounter;
+        internal bool VisibleBoss => Boss && !FinalBattle.BlocksBoss(npcId) &&
+            (State == NpcState.Alert || State == NpcState.Combat || State == NpcState.Weakened);
         public int DialogueLine => line;
         internal DialogueFrame DialogueFor(PlayerCombat actor)
         {
@@ -725,30 +729,5 @@ namespace HoraAventura
             animator.CrossFadeInFixedTime(hash, .10f);
         }
 
-        private void OnGUI()
-        {
-            if (riftFighter && !RiftActive) return;
-            if (Event.current.type != EventType.Repaint && Event.current.type != EventType.Layout) return;
-            var player = RealmSession.InRoom ? RealmSession.LocalActor : PlayerCombat.ActivePlayers.Count > 0 ? PlayerCombat.ActivePlayers[0] : null;
-            if (!player) return;
-            bool talking = dialogueVisible && !RealmSession.InRoom;
-            if (!talking && (!encounter || (player.transform.position - transform.position).sqrMagnitude > 9f * 9f)) return;
-            if (talking && conversation != player) return;
-            GUILayout.BeginArea(new Rect(16, talking ? 319 : 235, 380, 72), GUI.skin.box);
-            string text = talking ? (State == NpcState.Interact ? "Conversación completada" : dialogue?.Lines[line] ?? speech) : State switch
-            {
-                NpcState.Weakened => "Debilitado · E para purificar",
-                NpcState.Purified => offersDialogueAfterPurification ? "Purificado · E para hablar" : "Purificado · E para reclutar",
-                NpcState.Ally => "Aliado · siguiendo",
-                NpcState.Alert => "En alerta",
-                NpcState.Combat when encounter.WindingUp || replicatedWindup => "Prepara un ataque",
-                _ => IsDialogueState(State) && offersDialogueAfterPurification ? "A salvo" : $"Corrompido · {encounter.Health.Current}/{encounter.Health.Maximum}"
-            };
-            GUILayout.Label(displayName + " · " + text);
-            if (Boss && encounter.State == CorruptionState.Corrupted)
-                GUILayout.Label($"Fase {Boss.Phase} · {encounter.Health.Current}/{encounter.Health.Maximum}");
-            if (State == NpcState.Talk && dialogue != null) GUILayout.Label($"E · {InteractionLabel}  ({line + 1}/{dialogue.Lines.Length})");
-            GUILayout.EndArea();
-        }
     }
 }

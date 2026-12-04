@@ -195,3 +195,14 @@ Verificación mediante Unity MCP `script eval` en Play Mode y `console status`. 
 - **Energía.** La sonda comparó el contenido y la fecha de modificación del guardado antes de esquivar y después de regenerar. La curación consumió y persistió una carga. Se registraron cero errores de juego en los cinco procesos.
 - **Alcance de la automatización.** El ejecutable de pruebas se ejecutó sin gráficos, acercó al personaje a los puntos de interacción, aceleró el daño de las oleadas y registró algunos eventos de diálogo, purificación y reclutamiento usando la API autoritativa. El ensayo automatizado cubrió la lógica y la sincronización. La puesta en escena del concierto y el recorrido manual quedan para la revisión visual de Antigravity.
 - **Evidencia.** [Resultados por modo y participante](evidence/tarea17/results.json).
+
+## TAREA 18 · HUD Premium
+
+- **Compilación Windows de desarrollo.** Unity 6000.5.6f1, `Succeeded:0:0`.
+- **Local.** PASS desde la sala al mundo con Finn. Se verificaron el retrato, la misión y su contador, el minimapa y su zoom, los bindings, el menú y el barrido de la definitiva. La vista de 1366 × 768 respeta los límites del Canvas.
+- **LAN.** PASS con cinco procesos en un mismo equipo. Los cinco HUD mostraron el contador de la misión y cuatro compañeros reales. Se comprobó la réplica de daño, curación y estado Abatido, además de la retirada de la tarjeta al desconectarse.
+- **Unity Relay.** PASS con dos procesos y el mismo recorrido de misión, daño, curación, abatimiento y desconexión. Ocho procesos en total registraron cero errores de juego y cero advertencias de fuentes TMP.
+- **Capturas.** [1366 × 768 local](evidence/tarea18/local-1366x768.png), [1920 × 1080 con escuadra](evidence/tarea18/escuadra-1920x1080.png), [2560 × 1440 con escuadra](evidence/tarea18/escuadra-2560x1440.png) y [menú de sala](evidence/tarea18/menu-1920x1080.png). Unity generó la toma QHD con `ScreenCapture` a 2× sobre una ventana de 1280 × 720. Se comprobó el tamaño final de cada PNG.
+- **Muestra de rendimiento.** Ventana de 1,2 segundos de un build de desarrollo. Local con 24,9 FPS, última muestra de `HUD.Update` de 0,277 ms y 40 B de asignación global en el último cuadro medido. LAN en el mismo equipo, con 11,3 FPS, 0,594 ms en la última muestra de `HUD.Update` y 797 B globales en el último cuadro medido. La muestra LAN incluye cinco instancias simultáneas y sirve como observación de esta prueba.
+- **Alcance.** La sonda llegó desde el lobby a Mundo Ooo, activó una misión real por la API de campaña e inyectó entradas y daño en una partida real. Se compararon visualmente las capturas de Reino Dulce. Queda para el recorrido visual de Antigravity revisar la transición entre los cuatro sectores y la interfaz de Santuario.
+- **Evidencia.** [Resultados por participante](evidence/tarea18/results.json).

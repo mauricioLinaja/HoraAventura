@@ -47,6 +47,15 @@ namespace HoraAventura
             }
         }
         public string StateName => stage.ToString();
+        internal string HudStage => !initialized ? null : stage switch
+        {
+            Stage.Gathering => "Reunión en el Santuario",
+            Stage.Combat => "Eco de la Fractura",
+            Stage.Purify => "Purifica al Eco de la Fractura",
+            Stage.Victory => "La Fractura se está cerrando",
+            _ => "La Fractura está cerrada"
+        };
+        internal RealmNpc HudGuardian => stage == Stage.Combat ? guardian : null;
 
         private void Awake()
         {
@@ -136,18 +145,5 @@ namespace HoraAventura
             if ((byte)stage != frame.stage || stageAt != frame.changedAt) SetStage((Stage)frame.stage, frame.changedAt);
         }
 
-        private void OnGUI()
-        {
-            if (!initialized) return;
-            string label = stage switch
-            {
-                Stage.Gathering => "Reunión en el Santuario",
-                Stage.Combat => $"Eco de la Fractura · Fase {guardian.GetComponent<RealmBoss>().Phase}/4",
-                Stage.Purify => "Acércate al Eco y pulsa E para purificar la Fractura",
-                Stage.Victory => "La Fractura se está cerrando",
-                _ => "La Fractura está cerrada"
-            };
-            GUI.Box(new Rect((Screen.width - 420) * .5f, 20, 420, 45), $"{label}\nAliados reunidos: {AllyCount}");
-        }
     }
 }

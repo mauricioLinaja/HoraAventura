@@ -38,7 +38,7 @@ namespace HoraAventura
         public MotionFrame motion;
         public string action;
         public bool downed;
-        public float special, ability, ultimate;
+        public float basic, special, ability, ultimate;
     }
 
     [Serializable]

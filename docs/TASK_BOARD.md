@@ -161,6 +161,6 @@ Estados válidos: `PENDING`, `IN_PROGRESS`, `BLOCKED`, `IN_REVIEW`, `CHANGES_REQ
 
 La dependencia de cada tarea es la aprobación de la anterior según el orden del plan actualizado. El ejecutable final de Windows se pospone a `TAREA 20` hasta completar y aprobar toda la expansión y el HUD Premium solicitados por el usuario.
 
-- **TAREA 18 · PENDING.** Rediseño completo del **HUD Premium en `uGUI` + `TMP`** (`Assets/_HoraAventura/UI/GameplayHUD/`, Etapas A–K) fiel a [`gameplay_hud_reference.jpg`](evidence/hud/gameplay_hud_reference.jpg) y [`GAMEPLAY_HUD_REDESIGN_SPEC.md`](GAMEPLAY_HUD_REDESIGN_SPEC.md): banner del reino + distancia real, retrato y barras del jugador, brújula superior, minimapa circular funcional por reino con cara del héroe local, misión activa con casillas, vida en vivo de 4 compañeros, 4 medallones de habilidad con cooldown radial, controles ocultables e interacción `[E]`, validado en `1920×1080`, `2560×1440` y `1366×768`.
+- **TAREA 18 · IN_REVIEW.** HUD Premium en uGUI y TextMeshPro para las seis escenas jugables. [Guía](HUD_PREMIUM.md) · [Evidencia](evidence/tarea18/results.json).
 - **TAREA 19 · PENDING.** Optimización integral del continente conectado + HUD Premium y QA cooperativo de 1 a 5 jugadores activos simultáneamente en distintos reinos por LAN y Unity Relay (`>= 60 FPS`, `0` errores).
 - **TAREA 20 · PENDING.** Build Final Release para Windows x64 y documentación de entrega.

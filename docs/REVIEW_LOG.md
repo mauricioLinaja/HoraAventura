@@ -1738,3 +1738,11 @@ Ninguna. `CampaignSave.Schema = 2` mantiene compatibilidad aditiva (`fieldOperat
         - **Inferior central (`PartyHealthHUD`):** retratos, nombres y barras verdes en vivo de los **hasta 4 compañeros conectados** (daño, curación, `Abatido` y desconexión sincronizados desde `RealmSession`).
         - **Inferior derecha (`AbilityBarHUD` + `InteractionPromptHUD`):** 4 medallones circulares grandes con barrido radial de cooldown y marco dorado luminoso en la definitiva, prompt contextual `[E] Interactuar / Hablar con ...`, píldora de cargas curativas (`x3`) y menú compacto `Esc` de sala.
      3. Entregar **capturas reales desde Unity** en **`1920 × 1080`**, **`2560 × 1440`** y **`1366 × 768`** (incluyendo vista con escuadra conectada y misión activa) en `docs/evidence/tarea18/` para la auditoría visual directa de Antigravity frente a `gameplay_hud_reference.jpg`, junto con pruebas locales, LAN y Relay con `0` errores.
+
+## TASK_18 — HUD Premium
+
+- **Estado.** `IN_REVIEW` en `feature/tarea-18-hud-premium`, sobre `edee41b`.
+- **Alcance.** HUD modular uGUI/TMP con mapas cenitales horneados, datos de campaña y estado de combate replicado. Instalado en Mundo Ooo, las cuatro escenas regionales y el Santuario.
+- **Evidencia.** [Capturas y registros por participante](evidence/tarea18/results.json).
+- **QA.** Windows local, LAN con cinco jugadores y Unity Relay con dos. Cero errores de juego y cero advertencias de fuentes TMP observados por la sonda.
+- **Capturas.** 1366 × 768 local, 1920 × 1080 con cuatro compañeros y 2560 × 1440 renderizada por Unity a 2× con la misma escuadra.

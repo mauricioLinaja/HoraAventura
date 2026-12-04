@@ -1,0 +1,135 @@
+{
+  "unity": "6000.5.6f1",
+  "build": "Succeeded:0:0",
+  "runtime": {
+    "local": {
+      "validated": true,
+      "participantCount": 1,
+      "peers": [
+        {
+          "mode": "local",
+          "seat": 0,
+          "failure": null,
+          "steps": [
+            "Misión (1/1), retrato local, minimapa, bindings y 0 tarjetas reales",
+            "Medición 1,2 s: 24,9 FPS; GC frame global 40 B; HUD.Update última muestra 276800 ns",
+            "Captura Unity 1366x768, render x1",
+            "Zoom y barrido radial activos"
+          ],
+          "errors": []
+        }
+      ]
+    },
+    "lan": {
+      "validated": true,
+      "participantCount": 5,
+      "peers": [
+        {
+          "mode": "lan",
+          "seat": 0,
+          "failure": null,
+          "steps": [
+            "Misión (1/1), retrato local, minimapa, bindings y 4 tarjetas reales",
+            "Medición 1,2 s: 11,3 FPS; GC frame global 797 B; HUD.Update última muestra 594000 ns",
+            "Captura Unity 1920x1080, render x1",
+            "Captura Unity 2560x1440, render x2",
+            "Captura Unity 1920x1080, render x1",
+            "Daño, curación, abatido y desconexión observados",
+            "Zoom y barrido radial activos"
+          ],
+          "errors": []
+        },
+        {
+          "mode": "lan",
+          "seat": 1,
+          "failure": null,
+          "steps": [
+            "Misión (1/1), retrato local, minimapa, bindings y 4 tarjetas reales",
+            "Daño, curación y abatido replicados al cliente"
+          ],
+          "errors": []
+        },
+        {
+          "mode": "lan",
+          "seat": 2,
+          "failure": null,
+          "steps": [
+            "Misión (1/1), retrato local, minimapa, bindings y 4 tarjetas reales"
+          ],
+          "errors": []
+        },
+        {
+          "mode": "lan",
+          "seat": 3,
+          "failure": null,
+          "steps": [
+            "Misión (1/1), retrato local, minimapa, bindings y 4 tarjetas reales"
+          ],
+          "errors": []
+        },
+        {
+          "mode": "lan",
+          "seat": 4,
+          "failure": null,
+          "steps": [
+            "Misión (1/1), retrato local, minimapa, bindings y 4 tarjetas reales"
+          ],
+          "errors": []
+        }
+      ]
+    },
+    "relay": {
+      "validated": true,
+      "participantCount": 2,
+      "peers": [
+        {
+          "mode": "relay",
+          "seat": 0,
+          "failure": null,
+          "steps": [
+            "Misión (1/1), retrato local, minimapa, bindings y 1 tarjetas reales",
+            "Daño, curación, abatido y desconexión observados",
+            "Zoom y barrido radial activos"
+          ],
+          "errors": []
+        },
+        {
+          "mode": "relay",
+          "seat": 1,
+          "failure": null,
+          "steps": [
+            "Misión (1/1), retrato local, minimapa, bindings y 1 tarjetas reales",
+            "Daño, curación y abatido replicados al cliente"
+          ],
+          "errors": []
+        }
+      ]
+    }
+  },
+  "screenshots": {
+    "local-1366x768.png": {
+      "width": 1366,
+      "height": 768,
+      "mode": "local",
+      "supersampling": 1
+    },
+    "escuadra-1920x1080.png": {
+      "width": 1920,
+      "height": 1080,
+      "mode": "lan",
+      "supersampling": 1
+    },
+    "escuadra-2560x1440.png": {
+      "width": 2560,
+      "height": 1440,
+      "mode": "lan",
+      "supersampling": 2
+    },
+    "menu-1920x1080.png": {
+      "width": 1920,
+      "height": 1080,
+      "mode": "lan",
+      "supersampling": 1
+    }
+  }
+}

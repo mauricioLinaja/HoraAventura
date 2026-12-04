@@ -46,13 +46,39 @@ namespace HoraAventura
         private float energy = 3f;
         private int charges = 3;
         internal bool IsAuthoritative => authority;
+        internal bool IsLocal => localActor;
+        internal string HeroLabel => characters[characterIndex].label;
+        internal float CompassYaw => orbitCamera ? orbitCamera.Yaw : transform.eulerAngles.y;
+        internal string CurrentRealmLabel
+        {
+            get
+            {
+                if (!streamer && orbitCamera) streamer = orbitCamera.GetComponent<RegionalStreamer>();
+                return streamer ? streamer.RealmAt(transform.position) : realmName;
+            }
+        }
+        private RegionalStreamer streamer;
+        internal InputActionAsset HudControls => localControls;
+        internal string InteractionHint => NearbyDowned() ? "Reanimar compañero" :
+            target && target.CanInteract ? target.InteractionLabel : null;
+        internal float HudCooldown(CombatCommand command)
+        {
+            if (authority) return combat.Remaining(command);
+            return command switch
+            {
+                CombatCommand.Basic => replica.basic,
+                CombatCommand.Special => replica.special,
+                CombatCommand.Ability => replica.ability,
+                _ => replica.ultimate
+            };
+        }
         public HeroProgress Progress => QuestCampaign.Current.Progress(characterIndex);
         public float DodgeEnergy => authority ? energy : replica.energy;
         public int HealingCharges => authority ? charges : replica.charges;
         public int MaximumHealth => authority ? combat.Health.Maximum : replica.maxHealth;
-        public int CurrentHealth => CurrentFrame.health;
+        public int CurrentHealth => authority ? combat.Health.Current : replica.health;
         public const int EnergySegments = 3;
-        public float UltimateCharge => combat.UltimateCharge(ultimateRemaining: CurrentFrame.ultimate);
+        public float UltimateCharge => combat.UltimateCharge(HudCooldown(CombatCommand.Ultimate));
         internal void RefillSupplies()
         {
             if (!authority || (charges == 3 && energy >= 3f)) return;
@@ -142,7 +168,7 @@ namespace HoraAventura
 
         internal RealmInput ReadFrame()
         {
-            if (FinalBattle.LocksControls) return default;
+            if (FinalBattle.LocksControls || GameplayHUDController.MenuOpen) return default;
             if (!localControls) return default;
             var mouseDelta = aim.IsPressed() ? mouse.ReadValue<Vector2>() : Vector2.zero;
             orbitCamera.Orbit(mouseDelta, orbit.ReadValue<Vector2>(), Time.deltaTime);
@@ -151,7 +177,7 @@ namespace HoraAventura
             if (jump.WasPressedThisFrame()) frame.Buttons |= PlayerButtons.Jump;
             if (dodge.WasPressedThisFrame()) frame.Buttons |= PlayerButtons.Dodge;
             if (reset.WasPressedThisFrame()) frame.Buttons |= PlayerButtons.Reset;
-            if (basic.WasPressedThisFrame()) frame.Buttons |= PlayerButtons.Basic;
+            if (basic.WasPressedThisFrame() && !GameplayHUDController.PointerOverHUD) frame.Buttons |= PlayerButtons.Basic;
             if (special.WasPressedThisFrame()) frame.Buttons |= PlayerButtons.Special;
             if (ability.WasPressedThisFrame()) frame.Buttons |= PlayerButtons.Ability;
             if (ultimate.WasPressedThisFrame()) frame.Buttons |= PlayerButtons.Ultimate;
@@ -235,6 +261,7 @@ namespace HoraAventura
                 maxHealth = combat.Health.Maximum,
                 energy = energy, charges = charges,
                 action = combat.Action,
+                basic = combat.Remaining(CombatCommand.Basic),
                 special = combat.Remaining(CombatCommand.Special),
                 ability = combat.Remaining(CombatCommand.Ability),
                 ultimate = combat.Remaining(CombatCommand.Ultimate),
@@ -328,34 +355,5 @@ namespace HoraAventura
             return false;
         }
 
-        private void OnGUI()
-        {
-            if (!localActor || !animator) return;
-            GUILayout.BeginArea(new Rect(16, 16, 390, combat ? 206 : 170), GUI.skin.box);
-            var streamer = orbitCamera.GetComponent<RegionalStreamer>();
-            GUILayout.Label($"{(streamer ? streamer.CurrentRealm : realmName)} · {characters[characterIndex].label}");
-            GUILayout.Label("WASD mover  ·  Mayús correr  ·  Espacio saltar  ·  Ctrl esquivar");
-            GUILayout.Label("Ratón derecho / flechas cámara  ·  R reaparecer");
-            foreach (var portal in portals)
-            {
-                var delta = portal.transform.position - transform.position;
-                var local = Quaternion.AngleAxis(-orbitCamera.Yaw, Vector3.up) * delta;
-                float bearing = Mathf.Atan2(local.x, local.z) * Mathf.Rad2Deg;
-                string direction = Mathf.Abs(bearing) < 35f ? "↑" : Mathf.Abs(bearing) > 145f ? "↓" : bearing < 0f ? "←" : "→";
-                GUILayout.Label($"{direction} {portal.DestinationName} · {new Vector2(delta.x, delta.z).magnitude:0} m");
-            }
-            if (combat)
-            {
-                var status = authority ? CaptureFrame() : replica;
-                GUILayout.Label($"Salud {status.health}/{status.maxHealth} · {status.action}");
-                GUILayout.Label($"Niv. {Progress.Level} · XP {Progress.CurrentLevelExperience}/100 · H curar x{HealingCharges} · Energía {DodgeEnergy:0.0}/3");
-                GUILayout.Label($"Clic izq. básico/ combo · Q especial {status.special:0.0}");
-                GUILayout.Label($"F habilidad {status.ability:0.0} · G definitiva {status.ultimate:0.0}");
-            }
-            if (NearbyDowned()) GUILayout.Label("E / X (mando) · Reanimar compañero");
-            else if (target) GUILayout.Label($"E / X (mando) · {target.InteractionLabel}");
-            GUILayout.EndArea();
-            QuestCampaign.Current.DrawJournal();
-        }
     }
 }

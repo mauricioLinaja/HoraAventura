@@ -28,7 +28,7 @@ namespace HoraAventura
         public static PlayerCombat LocalActor => Current && Current.local ? Current.local.Combat : null;
 
         private const string InputMessage = "hora.input.1";
-        private const string FrameMessage = "hora.realm.8";
+        private const string FrameMessage = "hora.realm.9";
         private const string CampaignMessage = "hora.campaign.1";
         private const string DialogueMessage = "hora.dialogue.1";
         private readonly Dictionary<ulong, Peer> peers = new Dictionary<ulong, Peer>(Capacity);
@@ -66,6 +66,18 @@ namespace HoraAventura
         private uint sequence, received, inputSequence;
         private RealmInput pending;
         private DialogueFrame dialogue;
+        internal DialogueFrame GameplayDialogue => dialogue;
+        internal static bool TryGetActor(int slot, out RealmPlayer player)
+        {
+            player = null;
+            return Current && Current.models.TryGetValue(slot, out player) && player;
+        }
+        internal string GameplayAlias(int slot)
+        {
+            foreach (var player in LobbyView.players)
+                if (player.slot == slot) return player.alias;
+            return null;
+        }
         public string RoomCode { get; private set; } = "";
         public string StatusText { get; private set; } = "";
         internal double GameClock => manager.ServerTime.Time;
@@ -92,7 +104,7 @@ namespace HoraAventura
                 EnableSceneManagement = true,
                 TickRate = 30,
                 PlayerPrefab = null,
-                ProtocolVersion = 8
+                ProtocolVersion = 9
             };
             manager.ConnectionApprovalCallback += Approve;
             manager.OnServerStarted += RegisterServer;
@@ -518,6 +530,7 @@ namespace HoraAventura
                 writer.WriteValueSafe(player.energy);
                 writer.WriteValueSafe(player.downed);
                 WriteMotion(writer, player.motion);
+                writer.WriteValueSafe(player.basic);
                 writer.WriteValueSafe(player.special);
                 writer.WriteValueSafe(player.ability);
                 writer.WriteValueSafe(player.ultimate);
@@ -602,6 +615,7 @@ namespace HoraAventura
                 reader.ReadValueSafe(out float energy);
                 reader.ReadValueSafe(out bool downed);
                 var motion = ReadMotion(reader);
+                reader.ReadValueSafe(out float basic);
                 reader.ReadValueSafe(out float special);
                 reader.ReadValueSafe(out float ability);
                 reader.ReadValueSafe(out float ultimate);
@@ -611,7 +625,7 @@ namespace HoraAventura
                 Actor(slot, slot == ownSlot, false).ApplyFrame(new PlayerFrame
                 {
                     slot = slot, health = health, motion = motion, action = action, downed = downed, maxHealth = maxHealth, charges = charges, energy = energy,
-                    special = special, ability = ability, ultimate = ultimate
+                    basic = basic, special = special, ability = ability, ultimate = ultimate
                 });
             }
             for (int slot = 0; slot < Capacity; slot++)
@@ -674,21 +688,5 @@ namespace HoraAventura
             .Where(n => n.OperationalStatus == OperationalStatus.Up).SelectMany(n => n.GetIPProperties().UnicastAddresses)
             .Select(a => a.Address).FirstOrDefault(a => IsPrivate(a) && !IPAddress.IsLoopback(a))?.ToString() ?? "127.0.0.1";
 
-        private void OnGUI()
-        {
-            if (InLobby) return;
-            if (!InRoom) return;
-            GUILayout.BeginArea(new Rect(Screen.width - 296, Screen.height - 116, 280, 101), GUI.skin.box);
-            GUILayout.Label((IsHost ? "Host" : "Cliente") + $" · {PlayerCount}/{Capacity} jugadores");
-            if (IsHost && RoomCode.Length > 0 && GUILayout.Button("Copiar código · " + RoomCode)) GUIUtility.systemCopyBuffer = RoomCode;
-            if (GUILayout.Button("Salir de la sala")) _ = Leave();
-            GUILayout.EndArea();
-            if (dialogue == null) return;
-            GUILayout.BeginArea(new Rect(16, 319, 390, 95), GUI.skin.box);
-            GUILayout.Label(dialogue.speaker);
-            GUILayout.Label(dialogue.line);
-            if (!string.IsNullOrEmpty(dialogue.prompt)) GUILayout.Label("E · " + dialogue.prompt);
-            GUILayout.EndArea();
-        }
     }
 }
