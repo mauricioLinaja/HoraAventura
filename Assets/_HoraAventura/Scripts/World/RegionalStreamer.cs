@@ -32,6 +32,9 @@ namespace HoraAventura
         }
 
         private Camera view;
+        private float originalFarClip;
+        private const float FarClip = 520f;
+        private const float DetailRange = 145f;
         private Cell[] cells;
         private float nextCull;
         private Color originalFog, originalAmbient;
@@ -57,9 +60,11 @@ namespace HoraAventura
         private void OnEnable()
         {
             view = GetComponent<Camera>();
+            originalFarClip = view.farClipPlane;
+            view.farClipPlane = Mathf.Min(originalFarClip, FarClip);
             var distances = new float[32];
             for (int i = 0; i < distances.Length; i++)
-                if ((detailLayers.value & (1 << i)) != 0) distances[i] = detailDistance;
+                if ((detailLayers.value & (1 << i)) != 0) distances[i] = Mathf.Min(detailDistance, DetailRange);
             view.layerCullDistances = distances;
             if (SystemInfo.graphicsDeviceType != GraphicsDeviceType.Null)
             {
@@ -84,12 +89,12 @@ namespace HoraAventura
                 nextCull = Time.unscaledTime + .25f;
                 foreach (var cell in cells)
                 {
-                    float radius = detailDistance + (cell.Hidden ? 0f : 8f);
+                    float radius = Mathf.Min(detailDistance, DetailRange) + (cell.Hidden ? 0f : 8f);
                     bool hide = cell.Bounds.SqrDistance(position) > radius * radius;
                     if (hide == cell.Hidden) continue;
                     cell.Hidden = hide;
                     foreach (var renderer in cell.Renderers)
-                        if (renderer) renderer.forceRenderingOff = hide;
+                        if (renderer) renderer.enabled = !hide;
                 }
             }
             var fog = neutralFog;
@@ -123,7 +128,10 @@ namespace HoraAventura
                 {
                     var bounds = renderer.bounds;
                     var size = bounds.size;
-                    if (!renderer.enabled || Mathf.Max(size.x, size.y, size.z) >= 32f) continue;
+                    if (!renderer.enabled) continue;
+                    bool batch = renderer.transform.parent && renderer.transform.parent.name == "Lotes opacos";
+                    bool detail = (detailLayers.value & (1 << renderer.gameObject.layer)) != 0;
+                    if (!batch && !detail && Mathf.Max(size.x,size.y,size.z) >= 32f) continue;
                     var key = new Vector2Int(Mathf.FloorToInt(bounds.center.x / 48f), Mathf.FloorToInt(bounds.center.z / 48f));
                     if (!groups.TryGetValue(key, out var cell))
                     {
@@ -148,8 +156,9 @@ namespace HoraAventura
                     if (!cell.Hidden) continue;
                     cell.Hidden = false;
                     foreach (var renderer in cell.Renderers)
-                        if (renderer) renderer.forceRenderingOff = false;
+                        if (renderer) renderer.enabled = true;
                 }
+            if (view) view.farClipPlane = originalFarClip;
             RenderSettings.fogColor = originalFog;
             RenderSettings.ambientLight = originalAmbient;
             RenderSettings.fogDensity = originalDensity;

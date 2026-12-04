@@ -142,11 +142,13 @@ namespace HoraAventura
                         markers.Add(new MinimapMarker(teammate.transform.position, 1, slot));
             markers.AddRange(fixedMarkers);
             status.Refresh(local, activePosition, currentMap);
-            compass.Refresh(local.CompassYaw, origin, markers);
+            bool mapOpen = map.Open;
+            compass.Show(!mapOpen);
+            if (!mapOpen) compass.Refresh(local.CompassYaw, origin, markers);
             map.Refresh(local, currentMap, FinalBattle.Current ? currentMap : worldMap, markers);
             party.Refresh(local);
             abilities.Refresh(local);
-            prompt.Refresh(local, RealmSession.InRoom ? RealmSession.Current.GameplayDialogue : dialogue, trackedBoss);
+            prompt.Refresh(local, RealmSession.InRoom ? RealmSession.Current.GameplayDialogue : dialogue, trackedBoss, mapOpen);
         }
 
         private void CollectWorld(Vector3 position)

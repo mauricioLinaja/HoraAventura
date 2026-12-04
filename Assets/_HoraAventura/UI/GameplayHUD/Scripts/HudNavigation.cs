@@ -45,6 +45,8 @@ namespace HoraAventura
             ui.Art(root, "Heading needle", TC, 0, -31, 21, 21, ui.Theme.ornament, ui.Theme.gold);
         }
 
+        internal void Show(bool visible) => root.gameObject.SetActive(visible);
+
         internal void Refresh(float yaw, Vector3 origin, List<MinimapMarker> markers)
         {
             for (int i = 0; i < directions.Length; i++)

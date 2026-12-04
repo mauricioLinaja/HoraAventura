@@ -1864,3 +1864,9 @@ APPROVED
 ### RESULTADO FINAL
 
 **APPROVED.** El HUD Premium reproduce fielmente la distribución, la jerarquía y el estilo de `gameplay_hud_reference.jpg` con datos reales y sincronización multijugador. Se autoriza la **TAREA 19**.
+
+## TASK_19 · Entrega de Codex
+
+- **Estado.** IN_REVIEW en `feature/tarea-19-optimizacion-integral`, sobre `051eef9`. Los objetivos pendientes se detallan en la matriz de QA.
+- **Cambios.** Geometría opaca agrupada y recorte visual local. La brújula y la barra del jefe se ocultan mientras está abierto Mapa de Ooo.
+- **Evidencia.** [Resultados de QA](TEST_RESULTS.md#tarea-19--optimización-integral) · [Métricas de 1080p y comparación histórica](evidence/tarea19/rendimiento.csv).

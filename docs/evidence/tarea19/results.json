@@ -1,0 +1,1116 @@
+{
+  "build": "Succeeded:0:0",
+  "batches": [
+    {
+      "realm": "Reino de Fuego",
+      "eligible": 498,
+      "sources": 463,
+      "batches": 81
+    },
+    {
+      "realm": "Reino Dulce",
+      "eligible": 67,
+      "sources": 49,
+      "batches": 19
+    },
+    {
+      "realm": "Reino Helado",
+      "eligible": 1,
+      "sources": 0,
+      "batches": 0
+    },
+    {
+      "realm": "Nocheosfera",
+      "eligible": 1429,
+      "sources": 1366,
+      "batches": 189
+    }
+  ],
+  "runs": {
+    "perf-1": {
+      "buildRun": "task19qa6",
+      "validated": true,
+      "participants": 1,
+      "peers": [
+        {
+          "mode": "perf",
+          "seat": 0,
+          "total": 1,
+          "failure": null,
+          "steps": [
+            "Captura mapa-1080p",
+            "Modal M oculta y restaura brújula y jefe",
+            "Captura fuego-1080p",
+            "Captura grieta-1080p",
+            "Captura santuario-1080p"
+          ],
+          "errors": [],
+          "metrics": [
+            {
+              "location": "Reino Dulce",
+              "frames": 120,
+              "fps": 100.89077352061639,
+              "p95": 13.03509809076786,
+              "cpu": 9.861987500000001,
+              "gpu": 4.824593964912279,
+              "gc": 4199.15,
+              "memMiB": 771.6738019386927,
+              "drawCalls": 2447.733333333333,
+              "setPass": 73.175,
+              "batches": null
+            },
+            {
+              "location": "Reino Helado",
+              "frames": 120,
+              "fps": 142.5751662746989,
+              "p95": 9.316504001617432,
+              "cpu": 6.128533333333335,
+              "gpu": 5.107437714285715,
+              "gc": 4039.9166666666665,
+              "memMiB": 778.567122220993,
+              "drawCalls": 920.2666666666667,
+              "setPass": 58.50833333333333,
+              "batches": null
+            },
+            {
+              "location": "Reino de Fuego",
+              "frames": 120,
+              "fps": 124.91833414324769,
+              "p95": 9.477997198700905,
+              "cpu": 7.210192500000001,
+              "gpu": 5.5261618924731195,
+              "gc": 4406.716666666666,
+              "memMiB": 789.2918563763301,
+              "drawCalls": 1830.0416666666667,
+              "setPass": 63.05833333333333,
+              "batches": null
+            },
+            {
+              "location": "Nocheosfera",
+              "frames": 120,
+              "fps": 121.01108430010893,
+              "p95": 9.481505490839481,
+              "cpu": 7.478090833333329,
+              "gpu": 5.758699402298849,
+              "gc": 4040.85,
+              "memMiB": 806.8109719038009,
+              "drawCalls": 2015.325,
+              "setPass": 69.625,
+              "batches": null
+            },
+            {
+              "location": "Cruce",
+              "frames": 120,
+              "fps": 130.98922297658538,
+              "p95": 8.891496807336807,
+              "cpu": 7.197776666666665,
+              "gpu": 5.058623311827958,
+              "gc": 3967.7166666666667,
+              "memMiB": 819.1944537480672,
+              "drawCalls": 1577.7416666666666,
+              "setPass": 70.40833333333333,
+              "batches": null
+            },
+            {
+              "location": "Grieta activa",
+              "frames": 120,
+              "fps": 148.41316561528106,
+              "p95": 8.256002329289913,
+              "cpu": 6.068135000000002,
+              "gpu": 4.4456297411764725,
+              "gc": 4007.383333333333,
+              "memMiB": 818.7173720598221,
+              "drawCalls": 622.4583333333334,
+              "setPass": 60.5,
+              "batches": null
+            },
+            {
+              "location": "Puente de Caramelo",
+              "frames": 120,
+              "fps": 137.80594894116382,
+              "p95": 8.918196894228458,
+              "cpu": 7.171084166666666,
+              "gpu": 3.6534068965517235,
+              "gc": 3975.7166666666667,
+              "memMiB": 823.8179049730301,
+              "drawCalls": 906.3833333333333,
+              "setPass": 63.46666666666667,
+              "batches": null
+            },
+            {
+              "location": "Calzada de Escarcha",
+              "frames": 120,
+              "fps": 123.04696338987098,
+              "p95": 9.945004247128963,
+              "cpu": 8.14324,
+              "gpu": 4.061254620689656,
+              "gc": 4041.5833333333335,
+              "memMiB": 831.6281350851059,
+              "drawCalls": 1233.6333333333334,
+              "setPass": 63.46666666666667,
+              "batches": null
+            },
+            {
+              "location": "Viaducto de Brasas",
+              "frames": 120,
+              "fps": 119.48732730291363,
+              "p95": 10.633000172674656,
+              "cpu": 8.217749166666668,
+              "gpu": 4.115907368421053,
+              "gc": 4041.5833333333335,
+              "memMiB": 831.8957999547323,
+              "drawCalls": 1238.5916666666667,
+              "setPass": 63.46666666666667,
+              "batches": null
+            },
+            {
+              "location": "Puente del Umbral",
+              "frames": 120,
+              "fps": 116.27507001644413,
+              "p95": 11.661096476018429,
+              "cpu": 8.401386666666669,
+              "gpu": 4.586998605504586,
+              "gc": 4107.45,
+              "memMiB": 831.656250222524,
+              "drawCalls": 1563.8583333333333,
+              "setPass": 63.46666666666667,
+              "batches": null
+            },
+            {
+              "location": "Paso Dulce-Helado",
+              "frames": 120,
+              "fps": 166.87871925885298,
+              "p95": 7.719500921666622,
+              "cpu": 5.841567500000001,
+              "gpu": 2.9103238095238098,
+              "gc": 3909.85,
+              "memMiB": 830.2067685842514,
+              "drawCalls": 255.85,
+              "setPass": 55.53333333333333,
+              "batches": null
+            },
+            {
+              "location": "Paso Térmico",
+              "frames": 120,
+              "fps": 150.4585975665316,
+              "p95": 8.310098201036453,
+              "cpu": 6.545871666666665,
+              "gpu": 3.368786201834864,
+              "gc": 4041.5833333333335,
+              "memMiB": 831.0327467997869,
+              "drawCalls": 705.075,
+              "setPass": 57.516666666666666,
+              "batches": null
+            },
+            {
+              "location": "Abismo Ígneo",
+              "frames": 120,
+              "fps": 166.99625062632495,
+              "p95": 6.887500174343586,
+              "cpu": 5.493504166666667,
+              "gpu": 3.7604219259259266,
+              "gc": 3909.85,
+              "memMiB": 832.0409072796504,
+              "drawCalls": 502.775,
+              "setPass": 57.516666666666666,
+              "batches": null
+            },
+            {
+              "location": "Sendero Sombrío",
+              "frames": 120,
+              "fps": 93.91930420947419,
+              "p95": 14.445698820054531,
+              "cpu": 10.595174166666672,
+              "gpu": 4.453397333333332,
+              "gc": 4173.316666666667,
+              "memMiB": 846.1298999706904,
+              "drawCalls": 2127.125,
+              "setPass": 65.45,
+              "batches": null
+            },
+            {
+              "location": "Santuario",
+              "frames": 120,
+              "fps": 167.66649288664675,
+              "p95": 7.271598558872938,
+              "cpu": 4.162005,
+              "gpu": 4.624369509433962,
+              "gc": 3875.05,
+              "memMiB": 472.8044729868571,
+              "drawCalls": 545.4166666666666,
+              "setPass": 63.46666666666667,
+              "batches": null
+            }
+          ],
+          "bridgeWalks": [],
+          "bandwidth": null,
+          "gpu": "NVIDIA GeForce GTX 1650",
+          "resolution": "1920x1080"
+        }
+      ]
+    },
+    "local-1": {
+      "buildRun": "task19qa5",
+      "validated": true,
+      "participants": 1,
+      "peers": [
+        {
+          "mode": "local",
+          "seat": 0,
+          "total": 1,
+          "failure": null,
+          "steps": [
+            "FronterasCerradas",
+            "Purificacion-dulce.gomita-amarillo-corrupta",
+            "Grieta0",
+            "ParcialHost",
+            "Grieta1",
+            "Grieta2",
+            "Purificacion-dulce.guardian-chicle",
+            "Parcial",
+            "Sellos",
+            "OchoPuentes",
+            "Repartidos",
+            "Fase1",
+            "Fase2",
+            "Fase3",
+            "Fase4",
+            "Victoria",
+            "Regreso"
+          ],
+          "errors": [],
+          "metrics": [],
+          "bridgeWalks": [
+            {
+              "bridge": "Puente de Caramelo",
+              "segments": 3,
+              "metres": 597.00885
+            },
+            {
+              "bridge": "Calzada de Escarcha",
+              "segments": 3,
+              "metres": 681.0777
+            },
+            {
+              "bridge": "Viaducto de Brasas",
+              "segments": 3,
+              "metres": 567.9422
+            },
+            {
+              "bridge": "Puente del Umbral",
+              "segments": 3,
+              "metres": 575.8311
+            },
+            {
+              "bridge": "Paso Dulce-Helado",
+              "segments": 5,
+              "metres": 1030.39563
+            },
+            {
+              "bridge": "Paso Térmico",
+              "segments": 6,
+              "metres": 1347.567
+            },
+            {
+              "bridge": "Abismo Ígneo",
+              "segments": 5,
+              "metres": 1000.60626
+            },
+            {
+              "bridge": "Sendero Sombrío",
+              "segments": 6,
+              "metres": 1463.413
+            }
+          ],
+          "bandwidth": null,
+          "gpu": "Null Device",
+          "resolution": "1422x693"
+        }
+      ]
+    },
+    "lan-1": {
+      "buildRun": "task19qa4",
+      "validated": true,
+      "participants": 1,
+      "peers": [
+        {
+          "mode": "lan",
+          "seat": 0,
+          "total": 1,
+          "failure": null,
+          "steps": [
+            "FronterasCerradas",
+            "Purificacion-dulce.gomita-amarillo-corrupta",
+            "Grieta0",
+            "ParcialHost",
+            "Grieta1",
+            "Grieta2",
+            "Purificacion-dulce.guardian-chicle",
+            "Parcial",
+            "Sellos",
+            "Repartidos",
+            "Fase1",
+            "Fase2",
+            "Fase3",
+            "Fase4",
+            "Victoria",
+            "Regreso",
+            "LobbyFinal"
+          ],
+          "errors": [],
+          "metrics": [],
+          "bridgeWalks": [],
+          "bandwidth": null,
+          "gpu": "Null Device",
+          "resolution": "1422x693"
+        }
+      ]
+    },
+    "lan-2": {
+      "buildRun": "task19qa4",
+      "validated": true,
+      "participants": 2,
+      "peers": [
+        {
+          "mode": "lan",
+          "seat": 0,
+          "total": 2,
+          "failure": null,
+          "steps": [
+            "FronterasCerradas",
+            "Purificacion-dulce.gomita-amarillo-corrupta",
+            "Grieta0",
+            "ParcialHost",
+            "Grieta1",
+            "Grieta2",
+            "Purificacion-dulce.guardian-chicle",
+            "Parcial",
+            "Sellos",
+            "Repartidos",
+            "ReanimacionHost",
+            "PlazaLiberada",
+            "Fase1",
+            "Fase2",
+            "Fase3",
+            "Fase4",
+            "Victoria",
+            "Regreso",
+            "LobbyFinal"
+          ],
+          "errors": [],
+          "metrics": [],
+          "bridgeWalks": [],
+          "bandwidth": null,
+          "gpu": "Null Device",
+          "resolution": "1422x693"
+        },
+        {
+          "mode": "lan",
+          "seat": 1,
+          "total": 2,
+          "failure": null,
+          "steps": [
+            "FronterasCerradas",
+            "Parcial",
+            "Sellos",
+            "Repartidos",
+            "Abatido",
+            "Reanimado",
+            "ClienteSalio",
+            "Reingreso",
+            "Fase1",
+            "Fase2",
+            "Fase3",
+            "Fase4",
+            "Victoria",
+            "Regreso",
+            "LobbyFinal"
+          ],
+          "errors": [],
+          "metrics": [],
+          "bridgeWalks": [],
+          "bandwidth": null,
+          "gpu": "Null Device",
+          "resolution": "1422x693"
+        }
+      ]
+    },
+    "lan-3": {
+      "buildRun": "task19qa4",
+      "validated": true,
+      "participants": 3,
+      "peers": [
+        {
+          "mode": "lan",
+          "seat": 0,
+          "total": 3,
+          "failure": null,
+          "steps": [
+            "FronterasCerradas",
+            "Purificacion-dulce.gomita-amarillo-corrupta",
+            "Grieta0",
+            "ParcialHost",
+            "Grieta1",
+            "Grieta2",
+            "Purificacion-dulce.guardian-chicle",
+            "Parcial",
+            "Sellos",
+            "Repartidos",
+            "ReanimacionHost",
+            "PlazaLiberada",
+            "Fase1",
+            "Fase2",
+            "Fase3",
+            "Fase4",
+            "Victoria",
+            "Regreso",
+            "LobbyFinal"
+          ],
+          "errors": [],
+          "metrics": [],
+          "bridgeWalks": [],
+          "bandwidth": null,
+          "gpu": "Null Device",
+          "resolution": "1422x693"
+        },
+        {
+          "mode": "lan",
+          "seat": 1,
+          "total": 3,
+          "failure": null,
+          "steps": [
+            "FronterasCerradas",
+            "Parcial",
+            "Sellos",
+            "Repartidos",
+            "Abatido",
+            "Reanimado",
+            "ClienteSalio",
+            "Reingreso",
+            "Fase1",
+            "Fase2",
+            "Fase3",
+            "Fase4",
+            "Victoria",
+            "Regreso",
+            "LobbyFinal"
+          ],
+          "errors": [],
+          "metrics": [],
+          "bridgeWalks": [],
+          "bandwidth": null,
+          "gpu": "Null Device",
+          "resolution": "1422x693"
+        },
+        {
+          "mode": "lan",
+          "seat": 2,
+          "total": 3,
+          "failure": null,
+          "steps": [
+            "FronterasCerradas",
+            "Parcial",
+            "Sellos",
+            "Repartidos",
+            "Fase1",
+            "Fase2",
+            "Fase3",
+            "Fase4",
+            "Victoria",
+            "Regreso",
+            "LobbyFinal"
+          ],
+          "errors": [],
+          "metrics": [],
+          "bridgeWalks": [],
+          "bandwidth": null,
+          "gpu": "Null Device",
+          "resolution": "1422x693"
+        }
+      ]
+    },
+    "lan-4": {
+      "buildRun": "task19qa4",
+      "validated": true,
+      "participants": 4,
+      "peers": [
+        {
+          "mode": "lan",
+          "seat": 0,
+          "total": 4,
+          "failure": null,
+          "steps": [
+            "FronterasCerradas",
+            "Purificacion-dulce.gomita-amarillo-corrupta",
+            "Grieta0",
+            "ParcialHost",
+            "Grieta1",
+            "Grieta2",
+            "Purificacion-dulce.guardian-chicle",
+            "Parcial",
+            "Sellos",
+            "Repartidos",
+            "ReanimacionHost",
+            "PlazaLiberada",
+            "Fase1",
+            "Fase2",
+            "Fase3",
+            "Fase4",
+            "Victoria",
+            "Regreso",
+            "LobbyFinal"
+          ],
+          "errors": [],
+          "metrics": [],
+          "bridgeWalks": [],
+          "bandwidth": null,
+          "gpu": "Null Device",
+          "resolution": "1422x693"
+        },
+        {
+          "mode": "lan",
+          "seat": 1,
+          "total": 4,
+          "failure": null,
+          "steps": [
+            "FronterasCerradas",
+            "Parcial",
+            "Sellos",
+            "Repartidos",
+            "Abatido",
+            "Reanimado",
+            "ClienteSalio",
+            "Reingreso",
+            "Fase1",
+            "Fase2",
+            "Fase3",
+            "Fase4",
+            "Victoria",
+            "Regreso",
+            "LobbyFinal"
+          ],
+          "errors": [],
+          "metrics": [],
+          "bridgeWalks": [],
+          "bandwidth": null,
+          "gpu": "Null Device",
+          "resolution": "1422x693"
+        },
+        {
+          "mode": "lan",
+          "seat": 2,
+          "total": 4,
+          "failure": null,
+          "steps": [
+            "FronterasCerradas",
+            "Parcial",
+            "Sellos",
+            "Repartidos",
+            "Fase1",
+            "Fase2",
+            "Fase3",
+            "Fase4",
+            "Victoria",
+            "Regreso",
+            "LobbyFinal"
+          ],
+          "errors": [],
+          "metrics": [],
+          "bridgeWalks": [],
+          "bandwidth": null,
+          "gpu": "Null Device",
+          "resolution": "1422x693"
+        },
+        {
+          "mode": "lan",
+          "seat": 3,
+          "total": 4,
+          "failure": null,
+          "steps": [
+            "FronterasCerradas",
+            "Parcial",
+            "Sellos",
+            "Repartidos",
+            "Fase1",
+            "Fase2",
+            "Fase3",
+            "Fase4",
+            "Victoria",
+            "Regreso",
+            "LobbyFinal"
+          ],
+          "errors": [],
+          "metrics": [],
+          "bridgeWalks": [],
+          "bandwidth": null,
+          "gpu": "Null Device",
+          "resolution": "1422x693"
+        }
+      ]
+    },
+    "lan-5": {
+      "buildRun": "task19qa6",
+      "validated": true,
+      "participants": 5,
+      "peers": [
+        {
+          "mode": "lan",
+          "seat": 0,
+          "total": 5,
+          "failure": null,
+          "steps": [
+            "FronterasCerradas",
+            "Purificacion-dulce.gomita-amarillo-corrupta",
+            "Grieta0",
+            "ParcialHost",
+            "Grieta1",
+            "Grieta2",
+            "Purificacion-dulce.guardian-chicle",
+            "Parcial",
+            "Sellos",
+            "Repartidos",
+            "AnchoBanda",
+            "ReanimacionHost",
+            "PlazaLiberada",
+            "Fase1",
+            "Fase2",
+            "Fase3",
+            "Fase4",
+            "Victoria",
+            "Regreso",
+            "LobbyFinal"
+          ],
+          "errors": [],
+          "metrics": [],
+          "bridgeWalks": [],
+          "bandwidth": {
+            "residents": 55,
+            "players": 5,
+            "seconds": 12.035659790039062,
+            "messages": 1444,
+            "bytes": 2309783,
+            "bytesPerSecond": 191911.62265251298
+          },
+          "gpu": "Null Device",
+          "resolution": "1422x693"
+        },
+        {
+          "mode": "lan",
+          "seat": 1,
+          "total": 5,
+          "failure": null,
+          "steps": [
+            "FronterasCerradas",
+            "Parcial",
+            "Sellos",
+            "Repartidos",
+            "Abatido",
+            "Reanimado",
+            "ClienteSalio",
+            "Reingreso",
+            "Fase1",
+            "Fase2",
+            "Fase3",
+            "Fase4",
+            "Victoria",
+            "Regreso",
+            "LobbyFinal"
+          ],
+          "errors": [],
+          "metrics": [],
+          "bridgeWalks": [],
+          "bandwidth": null,
+          "gpu": "Null Device",
+          "resolution": "1422x693"
+        },
+        {
+          "mode": "lan",
+          "seat": 2,
+          "total": 5,
+          "failure": null,
+          "steps": [
+            "FronterasCerradas",
+            "Parcial",
+            "Sellos",
+            "Repartidos",
+            "Fase1",
+            "Fase2",
+            "Fase3",
+            "Fase4",
+            "Victoria",
+            "Regreso",
+            "LobbyFinal"
+          ],
+          "errors": [],
+          "metrics": [],
+          "bridgeWalks": [],
+          "bandwidth": null,
+          "gpu": "Null Device",
+          "resolution": "1422x693"
+        },
+        {
+          "mode": "lan",
+          "seat": 3,
+          "total": 5,
+          "failure": null,
+          "steps": [
+            "FronterasCerradas",
+            "Parcial",
+            "Sellos",
+            "Repartidos",
+            "Fase1",
+            "Fase2",
+            "Fase3",
+            "Fase4",
+            "Victoria",
+            "Regreso",
+            "LobbyFinal"
+          ],
+          "errors": [],
+          "metrics": [],
+          "bridgeWalks": [],
+          "bandwidth": null,
+          "gpu": "Null Device",
+          "resolution": "1422x693"
+        },
+        {
+          "mode": "lan",
+          "seat": 4,
+          "total": 5,
+          "failure": null,
+          "steps": [
+            "FronterasCerradas",
+            "Parcial",
+            "Sellos",
+            "Repartidos",
+            "Fase1",
+            "Fase2",
+            "Fase3",
+            "Fase4",
+            "Victoria",
+            "Regreso",
+            "LobbyFinal"
+          ],
+          "errors": [],
+          "metrics": [],
+          "bridgeWalks": [],
+          "bandwidth": null,
+          "gpu": "Null Device",
+          "resolution": "1422x693"
+        }
+      ]
+    },
+    "relay-2": {
+      "buildRun": "task19qa4",
+      "validated": true,
+      "participants": 2,
+      "peers": [
+        {
+          "mode": "relay",
+          "seat": 0,
+          "total": 2,
+          "failure": null,
+          "steps": [
+            "FronterasCerradas",
+            "Purificacion-dulce.gomita-amarillo-corrupta",
+            "Grieta0",
+            "ParcialHost",
+            "Grieta1",
+            "Grieta2",
+            "Purificacion-dulce.guardian-chicle",
+            "Parcial",
+            "Sellos",
+            "Repartidos",
+            "ReanimacionHost",
+            "PlazaLiberada",
+            "Fase1",
+            "Fase2",
+            "Fase3",
+            "Fase4",
+            "Victoria",
+            "Regreso",
+            "LobbyFinal"
+          ],
+          "errors": [],
+          "metrics": [],
+          "bridgeWalks": [],
+          "bandwidth": null,
+          "gpu": "Null Device",
+          "resolution": "1422x693"
+        },
+        {
+          "mode": "relay",
+          "seat": 1,
+          "total": 2,
+          "failure": null,
+          "steps": [
+            "FronterasCerradas",
+            "Parcial",
+            "Sellos",
+            "Repartidos",
+            "Abatido",
+            "Reanimado",
+            "ClienteSalio",
+            "Reingreso",
+            "Fase1",
+            "Fase2",
+            "Fase3",
+            "Fase4",
+            "Victoria",
+            "Regreso",
+            "LobbyFinal"
+          ],
+          "errors": [],
+          "metrics": [],
+          "bridgeWalks": [],
+          "bandwidth": null,
+          "gpu": "Null Device",
+          "resolution": "1422x693"
+        }
+      ]
+    },
+    "relay-5": {
+      "buildRun": "task19qa6",
+      "validated": true,
+      "participants": 5,
+      "peers": [
+        {
+          "mode": "relay",
+          "seat": 0,
+          "total": 5,
+          "failure": null,
+          "steps": [
+            "FronterasCerradas",
+            "Purificacion-dulce.gomita-amarillo-corrupta",
+            "Grieta0",
+            "ParcialHost",
+            "Grieta1",
+            "Grieta2",
+            "Purificacion-dulce.guardian-chicle",
+            "Parcial",
+            "Sellos",
+            "Repartidos",
+            "AnchoBanda",
+            "ReanimacionHost",
+            "PlazaLiberada",
+            "Fase1",
+            "Fase2",
+            "Fase3",
+            "Fase4",
+            "Victoria",
+            "Regreso",
+            "LobbyFinal"
+          ],
+          "errors": [],
+          "metrics": [],
+          "bridgeWalks": [],
+          "bandwidth": {
+            "residents": 55,
+            "players": 5,
+            "seconds": 12.010910034179688,
+            "messages": 1432,
+            "bytes": 2281170,
+            "bytesPerSecond": 189924.82613793865
+          },
+          "gpu": "Null Device",
+          "resolution": "1422x693"
+        },
+        {
+          "mode": "relay",
+          "seat": 1,
+          "total": 5,
+          "failure": null,
+          "steps": [
+            "FronterasCerradas",
+            "Parcial",
+            "Sellos",
+            "Repartidos",
+            "Abatido",
+            "Reanimado",
+            "ClienteSalio",
+            "Reingreso",
+            "Fase1",
+            "Fase2",
+            "Fase3",
+            "Fase4",
+            "Victoria",
+            "Regreso",
+            "LobbyFinal"
+          ],
+          "errors": [],
+          "metrics": [],
+          "bridgeWalks": [],
+          "bandwidth": null,
+          "gpu": "Null Device",
+          "resolution": "1422x693"
+        },
+        {
+          "mode": "relay",
+          "seat": 2,
+          "total": 5,
+          "failure": null,
+          "steps": [
+            "FronterasCerradas",
+            "Parcial",
+            "Sellos",
+            "Repartidos",
+            "Fase1",
+            "Fase2",
+            "Fase3",
+            "Fase4",
+            "Victoria",
+            "Regreso",
+            "LobbyFinal"
+          ],
+          "errors": [],
+          "metrics": [],
+          "bridgeWalks": [],
+          "bandwidth": null,
+          "gpu": "Null Device",
+          "resolution": "1422x693"
+        },
+        {
+          "mode": "relay",
+          "seat": 3,
+          "total": 5,
+          "failure": null,
+          "steps": [
+            "FronterasCerradas",
+            "Parcial",
+            "Sellos",
+            "Repartidos",
+            "Fase1",
+            "Fase2",
+            "Fase3",
+            "Fase4",
+            "Victoria",
+            "Regreso",
+            "LobbyFinal"
+          ],
+          "errors": [],
+          "metrics": [],
+          "bridgeWalks": [],
+          "bandwidth": null,
+          "gpu": "Null Device",
+          "resolution": "1422x693"
+        },
+        {
+          "mode": "relay",
+          "seat": 4,
+          "total": 5,
+          "failure": null,
+          "steps": [
+            "FronterasCerradas",
+            "Parcial",
+            "Sellos",
+            "Repartidos",
+            "Fase1",
+            "Fase2",
+            "Fase3",
+            "Fase4",
+            "Victoria",
+            "Regreso",
+            "LobbyFinal"
+          ],
+          "errors": [],
+          "metrics": [],
+          "bridgeWalks": [],
+          "bandwidth": null,
+          "gpu": "Null Device",
+          "resolution": "1422x693"
+        }
+      ]
+    }
+  },
+  "bridges": [
+    {
+      "mode": "local",
+      "players": 1,
+      "walks": [
+        {
+          "bridge": "Puente de Caramelo",
+          "segments": 3,
+          "metres": 597.00885
+        },
+        {
+          "bridge": "Calzada de Escarcha",
+          "segments": 3,
+          "metres": 681.0777
+        },
+        {
+          "bridge": "Viaducto de Brasas",
+          "segments": 3,
+          "metres": 567.9422
+        },
+        {
+          "bridge": "Puente del Umbral",
+          "segments": 3,
+          "metres": 575.8311
+        },
+        {
+          "bridge": "Paso Dulce-Helado",
+          "segments": 5,
+          "metres": 1030.39563
+        },
+        {
+          "bridge": "Paso Térmico",
+          "segments": 6,
+          "metres": 1347.567
+        },
+        {
+          "bridge": "Abismo Ígneo",
+          "segments": 5,
+          "metres": 1000.60626
+        },
+        {
+          "bridge": "Sendero Sombrío",
+          "segments": 6,
+          "metres": 1463.413
+        }
+      ]
+    }
+  ],
+  "bandwidth": [
+    {
+      "mode": "lan",
+      "residents": 55,
+      "players": 5,
+      "seconds": 12.035659790039062,
+      "messages": 1444,
+      "bytes": 2309783,
+      "bytesPerSecond": 191911.62265251298
+    },
+    {
+      "mode": "relay",
+      "residents": 55,
+      "players": 5,
+      "seconds": 12.010910034179688,
+      "messages": 1432,
+      "bytes": 2281170,
+      "bytesPerSecond": 189924.82613793865
+    }
+  ],
+  "screenshots": {
+    "fuego-1080p.png": [
+      1920,
+      1080
+    ],
+    "grieta-1080p.png": [
+      1920,
+      1080
+    ],
+    "mapa-1080p.png": [
+      1920,
+      1080
+    ],
+    "santuario-1080p.png": [
+      1920,
+      1080
+    ]
+  },
+  "builds": {
+    "task19qa4": "Succeeded:0:0",
+    "task19qa5": "Succeeded:0:0",
+    "task19qa6": "Succeeded:0:0"
+  }
+}

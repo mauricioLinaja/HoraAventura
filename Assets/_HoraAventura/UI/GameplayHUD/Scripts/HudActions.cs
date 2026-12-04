@@ -198,7 +198,7 @@ namespace HoraAventura
             Set(hintKey, binding);
         }
 
-        internal void Refresh(RealmPlayer player, DialogueFrame line, RealmNpc boss)
+        internal void Refresh(RealmPlayer player, DialogueFrame line, RealmNpc boss, bool mapOpen)
         {
             var label = player.InteractionHint;
             hint.gameObject.SetActive(!string.IsNullOrEmpty(label) && line == null);
@@ -218,8 +218,8 @@ namespace HoraAventura
             var final = FinalBattle.Current;
             string stage = final ? final.HudStage : null;
             var target = boss ? boss.HudEncounter : null;
-            encounter.gameObject.SetActive(stage != null || target);
-            if (stage == null && !target) return;
+            encounter.gameObject.SetActive(!mapOpen && (stage != null || target));
+            if (mapOpen || (stage == null && !target)) return;
             Set(bossName, stage ?? boss.HudName);
             bossHealth.transform.parent.gameObject.SetActive(target);
             if (target)

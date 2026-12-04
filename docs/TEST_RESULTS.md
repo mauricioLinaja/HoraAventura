@@ -214,3 +214,26 @@ Verificación mediante Unity MCP `script eval` en Play Mode y `console status`. 
 - **LAN.** Medición 1,2 s: 0,2 FPS; GC frame global 170892 B; HUD.Update última muestra 0 ns. Muestra puntual del build de desarrollo.
 - [Capturas y resultados de la segunda entrega](evidence/tarea18/results.json).
 - **Comparación de CPU.** En tres arranques locales alternados, la mediana de las tres muestras puntuales de `HUD.Update` fue 0.249 ms en `cf7241d` y 0.163 ms tras el pulido. La muestra LAN de 0 ns coincidió con un intervalo de 0,2 FPS y se excluyó de la comparación. El GC de ambas pruebas es global por cuadro.
+
+## TAREA 19 · Optimización integral
+
+- **Ejecutable de prueba Windows x64.** Unity 6000.5.6f1. Resultado `Succeeded:0:0`.
+- **Rendimiento.** GTX 1650 y D3D11 a 1920 × 1080 con HUD, VSync desactivado, 48 cuadros de calentamiento y 120 cuadros por punto. El p95 es tiempo de cuadro. La TAREA 14 se hizo a 1280 × 720, por lo que la comparación histórica también refleja el cambio de resolución y de contenido. CPU y GPU son medias de FrameTimingManager. Memoria y GC corresponden al proceso de juego. Los contadores ausentes quedan vacíos. Una pasada previa con otros procesos de QA abiertos superó el presupuesto en Dulce y dos puentes. El CSV usa la repetición con una sola instancia.
+- **Reino de Fuego.** 124.92 FPS medios y 9.48 ms de p95. Referencia TAREA 14: 65.47 FPS y 18.24 ms. El loteado consolidó 463 renderizadores en 81 lotes.
+- **Presupuesto de p95.** Los 15 puntos medidos quedaron por debajo de 16,67 ms.
+- **Renderizado.** Lotes de malla exportados por celda, material y propiedades de iluminación. Se conservan los objetos fuente con sus colisionadores y el NavMesh horneado. Se ocultan detalles lejanos desde la cámara local.
+- **PERF-1.** PASS
+- **LOCAL-1.** PASS
+- **LAN-1.** PASS
+- **LAN-2.** PASS
+- **LAN-3.** PASS
+- **LAN-4.** PASS
+- **LAN-5.** PASS
+- **RELAY-2.** PASS
+- **RELAY-5.** PASS
+- **Consola.** Cero errores de ejecución y cero avisos TMP reportados por la sonda en la matriz final.
+- **Ancho de banda LAN.** 55 NPC residentes y 5 jugadores. 187.41 KiB/s agregados del Host en mensajes de estado durante 12.04 s. La cifra mide carga serializada antes de cabeceras, control de transporte y retransmisiones.
+- **Ancho de banda RELAY.** 55 NPC residentes y 5 jugadores. 185.47 KiB/s agregados del Host en mensajes de estado durante 12.01 s. La cifra mide carga serializada antes de cabeceras, control de transporte y retransmisiones.
+- **Cruces.** La sonda inicia cada puente en su extremo y lo atraviesa por tramos con el CharacterController y las colisiones activas. La distancia registrada corresponde al desplazamiento real. La colocación entre puentes acelera el ensayo. Se recortaron las intersecciones de la geometría y sus colisionadores en Calzada de Escarcha, Paso Dulce–Helado, Paso Térmico y Abismo Ígneo.
+- **Alcance de la sonda.** La campaña de Dulce se recorrió desde el primer objetivo. Las otras historias regionales se precargaron hasta su cuarto capítulo para probar las fronteras, y los golpes de la sonda aceleraron las fases. Los cinco jugadores se repartieron por los cuatro reinos y las partidas ejecutaron el flujo desde el lobby.
+- **Evidencia.** [Rendimiento](evidence/tarea19/rendimiento.csv) · [Matriz, cruces y capturas](evidence/tarea19/results.json).
