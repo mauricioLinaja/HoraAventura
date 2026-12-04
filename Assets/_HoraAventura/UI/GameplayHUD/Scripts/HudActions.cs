@@ -77,8 +77,8 @@ namespace HoraAventura
                     i == 3 ? Color.white : (Color)new Color32(165, 239, 255, 255));
                 if (i == 3) crown = ring;
                 time[i] = ui.Text(slot, "Cooldown seconds", C, 0, 0, 70, 39, 25, tint: ui.Theme.paper, bold: true, align: TextAlignmentOptions.Center);
-                var cap = ui.Panel(root, "Keycap", BL, 109 * i + (size - 83) / 2, -5, 83, 35, ui.Theme.bar);
-                keys[i] = ui.Text(cap, "Binding", C, 0, 0, 82, 34, 16, bold: true, align: TextAlignmentOptions.Center);
+                var cap = ui.Panel(root, "Keycap", BL, 109 * i + (size - 96) / 2, -5, 96, 35, ui.Theme.bar);
+                keys[i] = ui.Text(cap, "Binding", C, 0, 0, 80, 34, 16, bold: true, align: TextAlignmentOptions.Center);
             }
         }
 
@@ -124,9 +124,9 @@ namespace HoraAventura
             string[] names = { "Ataque", "Especial", "Habilidad", "Definitiva", "Interactuar" };
             for (int i = 0; i < names.Length; i++)
             {
-                var chip = ui.Panel(root, "Key", TL, 30, -i * 34, 77, 29, ui.Theme.bar);
-                keys[i] = ui.Text(chip, "Binding", C, 0, 0, 72, 27, 16, bold: true, align: TextAlignmentOptions.Center);
-                var label = ui.Text(root, "Action", TL, 118, -i * 34, 128, 28, 19, names[i], bold: true);
+                var chip = ui.Panel(root, "Key", TL, 30, -i * 34, 96, 29, ui.Theme.bar);
+                keys[i] = ui.Text(chip, "Binding", C, 0, 0, 80, 27, 16, bold: true, align: TextAlignmentOptions.Center);
+                var label = ui.Text(root, "Action", TL, 136, -i * 34, 128, 28, 19, names[i], bold: true);
                 label.outlineWidth = .15f;
             }
         }

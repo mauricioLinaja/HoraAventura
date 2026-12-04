@@ -206,3 +206,11 @@ Verificación mediante Unity MCP `script eval` en Play Mode y `console status`. 
 - **Muestra de rendimiento.** Ventana de 1,2 segundos de un build de desarrollo. Local con 24,9 FPS, última muestra de `HUD.Update` de 0,277 ms y 40 B de asignación global en el último cuadro medido. LAN en el mismo equipo, con 11,3 FPS, 0,594 ms en la última muestra de `HUD.Update` y 797 B globales en el último cuadro medido. La muestra LAN incluye cinco instancias simultáneas y sirve como observación de esta prueba.
 - **Alcance.** La sonda llegó desde el lobby a Mundo Ooo, activó una misión real por la API de campaña e inyectó entradas y daño en una partida real. Se compararon visualmente las capturas de Reino Dulce. Queda para el recorrido visual de Antigravity revisar la transición entre los cuatro sectores y la interfaz de Santuario.
 - **Evidencia.** [Resultados por participante](evidence/tarea18/results.json).
+
+### Segunda entrega del HUD
+
+- La sonda comprobó el estado Idle y el brazo relajado de Finn, la barra violeta tras gastar la definitiva y el mensaje de interacción junto a un PNJ. Las pruebas repitieron el circuito de réplica de salud, curación, abatimiento y desconexión.
+- **LOCAL.** Medición 1,2 s: 17,3 FPS; GC frame global 10490 B; HUD.Update última muestra 583800 ns. Muestra puntual del build de desarrollo.
+- **LAN.** Medición 1,2 s: 0,2 FPS; GC frame global 170892 B; HUD.Update última muestra 0 ns. Muestra puntual del build de desarrollo.
+- [Capturas y resultados de la segunda entrega](evidence/tarea18/results.json).
+- **Comparación de CPU.** En tres arranques locales alternados, la mediana de las tres muestras puntuales de `HUD.Update` fue 0.249 ms en `cf7241d` y 0.163 ms tras el pulido. La muestra LAN de 0 ns coincidió con un intervalo de 0,2 FPS y se excluyó de la comparación. El GC de ambas pruebas es global por cuadro.

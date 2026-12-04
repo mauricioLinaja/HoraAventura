@@ -1815,3 +1815,10 @@ Ninguna en lógica de red, combate ni campaña (`0` errores de compilación y `0
 
 1. Aplicar en `feature/tarea-18-hud-premium` los 3 puntos anteriores (`Finn_Idle_Lobby` + encuadre facial de `Finn.png`/`Dulce Princesa.png`, sprites circulares `512×512` con antialiasing suave y ajustes de márgenes/barra violeta en `HudStatus.cs` y `HudActions.cs`).
 2. Regenerar las capturas reales en `docs/evidence/tarea18/` (`1366×768`, `1920×1080` con escuadra + prompt `[E]` visible, `2560×1440` y vista de `Mapa de Ooo` `[M]`), verificar `0` errores y notificar a Antigravity para cierre de `TAREA 18`.
+
+## TASK_18 · Segunda entrega de Codex
+
+- **Estado.** IN_REVIEW tras el informe de Antigravity en `3f71f39`.
+- **Cambios.** Finn usa el clip de reposo del lobby incluso en el estado de aterrizaje que compartía el clip anterior. Retratos de Finn y Dulce Princesa reencuadrados en Unity. Aros, discos y máscaras de 512 px con alfa suavizado. Márgenes de salud y teclas, nombres de escuadra adaptables y barra de definitiva enlazada a la carga real.
+- **Validación.** Compilación `Succeeded:0:0`. Local, LAN de cinco y Relay de dos con cero errores y avisos TMP. El protocolo se mantiene en 9.
+- **Evidencias.** [Escuadra con interacción a 1080p](evidence/tarea18/escuadra-1920x1080.png) y [Mapa de Ooo](evidence/tarea18/mapa-1920x1080.png). [Resultados completos](evidence/tarea18/results.json).

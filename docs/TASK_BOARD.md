@@ -161,6 +161,6 @@ Estados válidos: `PENDING`, `IN_PROGRESS`, `BLOCKED`, `IN_REVIEW`, `CHANGES_REQ
 
 La dependencia de cada tarea es la aprobación de la anterior según el orden del plan actualizado. El ejecutable final de Windows se pospone a `TAREA 20` hasta completar y aprobar toda la expansión y el HUD Premium solicitados por el usuario.
 
-- **TAREA 18 · CHANGES_REQUESTED.** HUD Premium en `uGUI` y `TextMeshPro` instalado en las seis escenas jugables (`0.28 ms` CPU, `0` warnings TMP, probado en Local, LAN 5p y Relay 2p). Pendiente pulido visual puntual solicitado por Antigravity en [REVIEW_LOG.md](REVIEW_LOG.md#tarea-18--informe-de-supervisión-técnica-y-dirección-visual-de-uiux-antigravity): corregir T-pose de Finn en `Locomotion.controller` (`Finn_Idle_Lobby`) y en retrato `Finn.png`, suavizar a `512×512` el aro circular `Ring.png` y ajustar márgenes de `"100 / 100"`, barra violeta de definitiva y pastillas `"Clic izq."`. [Guía](HUD_PREMIUM.md) · [Evidencia](evidence/tarea18/results.json).
+- **TAREA 18 · IN_REVIEW.** Aplicado el pulido de Antigravity. Reposo y retratos, aros de 512 px, márgenes y carga de definitiva. Compilación y pruebas Local, LAN 5p y Relay 2p verificadas. [Evidencia](evidence/tarea18/results.json).
 - **TAREA 19 · PENDING.** Optimización integral del continente conectado + HUD Premium y QA cooperativo de 1 a 5 jugadores activos simultáneamente en distintos reinos por LAN y Unity Relay (`>= 60 FPS`, `0` errores).
 - **TAREA 20 · PENDING.** Build Final Release para Windows x64 y documentación de entrega.

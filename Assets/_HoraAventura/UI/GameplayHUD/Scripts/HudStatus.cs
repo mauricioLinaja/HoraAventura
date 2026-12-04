@@ -9,7 +9,7 @@ namespace HoraAventura
     {
         private readonly HudUI ui;
         private readonly TextMeshProUGUI realm, meters, hero, level, health, ultimate;
-        private readonly UnityEngine.UI.Image emblem, portrait, life;
+        private readonly UnityEngine.UI.Image emblem, portrait, life, ultimateFill;
         private readonly UnityEngine.UI.Image[] energy = new UnityEngine.UI.Image[RealmPlayer.EnergySegments];
         private float displayed = 1;
         internal PlayerStatusHUD(HudUI ui, Transform parent)
@@ -24,15 +24,16 @@ namespace HoraAventura
             ui.Panel(stats, "Identity", TL, 111, -8, 411, 38);
             hero = ui.Text(stats, "Name", TL, 145, -10, 165, 34, 25, bold: true);
             ui.Art(stats, "Role", TL, 122, -16, 19, 19, ui.Theme.abilities[0], ui.Theme.gold);
-            level = ui.Text(stats, "Level", TL, 314, -10, 75, 34, 19, tint: ui.Theme.gold, bold: true);
-            health = ui.Text(stats, "Health", TR, -5, -25, 125, 31, 21, bold: true, align: TextAlignmentOptions.MidlineRight);
+            level = ui.Text(stats, "Level", TL, 299, -10, 67, 34, 19, tint: ui.Theme.gold, bold: true);
+            health = ui.Text(stats, "Health", TR, -18, -10, 116, 34, 21, bold: true, align: TextAlignmentOptions.MidlineRight);
             life = ui.Meter(stats, TL, 131, -55, 391, 21, ui.Theme.green);
             ui.Panel(stats, "Energy channel", TL, 130, -84, 195, 25, ui.Theme.bar);
             ui.Art(stats, "Energy icon", TL, 133, -82, 26, 27, ui.Theme.abilities[4], ui.Theme.cyan);
             for (int i = 0; i < energy.Length; i++)
                 energy[i] = ui.Meter(stats, TL, 164 + i * 51, -89, 48, 14, ui.Theme.cyan);
-            ui.Panel(stats, "Ultimate channel", TL, 335, -83, 187, 29, ui.Theme.bar);
-            ui.Art(stats, "Ultimate icon", TL, 341, -85, 23, 23, ui.Theme.abilities[3], ui.Theme.violet);
+            ultimateFill = ui.Meter(stats, TL, 335, -83, 187, 29, ui.Theme.violet);
+            ultimateFill.transform.parent.name = "Ultimate channel";
+            ui.Art(stats, "Ultimate icon", TL, 341, -85, 23, 23, ui.Theme.abilities[3], new Color32(239, 227, 255, 255));
             ultimate = ui.Text(stats, "Ultimate", TL, 374, -83, 145, 28, 16, tint: ui.Theme.paper, bold: true);
             portrait = ui.Portrait(stats, TL, 0, 0, 125);
         }
@@ -58,7 +59,9 @@ namespace HoraAventura
             life.fillAmount = displayed;
             life.color = HealthColor(ui.Theme, fraction);
             for (int i = 0; i < energy.Length; i++) energy[i].fillAmount = Mathf.Clamp01(player.DodgeEnergy - i);
-            ultimate.SetText("Definitiva {0:0}%", player.UltimateCharge * 100f);
+            float charge = player.UltimateCharge;
+            ultimateFill.fillAmount = charge;
+            ultimate.SetText("Definitiva {0:0}%", charge * 100f);
         }
     }
 
@@ -85,9 +88,14 @@ namespace HoraAventura
                 ui.Art(rect, "Role", TL, 88, -18, 15, 15, ui.Theme.abilities[4], ui.Theme.gold);
                 var slot = new Slot { Root = rect,
                     Face = ui.Portrait(rect, TL, 0, 0, 85),
-                    Name = ui.Text(rect, "Alias", TL, 107, -12, 137, 32, 17, bold: true),
+                    Name = ui.Text(rect, "Alias", TL, 107, -12, 131, 32, 17, bold: true),
                     Life = ui.Meter(rect, TL, 91, -45, 149, 22, ui.Theme.green),
                     State = ui.Text(rect, "Health/State", TL, 91, -45, 149, 22, 16, bold: true, align: TextAlignmentOptions.Center) };
+                slot.Name.fontSizeMin = 13;
+                slot.Name.fontSizeMax = 17;
+                slot.Name.enableAutoSizing = true;
+                slot.State.outlineColor = new Color32(8, 16, 34, 255);
+                slot.State.outlineWidth = .2f;
                 slots[i] = slot;
             }
         }

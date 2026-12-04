@@ -1,10 +1,12 @@
 {
   "unity": "6000.5.6f1",
   "build": "Succeeded:0:0",
+  "protocolVersion": 9,
+  "reviewBase": "3f71f39",
   "runtime": {
     "local": {
-      "validated": true,
       "participantCount": 1,
+      "validated": true,
       "peers": [
         {
           "mode": "local",
@@ -12,8 +14,11 @@
           "failure": null,
           "steps": [
             "Misión (1/1), retrato local, minimapa, bindings y 0 tarjetas reales",
-            "Medición 1,2 s: 24,9 FPS; GC frame global 40 B; HUD.Update última muestra 276800 ns",
+            "Finn en Idle con brazos relajados",
+            "Medición 1,2 s: 17,3 FPS; GC frame global 10490 B; HUD.Update última muestra 583800 ns",
+            "Prompt contextual: Hablar con Canela",
             "Captura Unity 1366x768, render x1",
+            "Barra de definitiva enlazada a carga real",
             "Zoom y barrido radial activos"
           ],
           "errors": []
@@ -21,8 +26,8 @@
       ]
     },
     "lan": {
-      "validated": true,
       "participantCount": 5,
+      "validated": true,
       "peers": [
         {
           "mode": "lan",
@@ -30,10 +35,14 @@
           "failure": null,
           "steps": [
             "Misión (1/1), retrato local, minimapa, bindings y 4 tarjetas reales",
-            "Medición 1,2 s: 11,3 FPS; GC frame global 797 B; HUD.Update última muestra 594000 ns",
+            "Finn en Idle con brazos relajados",
+            "Medición 1,2 s: 0,2 FPS; GC frame global 170892 B; HUD.Update última muestra 0 ns",
+            "Prompt contextual: Hablar con Canela",
             "Captura Unity 1920x1080, render x1",
             "Captura Unity 2560x1440, render x2",
             "Captura Unity 1920x1080, render x1",
+            "Captura Unity 1920x1080, render x1",
+            "Barra de definitiva enlazada a carga real",
             "Daño, curación, abatido y desconexión observados",
             "Zoom y barrido radial activos"
           ],
@@ -79,8 +88,8 @@
       ]
     },
     "relay": {
-      "validated": true,
       "participantCount": 2,
+      "validated": true,
       "peers": [
         {
           "mode": "relay",
@@ -88,6 +97,8 @@
           "failure": null,
           "steps": [
             "Misión (1/1), retrato local, minimapa, bindings y 1 tarjetas reales",
+            "Finn en Idle con brazos relajados",
+            "Barra de definitiva enlazada a carga real",
             "Daño, curación, abatido y desconexión observados",
             "Zoom y barrido radial activos"
           ],
@@ -125,11 +136,61 @@
       "mode": "lan",
       "supersampling": 2
     },
+    "mapa-1920x1080.png": {
+      "width": 1920,
+      "height": 1080,
+      "mode": "lan",
+      "supersampling": 1
+    },
     "menu-1920x1080.png": {
       "width": 1920,
       "height": 1080,
       "mode": "lan",
       "supersampling": 1
+    }
+  },
+  "performanceComparison": {
+    "method": "Tres arranques alternados por versión, modo local. Última muestra del marcador tras 1,2 s. GC registrado para el cuadro completo.",
+    "baselineCommit": "cf7241d",
+    "baseline": {
+      "runs": [
+        {
+          "fps": 23.0,
+          "frameGcBytes": 1043,
+          "hudUpdateSampleNs": 213600
+        },
+        {
+          "fps": 27.1,
+          "frameGcBytes": 387,
+          "hudUpdateSampleNs": 249500
+        },
+        {
+          "fps": 28.2,
+          "frameGcBytes": 40,
+          "hudUpdateSampleNs": 279500
+        }
+      ],
+      "medianHudUpdateSampleNs": 249500
+    },
+    "polish": {
+      "runs": [
+        {
+          "fps": 35.5,
+          "frameGcBytes": 1115,
+          "hudUpdateSampleNs": 163200
+        },
+        {
+          "fps": 19.8,
+          "frameGcBytes": 387,
+          "hudUpdateSampleNs": 346500
+        },
+        {
+          "fps": 30.9,
+          "frameGcBytes": 1115,
+          "hudUpdateSampleNs": 163300
+        }
+      ],
+      "medianHudUpdateSampleNs": 163300
     }
   }
 }
