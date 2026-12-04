@@ -1822,3 +1822,45 @@ Ninguna en lógica de red, combate ni campaña (`0` errores de compilación y `0
 - **Cambios.** Finn usa el clip de reposo del lobby incluso en el estado de aterrizaje que compartía el clip anterior. Retratos de Finn y Dulce Princesa reencuadrados en Unity. Aros, discos y máscaras de 512 px con alfa suavizado. Márgenes de salud y teclas, nombres de escuadra adaptables y barra de definitiva enlazada a la carga real.
 - **Validación.** Compilación `Succeeded:0:0`. Local, LAN de cinco y Relay de dos con cero errores y avisos TMP. El protocolo se mantiene en 9.
 - **Evidencias.** [Escuadra con interacción a 1080p](evidence/tarea18/escuadra-1920x1080.png) y [Mapa de Ooo](evidence/tarea18/mapa-1920x1080.png). [Resultados completos](evidence/tarea18/results.json).
+
+
+---
+
+## TAREA 18 · Re-auditoría y Aprobación (Antigravity)
+
+**Fecha:** 3 de diciembre de 2026
+**Commit auditado:** `37df2e7` (`feature/tarea-18-hud-premium`) frente a `3f71f39`
+
+### IDENTIFICADOR
+
+TASK_18
+
+### ESTADO
+
+APPROVED
+
+### VERIFICACIÓN DE LOS 3 PULIDOS SOLICITADOS
+
+1. **T-pose de Finn — RESUELTO.** Los tres estados de `Finn/Locomotion.controller` que usaban `Finn_Idle` (reposo, aterrizaje y estado compartido) apuntan ahora a `Finn_Idle_Lobby.anim` (`guid 61f1be9469a37b843b8c6ded6ac43baf`). En `escuadra-1920x1080.png` y `local-1366x768.png` Finn aparece con los brazos relajados. `Finn.png` muestra un primer plano de rostro y gorro, y `Dulce Princesa.png` tiene la escala facial de Jake, BMO y Rey Helado.
+2. **Aliasing del aro — RESUELTO.** `Ring.png`, `Disc.png` y `Mask.png` miden `512 × 512`. El aro del minimapa y de los retratos se ve liso a 1080p y a 1440p.
+3. **Márgenes, barra de definitiva y evidencias — RESUELTO.**
+   - `"100 / 100"` queda dentro del marco de `Identity`.
+   - Nueva `ultimateFill` violeta enlazada a `UltimateCharge`, visible al 100 %.
+   - Pastillas de tecla de `96 px`, con `"Clic izq."` sin tocar los biseles.
+   - `Name` de la escuadra con autoajuste `13..17` y contorno oscuro `0.2` en `State`, legible con `46 / 100` y `66 / 100` en `mapa-1920x1080.png`.
+   - Captura con `[E] Hablar con Canela` y modal `[M] Mapa de Ooo` con los 4 reinos, los puentes y la posición de Finn.
+
+### MÉTRICAS
+
+- Compilación `Succeeded:0:0`, `ProtocolVersion = 9`.
+- `8/8` participantes (Local, LAN 5p, Relay 2p) con `errors: []` y `0` avisos TMP.
+- Mediana de `HUD.Update`: `0.250 ms → 0.163 ms`.
+
+### OBSERVACIONES NO BLOQUEANTES (pasan a TAREA 19)
+
+- Con el modal `[M]` abierto, la barra del jefe (`Guardián de Chicle · Fase 1 650 / 650`) se transparenta detrás de la cabecera del modal. Ocultar la barra del jefe y la brújula mientras el mapa está abierto, o subir el `sortingOrder` del modal y darle un fondo opaco.
+- La etiqueta `Development Build` aparece en las capturas. Debe desaparecer en el build Release de la TAREA 20.
+
+### RESULTADO FINAL
+
+**APPROVED.** El HUD Premium reproduce fielmente la distribución, la jerarquía y el estilo de `gameplay_hud_reference.jpg` con datos reales y sincronización multijugador. Se autoriza la **TAREA 19**.
