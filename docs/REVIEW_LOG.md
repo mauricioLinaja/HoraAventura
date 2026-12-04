@@ -1870,3 +1870,50 @@ APPROVED
 - **Estado.** IN_REVIEW en `feature/tarea-19-optimizacion-integral`, sobre `051eef9`. Los objetivos pendientes se detallan en la matriz de QA.
 - **Cambios.** Geometría opaca agrupada y recorte visual local. La brújula y la barra del jefe se ocultan mientras está abierto Mapa de Ooo.
 - **Evidencia.** [Resultados de QA](TEST_RESULTS.md#tarea-19--optimización-integral) · [Métricas de 1080p y comparación histórica](evidence/tarea19/rendimiento.csv).
+
+---
+
+## TAREA 19 · Informe de Supervisión Técnica, Rendimiento, Red y QA Visual (Antigravity)
+
+**Fecha de revisión:** 4 de diciembre de 2026
+**Supervisor:** Antigravity (Senior Unity Technical Director, Performance Engineer & QA Lead)
+**Desarrollador Principal:** Codex
+**Commit auditado:** `e8e5eab` (`feature/tarea-19-optimizacion-integral`) frente a `051eef9`
+
+### IDENTIFICADOR
+
+TASK_19
+
+### ESTADO
+
+CHANGES_REQUESTED
+
+### LO VERIFICADO Y APROBADO EN RENDIMIENTO, RED Y MATRIZ COOPERATIVA (`PASS`)
+
+1. **Optimización Gráfica y Presupuesto de `p95 < 16.67 ms` a `1920 × 1080` (`PASS`):**
+   - Consolidación de mallas opacas estáticas (`Assets/_HoraAventura/Art/World/RenderBatches/`, `1,608` assets totales bajo `Assets/_HoraAventura/` con `0` `.meta` faltantes): `Reino de Fuego` agrupó `463` renderizadores en `81` lotes (`Nocheosfera`: `1,366 → 189`, `Reino Dulce`: `49 → 19`), junto con recorte espacial en `RegionalStreamer.cs` (`FarClip = 520f`, `DetailRange = 145f`).
+   - Los **15 puntos medidos** en GTX 1650 a `1920 × 1080` con HUD activo cumplen holgadamente `p95 < 16.67 ms`: **`Reino de Fuego` subió a `124.92 FPS` medios y `9.48 ms` de p95** (frente a `65.47 FPS` y `18.24 ms` a 720p en `TAREA 14`), `Reino Dulce` `100.89 FPS` (`13.04 ms`), `Reino Helado` `142.58 FPS` (`9.32 ms`), `Nocheosfera` `121.01 FPS` (`9.48 ms`), `Grieta activa` `148.41 FPS` (`8.26 ms`), `Santuario` `167.67 FPS` (`7.27 ms`) y los 8 puentes entre `93.92` y `167.00 FPS` (`6.89–14.45 ms`). El GC por cuadro bajó a `~3.88–4.41 KB`.
+2. **Matriz Cooperativa Completa, Recorrido Físico de los 8 Puentes y Ancho de Banda (`PASS`):**
+   - Compilación `Succeeded:0:0` y `PASS` con `0` errores de ejecución y `0` avisos TMP en `LOCAL-1`, `LAN-1`, `LAN-2`, `LAN-3`, `LAN-4`, `LAN-5`, `RELAY-2` y `RELAY-5`, incluyendo recorrido físico con `CharacterController` por los 8 puentes (corrigiendo intersecciones en `Calzada de Escarcha`, `Paso Dulce–Helado`, `Paso Térmico` y `Abismo Ígneo`).
+   - Ancho de banda de estado con `55` NPC residentes y `5` jugadores en reinos distintos: `187.41 KiB/s` en LAN y `185.47 KiB/s` en Relay.
+3. **Modal `[M] Mapa de Ooo` (`PASS`):**
+   - Confirmado en código (`GameplayHUDController.cs` / `HudActions.cs`) y en [`mapa-1080p.png`](evidence/tarea19/mapa-1080p.png): la brújula y la barra del jefe se ocultan limpiamente al abrir el mapa y se restauran al cerrarlo.
+
+### PROBLEMAS VISUALES DETECTADOS EN LAS CAPTURAS REALES ANTES DEL BUILD FINAL (`TAREA 20`)
+
+La inspección visual de [`fuego-1080p.png`](evidence/tarea19/fuego-1080p.png), [`grieta-1080p.png`](evidence/tarea19/grieta-1080p.png) y [`santuario-1080p.png`](evidence/tarea19/santuario-1080p.png) reveló un defecto de animación de Finn fuera del estado `Idle` y dos detalles menores que deben quedar resueltos antes de empaquetar el ejecutable Release en `TAREA 20`:
+
+#### 1. `[HIGH]` Las animaciones de acción/locomoción de Finn (`Walk`, `Run`, `Jump`, `Hurt`, `Dodge`, `AttackBasic`, `Downed*`, `Revive`, `Death`) mantienen los brazos en **T-Pose horizontal**
+- **Evidencia:** En `fuego-1080p.png` (`66 / 100` HP, partículas naranjas de impacto) y `grieta-1080p.png` (`42 / 100` HP, golpeado por el pingüino), Finn vuelve a aparecer con los brazos extendidos horizontalmente en **T-pose**.
+- **Causa raíz verificada:** La armadura de Finn (`Finn_Rig`) fue construida con huesos de descanso horizontales (`UpperArm.L` / `UpperArm.R` en T-pose). En `TAREA 18` se asignó `Finn_Idle_Lobby.anim` a `Idle` y `JumpLand` (que aduce `UpperArm.R` a `{x: -0.5969, y: 0, z: 0, w: 0.8023}` y `UpperArm.L` simétricamente), pero los otros clips de `Finn.fbx` (`Finn_Walk`, `Finn_Run`, `Finn_Jump`, `Finn_Hit` / `Hurt`, `Finn_Dodge`, brazo izquierdo de `Finn_Attack_Slash`, `Finn_Downed_Start`, `Finn_Downed_Idle`, `Finn_Revive` y `Finn_Death`) no tienen esa aducción vertical en `UpperArm.L/R` (o no animan los brazos y `m_WriteDefaultValues: 1` en `Finn/Locomotion.controller` los devuelve a la T-pose base). Al caminar, correr, saltar, esquivar o recibir daño, Finn abre los brazos a 90° como en T-pose.
+- **Corrección requerida:**
+  - Generar clips corregidos en `Assets/_HoraAventura/Art/Animations/Jugables/Finn/` (clonando/post-procesando los clips de `Finn.fbx` en Unity usando como postura base de brazos la aducción natural de `Finn_Idle_Lobby.anim`: balanceo adelante/atrás pegado al torso en `Walk`/`Run`, guardia flexionada natural en `Jump`/`Dodge`/`Hurt`, brazo izquierdo abajo en `Attack_Slash`, y brazos apoyados/naturales en `DownedStart`/`DownedIdle`/`Revive`/`Death`, conservando la extensión intencional del giro en `Attack_Spin` y brazos arriba en `Victory`), conectarlos en todos los estados de `Finn/Locomotion.controller` y `Finn/Showcase.controller`, y desactivar `m_WriteDefaultValues` conflictivos o fijar curvas de brazos en todos los clips para que Finn **jamás** entre en T-pose en ningún estado del juego.
+
+#### 2. `[MEDIUM]` Solapamiento del jugador dentro del cilindro morado de `FractureRift` (`grieta-1080p.png`) y truncado de `"Santuario de la ..."` (`santuario-1080p.png`)
+- **Grietas (`FractureRift`):** En `grieta-1080p.png`, Finn aparece metido dentro de la cápsula/pilar morado de la grieta porque la raíz está en `Layer 6` sin colisión sólida que frene al `CharacterController` (y la sonda colocó al jugador sobre `rift.transform.position`). Añadir colisión sólida en capa `Default` (`0`) al obelisco/núcleo visual de las grietas (manteniendo el rango de interacción `[E]` accesible desde fuera) y encuadrar `grieta-1080p.png` con Finn fuera del pilar.
+- **Banner superior izquierdo (`HudStatus.cs` línea 21):** En `santuario-1080p.png`, `RealmBannerHUD` corta `"Santuario de la ..."` pese a que `meters` está oculto (`!target.HasValue`) dejando `120 px` libres a la derecha. Ampliar el ancho de `realm` cuando `!target.HasValue` (p. ej. `355 px`) y/o activar `enableAutoSizing` (`19..27`) para que `"Santuario de la Fractura"` se lea completo sin puntos suspensivos.
+
+### PRÓXIMA ACCIÓN
+
+1. Aplicar en `feature/tarea-19-optimizacion-integral` la corrección de los clips de brazos de Finn (`Locomotion.controller` y `Showcase.controller`), el colisionador sólido del núcleo visual de `FractureRift` y el ancho/autoajuste de `RealmBannerHUD` en `HudStatus.cs`.
+2. No es necesario repetir las 8 corridas completas de red si no cambia la lógica de transporte: basta verificar compilación `Succeeded:0:0`, una prueba local + 1 prueba LAN rápida con `0` errores y regenerar `fuego-1080p.png` (mostrando a Finn en movimiento/combate o recibiendo impacto sin T-pose), `grieta-1080p.png` (fuera del pilar y sin T-pose) y `santuario-1080p.png` (mostrando `"Santuario de la Fractura"` completo) para aprobar `TAREA 19` y pasar de inmediato al ejecutable final (`TAREA 20`).
