@@ -1958,13 +1958,14 @@ APPROVED
 
 ---
 
-## Actualización de Hoja de Ruta Pre-Ejecutable v3 (`TAREAS 20–23` · Solicitud del Usuario)
+## Actualización de Hoja de Ruta Pre-Ejecutable v3 (`TAREAS 20–24` · Láminas Oficiales Adjuntadas)
 
 **Fecha:** 5 de diciembre de 2026
-**Especificaciones publicadas:** [`docs/PRE_RELEASE_POLISH_SPEC.md`](PRE_RELEASE_POLISH_SPEC.md) y [`docs/BLENDER_PROPS_REPLACEMENT_LIST.md`](BLENDER_PROPS_REPLACEMENT_LIST.md)
+**Especificaciones y referencias oficiales publicadas:** [`docs/PRE_RELEASE_POLISH_SPEC.md`](PRE_RELEASE_POLISH_SPEC.md), [`docs/BLENDER_PROPS_REPLACEMENT_LIST.md`](BLENDER_PROPS_REPLACEMENT_LIST.md) y láminas [`lamina1_props_mundo.jpg`](evidence/props/lamina1_props_mundo.jpg), [`lamina2_totems_puzles.jpg`](evidence/props/lamina2_totems_puzles.jpg) y [`lamina3_arquitectura_epica.jpg`](evidence/props/lamina3_arquitectura_epica.jpg).
 
-Antes de empaquetar el ejecutable final de Windows (`TAREA 23`), el usuario solicitó incorporar tres fases de riqueza visual y jugable:
-1. **`TAREA 20` (Autorizada ahora):** Poblar todo el mapa conectado `MundoOoo.unity` con **`200–240` NPCs residentes** (tanto amistosos/ciudadanos/guardias como patrullas enemigas corruptas) repartidos por todos los distritos exteriores, montañas, valles, cuevas y puentes, con LOD de simulación en Host, culling de animadores lejanos y soporte de red ampliado manteniendo `p95 < 16.67 ms` a 1080p.
-2. **`TAREA 21`:** Rediseñar por completo la **Pantalla de Inicio y Sala Cooperativa (`SalaMultijugador.unity`)** con la estética azul marino y oro imperial de `HUDTheme` (*Fractured Realms*).
-3. **`TAREA 22`:** Reemplazar las primitivas provisionales (cápsulas moradas de grietas, cofres cúbicos, esferas de fragmentos, cilindros de balizas/pedestales/aros, tótems de puzles, arcos fronterizos y columnas del Santuario) con los modelos 3D que el usuario creará en Blender conforme a [`BLENDER_PROPS_REPLACEMENT_LIST.md`](BLENDER_PROPS_REPLACEMENT_LIST.md).
-4. **`TAREA 23`:** Build Final Release para Windows x64 y documentación de entrega.
+Antes de empaquetar el ejecutable final de Windows (`TAREA 24`), quedan establecidas cuatro fases obligatorias a cargo de Codex bajo auditoría de Antigravity:
+1. **`TAREA 20` (Autorizada ahora):** Poblar todo `MundoOoo.unity` con **`200–240` NPCs residentes** (buenos y malos) repartidos por todos los distritos exteriores, montañas, valles, cuevas y puentes, con LOD de simulación en Host y `p95 < 16.67 ms` a 1080p.
+2. **`TAREA 21`:** Rediseñar la **Pantalla de Inicio y Sala Cooperativa (`SalaMultijugador.unity`)** con la estética azul marino y oro imperial de `HUDTheme` (*Fractured Realms*).
+3. **`TAREA 22`:** **Diseñar y modelar en Blender (`PfinalBlender/Props_FracturedRealms/`) los 16 assets** tal cual aparecen en las 3 láminas oficiales adjuntadas por el usuario, entregando renders comparativos de estudio en Blender y archivos `.fbx` para auditoría visual de Antigravity.
+4. **`TAREA 23`:** **Importar a Unity e integrar `1:1` los 16 modelos** reemplazando el `100 %` de las cápsulas, cubos, esferas y cilindros en `MundoOoo.unity` y `SantuarioFractura.unity` con materiales URP emisivos y validación de rendimiento/QA.
+5. **`TAREA 24`:** Build Final Release para Windows x64 (`Builds/Windows64/`) y documentación de entrega.

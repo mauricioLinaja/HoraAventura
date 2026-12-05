@@ -1,15 +1,16 @@
-# Especificación de Expansión Pre-Ejecutable v3: Mundo Densamente Poblado, Pantalla de Inicio Premium e Integración de Props Blender
+# Especificación de Expansión Pre-Ejecutable v3: Mundo Densamente Poblado, Pantalla de Inicio Premium y Modelado/Integración Blender 1:1
 
-Por instrucción directa del usuario antes de generar el ejecutable final, se incorporan tres hitos obligatorios previos al Build Release de Windows x64 (`TAREAS 20–23`):
+Por instrucción directa del usuario antes de generar el ejecutable final, se incorporan cuatro hitos obligatorios previos al Build Release de Windows x64 (`TAREAS 20–24`):
 
 1. **`TAREA 20` — Población Masiva de NPCs Buenos y Malos en Todo el Continente (`MundoOoo.unity`)**
 2. **`TAREA 21` — Rediseño Completo de la Pantalla de Inicio y Sala Cooperativa (`HUDTheme` / Estilo Fractured Realms)**
-3. **`TAREA 22` — Reemplazo de Primitivas/Placeholders por Modelos 3D de Blender creados por el Usuario (`BLENDER_PROPS_REPLACEMENT_LIST.md`)**
-4. **`TAREA 23` — Build Final Release Windows x64 (`Builds/Windows64/`) y Documentación de Entrega**
+3. **`TAREA 22` — Modelado 3D en Blender de los 16 Props y Estructuras Fieles 1:1 a las 3 Láminas Oficiales (`docs/evidence/props/`)**
+4. **`TAREA 23` — Exportación FBX, Materiales URP Emisivos y Reemplazo Total de Primitivas en Unity (`MundoOoo.unity` y `SantuarioFractura.unity`)**
+5. **`TAREA 24` — Build Final Release Windows x64 (`Builds/Windows64/`) y Documentación de Entrega**
 
 ---
 
-## 1. TAREA 20 — Población Masiva y Distribución Total de NPCs (`200+` NPCs Residentes)
+## 1. TAREA 20 — Población Masiva y Distribución Total de NPCs (`200–240` NPCs Residentes)
 
 ### 1.1 Objetivo de Diseño
 El jugador nunca debe encontrar calles vacías, barrios desiertos, montañas solitarias ni caminos largos sin vida. **Todo el territorio caminable de los 4 reinos y los accesos/descansos de los puentes** debe estar poblado tanto por **NPCs amistosos/ciudadanos/guardias** como por **enemigos/patrullas corruptas**, sin importar qué tan lejos estén de la plaza principal.
@@ -26,47 +27,50 @@ El jugador nunca debe encontrar calles vacías, barrios desiertos, montañas sol
      - **Buenos (`~22–26`):** `Flambo` normal, `GuardiaFuego` normal y `LoboFuego` domesticados/neutrales en almacenes exteriores, fraguas, aldeas periféricas y bastiones de lava.
      - **Malos (`~28–34`):** manadas agresivas de `LoboFuego` corrompido, escuadrones de `GuardiaFuego` corrompido y `Flambo` corrompido repartidos por todas las llanuras de roca volcánica, cráteres lejanos, senderos exteriores y accesos a pasos térmicos.
   4. **Nocheosfera (`~50–60` residentes):**
-     - **Buenos / Habitantes pacíficos o aliados (`~18–22`):** habitantes no hostiles / vigías rebeldes (`Flambo` normal, `Pinguino` extraviado, aliados patrullando sectores seguros/fronteras liberadas).
-     - **Malos (`~32–38`):** hordas y patrullas densas de `GuardiaFuego` corrompido, `LoboFuego` corrompido, `GuardiaBanana` corrompido, variantes corruptas de `Marceline`/`Hunson` (esbirros de sombra con escala/nombre de acólito sin duplicar barras de jefe) repartidas por los sectores `ABI`, `ARE`, `BOS`, `CAV`, `CIU`, `EXT`, `FRO`, `PAL`, `POR`, `PRI` y `VAL`.
+     - **Buenos / Habitantes pacíficos o aliados (`~18–22`):** habitantes no hostiles / vigías rebeldes en refugios y bordes seguros.
+     - **Malos (`~32–38`):** hordas y patrullas densas de enemigos corruptos repartidas por los 11 sectores (`ABI`, `ARE`, `BOS`, `CAV`, `CIU`, `EXT`, `FRO`, `PAL`, `POR`, `PRI` y `VAL`).
   5. **Puentes y Cruce Central (`~16–20` residentes):**
-     - Centinelas amistosos en los estribos seguros y pequeñas patrullas corruptas en los descansos intermedios de los puentes largos (`Paso Dulce-Helado`, `Paso Térmico`, `Abismo Ígneo`, `Sendero Sombrío`) y alrededor del Cruce Central.
+     - Centinelas amistosos en los estribos seguros y patrullas corruptas en los descansos intermedios de los puentes largos y alrededor del Cruce Central.
 
-### 1.3 Requisitos Técnicos de IA, Animación y Red para Escalar a `200+` NPCs
-1. **100 % sobre `NavMesh` válido y sin solapamientos:** cada nuevo NPC debe tener `npcId` único y estable, colocarse mediante muestreo verificado sobre `NavMesh` con separación mínima (`>= 2.2 m`) respecto a geometría, grietas y otros NPCs, y usar rutinas vivas variadas (`Patrol` con rutas amplias de `8–25 m`, `Converse` en parejas/tríos, `Guard`, `Cheer`/`Dance`, `Wander`) para que se vean caminando, conversando, vigilando o patrullando desde lejos.
-2. **LOD de Simulación en Host y Renderizado Cliente (`>= 60 FPS` a 1080p):**
-   - En el Host: escalonar la frecuencia de decisión/repaso de `NavMeshAgent` y sensores de combate para NPCs a `> 95 m` de cualquier jugador activo (p. ej. actualización cada `0.25–0.50 s` o suspensión de costosos chequeos físicos cuando no hay jugadores en su sector, reactivándose al instante al acercarse cualquier jugador).
-   - En Cliente y Local: ocultar/pausar `Animator` (`CullingMode.CullUpdateTransforms` o `CullCompletely` a larga distancia + gestión de visibilidad espacial) para que `200+` `SkinnedMeshRenderer` no degraden CPU ni draw calls fuera del radio visual (`~135–155 m`).
-3. **Escalabilidad de `RealmSession` (`SendWorld`):**
-   - Verificar que todos los buffers, diccionarios e índices de `RealmSession` soporten holgadamente **`320+` NPCs registrados** sin truncamientos ni desbordes de paquete, replicando a cada cliente únicamente los NPCs relevantes por interés espacial (`~95–110 m` alrededor de los jugadores) más estado crítico de jefes/misiones, manteniendo ancho de banda `< 220 KiB/s` con 5 jugadores en reinos distintos y `p95 < 16.67 ms` a `1920 × 1080` en la GTX 1650.
+### 1.3 Requisitos Técnicos de IA, Animación y Red
+1. **100 % sobre `NavMesh` válido y sin solapamientos (`>= 2.2 m`):** `npcId` único, rutinas variadas (`Patrol` de `8–25 m`, `Converse`, `Guard`, `Dance`/`Cheer`, `Wander`), cero interferencia con las 28 misiones existentes.
+2. **LOD de Simulación en Host y Culling de Animadores Lejanos:** actualización reducida en el Host para NPCs a `> 95 m` de cualquier jugador y ocultación/culling de `Animator`/`SkinnedMeshRenderer` lejanos en cliente/local para sostener **`p95 < 16.67 ms` (`>= 60 FPS`) a `1920 × 1080` en la GTX 1650**.
+3. **Escalabilidad de `RealmSession` (`SendWorld`):** soportar `320+` NPCs registrados y mantener ancho de banda `< 220 KiB/s` con 5 jugadores repartidos en los 4 reinos.
 
 ---
 
 ## 2. TAREA 21 — Interfaz de Inicio y Sala Cooperativa Premium (`SalaMultijugador.unity`)
 
-### 2.1 Dirección Visual Obligatoria
-La pantalla inicial del juego y el lobby multijugador deben compartir **exactamente la misma dirección artística premium** que el HUD de partida aprobado en `TAREA 18` (`HUDTheme` / estilo *Fractured Realms*):
-- Paneles en **azul marino profundo translúcido (`#101A33` / `#162447`)** con **doble marco biselado en oro imperial (`#E8C266` / `#FFF0B8`)**, esquinas en chaflán/diamante, divisores con rombos dorados, tipografía `TextMeshPro` nítida con contornos suaves y **cero `OnGUI`**.
-- Fondo 3D vivo del Santuario en `SalaMultijugador.unity` con iluminación cálida/astral, cámara cinematográfica suave y los héroes en poses vivas (`Finn_Idle_Lobby` y animaciones showcase sin T-pose).
-
-### 2.2 Flujo Completo de Pantallas en `SalaMultijugador`
-1. **Pantalla de Portada / Inicio (`Title Screen`):**
-   - Emblema / cabecera monumental en la parte superior: **`HORA DE AVENTURA`** + subtítulo dorado **`FRACTURED REALMS`** enmarcado con filigrana real y los 4 sellos de los reinos.
-   - Menú principal estilizado con botones biselados dorados/azul noche (con estados hover, press y sonido/feedback visual):
-     - **Jugar en Solitario / Continuar Campaña** (muestra resumen del progreso guardado: nivel máximo, sellos obtenidos `X/4` y misiones completadas `X/28`).
-     - **Crear Sala Cooperativa (Host 1–5 Jugadores)** — permite elegir **LAN** o **Internet (Unity Relay)** con conmutador premium.
-     - **Unirse a Partida** — modal limpio azul/oro para pegar **Código de Sala Relay** o dirección **LAN + Puerto**.
-     - **Guía de Controles y Reinos** — modal visual con los controles e iconos reales de `HUDTheme`.
-     - **Salir del Juego**.
-2. **Vista de Sala Cooperativa y Selección de Héroe (`Hero & Squad Lobby`):**
-   - **Selector inferior/lateral de los 5 Héroes (`Finn`, `Jake`, `BMO`, `Dulce Princesa`, `Rey Helado`):** medallones circulares dorados con los retratos reencuadrados de `TAREA 18`, indicador de quién lo ocupa en la escuadra y nivel actual del héroe.
-   - **Ficha del Héroe Seleccionado:** nombre, rol, nivel, estadísticas y vista previa de sus **4 habilidades** usando exactamente los mismos medallones e iconos del `AbilityBarHUD`.
-   - **Panel `ESCUADRA (X/5)` y Sala:** tarjetas de los hasta 5 miembros estilo `PartyHealthHUD`, código de sala Relay/LAN grande con botón **`Copiar código`** (con confirmación `¡Copiado!`), botón **`Listo / En espera`**, botón **`Volver al Inicio`** y botón principal dorado luminoso **`¡ENTRAR A OOO!`** para el Host.
-3. **Verificación y Capturas Reales:**
-   - Capturas reales `1920 × 1080` y `1366 × 768` en `docs/evidence/tarea21/` mostrando la **Pantalla de Portada**, el **Modal de Unirse / Controles**, y la **Sala Cooperativa con Escuadra**, con `0` errores y `0` avisos TMP en Local, LAN y Relay.
+1. **Dirección Visual:** idéntica al HUD Premium aprobado en `TAREA 18` (`HUDTheme`: azul marino `#101A33` / `#162447`, doble bisel en oro imperial `#E8C266` / `#FFF0B8`, rombos ornamentales, emblema **`HORA AVENTURA · FRACTURED REALMS`**, cero `OnGUI`).
+2. **Flujo Completo:**
+   - **Pantalla de Portada (`Title Screen`):** emblema real superior + botones biselados (`Jugar en Solitario / Continuar Campaña` con resumen del progreso guardado, `Crear Sala Cooperativa (LAN / Internet Relay)`, `Unirse con Código / IP`, `Guía de Controles y Reinos`, `Salir`).
+   - **Vista de Sala Cooperativa y Selección de Héroe (1–5 jugadores):** medallones circulares dorados con los 5 retratos reencuadrados, ficha del héroe con nivel y vista previa de sus 4 habilidades usando los iconos del `AbilityBarHUD`, panel `ESCUADRA (X/5)` estilo `PartyHealthHUD`, botón `Copiar código`, estado `Listo` y botón dorado **`¡ENTRAR A OOO!`**.
+3. **Evidencia:** capturas reales `1920 × 1080` y `1366 × 768` en `docs/evidence/tarea21/` con `0` errores y `0` avisos TMP en Local, LAN y Relay.
 
 ---
 
-## 3. TAREA 22 y TAREA 23 — Reemplazo de Modelos de Blender y Ejecutable Final
+## 3. TAREA 22 — Diseño y Modelado 3D en Blender Fiel a las 3 Láminas Oficiales
 
-- **`TAREA 22`:** Una vez el usuario entregue los modelos `.blend` / `.fbx` de [`BLENDER_PROPS_REPLACEMENT_LIST.md`](BLENDER_PROPS_REPLACEMENT_LIST.md), exportarlos/importarlos en `Assets/_HoraAventura/Art/Props/`, reemplazar las primitivas en `MundoOoo.unity` y `SantuarioFractura.unity` conservando colisionadores, `NavMesh`, lotes estáticos y scripts interactivos, y validar visualmente + rendimiento (`p95 < 16.67 ms`).
-- **`TAREA 23`:** Build Final Release para Windows x64 (`StandaloneWindows64`, `BuildOptions.None` sin `Development Build`) en `Builds/Windows64/`, prueba de humo real en el `.exe` (Local, LAN y Relay) y documentación final (`README.md` y `docs/RELEASE_NOTES.md`).
+1. **Carpeta fuente en Blender:** `C:\Users\Usuario\Documents\realidadVirutal\PfinalBlender\Props_FracturedRealms\`.
+2. **Alcance obligatorio:** modelar en Blender (vía scripts Python de Blender + verificación geométrica y de silueta) **los 16 modelos** especificados en [`BLENDER_PROPS_REPLACEMENT_LIST.md`](BLENDER_PROPS_REPLACEMENT_LIST.md) replicando con la máxima fidelidad posible:
+   - [`docs/evidence/props/lamina1_props_mundo.jpg`](evidence/props/lamina1_props_mundo.jpg): `SM_Grieta_Fractura`, `SM_Cofre_Tesoro` (con tapa articulada y animación `Open`), `SM_Fragmento_Enchiridion`, `SM_Baliza_Viaje`, `SM_Pedestal_Reliquia`, `SM_Aro_Contrarreloj`.
+   - [`docs/evidence/props/lamina2_totems_puzles.jpg`](evidence/props/lamina2_totems_puzles.jpg): `SM_Puzle_PilarAzucar`, `SM_Puzle_RunaHielo`, `SM_Puzle_BraseroFuego`, `SM_Puzle_CampanaAlmas`, `SM_Hito_Pista`.
+   - [`docs/evidence/props/lamina3_arquitectura_epica.jpg`](evidence/props/lamina3_arquitectura_epica.jpg): `SM_Porton_Frontera` (con sub-malla `Sello_Energia`), `SM_Columna_Santuario`, `SM_Nucleo_EcoFractura` (corrupto), `SM_Sello_Restaurado` (purificado) y `SM_Portal_Santuario` (con sub-malla `Vortice_Portal`).
+3. **Puerta de Calidad Visual en Blender (`docs/evidence/tarea22/`):**
+   - Renderizar en Blender tres láminas comparativas de estudio en la misma disposición (`render_lamina1.png`, `render_lamina2.png`, `render_lamina3.png`) + vistas multi-ángulo y métricas de QA geométrico (`0` caras invertidas, escala `1,1,1`, pivote en `Z = 0`, materiales PBR/toon y canales emisivos limpios) y exportar los `.fbx` listos para Unity. Antigravity auditará directamente los renders de Blender contra las 3 imágenes del usuario.
+
+---
+
+## 4. TAREA 23 — Integración en Unity y Reemplazo Total de Primitivas
+
+1. Importar los 16 `.fbx` en `Assets/_HoraAventura/Art/Props/FracturedRealms/` con materiales URP Lit/Unlit configurados (emisión activa en cristales, grietas magenta, runas cian, lava, llamas, vórtice y sello de energía con transparencia limpia).
+2. Reemplazar el **100 %** de las primitivas provisionales en `MundoOoo.unity` y `SantuarioFractura.unity`:
+   - `12` cápsulas de `FractureRift`, `16` cofres (conectando apertura de tapa), `20` fragmentos del Enchiridión, `4` balizas, `12` pedestales de reliquia, `20` aros de contrarreloj, `12` tótems de puzles, `4` hitos de pista, `9` portones `RealmFrontierGate` (conmutando `Sello_Energia` al abrirse) y las `12` columnas + núcleo corrupto/purificado + portales en `SantuarioFractura` y `Nocheosfera`.
+   - Añadir rotación/flotación suave eficiente a los cristales/fragmentos/vórtices visibles y actualizar lotes estáticos si aplica manteniendo **`p95 < 16.67 ms` a 1080p** y `0` errores en Local, LAN y Relay.
+3. Entregar capturas reales en Unity a `1920 × 1080` de cada familia de props integrada en el mundo en `docs/evidence/tarea23/`.
+
+---
+
+## 5. TAREA 24 — Build Final Release Windows x64 y Documentación
+
+- Compilar el ejecutable final Release (`StandaloneWindows64`, `BuildOptions.None`, sin `Development Build`) en `HoraAventura\Builds\Windows64\`, validar Local + LAN + Unity Relay sobre el `.exe` Release y publicar `README.md` y `docs/RELEASE_NOTES.md`.
