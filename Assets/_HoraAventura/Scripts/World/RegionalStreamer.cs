@@ -3,6 +3,7 @@ using UnityEngine;
 using System.Collections.Generic;
 using Unity.AI.Navigation;
 using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 
 namespace HoraAventura
 {
@@ -33,6 +34,9 @@ namespace HoraAventura
 
         private Camera view;
         private float originalFarClip;
+        private UniversalRenderPipelineAsset worldPipeline;
+        private float originalShadowDistance;
+        private int originalShadowCascades;
         private const float FarClip = 520f;
         private const float DetailRange = 145f;
         private Cell[] cells;
@@ -68,6 +72,14 @@ namespace HoraAventura
             view.layerCullDistances = distances;
             if (SystemInfo.graphicsDeviceType != GraphicsDeviceType.Null)
             {
+                worldPipeline = GraphicsSettings.currentRenderPipeline as UniversalRenderPipelineAsset;
+                if (worldPipeline)
+                {
+                    originalShadowDistance = worldPipeline.shadowDistance;
+                    originalShadowCascades = worldPipeline.shadowCascadeCount;
+                    worldPipeline.shadowDistance = Mathf.Min(originalShadowDistance, 36f);
+                    worldPipeline.shadowCascadeCount = Mathf.Min(originalShadowCascades, 2);
+                }
                 cells ??= FindDetails();
                 nextCull = 0f;
             }
@@ -149,6 +161,12 @@ namespace HoraAventura
 
         private void OnDisable()
         {
+            if (worldPipeline)
+            {
+                worldPipeline.shadowDistance = originalShadowDistance;
+                worldPipeline.shadowCascadeCount = originalShadowCascades;
+                worldPipeline = null;
+            }
             if (!gameObject.scene.isLoaded) return;
             if (cells != null)
                 foreach (var cell in cells)

@@ -28,12 +28,12 @@ namespace HoraAventura
         public static PlayerCombat LocalActor => Current && Current.local ? Current.local.Combat : null;
 
         private const string InputMessage = "hora.input.1";
-        private const string FrameMessage = "hora.realm.9";
+        private const string FrameMessage = "hora.realm.10";
         private const string CampaignMessage = "hora.campaign.1";
         private const string DialogueMessage = "hora.dialogue.1";
         private readonly Dictionary<ulong, Peer> peers = new Dictionary<ulong, Peer>(Capacity);
         private readonly Dictionary<int, RealmPlayer> models = new Dictionary<int, RealmPlayer>(Capacity);
-        private readonly Dictionary<string, RealmNpc> npcs = new Dictionary<string, RealmNpc>(4);
+        private readonly Dictionary<string, RealmNpc> npcs = new Dictionary<string, RealmNpc>(384);
         private static readonly string[] CharacterLabels = { "Finn", "Jake", "BMO", "Dulce Princesa", "Rey Helado" };
 
         private sealed class Peer
@@ -61,7 +61,9 @@ namespace HoraAventura
         private byte[] secret;
         private int prefer, realm = -1;
         private bool connectedWorld;
-        private const float InterestRadiusSquared = 95f * 95f;
+        private const float InterestRadiusSquared = 110f * 110f;
+        private const float NearInterestRadiusSquared = 22f * 22f;
+        private const int WorldPayloadCapacity = 32768;
         private float sendAt;
         private uint sequence, received, inputSequence;
         private RealmInput pending;
@@ -96,6 +98,7 @@ namespace HoraAventura
             DontDestroyOnLoad(gameObject);
             Application.runInBackground = true;
             transport = gameObject.AddComponent<UnityTransport>();
+            transport.MaxPayloadSize = WorldPayloadCapacity;
             manager = gameObject.AddComponent<NetworkManager>();
             manager.NetworkConfig = new NetworkConfig
             {
@@ -104,7 +107,7 @@ namespace HoraAventura
                 EnableSceneManagement = true,
                 TickRate = 30,
                 PlayerPrefab = null,
-                ProtocolVersion = 9
+                ProtocolVersion = 10
             };
             manager.ConnectionApprovalCallback += Approve;
             manager.OnServerStarted += RegisterServer;
@@ -515,7 +518,7 @@ namespace HoraAventura
 
         private void SendWorld(ulong client, RealmFrame frame, Vector3 viewer)
         {
-            using var writer = new FastBufferWriter(1024, Allocator.Temp, 8192);
+            using var writer = new FastBufferWriter(1024, Allocator.Temp, WorldPayloadCapacity);
             writer.WriteValueSafe(frame.realm);
             writer.WriteValueSafe(frame.sequence);
             writer.WriteValueSafe((byte)frame.ownSlot);
@@ -537,13 +540,21 @@ namespace HoraAventura
                 writer.WriteValueSafe(player.action);
             }
             int countPosition = writer.Position;
-            writer.WriteValueSafe((byte)0);
-            byte npcCount = 0;
+            writer.WriteValueSafe((ushort)0);
+            ushort npcCount = 0;
             for (int i = 0; i < frame.npcs.Length; i++)
             {
                 var npc = frame.npcs[i];
-                bool nearby = (npc.motion.position - viewer).sqrMagnitude <= InterestRadiusSquared;
-                if (connectedWorld && !nearby && (frame.sequence + (uint)i) % 12u != 0u) continue;
+                if (connectedWorld)
+                {
+                    float distance = (npc.motion.position - viewer).sqrMagnitude;
+                    uint lane = frame.sequence + (uint)i;
+                    if (distance > InterestRadiusSquared)
+                    {
+                        if (!orderedNpcs[i].KeepsWorldState || lane % 12u != 0u) continue;
+                    }
+                    else if (distance > NearInterestRadiusSquared && lane % 3u != 0u) continue;
+                }
                 writer.WriteValueSafe((ushort)i);
                 ++npcCount;
                 writer.WriteValueSafe((byte)npc.state);
@@ -632,7 +643,7 @@ namespace HoraAventura
             {
                 if ((visible & (1 << slot)) == 0 && models.Remove(slot, out var old)) Destroy(old.gameObject);
             }
-            reader.ReadValueSafe(out byte npcCount);
+            reader.ReadValueSafe(out ushort npcCount);
             if (npcCount > orderedNpcs.Length) return;
             for (int i = 0; i < npcCount; i++)
             {

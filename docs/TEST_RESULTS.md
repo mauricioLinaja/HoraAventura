@@ -245,3 +245,25 @@ Verificación mediante Unity MCP `script eval` en Play Mode y `console status`. 
 - **Santuario.** El texto «Santuario de la Fractura» cabe completo en el banner y TMP no marca truncado. Las tres tomas nuevas proceden de la ejecución local a 1920 × 1080.
 - **Alcance.** Se preservó la evidencia del perfilado y de la matriz cooperativa aprobados por Antigravity. El informe del pulido documenta las dos pruebas focalizadas.
 - [Resultados del pulido](evidence/tarea19/pulido-visual.json) · [Fuego](evidence/tarea19/fuego-1080p.png) · [Grieta](evidence/tarea19/grieta-1080p.png) · [Santuario](evidence/tarea19/santuario-1080p.png).
+
+## TAREA 20 · Población y escalabilidad de Mundo Ooo
+
+**Unity 6000.5.6f1 · Windows x64 Development.** Resultado del build: `Succeeded:0:1`.
+Unity Services Core solicita una sesión iniciada y un proyecto de Unity Cloud vinculado en el Editor.
+
+- **Local 1080p.** PASS, 1/1 procesos con informe.
+- **LAN 5p.** PASS, 5/5 procesos con informe.
+- **Relay 2p.** PASS, 2/2 procesos con informe.
+- **Relay 5p.** PASS, 5/5 procesos con informe.
+
+Las cuatro pruebas terminaron con 0 errores de ejecución, 0 avisos de NavMesh y 0 avisos de fuentes TMP.
+
+**GTX 1650 a 1920 × 1080 con HUD.** p95 de 9.43 a 14.79 ms en 5 puntos exteriores y de puente. Cumple los cinco puntos. [CSV de medición](evidence/tarea20/rendimiento.csv).
+
+**LAN 5p.** 83.24 KiB/s de estado del mundo enviado por el Host, antes de cabeceras del transporte.
+
+**Relay 5p.** 83.42 KiB/s de estado del mundo enviado por el Host, antes de cabeceras del transporte.
+
+La prueba de serialización escribió y leyó 384 registros consecutivos, conservando el conteo y los índices.
+
+[Resultados por proceso y capturas](evidence/tarea20/resultados.json).

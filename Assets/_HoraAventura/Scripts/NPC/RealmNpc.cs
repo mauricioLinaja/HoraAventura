@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.Rendering;
 using Unity.Profiling;
 
 namespace HoraAventura
@@ -32,7 +33,20 @@ namespace HoraAventura
         [SerializeField] private bool offersDialogueAfterPurification;
         [SerializeField] private bool bindAgentAfterLoad;
         [SerializeField] private bool riftFighter;
+        [SerializeField] private bool exteriorResident;
+        [SerializeField] private RealmNpc conversationPartner;
+        private const float SimulationRadius = 95f;
+        private const float RenderRadius = 145f;
+        private const float ShadowRadius = 35f;
+        private Renderer[] renderers;
+        private ShadowCastingMode[] authoredShadows;
+        private Animator[] visualAnimators;
+        private bool rendered = true, castsShadows = true, hasGraphics;
+        private AnimatorCullingMode? cullingMode;
+
         public bool RiftActive { get; private set; }
+        internal bool KeepsWorldState => Boss || riftFighter ||
+            State == NpcState.Purified || State == NpcState.Ally;
         internal void SetRiftFighter(bool active, int health)
         {
             ShowRiftFighter(active);
@@ -172,7 +186,8 @@ namespace HoraAventura
                 warning = Boss && Boss.TelegraphActive ? Boss.WarningCenter : Vector3.zero,
                 motion = new MotionFrame { position = transform.position, yaw = transform.eulerAngles.y, pitch = hover }
             };
-            if (!riftFighter || RiftActive) RealmAnimation.Capture(animator, ref frame.motion);
+            if ((!riftFighter || RiftActive) && !dormant)
+                RealmAnimation.Capture(animator, ref frame.motion);
             return frame;
         }
 
@@ -203,7 +218,6 @@ namespace HoraAventura
                 animator = encounter.CurrentAnimator;
                 replicaPose = 0;
             }
-            RealmAnimation.Apply(animator, frame.motion, ref replicaPose);
         }
 
         private static readonly ProfilerMarker Decisions = new ProfilerMarker("HoraAventura.NPC.Decisions");
@@ -245,6 +259,12 @@ namespace HoraAventura
             agent = GetComponent<NavMeshAgent>();
             hurtbox = GetComponent<CapsuleCollider>();
             baseCenter = hurtbox.center;
+            hasGraphics = SystemInfo.graphicsDeviceType != GraphicsDeviceType.Null;
+            renderers = visual.GetComponentsInChildren<Renderer>(true);
+            authoredShadows = new ShadowCastingMode[renderers.Length];
+            for (int i = 0; i < renderers.Length; i++) authoredShadows[i] = renderers[i].shadowCastingMode;
+            visualAnimators = visual.GetComponentsInChildren<Animator>(true);
+            RefreshRendering();
             if (riftFighter) ShowRiftFighter(false);
             home = transform.position;
             if (!RealmSession.HasAuthority)
@@ -271,11 +291,43 @@ namespace HoraAventura
             nextThink = Time.time + thinkOffset;
         }
 
+        private void RefreshRendering()
+        {
+            var viewer = RealmSession.LocalActor;
+            var players = PlayerCombat.ActivePlayers;
+            if (!viewer && !RealmSession.InRoom && players.Count > 0) viewer = players[0];
+            float distance = hasGraphics && viewer ? (viewer.transform.position - transform.position).sqrMagnitude : float.PositiveInfinity;
+            bool visible = distance <= RenderRadius * RenderRadius;
+            if (rendered != visible)
+            {
+                rendered = visible;
+                foreach (var model in renderers) model.forceRenderingOff = !visible;
+                replicaPose = 0;
+            }
+            bool shadows = distance <= ShadowRadius * ShadowRadius;
+            if (castsShadows == shadows) return;
+            castsShadows = shadows;
+            for (int i = 0; i < renderers.Length; i++)
+                renderers[i].shadowCastingMode = shadows ? authoredShadows[i] : ShadowCastingMode.Off;
+        }
+
         private void Update()
         {
-            if (!RealmSession.HasAuthority)
+            if (riftFighter && !RiftActive) return;
+            RefreshRendering();
+            bool authoritative = RealmSession.HasAuthority;
+            bool nearPlayer = authoritative && FindNearest(SimulationRadius, false);
+            var culling = nearPlayer && !hasGraphics ? AnimatorCullingMode.AlwaysAnimate :
+                nearPlayer || rendered ? AnimatorCullingMode.CullUpdateTransforms : AnimatorCullingMode.CullCompletely;
+            if (cullingMode != culling)
             {
-                if (replicaFrames == 0) return;
+                cullingMode = culling;
+                foreach (var rig in visualAnimators) rig.cullingMode = culling;
+            }
+            if (!authoritative)
+            {
+                if (!rendered || replicaFrames == 0) return;
+                RealmAnimation.Apply(animator, replicaMotion, ref replicaPose);
                 float blend = 1f - Mathf.Exp(-18f * Time.deltaTime);
                 transform.position = Vector3.Lerp(transform.position, replicaMotion.position, blend);
                 transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.Euler(0, replicaMotion.yaw, 0), blend);
@@ -284,11 +336,20 @@ namespace HoraAventura
                 hurtbox.center = baseCenter + Vector3.up * hover;
                 return;
             }
-            if (riftFighter && !RiftActive) return;
-            if (Time.time >= nextThink)
+            if (!nearPlayer && !ritual && !escortLeader && !RitualTarget && State != NpcState.Ally)
             {
+                if (Time.time >= nextThink)
+                {
+                    if (!dormant) PauseSimulation();
+                    nextThink = Time.time + .45f;
+                }
+                return;
+            }
+            if (dormant || Time.time >= nextThink)
+            {
+                dormant = false;
                 using (Decisions.Auto()) Decide();
-                nextThink = Time.time + (dormant ? .75f : thinkInterval);
+                nextThink = Time.time + thinkInterval;
             }
 
             if (State == NpcState.Combat && target) encounter.TickAttack(target);
@@ -301,7 +362,6 @@ namespace HoraAventura
                     supportTarget.encounter.TakeStrike(leader.GetComponent<RealmPlayer>().Progress.Has(OooRelic.RoyalSeal) ? 17 : 10, new Color(.47f, 1f, .82f));
                 supportTarget = null;
             }
-            if (dormant && hover < .015f) return;
             UpdateHover();
             if (encounter && !usesPurifiedPoses && animator != encounter.CurrentAnimator)
             {
@@ -309,6 +369,18 @@ namespace HoraAventura
                 pose = 0;
             }
             Animate();
+        }
+
+        private void PauseSimulation()
+        {
+            dormant = true;
+            target = conversation = null;
+            viewerNear = false;
+            if (encounter) encounter.CancelAttack();
+            if (State != NpcState.Purified && State != NpcState.Weakened)
+                SetState(encounter ? NpcState.Corrupted : NpcState.Idle);
+            Halt();
+            if (agent.isOnNavMesh) Animate();
         }
 
         private void Decide()
@@ -322,13 +394,12 @@ namespace HoraAventura
                 return;
             }
 
-            var viewer = FindNearest(32f, false);
-            dormant = !viewer;
+            var viewer = FindNearest(exteriorResident ? SimulationRadius : 32f, false);
             bool close = viewer && Vector3.SqrMagnitude(viewer.transform.position - transform.position) < 25f;
             if (close && !viewerNear && (State == NpcState.Idle || State == NpcState.Patrol || State == NpcState.Purified))
                 PlayFlavor(greetClip, 1.2f);
             viewerNear = close;
-            if (dormant && !RitualTarget && State != NpcState.Ally && State != NpcState.Purified && State != NpcState.Weakened)
+            if (!viewer && !RitualTarget && State != NpcState.Ally && State != NpcState.Purified && State != NpcState.Weakened)
             {
                 target = conversation = null;
                 if (encounter) encounter.CancelAttack();
@@ -494,6 +565,13 @@ namespace HoraAventura
             if (corrupted)
             {
                 SetState(NpcState.Corrupted);
+                if (exteriorResident && patrol.Length != 0)
+                {
+                    if ((patrol[waypoint] - transform.position).sqrMagnitude < .45f * .45f)
+                        waypoint = (waypoint + 1) % patrol.Length;
+                    Go(patrol[waypoint], 1.75f, .18f);
+                    return;
+                }
                 if ((home - transform.position).sqrMagnitude > .75f * .75f)
                 {
                     Go(home, 1.75f, .25f);
@@ -507,6 +585,7 @@ namespace HoraAventura
             if (State == NpcState.Idle)
             {
                 Halt();
+                if (conversationPartner) Face(conversationPartner.transform.position);
                 if (patrol.Length == 0 || Time.time < holdUntil) return;
                 SetState(NpcState.Patrol);
             }

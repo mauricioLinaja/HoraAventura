@@ -1,0 +1,498 @@
+{
+  "base": "11ba7fe",
+  "specRevision": "64234d8",
+  "unity": "6000.5.6f1",
+  "build": "Succeeded:0:1",
+  "population": 226,
+  "riftFighters": 48,
+  "newResidents": 171,
+  "routes": 8,
+  "spawnAudit": {
+    "verified": 226,
+    "failures": [],
+    "moves": [
+      {
+        "id": "fuego.flambo-manada-3",
+        "distance": 2.04468632,
+        "x": -770.876343,
+        "y": 51.7539,
+        "z": -694.206543
+      },
+      {
+        "id": "dulce.gomita-rojo-corrupta",
+        "distance": 2.54904151,
+        "x": -530.355652,
+        "y": -0.455101073,
+        "z": 627.4555
+      },
+      {
+        "id": "dulce.gomita-azul-corrupta",
+        "distance": 1.49998915,
+        "x": -549.0465,
+        "y": 0.0599889755,
+        "z": 557.4351
+      },
+      {
+        "id": "dulce.gomita-amarillo-corrupta",
+        "distance": 1.0376842,
+        "x": -555.8512,
+        "y": -0.440233171,
+        "z": 626.5877
+      }
+    ]
+  },
+  "runs": {
+    "Local 1080p": {
+      "passed": true,
+      "expectedPeers": 1,
+      "peers": [
+        {
+          "mode": "perf",
+          "seat": 0,
+          "total": 1,
+          "failure": null,
+          "steps": [
+            "LODLejano",
+            "LODActivo",
+            "Captura dulce-exterior-1080p",
+            "Captura helado-exterior-1080p",
+            "Captura fuego-exterior-1080p",
+            "Captura nocheosfera-exterior-1080p",
+            "Captura puente-1080p"
+          ],
+          "errors": [],
+          "metrics": [
+            {
+              "location": "dulce-exterior",
+              "frames": 240,
+              "fps": 82.7532877004403,
+              "p95": 14.741595834493637,
+              "cpu": 12.013592916666676,
+              "gpu": 4.698703999999998,
+              "gc": 2895.766666666667,
+              "memMiB": 834.211396253109,
+              "drawCalls": 2260.6625,
+              "setPass": 73.69166666666666,
+              "batches": null
+            },
+            {
+              "location": "helado-exterior",
+              "frames": 240,
+              "fps": 125.35373273954367,
+              "p95": 9.430300444364548,
+              "cpu": 7.948786666666665,
+              "gpu": 3.607977600000001,
+              "gc": 2636.3083333333334,
+              "memMiB": 848.5212575634321,
+              "drawCalls": 721.6625,
+              "setPass": 57.19583333333333,
+              "batches": null
+            },
+            {
+              "location": "fuego-exterior",
+              "frames": 240,
+              "fps": 89.70252408377516,
+              "p95": 14.78799618780613,
+              "cpu": 11.081803333333335,
+              "gpu": 4.811740799999999,
+              "gc": 2816.616666666667,
+              "memMiB": 864.5447934707006,
+              "drawCalls": 2709.483333333333,
+              "setPass": 68.79583333333333,
+              "batches": null
+            },
+            {
+              "location": "nocheosfera-exterior",
+              "frames": 240,
+              "fps": 89.41034663951713,
+              "p95": 12.895301915705204,
+              "cpu": 11.195334166666676,
+              "gpu": 4.119047466666665,
+              "gc": 2816.616666666667,
+              "memMiB": 873.4800022602082,
+              "drawCalls": 1888.2166666666667,
+              "setPass": 66.4375,
+              "batches": null
+            },
+            {
+              "location": "puente",
+              "frames": 240,
+              "fps": 104.90001068248051,
+              "p95": 12.196598574519157,
+              "cpu": 9.48867958333333,
+              "gpu": 3.2499447394957968,
+              "gc": 2744.4166666666665,
+              "memMiB": 878.2516088445981,
+              "drawCalls": 863.3875,
+              "setPass": 64.72916666666667,
+              "batches": null
+            }
+          ],
+          "bandwidth": null,
+          "navigation": {
+            "registered": 274,
+            "residents": 226,
+            "mesh": 226,
+            "bound": 226,
+            "added": 171,
+            "moving": 4
+          },
+          "gpu": "NVIDIA GeForce GTX 1650",
+          "resolution": "1920x1080"
+        }
+      ]
+    },
+    "LAN 5p": {
+      "passed": true,
+      "expectedPeers": 5,
+      "peers": [
+        {
+          "mode": "lan",
+          "seat": 0,
+          "total": 5,
+          "failure": null,
+          "steps": [
+            "LODLejano",
+            "LODActivo",
+            "RegistroValido",
+            "SectorReplicado",
+            "AnchoBanda"
+          ],
+          "errors": [],
+          "metrics": [],
+          "bandwidth": {
+            "residents": 226,
+            "players": 5,
+            "seconds": 12.016373600000001,
+            "messages": 1436,
+            "bytes": 1024265,
+            "bytesPerSecond": 85239.11074136375,
+            "kiBPerSecond": 83.24131908336304
+          },
+          "navigation": {
+            "registered": 274,
+            "residents": 226,
+            "mesh": 226,
+            "bound": 226,
+            "added": 171,
+            "moving": 25
+          },
+          "gpu": "Null Device",
+          "resolution": "1422x693"
+        },
+        {
+          "mode": "lan",
+          "seat": 1,
+          "total": 5,
+          "failure": null,
+          "steps": [
+            "RegistroValido",
+            "SectorReplicado",
+            "Confirmado"
+          ],
+          "errors": [],
+          "metrics": [],
+          "bandwidth": null,
+          "navigation": {
+            "registered": 274,
+            "residents": 226,
+            "mesh": 226,
+            "bound": 0,
+            "added": 171,
+            "moving": 0
+          },
+          "gpu": "Null Device",
+          "resolution": "1422x693"
+        },
+        {
+          "mode": "lan",
+          "seat": 2,
+          "total": 5,
+          "failure": null,
+          "steps": [
+            "RegistroValido",
+            "SectorReplicado",
+            "Confirmado"
+          ],
+          "errors": [],
+          "metrics": [],
+          "bandwidth": null,
+          "navigation": {
+            "registered": 274,
+            "residents": 226,
+            "mesh": 226,
+            "bound": 0,
+            "added": 171,
+            "moving": 0
+          },
+          "gpu": "Null Device",
+          "resolution": "1422x693"
+        },
+        {
+          "mode": "lan",
+          "seat": 3,
+          "total": 5,
+          "failure": null,
+          "steps": [
+            "RegistroValido",
+            "SectorReplicado",
+            "Confirmado"
+          ],
+          "errors": [],
+          "metrics": [],
+          "bandwidth": null,
+          "navigation": {
+            "registered": 274,
+            "residents": 226,
+            "mesh": 226,
+            "bound": 0,
+            "added": 171,
+            "moving": 0
+          },
+          "gpu": "Null Device",
+          "resolution": "1422x693"
+        },
+        {
+          "mode": "lan",
+          "seat": 4,
+          "total": 5,
+          "failure": null,
+          "steps": [
+            "RegistroValido",
+            "SectorReplicado",
+            "Confirmado"
+          ],
+          "errors": [],
+          "metrics": [],
+          "bandwidth": null,
+          "navigation": {
+            "registered": 274,
+            "residents": 226,
+            "mesh": 226,
+            "bound": 0,
+            "added": 171,
+            "moving": 0
+          },
+          "gpu": "Null Device",
+          "resolution": "1422x693"
+        }
+      ]
+    },
+    "Relay 2p": {
+      "passed": true,
+      "expectedPeers": 2,
+      "peers": [
+        {
+          "mode": "relay",
+          "seat": 0,
+          "total": 2,
+          "failure": null,
+          "steps": [
+            "LODLejano",
+            "LODActivo",
+            "RegistroValido",
+            "SectorReplicado",
+            "AnchoBanda"
+          ],
+          "errors": [],
+          "metrics": [],
+          "bandwidth": {
+            "residents": 226,
+            "players": 2,
+            "seconds": 12.003100899999996,
+            "messages": 360,
+            "bytes": 227814,
+            "bytesPerSecond": 18979.595514355802,
+            "kiBPerSecond": 18.534761244488088
+          },
+          "navigation": {
+            "registered": 274,
+            "residents": 226,
+            "mesh": 226,
+            "bound": 226,
+            "added": 171,
+            "moving": 25
+          },
+          "gpu": "Null Device",
+          "resolution": "1422x693"
+        },
+        {
+          "mode": "relay",
+          "seat": 1,
+          "total": 2,
+          "failure": null,
+          "steps": [
+            "RegistroValido",
+            "SectorReplicado",
+            "Confirmado"
+          ],
+          "errors": [],
+          "metrics": [],
+          "bandwidth": null,
+          "navigation": {
+            "registered": 274,
+            "residents": 226,
+            "mesh": 226,
+            "bound": 0,
+            "added": 171,
+            "moving": 0
+          },
+          "gpu": "Null Device",
+          "resolution": "1422x693"
+        }
+      ]
+    },
+    "Relay 5p": {
+      "passed": true,
+      "expectedPeers": 5,
+      "peers": [
+        {
+          "mode": "relay",
+          "seat": 0,
+          "total": 5,
+          "failure": null,
+          "steps": [
+            "LODLejano",
+            "LODActivo",
+            "RegistroValido",
+            "SectorReplicado",
+            "AnchoBanda"
+          ],
+          "errors": [],
+          "metrics": [],
+          "bandwidth": {
+            "residents": 226,
+            "players": 5,
+            "seconds": 12.016115799999987,
+            "messages": 1440,
+            "bytes": 1026424,
+            "bytesPerSecond": 85420.61487123827,
+            "kiBPerSecond": 83.41856921019362
+          },
+          "navigation": {
+            "registered": 274,
+            "residents": 226,
+            "mesh": 226,
+            "bound": 226,
+            "added": 171,
+            "moving": 26
+          },
+          "gpu": "Null Device",
+          "resolution": "1422x693"
+        },
+        {
+          "mode": "relay",
+          "seat": 1,
+          "total": 5,
+          "failure": null,
+          "steps": [
+            "RegistroValido",
+            "SectorReplicado",
+            "Confirmado"
+          ],
+          "errors": [],
+          "metrics": [],
+          "bandwidth": null,
+          "navigation": {
+            "registered": 274,
+            "residents": 226,
+            "mesh": 226,
+            "bound": 0,
+            "added": 171,
+            "moving": 0
+          },
+          "gpu": "Null Device",
+          "resolution": "1422x693"
+        },
+        {
+          "mode": "relay",
+          "seat": 2,
+          "total": 5,
+          "failure": null,
+          "steps": [
+            "RegistroValido",
+            "SectorReplicado",
+            "Confirmado"
+          ],
+          "errors": [],
+          "metrics": [],
+          "bandwidth": null,
+          "navigation": {
+            "registered": 274,
+            "residents": 226,
+            "mesh": 226,
+            "bound": 0,
+            "added": 171,
+            "moving": 0
+          },
+          "gpu": "Null Device",
+          "resolution": "1422x693"
+        },
+        {
+          "mode": "relay",
+          "seat": 3,
+          "total": 5,
+          "failure": null,
+          "steps": [
+            "RegistroValido",
+            "SectorReplicado",
+            "Confirmado"
+          ],
+          "errors": [],
+          "metrics": [],
+          "bandwidth": null,
+          "navigation": {
+            "registered": 274,
+            "residents": 226,
+            "mesh": 226,
+            "bound": 0,
+            "added": 171,
+            "moving": 0
+          },
+          "gpu": "Null Device",
+          "resolution": "1422x693"
+        },
+        {
+          "mode": "relay",
+          "seat": 4,
+          "total": 5,
+          "failure": null,
+          "steps": [
+            "RegistroValido",
+            "SectorReplicado",
+            "Confirmado"
+          ],
+          "errors": [],
+          "metrics": [],
+          "bandwidth": null,
+          "navigation": {
+            "registered": 274,
+            "residents": 226,
+            "mesh": 226,
+            "bound": 0,
+            "added": 171,
+            "moving": 0
+          },
+          "gpu": "Null Device",
+          "resolution": "1422x693"
+        }
+      ]
+    }
+  },
+  "screenshots": [
+    "dulce-exterior-1080p.png",
+    "helado-exterior-1080p.png",
+    "fuego-exterior-1080p.png",
+    "nocheosfera-exterior-1080p.png",
+    "puente-1080p.png"
+  ],
+  "questAssetsRetained": 28,
+  "packetAudit": {
+    "count": 384,
+    "bytes": 19586,
+    "maxBytes": 32768,
+    "verified": true
+  },
+  "buildWarning": "Unity Services Core solicita una sesión iniciada y un proyecto de Unity Cloud vinculado en el Editor.",
+  "performancePassed": true
+}

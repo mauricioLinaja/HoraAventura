@@ -1969,3 +1969,17 @@ Antes de empaquetar el ejecutable final de Windows (`TAREA 24`), quedan establec
 3. **`TAREA 22`:** **Diseñar y modelar en Blender (`PfinalBlender/Props_FracturedRealms/`) los 16 assets** tal cual aparecen en las 3 láminas oficiales adjuntadas por el usuario, entregando renders comparativos de estudio en Blender y archivos `.fbx` para auditoría visual de Antigravity.
 4. **`TAREA 23`:** **Importar a Unity e integrar `1:1` los 16 modelos** reemplazando el `100 %` de las cápsulas, cubos, esferas y cilindros en `MundoOoo.unity` y `SantuarioFractura.unity` con materiales URP emisivos y validación de rendimiento/QA.
 5. **`TAREA 24`:** Build Final Release para Windows x64 (`Builds/Windows64/`) y documentación de entrega.
+
+## TASK_20 · Entrega de Codex
+
+- **Estado.** IN_REVIEW sobre `11ba7fe`, con la revisión documental `64234d8` incorporada.
+- **Población.** 226 residentes y 48 combatientes de grieta. Se verificaron 226 puntos con NavMesh, separación mínima de 2,2 m de otros actores y espacio libre de geometría. Se ajustaron 4 posiciones antiguas conservando sus IDs. [Distribución con coordenadas](evidence/tarea20/distribucion.csv).
+- **IA y red.** Se suspende la toma de decisiones lejos de cualquier jugador y se retoma al acercarse. El radio de simulación es de 95 m y el de renderizado es de 145 m. Las sombras de NPC se conservan a 35 m y Mundo Ooo limita las cascadas de sombras a dos en ejecución. El protocolo 10 usa conteos de 16 bits y filtra por distancia hasta 110 m, con cadencia reservada para jefes, grietas y estado persistente.
+- **Rutinas.** Conversaciones, guardias, festejos, ocho recorridos amistosos y patrullas corruptas con rutas probadas sobre NavMesh.
+- **Verificación.** [Pruebas, mediciones y capturas](evidence/tarea20/resultados.json).
+
+- **Reino Dulce.** 28 amistosos y 24 hostiles (33 incorporados).
+- **Reino Helado.** 26 amistosos y 26 hostiles (41 incorporados).
+- **Reino de Fuego.** 23 amistosos y 29 hostiles (40 incorporados).
+- **Nocheosfera.** 19 amistosos y 33 hostiles (39 incorporados).
+- **Cruce de los Cuatro Reinos.** 10 amistosos y 8 hostiles (18 incorporados).
