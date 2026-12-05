@@ -63,12 +63,23 @@ namespace HoraAventura
         internal bool BeginRitual(FractureRift arena)
         {
             if (!agent.isOnNavMesh || escortLeader || ritual) return false;
-            if (!NavMesh.SamplePosition(arena.transform.position, out var floor, 3f, agent.areaMask)) return false;
-            Halt();
-            if (!agent.Warp(floor.position)) return false;
-            ritual = arena;
-            SetState(NpcState.Interact);
-            return true;
+            var filter = new NavMeshQueryFilter { agentTypeID = agent.agentTypeID, areaMask = agent.areaMask };
+            Vector3 center = arena.transform.position;
+            for (int i = 0; i < 8; i++)
+            {
+                var offset = Quaternion.Euler(0, i * 45f, 0) * Vector3.forward * 2f;
+                if (!NavMesh.SamplePosition(center + offset, out var floor, .65f, filter) ||
+                    (floor.position - center).sqrMagnitude < 1.35f * 1.35f ||
+                    Physics.CheckCapsule(floor.position + Vector3.up * .45f, floor.position + Vector3.up * 1.3f,
+                        .28f, worldMask, QueryTriggerInteraction.Ignore))
+                    continue;
+                Halt();
+                if (!agent.Warp(floor.position)) continue;
+                ritual = arena;
+                SetState(NpcState.Interact);
+                return true;
+            }
+            return false;
         }
 
         internal void EndRitual()

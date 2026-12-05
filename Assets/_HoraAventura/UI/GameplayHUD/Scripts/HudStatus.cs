@@ -19,6 +19,9 @@ namespace HoraAventura
             emblem = ui.Art(ribbon, "Realm seal", TL, 22, -5, 64, 52, null, Color.white);
             ui.Art(ribbon, "Location", TL, 105, -19, 21, 24, ui.Theme.markers[4], ui.Theme.paper);
             realm = ui.Text(ribbon, "Realm", TL, 135, -2, 255, 59, 27, bold: true);
+            realm.enableAutoSizing = true;
+            realm.fontSizeMin = 19;
+            realm.fontSizeMax = 27;
             meters = ui.Text(ribbon, "Distance", TR, -23, -2, 120, 59, 23, tint: ui.Theme.gold, bold: true, align: TextAlignmentOptions.MidlineRight);
             var stats = ui.Place(parent, "PlayerStatusHUD", TL, 24, -105, 525, 127);
             ui.Panel(stats, "Identity", TL, 111, -8, 411, 38);
@@ -41,7 +44,11 @@ namespace HoraAventura
         internal void Refresh(RealmPlayer player, Vector3? target, MinimapRealmConfig map)
         {
             Set(realm, player.CurrentRealmLabel);
-            meters.gameObject.SetActive(target.HasValue);
+            if (meters.gameObject.activeSelf != target.HasValue)
+                meters.gameObject.SetActive(target.HasValue);
+            float nameWidth = target.HasValue ? 255f : 335f;
+            if (realm.rectTransform.sizeDelta.x != nameWidth)
+                realm.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, nameWidth);
             if (target.HasValue)
             {
                 var delta = target.Value - player.transform.position;

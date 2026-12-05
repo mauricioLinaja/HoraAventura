@@ -1,0 +1,651 @@
+{
+  "reviewBase": "eeb2837",
+  "unity": "6000.5.6f1",
+  "build": "Succeeded:0:1",
+  "buildWarning": "Unity Services Core requiere un proyecto de Unity Cloud vinculado y una sesión iniciada en el Editor.",
+  "animations": {
+    "states": 44,
+    "clips": [
+      {
+        "original": "Finn_Walk",
+        "clip": "Finn_Walk_Arms",
+        "length": 1.0,
+        "correctedArms": 2,
+        "minimumVertical": 0.857138157
+      },
+      {
+        "original": "Finn_Run",
+        "clip": "Finn_Run_Arms",
+        "length": 0.6666667,
+        "correctedArms": 2,
+        "minimumVertical": 0.6657214
+      },
+      {
+        "original": "Finn_Jump",
+        "clip": "Finn_Jump_Arms",
+        "length": 1.0,
+        "correctedArms": 2,
+        "minimumVertical": 0.7228807
+      },
+      {
+        "original": "Finn_Hit",
+        "clip": "Finn_Hit_Arms",
+        "length": 0.533333361,
+        "correctedArms": 2,
+        "minimumVertical": 0.523037136
+      },
+      {
+        "original": "Finn_Dodge",
+        "clip": "Finn_Dodge_Arms",
+        "length": 0.6666667,
+        "correctedArms": 2,
+        "minimumVertical": 0.882097244
+      },
+      {
+        "original": "Finn_Attack_Slash",
+        "clip": "Finn_Attack_Slash_Arms",
+        "length": 0.8000001,
+        "correctedArms": 1,
+        "minimumVertical": 0.5756548
+      },
+      {
+        "original": "Finn_Downed_Start",
+        "clip": "Finn_Downed_Start_Arms",
+        "length": 0.8000001,
+        "correctedArms": 2,
+        "minimumVertical": 0.0290647764
+      },
+      {
+        "original": "Finn_Downed_Idle",
+        "clip": "Finn_Downed_Idle_Arms",
+        "length": 1.33333337,
+        "correctedArms": 2,
+        "minimumVertical": 0.281639218
+      },
+      {
+        "original": "Finn_Revive",
+        "clip": "Finn_Revive_Arms",
+        "length": 1.0,
+        "correctedArms": 2,
+        "minimumVertical": 0.0204544179
+      },
+      {
+        "original": "Finn_Death",
+        "clip": "Finn_Death_Arms",
+        "length": 1.33333337,
+        "correctedArms": 2,
+        "minimumVertical": 0.033613272
+      }
+    ],
+    "authored": [
+      "Finn_Attack_Spin",
+      "Finn_Victory"
+    ]
+  },
+  "controllerSamples": [
+    {
+      "controller": "Locomotion",
+      "state": "Idle",
+      "clip": "Finn_Idle_Lobby",
+      "min": 0.712652266,
+      "max": 0.7128463,
+      "mean": 0.7127276
+    },
+    {
+      "controller": "Locomotion",
+      "state": "Walk",
+      "clip": "Finn_Walk_Arms",
+      "min": 0.712652266,
+      "max": 0.7395725,
+      "mean": 0.725626
+    },
+    {
+      "controller": "Locomotion",
+      "state": "Run",
+      "clip": "Finn_Run_Arms",
+      "min": 0.7126522,
+      "max": 0.802842259,
+      "mean": 0.7599986
+    },
+    {
+      "controller": "Locomotion",
+      "state": "JumpStart",
+      "clip": "Finn_Jump_Arms",
+      "min": 0.728307366,
+      "max": 0.783135951,
+      "mean": 0.7593973
+    },
+    {
+      "controller": "Locomotion",
+      "state": "JumpAir",
+      "clip": "Finn_Jump_Arms",
+      "min": 0.728307366,
+      "max": 0.783135951,
+      "mean": 0.7593973
+    },
+    {
+      "controller": "Locomotion",
+      "state": "JumpLand",
+      "clip": "Finn_Idle_Lobby",
+      "min": 0.712652266,
+      "max": 0.7128463,
+      "mean": 0.7127276
+    },
+    {
+      "controller": "Locomotion",
+      "state": "Dodge",
+      "clip": "Finn_Dodge_Arms",
+      "min": 0.725208,
+      "max": 0.7342814,
+      "mean": 0.7296154
+    },
+    {
+      "controller": "Locomotion",
+      "state": "AttackBasic",
+      "clip": "Finn_Attack_Slash_Arms",
+      "min": 0.706309,
+      "max": 0.71619,
+      "mean": 0.7117381
+    },
+    {
+      "controller": "Locomotion",
+      "state": "AttackCombo",
+      "clip": "Finn_Attack_Spin",
+      "min": 0.0,
+      "max": 0.637506247,
+      "mean": 0.337831378
+    },
+    {
+      "controller": "Locomotion",
+      "state": "AttackSpecial",
+      "clip": "Finn_Attack_Spin",
+      "min": 0.0,
+      "max": 0.637506247,
+      "mean": 0.337831378
+    },
+    {
+      "controller": "Locomotion",
+      "state": "Ability",
+      "clip": "Finn_Attack_Slash_Arms",
+      "min": 0.706309,
+      "max": 0.71619,
+      "mean": 0.7117381
+    },
+    {
+      "controller": "Locomotion",
+      "state": "Ultimate",
+      "clip": "Finn_Attack_Spin",
+      "min": 0.0,
+      "max": 0.637506247,
+      "mean": 0.337831378
+    },
+    {
+      "controller": "Locomotion",
+      "state": "Hurt",
+      "clip": "Finn_Hit_Arms",
+      "min": 0.7189313,
+      "max": 0.83238405,
+      "mean": 0.777372062
+    },
+    {
+      "controller": "Locomotion",
+      "state": "Down",
+      "clip": "Finn_Death_Arms",
+      "min": 0.713634253,
+      "max": 0.7267159,
+      "mean": 0.722429037
+    },
+    {
+      "controller": "Locomotion",
+      "state": "Finn_Attack_Slash",
+      "clip": "Finn_Attack_Slash_Arms",
+      "min": 0.706309,
+      "max": 0.71619,
+      "mean": 0.7117381
+    },
+    {
+      "controller": "Locomotion",
+      "state": "Finn_Attack_Spin",
+      "clip": "Finn_Attack_Spin",
+      "min": 0.0,
+      "max": 0.637506247,
+      "mean": 0.337831378
+    },
+    {
+      "controller": "Locomotion",
+      "state": "Finn_Death",
+      "clip": "Finn_Death_Arms",
+      "min": 0.713634253,
+      "max": 0.7267159,
+      "mean": 0.722429037
+    },
+    {
+      "controller": "Locomotion",
+      "state": "Finn_Dodge",
+      "clip": "Finn_Dodge_Arms",
+      "min": 0.725208,
+      "max": 0.7342814,
+      "mean": 0.7296154
+    },
+    {
+      "controller": "Locomotion",
+      "state": "Finn_Downed_Idle",
+      "clip": "Finn_Downed_Idle_Arms",
+      "min": 0.735494733,
+      "max": 0.74868,
+      "mean": 0.741903365
+    },
+    {
+      "controller": "Locomotion",
+      "state": "Finn_Downed_Start",
+      "clip": "Finn_Downed_Start_Arms",
+      "min": 0.7224431,
+      "max": 0.779878139,
+      "mean": 0.7543621
+    },
+    {
+      "controller": "Locomotion",
+      "state": "Finn_Hit",
+      "clip": "Finn_Hit_Arms",
+      "min": 0.7189313,
+      "max": 0.83238405,
+      "mean": 0.777372062
+    },
+    {
+      "controller": "Locomotion",
+      "state": "Finn_Idle",
+      "clip": "Finn_Idle_Lobby",
+      "min": 0.712652266,
+      "max": 0.7128463,
+      "mean": 0.7127276
+    },
+    {
+      "controller": "Locomotion",
+      "state": "Finn_Jump",
+      "clip": "Finn_Jump_Arms",
+      "min": 0.728307366,
+      "max": 0.783135951,
+      "mean": 0.7593973
+    },
+    {
+      "controller": "Locomotion",
+      "state": "Finn_Revive",
+      "clip": "Finn_Revive_Arms",
+      "min": 0.7395746,
+      "max": 1.1640985,
+      "mean": 0.936054
+    },
+    {
+      "controller": "Locomotion",
+      "state": "Finn_Run",
+      "clip": "Finn_Run_Arms",
+      "min": 0.7126522,
+      "max": 0.802842259,
+      "mean": 0.7599986
+    },
+    {
+      "controller": "Locomotion",
+      "state": "Finn_Victory",
+      "clip": "Finn_Victory",
+      "min": 0.0,
+      "max": 0.5912639,
+      "mean": 0.350945354
+    },
+    {
+      "controller": "Locomotion",
+      "state": "Finn_Walk",
+      "clip": "Finn_Walk_Arms",
+      "min": 0.712652266,
+      "max": 0.7395725,
+      "mean": 0.725626
+    },
+    {
+      "controller": "Locomotion",
+      "state": "Victory",
+      "clip": "Finn_Victory",
+      "min": 0.0,
+      "max": 0.5912639,
+      "mean": 0.350945354
+    },
+    {
+      "controller": "Locomotion",
+      "state": "DownedStart",
+      "clip": "Finn_Downed_Start_Arms",
+      "min": 0.7224431,
+      "max": 0.779878139,
+      "mean": 0.7543621
+    },
+    {
+      "controller": "Locomotion",
+      "state": "DownedIdle",
+      "clip": "Finn_Downed_Idle_Arms",
+      "min": 0.735494733,
+      "max": 0.74868,
+      "mean": 0.741903365
+    },
+    {
+      "controller": "Locomotion",
+      "state": "Revive",
+      "clip": "Finn_Revive_Arms",
+      "min": 0.7395746,
+      "max": 1.1640985,
+      "mean": 0.936053932
+    },
+    {
+      "controller": "Showcase",
+      "state": "Finn_Attack_Slash",
+      "clip": "Finn_Attack_Slash_Arms",
+      "min": 0.7063086,
+      "max": 0.71619,
+      "mean": 0.7117381
+    },
+    {
+      "controller": "Showcase",
+      "state": "Finn_Attack_Spin",
+      "clip": "Finn_Attack_Spin",
+      "min": 0.0,
+      "max": 0.637506247,
+      "mean": 0.337831378
+    },
+    {
+      "controller": "Showcase",
+      "state": "Finn_Death",
+      "clip": "Finn_Death_Arms",
+      "min": 0.713634253,
+      "max": 0.7267159,
+      "mean": 0.722429037
+    },
+    {
+      "controller": "Showcase",
+      "state": "Finn_Dodge",
+      "clip": "Finn_Dodge_Arms",
+      "min": 0.725208,
+      "max": 0.7342814,
+      "mean": 0.7296154
+    },
+    {
+      "controller": "Showcase",
+      "state": "Finn_Downed_Idle",
+      "clip": "Finn_Downed_Idle_Arms",
+      "min": 0.735494733,
+      "max": 0.74868,
+      "mean": 0.741903365
+    },
+    {
+      "controller": "Showcase",
+      "state": "Finn_Downed_Start",
+      "clip": "Finn_Downed_Start_Arms",
+      "min": 0.7224431,
+      "max": 0.779878139,
+      "mean": 0.7543621
+    },
+    {
+      "controller": "Showcase",
+      "state": "Finn_Hit",
+      "clip": "Finn_Hit_Arms",
+      "min": 0.7189313,
+      "max": 0.83238405,
+      "mean": 0.777372062
+    },
+    {
+      "controller": "Showcase",
+      "state": "Finn_Idle",
+      "clip": "Finn_Idle_Lobby",
+      "min": 0.712652266,
+      "max": 0.7128463,
+      "mean": 0.7127276
+    },
+    {
+      "controller": "Showcase",
+      "state": "Finn_Jump",
+      "clip": "Finn_Jump_Arms",
+      "min": 0.728307366,
+      "max": 0.783135951,
+      "mean": 0.7593973
+    },
+    {
+      "controller": "Showcase",
+      "state": "Finn_Revive",
+      "clip": "Finn_Revive_Arms",
+      "min": 0.7395746,
+      "max": 1.1640985,
+      "mean": 0.936054
+    },
+    {
+      "controller": "Showcase",
+      "state": "Finn_Run",
+      "clip": "Finn_Run_Arms",
+      "min": 0.7126522,
+      "max": 0.802842259,
+      "mean": 0.7599986
+    },
+    {
+      "controller": "Showcase",
+      "state": "Finn_Victory",
+      "clip": "Finn_Victory",
+      "min": 0.0,
+      "max": 0.5912639,
+      "mean": 0.350945354
+    },
+    {
+      "controller": "Showcase",
+      "state": "Finn_Walk",
+      "clip": "Finn_Walk_Arms",
+      "min": 0.712652266,
+      "max": 0.7395725,
+      "mean": 0.725626
+    }
+  ],
+  "runs": {
+    "local": {
+      "validated": true,
+      "peers": [
+        {
+          "mode": "local",
+          "seat": 0,
+          "total": 1,
+          "failure": null,
+          "steps": [
+            "GrietaActiva",
+            "Captura grieta-1080p",
+            "Captura fuego-1080p",
+            "Captura santuario-1080p",
+            "Santuario de la Fractura sin elipsis"
+          ],
+          "errors": [],
+          "poses": [
+            {
+              "name": "Walk",
+              "clipName": "Finn_Walk_Arms",
+              "minimumDepartureFromBindPose": 0.7126434
+            },
+            {
+              "name": "Run",
+              "clipName": "Finn_Run_Arms",
+              "minimumDepartureFromBindPose": 0.712651849
+            },
+            {
+              "name": "JumpStart",
+              "clipName": "Finn_Jump_Arms",
+              "minimumDepartureFromBindPose": 0.728239
+            },
+            {
+              "name": "JumpAir",
+              "clipName": "Finn_Jump_Arms",
+              "minimumDepartureFromBindPose": 0.728239
+            },
+            {
+              "name": "Hurt",
+              "clipName": "Finn_Hit_Arms",
+              "minimumDepartureFromBindPose": 0.718914032
+            },
+            {
+              "name": "Dodge",
+              "clipName": "Finn_Dodge_Arms",
+              "minimumDepartureFromBindPose": 0.7251796
+            },
+            {
+              "name": "AttackBasic",
+              "clipName": "Finn_Attack_Slash_Arms",
+              "minimumDepartureFromBindPose": 0.706369758
+            },
+            {
+              "name": "DownedStart",
+              "clipName": "Finn_Downed_Start_Arms",
+              "minimumDepartureFromBindPose": 0.7224596
+            },
+            {
+              "name": "DownedIdle",
+              "clipName": "Finn_Downed_Idle_Arms",
+              "minimumDepartureFromBindPose": 0.7354462
+            },
+            {
+              "name": "Revive",
+              "clipName": "Finn_Revive_Arms",
+              "minimumDepartureFromBindPose": 0.74751544
+            },
+            {
+              "name": "Down",
+              "clipName": "Finn_Death_Arms",
+              "minimumDepartureFromBindPose": 0.7169911
+            },
+            {
+              "name": "AttackSpecial",
+              "clipName": "Finn_Attack_Spin",
+              "minimumDepartureFromBindPose": 0.0
+            },
+            {
+              "name": "Victory",
+              "clipName": "Finn_Victory",
+              "minimumDepartureFromBindPose": 0.0
+            }
+          ],
+          "collisions": {
+            "testedPillars": 12,
+            "stopDistance": 1.085022,
+            "interactStarted": true
+          },
+          "gpu": "NVIDIA GeForce GTX 1650",
+          "resolution": "1920x1080"
+        }
+      ]
+    },
+    "lan": {
+      "validated": true,
+      "peers": [
+        {
+          "mode": "lan",
+          "seat": 0,
+          "total": 2,
+          "failure": null,
+          "steps": [
+            "GrietaActiva"
+          ],
+          "errors": [],
+          "poses": [
+            {
+              "name": "Walk",
+              "clipName": "Finn_Walk_Arms",
+              "minimumDepartureFromBindPose": 0.7126434
+            },
+            {
+              "name": "Run",
+              "clipName": "Finn_Run_Arms",
+              "minimumDepartureFromBindPose": 0.712651849
+            },
+            {
+              "name": "JumpStart",
+              "clipName": "Finn_Jump_Arms",
+              "minimumDepartureFromBindPose": 0.728239
+            },
+            {
+              "name": "JumpAir",
+              "clipName": "Finn_Jump_Arms",
+              "minimumDepartureFromBindPose": 0.728239
+            },
+            {
+              "name": "Hurt",
+              "clipName": "Finn_Hit_Arms",
+              "minimumDepartureFromBindPose": 0.718914032
+            },
+            {
+              "name": "Dodge",
+              "clipName": "Finn_Dodge_Arms",
+              "minimumDepartureFromBindPose": 0.7251796
+            },
+            {
+              "name": "AttackBasic",
+              "clipName": "Finn_Attack_Slash_Arms",
+              "minimumDepartureFromBindPose": 0.706369758
+            },
+            {
+              "name": "DownedStart",
+              "clipName": "Finn_Downed_Start_Arms",
+              "minimumDepartureFromBindPose": 0.7224596
+            },
+            {
+              "name": "DownedIdle",
+              "clipName": "Finn_Downed_Idle_Arms",
+              "minimumDepartureFromBindPose": 0.7354462
+            },
+            {
+              "name": "Revive",
+              "clipName": "Finn_Revive_Arms",
+              "minimumDepartureFromBindPose": 0.74751544
+            },
+            {
+              "name": "Down",
+              "clipName": "Finn_Death_Arms",
+              "minimumDepartureFromBindPose": 0.7169911
+            },
+            {
+              "name": "AttackSpecial",
+              "clipName": "Finn_Attack_Spin",
+              "minimumDepartureFromBindPose": 0.0
+            },
+            {
+              "name": "Victory",
+              "clipName": "Finn_Victory",
+              "minimumDepartureFromBindPose": 0.0
+            }
+          ],
+          "collisions": {
+            "testedPillars": 12,
+            "stopDistance": 1.085022,
+            "interactStarted": true
+          },
+          "gpu": "Null Device",
+          "resolution": "1422x693"
+        },
+        {
+          "mode": "lan",
+          "seat": 1,
+          "total": 2,
+          "failure": null,
+          "steps": [
+            "GrietaReplicada"
+          ],
+          "errors": [],
+          "poses": null,
+          "collisions": null,
+          "gpu": "Null Device",
+          "resolution": "1422x693"
+        }
+      ]
+    }
+  },
+  "screenshots": {
+    "fuego-1080p.png": [
+      1920,
+      1080
+    ],
+    "grieta-1080p.png": [
+      1920,
+      1080
+    ],
+    "santuario-1080p.png": [
+      1920,
+      1080
+    ]
+  }
+}

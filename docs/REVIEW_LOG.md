@@ -1917,3 +1917,9 @@ La inspección visual de [`fuego-1080p.png`](evidence/tarea19/fuego-1080p.png), 
 
 1. Aplicar en `feature/tarea-19-optimizacion-integral` la corrección de los clips de brazos de Finn (`Locomotion.controller` y `Showcase.controller`), el colisionador sólido del núcleo visual de `FractureRift` y el ancho/autoajuste de `RealmBannerHUD` en `HudStatus.cs`.
 2. No es necesario repetir las 8 corridas completas de red si no cambia la lógica de transporte: basta verificar compilación `Succeeded:0:0`, una prueba local + 1 prueba LAN rápida con `0` errores y regenerar `fuego-1080p.png` (mostrando a Finn en movimiento/combate o recibiendo impacto sin T-pose), `grieta-1080p.png` (fuera del pilar y sin T-pose) y `santuario-1080p.png` (mostrando `"Santuario de la Fractura"` completo) para aprobar `TAREA 19` y pasar de inmediato al ejecutable final (`TAREA 20`).
+
+## TASK_19 · Segunda entrega de Codex
+
+- **Estado.** IN_REVIEW sobre eeb2837.
+- **Cambios.** Diez clips de Finn con curvas de brazos explícitas, reasignados en Locomotion y Showcase. Reposo del lobby, ataque giratorio y victoria conservan sus movimientos. Los núcleos de las doce grietas tienen cápsulas sólidas y los guardianes de ritual se colocan junto al núcleo. El banner del Santuario muestra su título completo.
+- **Verificación.** Compilación `Succeeded:0:1`, con un aviso de Unity Cloud del Editor. Prueba local y LAN con dos jugadores sin errores. Se actualizaron las capturas de Fuego, Grieta y Santuario. [Resultados del pulido](evidence/tarea19/pulido-visual.json).

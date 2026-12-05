@@ -237,3 +237,11 @@ Verificación mediante Unity MCP `script eval` en Play Mode y `console status`. 
 - **Cruces.** La sonda inicia cada puente en su extremo y lo atraviesa por tramos con el CharacterController y las colisiones activas. La distancia registrada corresponde al desplazamiento real. La colocación entre puentes acelera el ensayo. Se recortaron las intersecciones de la geometría y sus colisionadores en Calzada de Escarcha, Paso Dulce–Helado, Paso Térmico y Abismo Ígneo.
 - **Alcance de la sonda.** La campaña de Dulce se recorrió desde el primer objetivo. Las otras historias regionales se precargaron hasta su cuarto capítulo para probar las fronteras, y los golpes de la sonda aceleraron las fases. Los cinco jugadores se repartieron por los cuatro reinos y las partidas ejecutaron el flujo desde el lobby.
 - **Evidencia.** [Rendimiento](evidence/tarea19/rendimiento.csv) · [Matriz, cruces y capturas](evidence/tarea19/results.json).
+
+### Pulido posterior a la auditoría de TAREA 19
+
+- **Windows x64 Development.** Unity 6000.5.6f1 registró `Succeeded:0:1`. El único aviso fue de Unity Services Core sobre la vinculación de Unity Cloud o el inicio de sesión del Editor.
+- **Local y LAN 2p.** Se muestrearon 13 estados de locomoción y combate de Finn y se inspeccionaron los 12 núcleos de las grietas. En una grieta del Reino Helado, el CharacterController se detuvo a 1,09 m del centro. La interacción abre la grieta desde fuera. El cliente LAN recibe sus combatientes activos y la versión corregida del controlador de Finn. Cero errores de ejecución y avisos de fuentes TMP.
+- **Santuario.** El texto «Santuario de la Fractura» cabe completo en el banner y TMP no marca truncado. Las tres tomas nuevas proceden de la ejecución local a 1920 × 1080.
+- **Alcance.** Se preservó la evidencia del perfilado y de la matriz cooperativa aprobados por Antigravity. El informe del pulido documenta las dos pruebas focalizadas.
+- [Resultados del pulido](evidence/tarea19/pulido-visual.json) · [Fuego](evidence/tarea19/fuego-1080p.png) · [Grieta](evidence/tarea19/grieta-1080p.png) · [Santuario](evidence/tarea19/santuario-1080p.png).
