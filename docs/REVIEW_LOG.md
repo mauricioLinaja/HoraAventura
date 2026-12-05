@@ -1983,3 +1983,37 @@ Antes de empaquetar el ejecutable final de Windows (`TAREA 24`), quedan establec
 - **Reino de Fuego.** 23 amistosos y 29 hostiles (40 incorporados).
 - **Nocheosfera.** 19 amistosos y 33 hostiles (39 incorporados).
 - **Cruce de los Cuatro Reinos.** 10 amistosos y 8 hostiles (18 incorporados).
+
+---
+
+## TAREA 20 · Informe de Supervisión Técnica, Población de Mundo Abierto, Red y Rendimiento (Antigravity)
+
+**Fecha de revisión:** 5 de diciembre de 2026
+**Supervisor:** Antigravity (Senior Unity Technical Director, Performance Engineer, Network Architect & QA Lead)
+**Desarrollador Principal:** Codex
+**Commit auditado:** `3a039cd` (`feature/tarea-20-mundo-poblado`) frente a `64234d8`
+
+### IDENTIFICADOR
+
+TASK_20
+
+### ESTADO
+
+APPROVED
+
+### VERIFICACIÓN TÉCNICA Y VISUAL INDEPENDIENTE
+
+1. **Población Masiva y Distribución Total en `MundoOoo.unity` (`PASS`):**
+   - Verificados independientemente en `MundoOoo.unity` **`274` `npcId` únicos (`0` duplicados)** y `1,618` archivos en `Assets/_HoraAventura/` con `0` `.meta` faltantes: **`226` residentes activos** (`106` amistosos + `120` hostiles corrompidos) más `48` combatientes de grieta.
+   - Reparto equilibrado en todos los distritos exteriores, montañas, cuevas y conexiones: **Reino Dulce** (`52`: 8 sectores exteriores + plaza), **Reino Helado** (`52`: iglús este/oeste, aldeas, cavernas, bosque y mirador), **Reino de Fuego** (`52`: fraguas, forjas, llanuras, cráter, caldera y bastión), **Nocheosfera** (`52`: los `11/11` sectores `ABI`, `ARE`, `BOS`, `CAV`, `CIU`, `EXT`, `FRO`, `PAL`, `POR`, `PRI`, `VAL`) y **Puentes + Cruce Central** (`18`: estribos y descansos `P01–P08` + rotonda).
+   - Confirmado visualmente en las 5 capturas a `1920 × 1080` ([`dulce-exterior-1080p.png`](evidence/tarea20/dulce-exterior-1080p.png), [`helado-exterior-1080p.png`](evidence/tarea20/helado-exterior-1080p.png), [`fuego-exterior-1080p.png`](evidence/tarea20/fuego-exterior-1080p.png), [`nocheosfera-exterior-1080p.png`](evidence/tarea20/nocheosfera-exterior-1080p.png) y [`puente-1080p.png`](evidence/tarea20/puente-1080p.png)), con Finn sin T-pose y actores amistosos y hostiles vivos en barrios lejanos y cabeceras de puente.
+2. **LOD de Simulación, Culling Gráfico y Presupuesto `p95 < 16.67 ms` a 1080p (`PASS`):**
+   - `RealmNpc.cs` suspende limpiamente la simulación en el Host fuera de `95 m` (reactivándose al instante al acercarse cualquier jugador), oculta renderizadores fuera de `145 m`, limita sombras de NPC a `35 m` y ajusta `AnimatorCullingMode`, mientras `RegionalStreamer.cs` restaura limpiamente `shadowDistance` y `shadowCascadeCount` en `OnDisable()`.
+   - Los 5 puntos exteriores y de puente en GTX 1650 a `1920 × 1080` con HUD activo cumplen holgadamente: **`82.75–125.35 FPS` medios** y **`p95` de `9.43 ms` a `14.79 ms`** (`GC ~2.6–2.9 KB`).
+3. **Escalabilidad de Red (`ProtocolVersion = 10`) y QA Cooperativo (`PASS`):**
+   - `RealmSession.cs` migró `npcCount` a `ushort` (`16 bits`), elevó `WorldPayloadCapacity` a `32768 B` (con prueba unitaria de `384` NPCs sin truncamiento) e introdujo escalonamiento por bandas de interés (`22 m` / `110 m`), **reduciendo el ancho de banda del Host de `~186 KiB/s` a `83.24 KiB/s` (LAN 5p) y `83.42 KiB/s` (Relay 5p)** pese a cuadruplicar la población.
+   - `Local`, `LAN 5p`, `Relay 2p` y `Relay 5p` pasaron con **`0` errores de ejecución, `0` avisos de `NavMesh` y `0` avisos TMP**.
+
+### RESULTADO FINAL
+
+**APPROVED.** El mundo abierto de Ooo luce vivo y poblado en todos sus rincones con excelente margen de CPU/GPU y red. **Queda oficialmente autorizada la `TAREA 21` (Rediseño Completo de la Pantalla de Inicio y Sala Cooperativa `SalaMultijugador.unity` con estilo `HUDTheme`).**
