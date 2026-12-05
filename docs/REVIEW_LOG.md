@@ -1954,4 +1954,17 @@ APPROVED
 
 ### RESULTADO FINAL
 
-**APPROVED.** `MundoOoo`, los 37 prefabs animados, las 28 misiones, las 12 grietas, el multijugador cooperativo 1–5 por LAN/Relay y el HUD Premium cumplen todos los estándares técnicos, visuales y de rendimiento. **Queda oficialmente autorizada la `TAREA 20` (Build Final Release para Windows x64 y Documentación de Entrega).**
+**APPROVED.** `MundoOoo`, los 37 prefabs animados, las 28 misiones, las 12 grietas, el multijugador cooperativo 1–5 por LAN/Relay y el HUD Premium cumplen todos los estándares técnicos, visuales y de rendimiento.
+
+---
+
+## Actualización de Hoja de Ruta Pre-Ejecutable v3 (`TAREAS 20–23` · Solicitud del Usuario)
+
+**Fecha:** 5 de diciembre de 2026
+**Especificaciones publicadas:** [`docs/PRE_RELEASE_POLISH_SPEC.md`](PRE_RELEASE_POLISH_SPEC.md) y [`docs/BLENDER_PROPS_REPLACEMENT_LIST.md`](BLENDER_PROPS_REPLACEMENT_LIST.md)
+
+Antes de empaquetar el ejecutable final de Windows (`TAREA 23`), el usuario solicitó incorporar tres fases de riqueza visual y jugable:
+1. **`TAREA 20` (Autorizada ahora):** Poblar todo el mapa conectado `MundoOoo.unity` con **`200–240` NPCs residentes** (tanto amistosos/ciudadanos/guardias como patrullas enemigas corruptas) repartidos por todos los distritos exteriores, montañas, valles, cuevas y puentes, con LOD de simulación en Host, culling de animadores lejanos y soporte de red ampliado manteniendo `p95 < 16.67 ms` a 1080p.
+2. **`TAREA 21`:** Rediseñar por completo la **Pantalla de Inicio y Sala Cooperativa (`SalaMultijugador.unity`)** con la estética azul marino y oro imperial de `HUDTheme` (*Fractured Realms*).
+3. **`TAREA 22`:** Reemplazar las primitivas provisionales (cápsulas moradas de grietas, cofres cúbicos, esferas de fragmentos, cilindros de balizas/pedestales/aros, tótems de puzles, arcos fronterizos y columnas del Santuario) con los modelos 3D que el usuario creará en Blender conforme a [`BLENDER_PROPS_REPLACEMENT_LIST.md`](BLENDER_PROPS_REPLACEMENT_LIST.md).
+4. **`TAREA 23`:** Build Final Release para Windows x64 y documentación de entrega.
