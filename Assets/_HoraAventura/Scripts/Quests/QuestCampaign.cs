@@ -38,6 +38,25 @@ namespace HoraAventura
             return Commit(next);
         }
 
+        internal (int Level, int Seals, int Completed, int Total) LobbyProgress
+        {
+            get
+            {
+                int level = 1, seals = 0, complete = 0, total = 0;
+                for (int slot = 0; slot < RealmSession.Capacity; slot++)
+                    level = Mathf.Max(level, Progress(slot).Level);
+                for (int bit = 0; bit < 4; bit++)
+                    if ((state.regionalSeals & (RegionalSeal)(1 << bit)) != 0) seals++;
+                foreach (var mission in definitions)
+                {
+                    if (!mission.connectedWorld) continue;
+                    total++;
+                    if (Status(mission, state) == QuestStatus.Rewarded) complete++;
+                }
+                return (level, seals, complete, total);
+            }
+        }
+
         public int Seals => state.quests.Where(q => q.rewarded).Sum(q => byId[q.id].reward);
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]

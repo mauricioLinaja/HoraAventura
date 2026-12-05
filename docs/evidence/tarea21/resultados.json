@@ -1,0 +1,213 @@
+{
+  "base": "0ac5174",
+  "unity": "6000.5.6f1",
+  "build": "Succeeded:0:1",
+  "runs": {
+    "local-1-1920x1080": {
+      "passed": true,
+      "peers": [
+        {
+          "mode": "local",
+          "seat": 0,
+          "total": 1,
+          "failure": null,
+          "errors": [],
+          "steps": [
+            "Captura portada",
+            "Captura controles",
+            "Captura unirse",
+            "Captura selector-solo",
+            "BMO en MundoOoo",
+            "Regreso a portada"
+          ],
+          "resolution": "1920x1080",
+          "graphics": "NVIDIA GeForce GTX 1650"
+        }
+      ]
+    },
+    "local-1-1366x768": {
+      "passed": true,
+      "peers": [
+        {
+          "mode": "local",
+          "seat": 0,
+          "total": 1,
+          "failure": null,
+          "errors": [],
+          "steps": [
+            "Captura portada",
+            "Captura controles",
+            "Captura unirse",
+            "Captura selector-solo",
+            "BMO en MundoOoo",
+            "Regreso a portada"
+          ],
+          "resolution": "1366x768",
+          "graphics": "NVIDIA GeForce GTX 1650"
+        }
+      ]
+    },
+    "editor-2560x1440": {
+      "passed": true,
+      "peers": [],
+      "layout": {
+        "width": 2560,
+        "height": 1440,
+        "visibleLabels": 12,
+        "issues": []
+      }
+    },
+    "lan-5-1920x1080": {
+      "passed": true,
+      "peers": [
+        {
+          "mode": "lan",
+          "seat": 0,
+          "total": 5,
+          "failure": null,
+          "errors": [],
+          "steps": [
+            "start",
+            "Listo",
+            "Captura sala-escuadra",
+            "EnMundoOoo"
+          ],
+          "resolution": "1920x1080",
+          "graphics": "NVIDIA GeForce GTX 1650"
+        },
+        {
+          "mode": "lan",
+          "seat": 1,
+          "total": 5,
+          "failure": null,
+          "errors": [],
+          "steps": [
+            "start",
+            "Listo",
+            "EnMundoOoo"
+          ],
+          "resolution": "1422x693",
+          "graphics": "Null Device"
+        },
+        {
+          "mode": "lan",
+          "seat": 2,
+          "total": 5,
+          "failure": null,
+          "errors": [],
+          "steps": [
+            "start",
+            "Listo",
+            "EnMundoOoo"
+          ],
+          "resolution": "1422x693",
+          "graphics": "Null Device"
+        },
+        {
+          "mode": "lan",
+          "seat": 3,
+          "total": 5,
+          "failure": null,
+          "errors": [],
+          "steps": [
+            "start",
+            "Listo",
+            "EnMundoOoo"
+          ],
+          "resolution": "1422x693",
+          "graphics": "Null Device"
+        },
+        {
+          "mode": "lan",
+          "seat": 4,
+          "total": 5,
+          "failure": null,
+          "errors": [],
+          "steps": [
+            "start",
+            "Listo",
+            "EnMundoOoo"
+          ],
+          "resolution": "1422x693",
+          "graphics": "Null Device"
+        }
+      ]
+    },
+    "relay-2-1920x1080": {
+      "passed": true,
+      "peers": [
+        {
+          "mode": "relay",
+          "seat": 0,
+          "total": 2,
+          "failure": null,
+          "errors": [],
+          "steps": [
+            "start",
+            "Listo",
+            "EnMundoOoo"
+          ],
+          "resolution": "1422x693",
+          "graphics": "Null Device"
+        },
+        {
+          "mode": "relay",
+          "seat": 1,
+          "total": 2,
+          "failure": null,
+          "errors": [],
+          "steps": [
+            "start",
+            "Listo",
+            "EnMundoOoo"
+          ],
+          "resolution": "1422x693",
+          "graphics": "Null Device"
+        }
+      ]
+    }
+  },
+  "captures": {
+    "controles-1920x1080.png": [
+      1920,
+      1080
+    ],
+    "portada-1920x1080.png": [
+      1920,
+      1080
+    ],
+    "selector-solo-1920x1080.png": [
+      1920,
+      1080
+    ],
+    "unirse-1920x1080.png": [
+      1920,
+      1080
+    ],
+    "controles-1366x768.png": [
+      1366,
+      768
+    ],
+    "portada-1366x768.png": [
+      1366,
+      768
+    ],
+    "selector-solo-1366x768.png": [
+      1366,
+      768
+    ],
+    "unirse-1366x768.png": [
+      1366,
+      768
+    ],
+    "portada-2560x1440.png": [
+      2560,
+      1440
+    ],
+    "sala-escuadra-1920x1080.png": [
+      1920,
+      1080
+    ]
+  },
+  "buildWarning": "Unity Services Core avisó sobre la sesión y vinculación de Unity Cloud del Editor."
+}

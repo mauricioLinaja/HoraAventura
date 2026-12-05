@@ -90,7 +90,9 @@ namespace HoraAventura
         internal bool JoinLocalRoom(string code) => JoinLan(code, prefer);
         internal static void PlayOffline()
         {
-            if (!InRoom) SceneManager.LoadScene(FirstRealm);
+            if (InRoom) return;
+            if (Current) RealmPlayer.ChooseOfflineHero(Current.prefer);
+            SceneManager.LoadScene(FirstRealm);
         }
 
         internal bool LaunchLobby()

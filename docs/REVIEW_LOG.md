@@ -2017,3 +2017,11 @@ APPROVED
 ### RESULTADO FINAL
 
 **APPROVED.** El mundo abierto de Ooo luce vivo y poblado en todos sus rincones con excelente margen de CPU/GPU y red. **Queda oficialmente autorizada la `TAREA 21` (Rediseño Completo de la Pantalla de Inicio y Sala Cooperativa `SalaMultijugador.unity` con estilo `HUDTheme`).**
+
+## TASK_21 · Entrega de Codex
+
+- **Estado.** IN_REVIEW sobre `0ac5174`.
+- **Portada.** Emblema con los cuatro sellos, alias, acceso al modo solitario, creación LAN o Relay, códigos de sala y guía con las acciones existentes de RealmControls.
+- **Escuadra.** Cinco medallones del HUD, ficha con datos de campaña y cuatro movimientos de los perfiles de combate, plazas de escuadra y lanzamiento del Host.
+- **Escena.** Se reemplazó la jerarquía de interfaz anterior conservando los enlaces serializados de cámara, Timeline, plataformas, anillos, modelos y vórtices.
+- **Entrega.** [Pruebas y capturas](evidence/tarea21/resultados.json).

@@ -267,3 +267,16 @@ Las cuatro pruebas terminaron con 0 errores de ejecución, 0 avisos de NavMesh y
 La prueba de serialización escribió y leyó 384 registros consecutivos, conservando el conteo y los índices.
 
 [Resultados por proceso y capturas](evidence/tarea20/resultados.json).
+
+## TAREA 21 · Portada y sala cooperativa
+
+- **Unity 6000.5.6f1, Windows x64 Development.** `Succeeded:0:1`. Unity Services Core avisó sobre la sesión y vinculación de Unity Cloud del Editor.
+- **local-1-1920x1080.** PASS. 1 procesos con informe.
+- **local-1-1366x768.** PASS. 1 procesos con informe.
+- **editor-2560x1440.** PASS. Game View, 12 textos en portada y 27 en el selector.
+- **lan-5-1920x1080.** PASS. 5 procesos con informe.
+- **relay-2-1920x1080.** PASS. 2 procesos con informe.
+
+La sonda de Unity abre los modales mediante los botones de la interfaz, verifica las cajas de los textos TMP en las capturas y comprueba la entrada a Mundo Ooo. El build final pasó Local, LAN 5p y Relay 2p con 0 errores de ejecución y 0 avisos TMP. En red usa los botones de crear/unirse y verifica alias, héroes únicos, confirmación de copia, estados de listo y lanzamiento exclusivo del Host.
+
+[Informes, pasos y dimensiones de capturas](evidence/tarea21/resultados.json). La portada de 1080p usa un guardado de QA con progreso para verificar «Continuar campaña».
