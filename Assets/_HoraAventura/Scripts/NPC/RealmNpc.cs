@@ -323,8 +323,7 @@ namespace HoraAventura
             }
             bool authoritative = RealmSession.HasAuthority;
             bool nearPlayer = authoritative && FindNearest(SimulationRadius, false);
-            var culling = nearPlayer && !hasGraphics ? AnimatorCullingMode.AlwaysAnimate :
-                nearPlayer || rendered ? AnimatorCullingMode.CullUpdateTransforms : AnimatorCullingMode.CullCompletely;
+            var culling = !hasGraphics && nearPlayer ? AnimatorCullingMode.AlwaysAnimate : AnimatorCullingMode.CullCompletely;
             if (cullingMode != culling)
             {
                 cullingMode = culling;

@@ -1,0 +1,448 @@
+[
+  {
+    "type": "fragmento",
+    "name": "Fragmento del Enchiridión 1",
+    "old": "(-529.565, -1.006, 609.195)",
+    "position": "(-529.565, 0.530, 609.195)",
+    "clearance": 0.4,
+    "checkedVisualSurface": true,
+    "visualFloorY": 0.130012333
+  },
+  {
+    "type": "fragmento",
+    "name": "Fragmento del Enchiridión 2",
+    "old": "(-538.363, 0.060, 639.130)",
+    "position": "(-538.363, 0.400, 639.130)",
+    "clearance": 0.4,
+    "checkedVisualSurface": true
+  },
+  {
+    "type": "fragmento",
+    "name": "Fragmento del Enchiridión 3",
+    "old": "(-523.702, 0.060, 567.912)",
+    "position": "(-523.702, 0.530, 567.912)",
+    "clearance": 0.4,
+    "checkedVisualSurface": true,
+    "visualFloorY": 0.130004957
+  },
+  {
+    "type": "fragmento",
+    "name": "Fragmento del Enchiridión 4",
+    "old": "(-518.999, 0.086, 608.421)",
+    "position": "(-518.999, 0.540, 608.421)",
+    "clearance": 0.4,
+    "checkedVisualSurface": true,
+    "visualFloorY": 0.140008152
+  },
+  {
+    "type": "fragmento",
+    "name": "Fragmento del Enchiridión 5",
+    "old": "(-511.476, 0.060, 581.264)",
+    "position": "(-511.476, 0.400, 581.264)",
+    "clearance": 0.4,
+    "checkedVisualSurface": true
+  },
+  {
+    "type": "fragmento",
+    "name": "Fragmento del Enchiridión 1",
+    "old": "(612.752, 3.855, 837.263)",
+    "position": "(612.752, 4.200, 837.263)",
+    "clearance": 0.4,
+    "checkedVisualSurface": true
+  },
+  {
+    "type": "fragmento",
+    "name": "Fragmento del Enchiridión 2",
+    "old": "(610.898, 3.892, 849.912)",
+    "position": "(610.898, 4.200, 849.912)",
+    "clearance": 0.4,
+    "checkedVisualSurface": true
+  },
+  {
+    "type": "fragmento",
+    "name": "Fragmento del Enchiridión 3",
+    "old": "(624.900, 3.562, 860.879)",
+    "position": "(624.900, 3.900, 860.879)",
+    "clearance": 0.4,
+    "checkedVisualSurface": true
+  },
+  {
+    "type": "fragmento",
+    "name": "Fragmento del Enchiridión 4",
+    "old": "(647.148, 3.510, 853.812)",
+    "position": "(647.149, 3.900, 853.812)",
+    "clearance": 0.4,
+    "checkedVisualSurface": true
+  },
+  {
+    "type": "fragmento",
+    "name": "Fragmento del Enchiridión 5",
+    "old": "(581.478, 3.539, 823.632)",
+    "position": "(581.478, 3.900, 823.632)",
+    "clearance": 0.4,
+    "checkedVisualSurface": true
+  },
+  {
+    "type": "fragmento",
+    "name": "Fragmento del Enchiridión 1",
+    "old": "(-762.448, 52.163, -664.737)",
+    "position": "(-762.448, 52.413, -664.737)",
+    "clearance": 0.4,
+    "checkedVisualSurface": true
+  },
+  {
+    "type": "fragmento",
+    "name": "Fragmento del Enchiridión 2",
+    "old": "(-764.302, 50.316, -652.088)",
+    "position": "(-764.302, 50.607, -652.088)",
+    "clearance": 0.4,
+    "checkedVisualSurface": true
+  },
+  {
+    "type": "fragmento",
+    "name": "Fragmento del Enchiridión 3",
+    "old": "(-750.300, 49.102, -641.121)",
+    "position": "(-750.300, 49.322, -641.121)",
+    "clearance": 0.4,
+    "checkedVisualSurface": true
+  },
+  {
+    "type": "fragmento",
+    "name": "Fragmento del Enchiridión 4",
+    "old": "(-728.599, 53.042, -648.579)",
+    "position": "(-728.599, 53.329, -648.579)",
+    "clearance": 0.4,
+    "checkedVisualSurface": true
+  },
+  {
+    "type": "fragmento",
+    "name": "Fragmento del Enchiridión 5",
+    "old": "(-721.076, 51.628, -675.737)",
+    "position": "(-721.076, 51.942, -675.737)",
+    "clearance": 0.4,
+    "checkedVisualSurface": true
+  },
+  {
+    "type": "fragmento",
+    "name": "Fragmento del Enchiridión 1",
+    "old": "(794.752, 51.271, -755.737)",
+    "position": "(794.752, 51.480, -755.737)",
+    "clearance": 0.4,
+    "checkedVisualSurface": true
+  },
+  {
+    "type": "fragmento",
+    "name": "Fragmento del Enchiridión 2",
+    "old": "(792.898, 50.479, -743.088)",
+    "position": "(792.898, 50.723, -743.088)",
+    "clearance": 0.4,
+    "checkedVisualSurface": true
+  },
+  {
+    "type": "fragmento",
+    "name": "Fragmento del Enchiridión 3",
+    "old": "(806.900, 50.315, -732.121)",
+    "position": "(806.900, 50.537, -732.121)",
+    "clearance": 0.4,
+    "checkedVisualSurface": true
+  },
+  {
+    "type": "fragmento",
+    "name": "Fragmento del Enchiridión 4",
+    "old": "(828.601, 50.302, -739.579)",
+    "position": "(828.601, 50.636, -739.579)",
+    "clearance": 0.4,
+    "checkedVisualSurface": true
+  },
+  {
+    "type": "fragmento",
+    "name": "Fragmento del Enchiridión 5",
+    "old": "(836.124, 50.393, -766.737)",
+    "position": "(836.124, 50.666, -766.737)",
+    "clearance": 0.4,
+    "checkedVisualSurface": true
+  },
+  {
+    "type": "aro",
+    "realm": 0,
+    "index": 0,
+    "old": "(-546.320, 1.673, 612.197)",
+    "position": "(-550.000, 2.059, 612.439)",
+    "yaw": 185.282486,
+    "deck": "CK_COL_Bridge_00",
+    "centeredOnDeck": true,
+    "checkedVisualSurface": true,
+    "visualFloorY": 2.05875325
+  },
+  {
+    "type": "aro",
+    "realm": 0,
+    "index": 1,
+    "old": "(-550.711, 0.823, 604.745)",
+    "position": "(-550.711, 1.106, 604.745)",
+    "yaw": 263.50708,
+    "checkedVisualSurface": true,
+    "visualFloorY": 1.10560644
+  },
+  {
+    "type": "aro",
+    "realm": 0,
+    "index": 2,
+    "old": "(-559.306, 0.162, 603.767)",
+    "position": "(-559.306, 0.130, 603.767)",
+    "yaw": 298.3125,
+    "checkedVisualSurface": true,
+    "visualFloorY": 0.130011365
+  },
+  {
+    "type": "aro",
+    "realm": 0,
+    "index": 3,
+    "old": "(-565.242, -0.211, 607.214)",
+    "position": "(-565.242, 0.130, 606.964)",
+    "yaw": 233.647034,
+    "checkedVisualSurface": true,
+    "visualFloorY": 0.130011946
+  },
+  {
+    "type": "aro",
+    "realm": 0,
+    "index": 4,
+    "old": "(-570.757, 0.122, 602.905)",
+    "position": "(-570.758, 0.130, 602.905)",
+    "yaw": 233.647034,
+    "checkedVisualSurface": true,
+    "visualFloorY": 0.130011216
+  },
+  {
+    "type": "aro",
+    "realm": 1,
+    "index": 0,
+    "old": "(621.803, 3.719, 857.308)",
+    "position": "(621.803, 3.637, 857.308)",
+    "yaw": 338.0009,
+    "checkedVisualSurface": true
+  },
+  {
+    "type": "aro",
+    "realm": 1,
+    "index": 1,
+    "old": "(619.181, 3.510, 863.798)",
+    "position": "(619.181, 3.500, 863.798)",
+    "yaw": 30.9989738,
+    "checkedVisualSurface": true
+  },
+  {
+    "type": "aro",
+    "realm": 1,
+    "index": 2,
+    "old": "(622.786, 3.510, 869.798)",
+    "position": "(622.786, 3.500, 869.798)",
+    "yaw": 84.00059,
+    "checkedVisualSurface": true
+  },
+  {
+    "type": "aro",
+    "realm": 1,
+    "index": 3,
+    "old": "(629.748, 3.510, 870.530)",
+    "position": "(629.748, 3.500, 870.530)",
+    "yaw": 136.998428,
+    "checkedVisualSurface": true
+  },
+  {
+    "type": "aro",
+    "realm": 1,
+    "index": 4,
+    "old": "(634.522, 3.510, 865.411)",
+    "position": "(634.522, 3.500, 865.411)",
+    "yaw": 136.998428,
+    "checkedVisualSurface": true
+  },
+  {
+    "type": "aro",
+    "realm": 2,
+    "index": 0,
+    "old": "(-760.313, 52.402, -672.193)",
+    "position": "(-760.313, 52.263, -672.193)",
+    "yaw": 238.906189,
+    "checkedVisualSurface": true
+  },
+  {
+    "type": "aro",
+    "realm": 2,
+    "index": 1,
+    "old": "(-766.550, 52.485, -675.371)",
+    "position": "(-766.300, 52.469, -675.804)",
+    "yaw": 298.158325,
+    "checkedVisualSurface": true
+  },
+  {
+    "type": "aro",
+    "realm": 2,
+    "index": 2,
+    "old": "(-772.842, 52.475, -672.302)",
+    "position": "(-772.842, 52.359, -672.302)",
+    "yaw": 349.000763,
+    "checkedVisualSurface": true
+  },
+  {
+    "type": "aro",
+    "realm": 2,
+    "index": 3,
+    "old": "(-774.178, 52.679, -665.431)",
+    "position": "(-774.178, 52.493, -665.431)",
+    "yaw": 41.9984245,
+    "checkedVisualSurface": true
+  },
+  {
+    "type": "aro",
+    "realm": 2,
+    "index": 4,
+    "old": "(-769.494, 52.262, -660.229)",
+    "position": "(-769.494, 52.185, -660.229)",
+    "yaw": 41.9984245,
+    "checkedVisualSurface": true
+  },
+  {
+    "type": "aro",
+    "realm": 3,
+    "index": 0,
+    "old": "(796.887, 51.220, -763.193)",
+    "position": "(796.887, 51.080, -763.193)",
+    "yaw": 148.0013,
+    "checkedVisualSurface": true
+  },
+  {
+    "type": "aro",
+    "realm": 3,
+    "index": 1,
+    "old": "(800.596, 51.295, -769.129)",
+    "position": "(800.596, 51.080, -769.129)",
+    "yaw": 218.821991,
+    "checkedVisualSurface": true
+  },
+  {
+    "type": "aro",
+    "realm": 3,
+    "index": 2,
+    "old": "(798.088, 53.871, -775.664)",
+    "position": "(795.338, 51.080, -775.664)",
+    "yaw": 244.130646,
+    "checkedVisualSurface": true
+  },
+  {
+    "type": "aro",
+    "realm": 3,
+    "index": 3,
+    "old": "(791.359, 51.253, -777.594)",
+    "position": "(791.359, 51.080, -777.594)",
+    "yaw": 306.9982,
+    "checkedVisualSurface": true
+  },
+  {
+    "type": "aro",
+    "realm": 3,
+    "index": 4,
+    "old": "(785.768, 51.269, -773.381)",
+    "position": "(785.768, 51.035, -773.381)",
+    "yaw": 306.9982,
+    "checkedVisualSurface": true
+  },
+  {
+    "type": "grieta",
+    "name": "Grieta Reino Dulce 1",
+    "index": 0,
+    "old": "(-591.962, 0.060, 598.297)",
+    "position": "(-590.663, 0.000, 599.047)",
+    "shift": 1.49992383
+  },
+  {
+    "type": "grieta",
+    "name": "Grieta Reino Dulce 2",
+    "index": 1,
+    "old": "(-529.024, 0.060, 557.590)",
+    "position": "(-529.024, 0.060, 557.590)",
+    "shift": 0.0
+  },
+  {
+    "type": "grieta",
+    "name": "Grieta Reino Dulce 3",
+    "index": 2,
+    "old": "(-574.449, -0.319, 628.928)",
+    "position": "(-574.449, -0.319, 628.928)",
+    "shift": 0.0
+  },
+  {
+    "type": "grieta",
+    "name": "Grieta Reino Helado 1",
+    "index": 3,
+    "old": "(650.221, 3.510, 824.926)",
+    "position": "(650.221, 3.510, 824.926)",
+    "shift": 0.0
+  },
+  {
+    "type": "grieta",
+    "name": "Grieta Reino Helado 2",
+    "index": 4,
+    "old": "(583.814, 3.510, 843.077)",
+    "position": "(583.814, 3.510, 843.077)",
+    "shift": 0.0
+  },
+  {
+    "type": "grieta",
+    "name": "Grieta Reino Helado 3",
+    "index": 5,
+    "old": "(688.011, 3.280, 788.765)",
+    "position": "(688.011, 3.280, 788.765)",
+    "shift": 0.0
+  },
+  {
+    "type": "grieta",
+    "name": "Grieta Reino de Fuego 1",
+    "index": 6,
+    "old": "(-744.605, 50.776, -623.731)",
+    "position": "(-744.605, 50.776, -623.731)",
+    "shift": 0.0
+  },
+  {
+    "type": "grieta",
+    "name": "Grieta Reino de Fuego 2",
+    "index": 7,
+    "old": "(-799.792, 49.176, -626.109)",
+    "position": "(-799.792, 49.176, -626.109)",
+    "shift": 0.0
+  },
+  {
+    "type": "grieta",
+    "name": "Grieta Reino de Fuego 3",
+    "index": 8,
+    "old": "(-685.043, 54.918, -683.675)",
+    "position": "(-685.043, 54.918, -683.675)",
+    "shift": 0.0
+  },
+  {
+    "type": "grieta",
+    "name": "Grieta Nocheosfera 1",
+    "index": 9,
+    "old": "(835.960, 50.107, -778.952)",
+    "position": "(835.960, 50.107, -778.952)",
+    "shift": 0.0
+  },
+  {
+    "type": "grieta",
+    "name": "Grieta Nocheosfera 2",
+    "index": 10,
+    "old": "(756.877, 50.149, -739.546)",
+    "position": "(755.578, 50.067, -738.796)",
+    "shift": 1.50000727
+  },
+  {
+    "type": "grieta",
+    "name": "Grieta Nocheosfera 3",
+    "index": 11,
+    "old": "(768.074, 50.369, -724.422)",
+    "position": "(768.074, 50.369, -724.422)",
+    "shift": 0.0
+  }
+]

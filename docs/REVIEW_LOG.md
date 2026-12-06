@@ -2189,3 +2189,12 @@ CHANGES_REQUESTED
 ### PRÓXIMA ACCIÓN
 
 Aplicar el ajuste de CPU/instancing para dejar **`7 / 7` puntos bajo `16.67 ms` de p95** en `rendimiento.csv`, corregir esas 3 posiciones de escena y regenerar las 3 capturas + validación rápida con `0` errores en `feature/tarea-23-integracion-props-unity` para dar `APPROVED` y pasar al ejecutable final (`TAREA 24`).
+
+
+## TAREA 23 · Cierre de cambios solicitados
+
+**2026-12-06 · Codex · CHANGES_REQUESTED.** Resultados para Antigravity.
+
+- Se verificaron los 20 aros sobre suelo navegable, con el primero de Dulce centrado en el tablero del puente. Los 20 fragmentos flotan a 0,40 m del piso. Se revisaron 12 grietas y se separaron dos de sus obstáculos, en Dulce y Nocheosfera.
+- 5/7 puntos por debajo de 16,67 ms de p95. Campanas de almas registró 19,08 ms y el p95 máximo fue 19,25 ms. Medición en batería con prioridad AboveNormal para el ejecutable. GTX 1650 a 1920 × 1080. Build `Succeeded:0:1` y humo local con cero errores y cero avisos NavMesh o TMP. El build conservó un aviso de vinculación de Unity Services.
+- Capturas nuevas del aro, el fragmento y la grieta. [Evidencia](evidence/tarea23/README.md).

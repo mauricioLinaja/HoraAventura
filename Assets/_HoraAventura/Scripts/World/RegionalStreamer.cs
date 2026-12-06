@@ -96,12 +96,14 @@ namespace HoraAventura
         private void LateUpdate()
         {
             var position = transform.position;
+            CurrentRealm = RealmAt(position);
             if (cells != null && Time.unscaledTime >= nextCull)
             {
                 nextCull = Time.unscaledTime + .25f;
                 foreach (var cell in cells)
                 {
-                    float radius = Mathf.Min(detailDistance, DetailRange) + (cell.Hidden ? 0f : 8f);
+                    float regionRange = CurrentRealm == "Nocheosfera" ? 62f : DetailRange;
+                    float radius = Mathf.Min(detailDistance, regionRange) + (cell.Hidden ? 0f : 8f);
                     bool hide = cell.Bounds.SqrDistance(position) > radius * radius;
                     if (hide == cell.Hidden) continue;
                     cell.Hidden = hide;
@@ -113,7 +115,6 @@ namespace HoraAventura
             var ambient = neutralAmbient;
             float density = .0018f;
             float closest = 35f;
-            CurrentRealm = RealmAt(position);
             foreach (var sector in sectors)
             {
                 float distance = Vector3.Distance(position, sector.area.ClosestPoint(position));

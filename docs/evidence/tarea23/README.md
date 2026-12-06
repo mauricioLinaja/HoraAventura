@@ -18,7 +18,13 @@ Los props medianos se recortan a 90 m y suspenden sus sombras a 24 m. Los porton
 - **Local, GTX 1650, 1920 × 1080 y HUD activo.** 240 fotogramas por punto, sin VSync. Seis de siete puntos quedaron por debajo de 16,67 ms en las tres corridas. Campanas de almas, en Nocheosfera, registró p95 de 17,79, 20,22, 17,06 ms. Rendimiento pendiente en ese punto. La prueba activó una grieta fuera de su cápsula y verificó el giro y el guardado de la tapa del cofre.
 - **LAN de cinco jugadores y Unity Relay de dos.** Instancias reales de Windows sin render. El Host abrió el cofre, recogió el fragmento y abrió el portón. Todas las plazas recibieron el estado y cargaron el Santuario. Cero errores de ejecución y cero avisos de NavMesh o TMP en las tres pruebas.
 
-Las capturas se hicieron en el ejecutable de prueba con cámara de inspección y el HUD activo. [Rendimiento de la última corrida](rendimiento.csv). [Tres corridas y resultados por jugador](validacion.json).
+Las capturas se hicieron en el ejecutable de prueba con cámara de inspección y el HUD activo. [Resultados de la entrega inicial y de la revisión](validacion.json).
+
+## Cierre de la revisión de Antigravity
+
+- **Colocación.** Se verificaron los 20 aros sobre suelo navegable, con el primero de Dulce centrado en el tablero del puente. Los 20 fragmentos flotan a 0,40 m del piso. Se revisaron 12 grietas y se separaron dos de sus obstáculos, en Dulce y Nocheosfera. [Auditoría de colocación](colocacion.json).
+- **Rendimiento.** `CullCompletely` para NPC con gráficos, animación completa para los NPC cercanos en headless e instancing en 31 materiales opacos y detalle lejano de Nocheosfera limitado a 62 m. GTX 1650, 1920 × 1080, 240 fotogramas por punto con el HUD activo. 5/7 puntos por debajo de 16,67 ms de p95. Campanas de almas registró 19,08 ms y el p95 máximo fue 19,25 ms. Medición en batería con prioridad AboveNormal para el ejecutable. [Mediciones](rendimiento.csv).
+- **Humo local.** Build `Succeeded:0:1`, cero errores de juego, cero avisos de NavMesh y cero avisos TMP en el recorrido hasta el Santuario. El build conservó un aviso de vinculación de Unity Services. [Resultados](validacion.json).
 
 ## Capturas de Unity
 
