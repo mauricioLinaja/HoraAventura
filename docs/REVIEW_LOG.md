@@ -2102,3 +2102,11 @@ APPROVED
 ### RESULTADO FINAL
 
 **APPROVED.** La Pantalla de Inicio y la Sala Cooperativa 3D tienen un acabado visual cohesivo, elegante y 100 % alineado con el HUD Premium. **Queda oficialmente autorizada la `TAREA 22` (Diseño y Modelado 3D en Blender 5.2 de los 16 Assets tal cual aparecen en las 3 Láminas Oficiales).**
+
+## TASK_22 · Entrega de Codex
+
+- **Estado.** IN_REVIEW sobre `d37e9c8`.
+- **Entrega.** 16 fuentes `.blend`, 16 exportaciones `.fbx` y constructores Python en `PfinalBlender/Props_FracturedRealms/`.
+- **Revisión de arte.** Comparación de las tres láminas y segunda pasada para corregir contraste, glifo de hielo, relieves de la grieta y lectura de los materiales emisivos.
+- **Revisión técnica.** Se abrieron todos los archivos de Blender y se reimportaron todos los FBX. La importación y configuración URP forman parte de la TAREA 23.
+- [Láminas, vistas individuales y QA](evidence/tarea22/README.md).

@@ -287,3 +287,10 @@ La sonda de Unity abre los modales mediante los botones de la interfaz, verifica
 - **Local.** Portada a 1920 × 1080 y 1366 × 768. La sonda comprobó que la portada se oculta en Crear, Guía y Unirse, validó el texto TMP de las capturas y verificó la entrada con BMO y el regreso a portada.
 - **LAN 5p.** Cinco héroes únicos y cinco jugadores listos. La corrida gráfica produjo la captura de escuadra y agotó la espera al cargar Mundo Ooo. La repetición sin gráficos comprobó la copia del código y la entrada de los cinco jugadores iniciada por el Host.
 - **Resultado.** Cero errores de ejecución y avisos TMP en las corridas del pulido. La prueba Relay 2p de la primera entrega conserva su aprobación. [Resultados y dimensiones](evidence/tarea21/pulido-visual.json).
+
+## TAREA 22 · Validación de props Blender
+
+- **Fuentes y exportaciones.** Se reabrieron 16 fuentes y se reimportaron 16 FBX en Blender 5.2.3. Escala unitaria, origen raíz en cero y base en Z = 0. Quince modelos cumplen las medidas de su ficha. En el portón se verificaron 12,33 m libres entre las bases.
+- **Normales.** Se recalcularon las normales y se comprobó su orientación en las aristas compartidas de las mallas resultantes y de los FBX reimportados. Se detectaron 0 aristas con orientación incompatible.
+- **Animaciones y mallas.** `Chest_Open` gira `Lid` 102° alrededor de su bisagra. Grieta, tablilla e hito incluyen `Idle`. `Sello_Energia` y `Vortice_Portal` conservaron sus nombres y mallas separadas después de reimportar.
+- **Evidencia.** Tres láminas de estudio y 32 vistas frente/reverso. [Informe geométrico, materiales y huellas](evidence/tarea22/qa_geometria.json).

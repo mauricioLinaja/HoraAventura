@@ -1,0 +1,3776 @@
+{
+  "blender": "5.2.3 LTS",
+  "roundTrip": "FBX exportado y reimportado en Blender",
+  "units": "m",
+  "convention": "frente -Y en Blender, eje vertical Y en FBX",
+  "models": [
+    {
+      "name": "SM_Grieta_Fractura",
+      "target": [
+        1.5,
+        1.35,
+        2.75
+      ],
+      "blend": {
+        "name": "SM_Grieta_Fractura",
+        "source": {
+          "dimensions": [
+            1.5,
+            1.35,
+            2.75
+          ],
+          "groundZ": 0.0,
+          "vertices": 4367,
+          "triangles": 8234,
+          "meshes": [
+            {
+              "name": "Geometry",
+              "vertices": 3200,
+              "triangles": 5916,
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "origin": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "materials": [
+                "stone",
+                "dark",
+                "gold",
+                "pinkGlow",
+                "lightstone"
+              ]
+            },
+            {
+              "name": "Cristales_Flotantes",
+              "vertices": 1167,
+              "triangles": 2318,
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "origin": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "materials": [
+                "red",
+                "magenta",
+                "pinkGlow"
+              ]
+            }
+          ]
+        },
+        "normalWindingIssues": 0,
+        "rootScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rootOrigin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "animations": [
+          "Idle"
+        ],
+        "fbxBytes": 226796,
+        "reopened": true,
+        "materials": [
+          {
+            "name": "dark",
+            "baseColorLinear": [
+              0.015208514407277107,
+              0.00802319310605526,
+              0.027320891618728638,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.015208514407277107,
+              0.00802319310605526,
+              0.027320891618728638,
+              1.0
+            ],
+            "emissionStrength": 0.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "gold",
+            "baseColorLinear": [
+              0.9046611785888672,
+              0.5088813304901123,
+              0.07421357184648514,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.9046611785888672,
+              0.5088813304901123,
+              0.07421357184648514,
+              1.0
+            ],
+            "emissionStrength": 0.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "lightstone",
+            "baseColorLinear": [
+              0.1441284716129303,
+              0.11697066575288773,
+              0.19806931912899017,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.1441284716129303,
+              0.11697066575288773,
+              0.19806931912899017,
+              1.0
+            ],
+            "emissionStrength": 0.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "magenta",
+            "baseColorLinear": [
+              0.7011018991470337,
+              0.03560131415724754,
+              1.0,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.7011018991470337,
+              0.03560131415724754,
+              1.0,
+              1.0
+            ],
+            "emissionStrength": 2.5,
+            "alpha": 1.0
+          },
+          {
+            "name": "pinkGlow",
+            "baseColorLinear": [
+              1.0,
+              0.0802198201417923,
+              0.5840784311294556,
+              1.0
+            ],
+            "emissionColorLinear": [
+              1.0,
+              0.0802198201417923,
+              0.5840784311294556,
+              1.0
+            ],
+            "emissionStrength": 3.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "red",
+            "baseColorLinear": [
+              0.7605245113372803,
+              0.022173885256052017,
+              0.12213877588510513,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.7605245113372803,
+              0.022173885256052017,
+              0.12213877588510513,
+              1.0
+            ],
+            "emissionStrength": 0.5,
+            "alpha": 1.0
+          },
+          {
+            "name": "stone",
+            "baseColorLinear": [
+              0.061246052384376526,
+              0.05126945674419403,
+              0.09530746936798096,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.061246052384376526,
+              0.05126945674419403,
+              0.09530746936798096,
+              1.0
+            ],
+            "emissionStrength": 0.0,
+            "alpha": 1.0
+          }
+        ]
+      },
+      "fbx": {
+        "dimensions": [
+          1.5,
+          1.35,
+          2.75
+        ],
+        "groundZ": -0.0,
+        "vertices": 4367,
+        "triangles": 8234,
+        "meshes": [
+          {
+            "name": "Cristales_Flotantes",
+            "vertices": 1167,
+            "triangles": 2318,
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "materials": [
+              "red",
+              "magenta",
+              "pinkGlow"
+            ]
+          },
+          {
+            "name": "Geometry",
+            "vertices": 3200,
+            "triangles": 5916,
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "materials": [
+              "stone",
+              "dark",
+              "gold",
+              "pinkGlow",
+              "lightstone"
+            ]
+          }
+        ],
+        "normalWindingIssues": 0,
+        "rootScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rootOrigin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sha256": "74f4f78a3b9d81bb416a4516a3cb51f0751d608c4ad9050386fe75495954a594",
+        "actualActions": [
+          "Cristales_Flotantes|Idle",
+          "Geometry|Idle",
+          "SM_Grieta_Fractura|Idle"
+        ],
+        "blendSha256": "988b7fb68fc3fcef41e2dd7d27e8f9de7bcc73534b3957795a14feeb2803aaf9"
+      }
+    },
+    {
+      "name": "SM_Cofre_Tesoro",
+      "target": [
+        1.2,
+        0.82,
+        0.88
+      ],
+      "blend": {
+        "name": "SM_Cofre_Tesoro",
+        "source": {
+          "dimensions": [
+            1.2,
+            0.82,
+            0.88
+          ],
+          "groundZ": 0.0,
+          "vertices": 7520,
+          "triangles": 14492,
+          "meshes": [
+            {
+              "name": "Base",
+              "vertices": 3416,
+              "triangles": 6388,
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "origin": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "materials": [
+                "woodDark",
+                "woodLight",
+                "wood",
+                "gold",
+                "lightgold"
+              ]
+            },
+            {
+              "name": "Lid",
+              "vertices": 4104,
+              "triangles": 8104,
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "origin": [
+                0.0,
+                0.33607181906700134,
+                0.47165319323539734
+              ],
+              "materials": [
+                "woodLight",
+                "wood",
+                "woodDark",
+                "gold",
+                "lightgold",
+                "cream",
+                "red"
+              ]
+            }
+          ]
+        },
+        "normalWindingIssues": 0,
+        "rootScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rootOrigin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "animations": [
+          "Chest_Open"
+        ],
+        "fbxBytes": 308284,
+        "reopened": true,
+        "materials": [
+          {
+            "name": "cream",
+            "baseColorLinear": [
+              0.8549926280975342,
+              0.5711248517036438,
+              0.2961382567882538,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.8549926280975342,
+              0.5711248517036438,
+              0.2961382567882538,
+              1.0
+            ],
+            "emissionStrength": 0.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "gold",
+            "baseColorLinear": [
+              0.9046611785888672,
+              0.5088813304901123,
+              0.07421357184648514,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.9046611785888672,
+              0.5088813304901123,
+              0.07421357184648514,
+              1.0
+            ],
+            "emissionStrength": 0.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "lightgold",
+            "baseColorLinear": [
+              1.0,
+              0.7605245113372803,
+              0.31398871541023254,
+              1.0
+            ],
+            "emissionColorLinear": [
+              1.0,
+              0.7605245113372803,
+              0.31398871541023254,
+              1.0
+            ],
+            "emissionStrength": 0.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "red",
+            "baseColorLinear": [
+              0.7605245113372803,
+              0.022173885256052017,
+              0.12213877588510513,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.7605245113372803,
+              0.022173885256052017,
+              0.12213877588510513,
+              1.0
+            ],
+            "emissionStrength": 0.5,
+            "alpha": 1.0
+          },
+          {
+            "name": "wood",
+            "baseColorLinear": [
+              0.31854677200317383,
+              0.0802198201417923,
+              0.02955683507025242,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.31854677200317383,
+              0.0802198201417923,
+              0.02955683507025242,
+              1.0
+            ],
+            "emissionStrength": 0.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "woodDark",
+            "baseColorLinear": [
+              0.16513219475746155,
+              0.039546236395835876,
+              0.019382361322641373,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.16513219475746155,
+              0.039546236395835876,
+              0.019382361322641373,
+              1.0
+            ],
+            "emissionStrength": 0.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "woodLight",
+            "baseColorLinear": [
+              0.47353148460388184,
+              0.15592646598815918,
+              0.06480326503515244,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.47353148460388184,
+              0.15592646598815918,
+              0.06480326503515244,
+              1.0
+            ],
+            "emissionStrength": 0.0,
+            "alpha": 1.0
+          }
+        ]
+      },
+      "fbx": {
+        "dimensions": [
+          1.2,
+          0.82,
+          0.88
+        ],
+        "groundZ": -0.0,
+        "vertices": 7520,
+        "triangles": 14492,
+        "meshes": [
+          {
+            "name": "Base",
+            "vertices": 3416,
+            "triangles": 6388,
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "materials": [
+              "woodDark",
+              "woodLight",
+              "wood",
+              "gold",
+              "lightgold"
+            ]
+          },
+          {
+            "name": "Lid",
+            "vertices": 4104,
+            "triangles": 8104,
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "origin": [
+              0.0,
+              0.3360719084739685,
+              0.47165313363075256
+            ],
+            "materials": [
+              "woodLight",
+              "wood",
+              "woodDark",
+              "gold",
+              "lightgold",
+              "cream",
+              "red"
+            ]
+          }
+        ],
+        "normalWindingIssues": 0,
+        "rootScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rootOrigin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sha256": "c471b6841eb03c52ebfec19a44efc9d8be2886c6dd1ff2d1e5800b298deacae7",
+        "actualActions": [
+          "Base|Chest_Open",
+          "Lid|Chest_Open",
+          "SM_Cofre_Tesoro|Chest_Open"
+        ],
+        "hingeRotationDegrees": 102.0,
+        "blendSha256": "2eb8f2ef81ce9f5b67cce531ff9d60e982bd5cfd8074e2dbd163655b90ba4cf6"
+      }
+    },
+    {
+      "name": "SM_Fragmento_Enchiridion",
+      "target": [
+        0.65,
+        0.16,
+        0.75
+      ],
+      "blend": {
+        "name": "SM_Fragmento_Enchiridion",
+        "source": {
+          "dimensions": [
+            0.65,
+            0.16,
+            0.75
+          ],
+          "groundZ": 0.0,
+          "vertices": 4504,
+          "triangles": 8724,
+          "meshes": [
+            {
+              "name": "Tablilla",
+              "vertices": 2584,
+              "triangles": 4900,
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "origin": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "materials": [
+                "woodLight",
+                "cream",
+                "gold",
+                "lightgold",
+                "wood"
+              ]
+            },
+            {
+              "name": "Halo",
+              "vertices": 1920,
+              "triangles": 3824,
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "origin": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "materials": [
+                "pinkGlow"
+              ]
+            }
+          ]
+        },
+        "normalWindingIssues": 0,
+        "rootScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rootOrigin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "animations": [
+          "Idle"
+        ],
+        "fbxBytes": 224284,
+        "reopened": true,
+        "materials": [
+          {
+            "name": "cream",
+            "baseColorLinear": [
+              0.8549926280975342,
+              0.5711248517036438,
+              0.2961382567882538,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.8549926280975342,
+              0.5711248517036438,
+              0.2961382567882538,
+              1.0
+            ],
+            "emissionStrength": 0.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "gold",
+            "baseColorLinear": [
+              0.9046611785888672,
+              0.5088813304901123,
+              0.07421357184648514,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.9046611785888672,
+              0.5088813304901123,
+              0.07421357184648514,
+              1.0
+            ],
+            "emissionStrength": 0.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "lightgold",
+            "baseColorLinear": [
+              1.0,
+              0.7605245113372803,
+              0.31398871541023254,
+              1.0
+            ],
+            "emissionColorLinear": [
+              1.0,
+              0.7605245113372803,
+              0.31398871541023254,
+              1.0
+            ],
+            "emissionStrength": 0.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "pinkGlow",
+            "baseColorLinear": [
+              1.0,
+              0.0802198201417923,
+              0.5840784311294556,
+              1.0
+            ],
+            "emissionColorLinear": [
+              1.0,
+              0.0802198201417923,
+              0.5840784311294556,
+              1.0
+            ],
+            "emissionStrength": 3.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "wood",
+            "baseColorLinear": [
+              0.31854677200317383,
+              0.0802198201417923,
+              0.02955683507025242,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.31854677200317383,
+              0.0802198201417923,
+              0.02955683507025242,
+              1.0
+            ],
+            "emissionStrength": 0.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "woodLight",
+            "baseColorLinear": [
+              0.47353148460388184,
+              0.15592646598815918,
+              0.06480326503515244,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.47353148460388184,
+              0.15592646598815918,
+              0.06480326503515244,
+              1.0
+            ],
+            "emissionStrength": 0.0,
+            "alpha": 1.0
+          }
+        ]
+      },
+      "fbx": {
+        "dimensions": [
+          0.65,
+          0.16,
+          0.75
+        ],
+        "groundZ": -0.0,
+        "vertices": 4504,
+        "triangles": 8724,
+        "meshes": [
+          {
+            "name": "Halo",
+            "vertices": 1920,
+            "triangles": 3824,
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "materials": [
+              "pinkGlow"
+            ]
+          },
+          {
+            "name": "Tablilla",
+            "vertices": 2584,
+            "triangles": 4900,
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "materials": [
+              "woodLight",
+              "cream",
+              "gold",
+              "lightgold",
+              "wood"
+            ]
+          }
+        ],
+        "normalWindingIssues": 0,
+        "rootScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rootOrigin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sha256": "7d9790958ee8625192047da73c81bccf3908cffe7a674104b46f4920a96fb5f4",
+        "actualActions": [
+          "Halo|Idle",
+          "SM_Fragmento_Enchiridion|Idle",
+          "Tablilla|Idle"
+        ],
+        "blendSha256": "00e21a4ecbfcd5bd3371c1a5538219e1490e6167bdd3d1a74294eed2c80a6226"
+      }
+    },
+    {
+      "name": "SM_Baliza_Viaje",
+      "target": [
+        1.3,
+        1.3,
+        2.7
+      ],
+      "blend": {
+        "name": "SM_Baliza_Viaje",
+        "source": {
+          "dimensions": [
+            1.3,
+            1.3,
+            2.7
+          ],
+          "groundZ": 0.0,
+          "vertices": 3512,
+          "triangles": 6876,
+          "meshes": [
+            {
+              "name": "Geometry",
+              "vertices": 3512,
+              "triangles": 6876,
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "origin": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "materials": [
+                "stone",
+                "gold",
+                "indigo",
+                "bright",
+                "cyan"
+              ]
+            }
+          ]
+        },
+        "normalWindingIssues": 0,
+        "rootScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rootOrigin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "animations": [],
+        "fbxBytes": 158876,
+        "reopened": true,
+        "materials": [
+          {
+            "name": "bright",
+            "baseColorLinear": [
+              0.43415364623069763,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.43415364623069763,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emissionStrength": 4.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "cyan",
+            "baseColorLinear": [
+              0.05780543014407158,
+              0.8148465752601624,
+              1.0,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.05780543014407158,
+              0.8148465752601624,
+              1.0,
+              1.0
+            ],
+            "emissionStrength": 2.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "gold",
+            "baseColorLinear": [
+              0.9046611785888672,
+              0.5088813304901123,
+              0.07421357184648514,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.9046611785888672,
+              0.5088813304901123,
+              0.07421357184648514,
+              1.0
+            ],
+            "emissionStrength": 0.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "indigo",
+            "baseColorLinear": [
+              0.05780543014407158,
+              0.07818742096424103,
+              0.24228112399578094,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.05780543014407158,
+              0.07818742096424103,
+              0.24228112399578094,
+              1.0
+            ],
+            "emissionStrength": 0.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "stone",
+            "baseColorLinear": [
+              0.061246052384376526,
+              0.05126945674419403,
+              0.09530746936798096,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.061246052384376526,
+              0.05126945674419403,
+              0.09530746936798096,
+              1.0
+            ],
+            "emissionStrength": 0.0,
+            "alpha": 1.0
+          }
+        ]
+      },
+      "fbx": {
+        "dimensions": [
+          1.3,
+          1.3,
+          2.7
+        ],
+        "groundZ": -0.0,
+        "vertices": 3512,
+        "triangles": 6876,
+        "meshes": [
+          {
+            "name": "Geometry",
+            "vertices": 3512,
+            "triangles": 6876,
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "materials": [
+              "stone",
+              "gold",
+              "indigo",
+              "bright",
+              "cyan"
+            ]
+          }
+        ],
+        "normalWindingIssues": 0,
+        "rootScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rootOrigin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sha256": "ebe8b33c84834a5fdedf72573337b5963d43f65c77514b977c54aa8fa29e7d97",
+        "actualActions": [],
+        "blendSha256": "771b71e6b9f15fd69272c66841a56641c6045baf4eddaaf41e6351ca4a39179a"
+      }
+    },
+    {
+      "name": "SM_Pedestal_Reliquia",
+      "target": [
+        1.05,
+        1.05,
+        1.05
+      ],
+      "blend": {
+        "name": "SM_Pedestal_Reliquia",
+        "source": {
+          "dimensions": [
+            1.05,
+            1.05,
+            1.05
+          ],
+          "groundZ": 0.0,
+          "vertices": 5936,
+          "triangles": 11192,
+          "meshes": [
+            {
+              "name": "Geometry",
+              "vertices": 5936,
+              "triangles": 11192,
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "origin": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "materials": [
+                "stone",
+                "lightstone",
+                "gold",
+                "wine",
+                "purple",
+                "pinkGlow"
+              ]
+            }
+          ]
+        },
+        "normalWindingIssues": 0,
+        "rootScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rootOrigin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "animations": [],
+        "fbxBytes": 233964,
+        "reopened": true,
+        "materials": [
+          {
+            "name": "gold",
+            "baseColorLinear": [
+              0.9046611785888672,
+              0.5088813304901123,
+              0.07421357184648514,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.9046611785888672,
+              0.5088813304901123,
+              0.07421357184648514,
+              1.0
+            ],
+            "emissionStrength": 0.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "lightstone",
+            "baseColorLinear": [
+              0.1441284716129303,
+              0.11697066575288773,
+              0.19806931912899017,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.1441284716129303,
+              0.11697066575288773,
+              0.19806931912899017,
+              1.0
+            ],
+            "emissionStrength": 0.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "pinkGlow",
+            "baseColorLinear": [
+              1.0,
+              0.0802198201417923,
+              0.5840784311294556,
+              1.0
+            ],
+            "emissionColorLinear": [
+              1.0,
+              0.0802198201417923,
+              0.5840784311294556,
+              1.0
+            ],
+            "emissionStrength": 3.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "purple",
+            "baseColorLinear": [
+              0.12213877588510513,
+              0.024157632142305374,
+              0.28314873576164246,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.12213877588510513,
+              0.024157632142305374,
+              0.28314873576164246,
+              1.0
+            ],
+            "emissionStrength": 0.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "stone",
+            "baseColorLinear": [
+              0.061246052384376526,
+              0.05126945674419403,
+              0.09530746936798096,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.061246052384376526,
+              0.05126945674419403,
+              0.09530746936798096,
+              1.0
+            ],
+            "emissionStrength": 0.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "wine",
+            "baseColorLinear": [
+              0.2158605009317398,
+              0.017641954123973846,
+              0.13013647496700287,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.2158605009317398,
+              0.017641954123973846,
+              0.13013647496700287,
+              1.0
+            ],
+            "emissionStrength": 0.0,
+            "alpha": 1.0
+          }
+        ]
+      },
+      "fbx": {
+        "dimensions": [
+          1.05,
+          1.05,
+          1.05
+        ],
+        "groundZ": -0.0,
+        "vertices": 5936,
+        "triangles": 11192,
+        "meshes": [
+          {
+            "name": "Geometry",
+            "vertices": 5936,
+            "triangles": 11192,
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "materials": [
+              "stone",
+              "lightstone",
+              "gold",
+              "wine",
+              "purple",
+              "pinkGlow"
+            ]
+          }
+        ],
+        "normalWindingIssues": 0,
+        "rootScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rootOrigin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sha256": "72626e067d26dd2cb31cf8a530eb4a14e819d4c73246d4a475c66ad8b21b07bd",
+        "actualActions": [],
+        "blendSha256": "5ca9e5f7d63ed3f89e1f3e6321c7a80ace228921a0edaf2098f496a571f76690"
+      }
+    },
+    {
+      "name": "SM_Aro_Contrarreloj",
+      "target": [
+        2.4,
+        0.55,
+        2.35
+      ],
+      "blend": {
+        "name": "SM_Aro_Contrarreloj",
+        "source": {
+          "dimensions": [
+            2.4,
+            0.55,
+            2.35
+          ],
+          "groundZ": 0.0,
+          "vertices": 9240,
+          "triangles": 18208,
+          "meshes": [
+            {
+              "name": "Geometry",
+              "vertices": 9240,
+              "triangles": 18208,
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "origin": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "materials": [
+                "stone",
+                "indigo",
+                "gold",
+                "lightstone",
+                "cyan",
+                "bright",
+                "white",
+                "cream",
+                "bronze"
+              ]
+            }
+          ]
+        },
+        "normalWindingIssues": 0,
+        "rootScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rootOrigin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "animations": [],
+        "fbxBytes": 404828,
+        "reopened": true,
+        "materials": [
+          {
+            "name": "bright",
+            "baseColorLinear": [
+              0.43415364623069763,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.43415364623069763,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emissionStrength": 4.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "bronze",
+            "baseColorLinear": [
+              0.22696587443351746,
+              0.12477181851863861,
+              0.08437620848417282,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.22696587443351746,
+              0.12477181851863861,
+              0.08437620848417282,
+              1.0
+            ],
+            "emissionStrength": 0.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "cream",
+            "baseColorLinear": [
+              0.8549926280975342,
+              0.5711248517036438,
+              0.2961382567882538,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.8549926280975342,
+              0.5711248517036438,
+              0.2961382567882538,
+              1.0
+            ],
+            "emissionStrength": 0.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "cyan",
+            "baseColorLinear": [
+              0.05780543014407158,
+              0.8148465752601624,
+              1.0,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.05780543014407158,
+              0.8148465752601624,
+              1.0,
+              1.0
+            ],
+            "emissionStrength": 2.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "gold",
+            "baseColorLinear": [
+              0.9046611785888672,
+              0.5088813304901123,
+              0.07421357184648514,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.9046611785888672,
+              0.5088813304901123,
+              0.07421357184648514,
+              1.0
+            ],
+            "emissionStrength": 0.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "indigo",
+            "baseColorLinear": [
+              0.05780543014407158,
+              0.07818742096424103,
+              0.24228112399578094,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.05780543014407158,
+              0.07818742096424103,
+              0.24228112399578094,
+              1.0
+            ],
+            "emissionStrength": 0.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "lightstone",
+            "baseColorLinear": [
+              0.1441284716129303,
+              0.11697066575288773,
+              0.19806931912899017,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.1441284716129303,
+              0.11697066575288773,
+              0.19806931912899017,
+              1.0
+            ],
+            "emissionStrength": 0.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "stone",
+            "baseColorLinear": [
+              0.061246052384376526,
+              0.05126945674419403,
+              0.09530746936798096,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.061246052384376526,
+              0.05126945674419403,
+              0.09530746936798096,
+              1.0
+            ],
+            "emissionStrength": 0.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "white",
+            "baseColorLinear": [
+              1.0,
+              0.8713670969009399,
+              0.7230551242828369,
+              1.0
+            ],
+            "emissionColorLinear": [
+              1.0,
+              0.8713670969009399,
+              0.7230551242828369,
+              1.0
+            ],
+            "emissionStrength": 0.0,
+            "alpha": 1.0
+          }
+        ]
+      },
+      "fbx": {
+        "dimensions": [
+          2.4,
+          0.55,
+          2.35
+        ],
+        "groundZ": -0.0,
+        "vertices": 9240,
+        "triangles": 18208,
+        "meshes": [
+          {
+            "name": "Geometry",
+            "vertices": 9240,
+            "triangles": 18208,
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "materials": [
+              "stone",
+              "indigo",
+              "gold",
+              "lightstone",
+              "cyan",
+              "bright",
+              "white",
+              "cream",
+              "bronze"
+            ]
+          }
+        ],
+        "normalWindingIssues": 0,
+        "rootScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rootOrigin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sha256": "b7a96d5dc3b1b593854f6a13dbbd3e7834025c43d2625d677aaa7f5024716349",
+        "actualActions": [],
+        "blendSha256": "5c3ba40e6e0548ca4492f116640904681ce63b273dafcbce8cb9771dee6499fb"
+      }
+    },
+    {
+      "name": "SM_Puzle_PilarAzucar",
+      "target": [
+        0.72,
+        0.72,
+        1.75
+      ],
+      "blend": {
+        "name": "SM_Puzle_PilarAzucar",
+        "source": {
+          "dimensions": [
+            0.72,
+            0.72,
+            1.75
+          ],
+          "groundZ": 0.0,
+          "vertices": 5290,
+          "triangles": 8786,
+          "meshes": [
+            {
+              "name": "Geometry",
+              "vertices": 5290,
+              "triangles": 8786,
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "origin": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "materials": [
+                "gold",
+                "white",
+                "pink",
+                "ice",
+                "red"
+              ]
+            }
+          ]
+        },
+        "normalWindingIssues": 0,
+        "rootScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rootOrigin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "animations": [],
+        "fbxBytes": 211676,
+        "reopened": true,
+        "materials": [
+          {
+            "name": "gold",
+            "baseColorLinear": [
+              0.9046611785888672,
+              0.5088813304901123,
+              0.07421357184648514,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.9046611785888672,
+              0.5088813304901123,
+              0.07421357184648514,
+              1.0
+            ],
+            "emissionStrength": 0.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "ice",
+            "baseColorLinear": [
+              0.03433980792760849,
+              0.2622506618499756,
+              0.6038273572921753,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.03433980792760849,
+              0.2622506618499756,
+              0.6038273572921753,
+              1.0
+            ],
+            "emissionStrength": 0.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "pink",
+            "baseColorLinear": [
+              0.7991027235984802,
+              0.05780543014407158,
+              0.2622506618499756,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.7991027235984802,
+              0.05780543014407158,
+              0.2622506618499756,
+              1.0
+            ],
+            "emissionStrength": 0.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "red",
+            "baseColorLinear": [
+              0.7605245113372803,
+              0.022173885256052017,
+              0.12213877588510513,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.7605245113372803,
+              0.022173885256052017,
+              0.12213877588510513,
+              1.0
+            ],
+            "emissionStrength": 0.5,
+            "alpha": 1.0
+          },
+          {
+            "name": "white",
+            "baseColorLinear": [
+              1.0,
+              0.8713670969009399,
+              0.7230551242828369,
+              1.0
+            ],
+            "emissionColorLinear": [
+              1.0,
+              0.8713670969009399,
+              0.7230551242828369,
+              1.0
+            ],
+            "emissionStrength": 0.0,
+            "alpha": 1.0
+          }
+        ]
+      },
+      "fbx": {
+        "dimensions": [
+          0.72,
+          0.72,
+          1.75
+        ],
+        "groundZ": -0.0,
+        "vertices": 5290,
+        "triangles": 8786,
+        "meshes": [
+          {
+            "name": "Geometry",
+            "vertices": 5290,
+            "triangles": 8786,
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "materials": [
+              "gold",
+              "white",
+              "pink",
+              "ice",
+              "red"
+            ]
+          }
+        ],
+        "normalWindingIssues": 0,
+        "rootScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rootOrigin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sha256": "ed6a0182270e627a80926dc4be5dd6b540738f1d1021c1cf3264bd392bc3c004",
+        "actualActions": [],
+        "blendSha256": "80ec9d7c82df46df5612eec34910a589082f808f5a04252a577ef9eaf638e910"
+      }
+    },
+    {
+      "name": "SM_Puzle_RunaHielo",
+      "target": [
+        0.85,
+        0.75,
+        1.65
+      ],
+      "blend": {
+        "name": "SM_Puzle_RunaHielo",
+        "source": {
+          "dimensions": [
+            0.85,
+            0.75,
+            1.65
+          ],
+          "groundZ": 0.0,
+          "vertices": 5251,
+          "triangles": 9902,
+          "meshes": [
+            {
+              "name": "Geometry",
+              "vertices": 5251,
+              "triangles": 9902,
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "origin": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "materials": [
+                "ice",
+                "snow",
+                "bright",
+                "cyan"
+              ]
+            }
+          ]
+        },
+        "normalWindingIssues": 0,
+        "rootScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rootOrigin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "animations": [],
+        "fbxBytes": 264620,
+        "reopened": true,
+        "materials": [
+          {
+            "name": "bright",
+            "baseColorLinear": [
+              0.43415364623069763,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.43415364623069763,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emissionStrength": 4.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "cyan",
+            "baseColorLinear": [
+              0.05780543014407158,
+              0.8148465752601624,
+              1.0,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.05780543014407158,
+              0.8148465752601624,
+              1.0,
+              1.0
+            ],
+            "emissionStrength": 2.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "ice",
+            "baseColorLinear": [
+              0.03433980792760849,
+              0.2622506618499756,
+              0.6038273572921753,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.03433980792760849,
+              0.2622506618499756,
+              0.6038273572921753,
+              1.0
+            ],
+            "emissionStrength": 0.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "snow",
+            "baseColorLinear": [
+              0.8148465752601624,
+              0.9130986332893372,
+              1.0,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.8148465752601624,
+              0.9130986332893372,
+              1.0,
+              1.0
+            ],
+            "emissionStrength": 0.0,
+            "alpha": 1.0
+          }
+        ]
+      },
+      "fbx": {
+        "dimensions": [
+          0.85,
+          0.75,
+          1.65
+        ],
+        "groundZ": -0.0,
+        "vertices": 5251,
+        "triangles": 9902,
+        "meshes": [
+          {
+            "name": "Geometry",
+            "vertices": 5251,
+            "triangles": 9902,
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "materials": [
+              "ice",
+              "snow",
+              "bright",
+              "cyan"
+            ]
+          }
+        ],
+        "normalWindingIssues": 0,
+        "rootScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rootOrigin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sha256": "b85d8b77cbc43b542e1e7e0cad5292d921b6625626c51991b12d52191005d412",
+        "actualActions": [],
+        "blendSha256": "98883c50015bf5ccc2794654b65c82a01d0417c64bf675a79db9416dc0c843dc"
+      }
+    },
+    {
+      "name": "SM_Puzle_BraseroFuego",
+      "target": [
+        0.85,
+        0.85,
+        1.7
+      ],
+      "blend": {
+        "name": "SM_Puzle_BraseroFuego",
+        "source": {
+          "dimensions": [
+            0.85,
+            0.85,
+            1.7
+          ],
+          "groundZ": 0.0,
+          "vertices": 8775,
+          "triangles": 17058,
+          "meshes": [
+            {
+              "name": "Geometry",
+              "vertices": 8775,
+              "triangles": 17058,
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "origin": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "materials": [
+                "rock",
+                "dark",
+                "orange",
+                "gold",
+                "lightgold",
+                "fire",
+                "yellow"
+              ]
+            }
+          ]
+        },
+        "normalWindingIssues": 0,
+        "rootScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rootOrigin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "animations": [],
+        "fbxBytes": 413116,
+        "reopened": true,
+        "materials": [
+          {
+            "name": "dark",
+            "baseColorLinear": [
+              0.015208514407277107,
+              0.00802319310605526,
+              0.027320891618728638,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.015208514407277107,
+              0.00802319310605526,
+              0.027320891618728638,
+              1.0
+            ],
+            "emissionStrength": 0.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "fire",
+            "baseColorLinear": [
+              0.9646862745285034,
+              0.039546236395835876,
+              0.0015176349552348256,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.9646862745285034,
+              0.039546236395835876,
+              0.0015176349552348256,
+              1.0
+            ],
+            "emissionStrength": 1.2000000476837158,
+            "alpha": 1.0
+          },
+          {
+            "name": "gold",
+            "baseColorLinear": [
+              0.9046611785888672,
+              0.5088813304901123,
+              0.07421357184648514,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.9046611785888672,
+              0.5088813304901123,
+              0.07421357184648514,
+              1.0
+            ],
+            "emissionStrength": 0.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "lightgold",
+            "baseColorLinear": [
+              1.0,
+              0.7605245113372803,
+              0.31398871541023254,
+              1.0
+            ],
+            "emissionColorLinear": [
+              1.0,
+              0.7605245113372803,
+              0.31398871541023254,
+              1.0
+            ],
+            "emissionStrength": 0.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "orange",
+            "baseColorLinear": [
+              1.0,
+              0.13013647496700287,
+              0.0036765073891729116,
+              1.0
+            ],
+            "emissionColorLinear": [
+              1.0,
+              0.13013647496700287,
+              0.0036765073891729116,
+              1.0
+            ],
+            "emissionStrength": 2.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "rock",
+            "baseColorLinear": [
+              0.05951123684644699,
+              0.02955683507025242,
+              0.040915198624134064,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.05951123684644699,
+              0.02955683507025242,
+              0.040915198624134064,
+              1.0
+            ],
+            "emissionStrength": 0.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "yellow",
+            "baseColorLinear": [
+              1.0,
+              0.637596845626831,
+              0.017641954123973846,
+              1.0
+            ],
+            "emissionColorLinear": [
+              1.0,
+              0.637596845626831,
+              0.017641954123973846,
+              1.0
+            ],
+            "emissionStrength": 2.0,
+            "alpha": 1.0
+          }
+        ]
+      },
+      "fbx": {
+        "dimensions": [
+          0.85,
+          0.85,
+          1.7
+        ],
+        "groundZ": -0.0,
+        "vertices": 8775,
+        "triangles": 17058,
+        "meshes": [
+          {
+            "name": "Geometry",
+            "vertices": 8775,
+            "triangles": 17058,
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "materials": [
+              "rock",
+              "dark",
+              "orange",
+              "gold",
+              "lightgold",
+              "fire",
+              "yellow"
+            ]
+          }
+        ],
+        "normalWindingIssues": 0,
+        "rootScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rootOrigin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sha256": "7faeff6e9342237515f08e0082de30d6aa5242fe91dd92169f2ff1d8afd2d9e8",
+        "actualActions": [],
+        "blendSha256": "ed09e4a3f5bd703aca03993b788b69cdf8ca1d8b55323e995f5582e45c0b1f36"
+      }
+    },
+    {
+      "name": "SM_Puzle_CampanaAlmas",
+      "target": [
+        1.05,
+        0.55,
+        1.7
+      ],
+      "blend": {
+        "name": "SM_Puzle_CampanaAlmas",
+        "source": {
+          "dimensions": [
+            1.05,
+            0.55,
+            1.7
+          ],
+          "groundZ": 0.0,
+          "vertices": 5296,
+          "triangles": 10272,
+          "meshes": [
+            {
+              "name": "Geometry",
+              "vertices": 5296,
+              "triangles": 10272,
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "origin": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "materials": [
+                "stone",
+                "lightstone",
+                "green",
+                "white",
+                "gold",
+                "purple",
+                "dark",
+                "bronze",
+                "jade"
+              ]
+            }
+          ]
+        },
+        "normalWindingIssues": 0,
+        "rootScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rootOrigin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "animations": [],
+        "fbxBytes": 228684,
+        "reopened": true,
+        "materials": [
+          {
+            "name": "bronze",
+            "baseColorLinear": [
+              0.22696587443351746,
+              0.12477181851863861,
+              0.08437620848417282,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.22696587443351746,
+              0.12477181851863861,
+              0.08437620848417282,
+              1.0
+            ],
+            "emissionStrength": 0.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "dark",
+            "baseColorLinear": [
+              0.015208514407277107,
+              0.00802319310605526,
+              0.027320891618728638,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.015208514407277107,
+              0.00802319310605526,
+              0.027320891618728638,
+              1.0
+            ],
+            "emissionStrength": 0.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "gold",
+            "baseColorLinear": [
+              0.9046611785888672,
+              0.5088813304901123,
+              0.07421357184648514,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.9046611785888672,
+              0.5088813304901123,
+              0.07421357184648514,
+              1.0
+            ],
+            "emissionStrength": 0.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "green",
+            "baseColorLinear": [
+              0.06480326503515244,
+              1.0,
+              0.46207699179649353,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.06480326503515244,
+              1.0,
+              0.46207699179649353,
+              1.0
+            ],
+            "emissionStrength": 3.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "jade",
+            "baseColorLinear": [
+              0.03688944876194,
+              0.23839756846427917,
+              0.18782077729701996,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.03688944876194,
+              0.23839756846427917,
+              0.18782077729701996,
+              1.0
+            ],
+            "emissionStrength": 0.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "lightstone",
+            "baseColorLinear": [
+              0.1441284716129303,
+              0.11697066575288773,
+              0.19806931912899017,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.1441284716129303,
+              0.11697066575288773,
+              0.19806931912899017,
+              1.0
+            ],
+            "emissionStrength": 0.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "purple",
+            "baseColorLinear": [
+              0.12213877588510513,
+              0.024157632142305374,
+              0.28314873576164246,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.12213877588510513,
+              0.024157632142305374,
+              0.28314873576164246,
+              1.0
+            ],
+            "emissionStrength": 0.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "stone",
+            "baseColorLinear": [
+              0.061246052384376526,
+              0.05126945674419403,
+              0.09530746936798096,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.061246052384376526,
+              0.05126945674419403,
+              0.09530746936798096,
+              1.0
+            ],
+            "emissionStrength": 0.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "white",
+            "baseColorLinear": [
+              1.0,
+              0.8713670969009399,
+              0.7230551242828369,
+              1.0
+            ],
+            "emissionColorLinear": [
+              1.0,
+              0.8713670969009399,
+              0.7230551242828369,
+              1.0
+            ],
+            "emissionStrength": 0.0,
+            "alpha": 1.0
+          }
+        ]
+      },
+      "fbx": {
+        "dimensions": [
+          1.05,
+          0.55,
+          1.7
+        ],
+        "groundZ": -0.0,
+        "vertices": 5296,
+        "triangles": 10272,
+        "meshes": [
+          {
+            "name": "Geometry",
+            "vertices": 5296,
+            "triangles": 10272,
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "materials": [
+              "stone",
+              "lightstone",
+              "green",
+              "white",
+              "gold",
+              "purple",
+              "dark",
+              "bronze",
+              "jade"
+            ]
+          }
+        ],
+        "normalWindingIssues": 0,
+        "rootScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rootOrigin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sha256": "1cd79d7a0282459d497ea58064fcd3f9ebf130e52b14c9f445b061ffeff5c32e",
+        "actualActions": [],
+        "blendSha256": "d45911a23468af17761f707a328f0dfd238dac2411dcf4c2ae32065ac375ecad"
+      }
+    },
+    {
+      "name": "SM_Hito_Pista",
+      "target": [
+        0.8,
+        0.8,
+        1.35
+      ],
+      "blend": {
+        "name": "SM_Hito_Pista",
+        "source": {
+          "dimensions": [
+            0.8,
+            0.8,
+            1.35
+          ],
+          "groundZ": 0.0,
+          "vertices": 4172,
+          "triangles": 7704,
+          "meshes": [
+            {
+              "name": "Geometry",
+              "vertices": 4108,
+              "triangles": 7596,
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "origin": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "materials": [
+                "stone",
+                "gold",
+                "teal",
+                "cyan",
+                "bright"
+              ]
+            },
+            {
+              "name": "Rombo_Flotante",
+              "vertices": 64,
+              "triangles": 108,
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "origin": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "materials": [
+                "cyan",
+                "gold"
+              ]
+            }
+          ]
+        },
+        "normalWindingIssues": 0,
+        "rootScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rootOrigin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "animations": [
+          "Idle"
+        ],
+        "fbxBytes": 191532,
+        "reopened": true,
+        "materials": [
+          {
+            "name": "bright",
+            "baseColorLinear": [
+              0.43415364623069763,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.43415364623069763,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emissionStrength": 4.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "cyan",
+            "baseColorLinear": [
+              0.05780543014407158,
+              0.8148465752601624,
+              1.0,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.05780543014407158,
+              0.8148465752601624,
+              1.0,
+              1.0
+            ],
+            "emissionStrength": 2.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "gold",
+            "baseColorLinear": [
+              0.9046611785888672,
+              0.5088813304901123,
+              0.07421357184648514,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.9046611785888672,
+              0.5088813304901123,
+              0.07421357184648514,
+              1.0
+            ],
+            "emissionStrength": 0.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "stone",
+            "baseColorLinear": [
+              0.061246052384376526,
+              0.05126945674419403,
+              0.09530746936798096,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.061246052384376526,
+              0.05126945674419403,
+              0.09530746936798096,
+              1.0
+            ],
+            "emissionStrength": 0.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "teal",
+            "baseColorLinear": [
+              0.019382361322641373,
+              0.31854677200317383,
+              0.33716362714767456,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.019382361322641373,
+              0.31854677200317383,
+              0.33716362714767456,
+              1.0
+            ],
+            "emissionStrength": 0.0,
+            "alpha": 1.0
+          }
+        ]
+      },
+      "fbx": {
+        "dimensions": [
+          0.8,
+          0.8,
+          1.35
+        ],
+        "groundZ": -0.0,
+        "vertices": 4172,
+        "triangles": 7704,
+        "meshes": [
+          {
+            "name": "Geometry",
+            "vertices": 4108,
+            "triangles": 7596,
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "materials": [
+              "stone",
+              "gold",
+              "teal",
+              "cyan",
+              "bright"
+            ]
+          },
+          {
+            "name": "Rombo_Flotante",
+            "vertices": 64,
+            "triangles": 108,
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "materials": [
+              "cyan",
+              "gold"
+            ]
+          }
+        ],
+        "normalWindingIssues": 0,
+        "rootScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rootOrigin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sha256": "f97d9e6ccf18b7b661864a49f48b41da625889232133d6c328e6de45b9763ae1",
+        "actualActions": [
+          "Geometry|Idle",
+          "Rombo_Flotante|Idle",
+          "SM_Hito_Pista|Idle"
+        ],
+        "blendSha256": "456ec0dcd9f8182b17ccd92cd40a63c6eb45a43fc0527b3420da64c6c3a0594d"
+      }
+    },
+    {
+      "name": "SM_Porton_Frontera",
+      "target": null,
+      "blend": {
+        "name": "SM_Porton_Frontera",
+        "source": {
+          "dimensions": [
+            17.81,
+            2.78326,
+            9.04804
+          ],
+          "groundZ": 0.0,
+          "vertices": 21212,
+          "triangles": 39832,
+          "meshes": [
+            {
+              "name": "Geometry",
+              "vertices": 14928,
+              "triangles": 28604,
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "origin": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "materials": [
+                "indigo",
+                "blue",
+                "gold",
+                "wine",
+                "lightgold"
+              ]
+            },
+            {
+              "name": "Sello_Energia",
+              "vertices": 6284,
+              "triangles": 11228,
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "origin": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "materials": [
+                "veil",
+                "pinkGlow",
+                "magenta",
+                "violet"
+              ]
+            }
+          ]
+        },
+        "normalWindingIssues": 0,
+        "rootScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rootOrigin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "animations": [],
+        "fbxBytes": 766332,
+        "reopened": true,
+        "materials": [
+          {
+            "name": "blue",
+            "baseColorLinear": [
+              0.12743768095970154,
+              0.18116424977779388,
+              0.4125426113605499,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.12743768095970154,
+              0.18116424977779388,
+              0.4125426113605499,
+              1.0
+            ],
+            "emissionStrength": 0.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "gold",
+            "baseColorLinear": [
+              0.9046611785888672,
+              0.5088813304901123,
+              0.07421357184648514,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.9046611785888672,
+              0.5088813304901123,
+              0.07421357184648514,
+              1.0
+            ],
+            "emissionStrength": 0.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "indigo",
+            "baseColorLinear": [
+              0.05780543014407158,
+              0.07818742096424103,
+              0.24228112399578094,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.05780543014407158,
+              0.07818742096424103,
+              0.24228112399578094,
+              1.0
+            ],
+            "emissionStrength": 0.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "lightgold",
+            "baseColorLinear": [
+              1.0,
+              0.7605245113372803,
+              0.31398871541023254,
+              1.0
+            ],
+            "emissionColorLinear": [
+              1.0,
+              0.7605245113372803,
+              0.31398871541023254,
+              1.0
+            ],
+            "emissionStrength": 0.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "magenta",
+            "baseColorLinear": [
+              0.7011018991470337,
+              0.03560131415724754,
+              1.0,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.7011018991470337,
+              0.03560131415724754,
+              1.0,
+              1.0
+            ],
+            "emissionStrength": 2.5,
+            "alpha": 1.0
+          },
+          {
+            "name": "pinkGlow",
+            "baseColorLinear": [
+              1.0,
+              0.0802198201417923,
+              0.5840784311294556,
+              1.0
+            ],
+            "emissionColorLinear": [
+              1.0,
+              0.0802198201417923,
+              0.5840784311294556,
+              1.0
+            ],
+            "emissionStrength": 3.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "veil",
+            "baseColorLinear": [
+              0.34191441535949707,
+              0.03560131415724754,
+              0.8631572127342224,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.34191441535949707,
+              0.03560131415724754,
+              0.8631572127342224,
+              1.0
+            ],
+            "emissionStrength": 1.0,
+            "alpha": 0.5299999713897705
+          },
+          {
+            "name": "violet",
+            "baseColorLinear": [
+              0.2541520893573761,
+              0.06847816705703735,
+              1.0,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.2541520893573761,
+              0.06847816705703735,
+              1.0,
+              1.0
+            ],
+            "emissionStrength": 2.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "wine",
+            "baseColorLinear": [
+              0.2158605009317398,
+              0.017641954123973846,
+              0.13013647496700287,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.2158605009317398,
+              0.017641954123973846,
+              0.13013647496700287,
+              1.0
+            ],
+            "emissionStrength": 0.0,
+            "alpha": 1.0
+          }
+        ]
+      },
+      "fbx": {
+        "dimensions": [
+          17.809999,
+          2.783257,
+          9.048037
+        ],
+        "groundZ": 0.0,
+        "vertices": 21212,
+        "triangles": 39832,
+        "meshes": [
+          {
+            "name": "Geometry",
+            "vertices": 14928,
+            "triangles": 28604,
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "materials": [
+              "indigo",
+              "blue",
+              "gold",
+              "wine",
+              "lightgold"
+            ]
+          },
+          {
+            "name": "Sello_Energia",
+            "vertices": 6284,
+            "triangles": 11228,
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "materials": [
+              "veil",
+              "pinkGlow",
+              "magenta",
+              "violet"
+            ]
+          }
+        ],
+        "normalWindingIssues": 0,
+        "rootScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rootOrigin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sha256": "4d01ae52f293665865c57456751738578424a72ce9c0bacf40cfd19c24a0eba9",
+        "actualActions": [],
+        "gateClearanceAtFloor": 12.33,
+        "blendSha256": "9c51d233ba695420dce493a6715f36bafed6b35da22d3c45cf7b23168badc8c3"
+      }
+    },
+    {
+      "name": "SM_Columna_Santuario",
+      "target": [
+        1.5,
+        1.5,
+        6.8
+      ],
+      "blend": {
+        "name": "SM_Columna_Santuario",
+        "source": {
+          "dimensions": [
+            1.5,
+            1.5,
+            6.8
+          ],
+          "groundZ": 0.0,
+          "vertices": 2862,
+          "triangles": 4932,
+          "meshes": [
+            {
+              "name": "Geometry",
+              "vertices": 2862,
+              "triangles": 4932,
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "origin": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "materials": [
+                "dark",
+                "gold",
+                "pinkGlow",
+                "indigo",
+                "cyan"
+              ]
+            }
+          ]
+        },
+        "normalWindingIssues": 0,
+        "rootScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rootOrigin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "animations": [],
+        "fbxBytes": 128300,
+        "reopened": true,
+        "materials": [
+          {
+            "name": "cyan",
+            "baseColorLinear": [
+              0.05780543014407158,
+              0.8148465752601624,
+              1.0,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.05780543014407158,
+              0.8148465752601624,
+              1.0,
+              1.0
+            ],
+            "emissionStrength": 2.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "dark",
+            "baseColorLinear": [
+              0.015208514407277107,
+              0.00802319310605526,
+              0.027320891618728638,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.015208514407277107,
+              0.00802319310605526,
+              0.027320891618728638,
+              1.0
+            ],
+            "emissionStrength": 0.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "gold",
+            "baseColorLinear": [
+              0.9046611785888672,
+              0.5088813304901123,
+              0.07421357184648514,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.9046611785888672,
+              0.5088813304901123,
+              0.07421357184648514,
+              1.0
+            ],
+            "emissionStrength": 0.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "indigo",
+            "baseColorLinear": [
+              0.05780543014407158,
+              0.07818742096424103,
+              0.24228112399578094,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.05780543014407158,
+              0.07818742096424103,
+              0.24228112399578094,
+              1.0
+            ],
+            "emissionStrength": 0.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "pinkGlow",
+            "baseColorLinear": [
+              1.0,
+              0.0802198201417923,
+              0.5840784311294556,
+              1.0
+            ],
+            "emissionColorLinear": [
+              1.0,
+              0.0802198201417923,
+              0.5840784311294556,
+              1.0
+            ],
+            "emissionStrength": 3.0,
+            "alpha": 1.0
+          }
+        ]
+      },
+      "fbx": {
+        "dimensions": [
+          1.5,
+          1.5,
+          6.8
+        ],
+        "groundZ": -0.0,
+        "vertices": 2862,
+        "triangles": 4932,
+        "meshes": [
+          {
+            "name": "Geometry",
+            "vertices": 2862,
+            "triangles": 4932,
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "materials": [
+              "dark",
+              "gold",
+              "pinkGlow",
+              "indigo",
+              "cyan"
+            ]
+          }
+        ],
+        "normalWindingIssues": 0,
+        "rootScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rootOrigin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sha256": "3cfc3dc7ac55559e1d2e9da841211aeabd1fb3c779b7cf8c9f7a2ebad8216307",
+        "actualActions": [],
+        "blendSha256": "3014df8502f86680f6399d06246052279234480bd1f0cd3aa59fbf32757d13ea"
+      }
+    },
+    {
+      "name": "SM_Nucleo_EcoFractura",
+      "target": [
+        2.6,
+        2.6,
+        4.8
+      ],
+      "blend": {
+        "name": "SM_Nucleo_EcoFractura",
+        "source": {
+          "dimensions": [
+            2.6,
+            2.6,
+            4.8
+          ],
+          "groundZ": 0.0,
+          "vertices": 7482,
+          "triangles": 13632,
+          "meshes": [
+            {
+              "name": "Geometry",
+              "vertices": 7482,
+              "triangles": 13632,
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "origin": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "materials": [
+                "dark",
+                "stone",
+                "pinkGlow",
+                "violet"
+              ]
+            }
+          ]
+        },
+        "normalWindingIssues": 0,
+        "rootScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rootOrigin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "animations": [],
+        "fbxBytes": 325708,
+        "reopened": true,
+        "materials": [
+          {
+            "name": "dark",
+            "baseColorLinear": [
+              0.015208514407277107,
+              0.00802319310605526,
+              0.027320891618728638,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.015208514407277107,
+              0.00802319310605526,
+              0.027320891618728638,
+              1.0
+            ],
+            "emissionStrength": 0.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "pinkGlow",
+            "baseColorLinear": [
+              1.0,
+              0.0802198201417923,
+              0.5840784311294556,
+              1.0
+            ],
+            "emissionColorLinear": [
+              1.0,
+              0.0802198201417923,
+              0.5840784311294556,
+              1.0
+            ],
+            "emissionStrength": 3.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "stone",
+            "baseColorLinear": [
+              0.061246052384376526,
+              0.05126945674419403,
+              0.09530746936798096,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.061246052384376526,
+              0.05126945674419403,
+              0.09530746936798096,
+              1.0
+            ],
+            "emissionStrength": 0.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "violet",
+            "baseColorLinear": [
+              0.2541520893573761,
+              0.06847816705703735,
+              1.0,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.2541520893573761,
+              0.06847816705703735,
+              1.0,
+              1.0
+            ],
+            "emissionStrength": 2.0,
+            "alpha": 1.0
+          }
+        ]
+      },
+      "fbx": {
+        "dimensions": [
+          2.6,
+          2.6,
+          4.8
+        ],
+        "groundZ": -0.0,
+        "vertices": 7482,
+        "triangles": 13632,
+        "meshes": [
+          {
+            "name": "Geometry",
+            "vertices": 7482,
+            "triangles": 13632,
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "materials": [
+              "dark",
+              "stone",
+              "pinkGlow",
+              "violet"
+            ]
+          }
+        ],
+        "normalWindingIssues": 0,
+        "rootScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rootOrigin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sha256": "31d7d1338fcdbab74608c1b71e499d054d3d4dab1def3c7a81c6f1b38614c952",
+        "actualActions": [],
+        "blendSha256": "e372b639e3139c961320515df6a37b2c9b99f803392e95883cbd1b7b6175725b"
+      }
+    },
+    {
+      "name": "SM_Sello_Restaurado",
+      "target": [
+        2.6,
+        2.6,
+        4.8
+      ],
+      "blend": {
+        "name": "SM_Sello_Restaurado",
+        "source": {
+          "dimensions": [
+            2.6,
+            2.6,
+            4.8
+          ],
+          "groundZ": 0.0,
+          "vertices": 6507,
+          "triangles": 12242,
+          "meshes": [
+            {
+              "name": "Geometry",
+              "vertices": 6507,
+              "triangles": 12242,
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "origin": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "materials": [
+                "dark",
+                "lightstone",
+                "gold",
+                "cyan",
+                "bright",
+                "indigo"
+              ]
+            }
+          ]
+        },
+        "normalWindingIssues": 0,
+        "rootScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rootOrigin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "animations": [],
+        "fbxBytes": 290492,
+        "reopened": true,
+        "materials": [
+          {
+            "name": "bright",
+            "baseColorLinear": [
+              0.43415364623069763,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.43415364623069763,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emissionStrength": 4.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "cyan",
+            "baseColorLinear": [
+              0.05780543014407158,
+              0.8148465752601624,
+              1.0,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.05780543014407158,
+              0.8148465752601624,
+              1.0,
+              1.0
+            ],
+            "emissionStrength": 2.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "dark",
+            "baseColorLinear": [
+              0.015208514407277107,
+              0.00802319310605526,
+              0.027320891618728638,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.015208514407277107,
+              0.00802319310605526,
+              0.027320891618728638,
+              1.0
+            ],
+            "emissionStrength": 0.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "gold",
+            "baseColorLinear": [
+              0.9046611785888672,
+              0.5088813304901123,
+              0.07421357184648514,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.9046611785888672,
+              0.5088813304901123,
+              0.07421357184648514,
+              1.0
+            ],
+            "emissionStrength": 0.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "indigo",
+            "baseColorLinear": [
+              0.05780543014407158,
+              0.07818742096424103,
+              0.24228112399578094,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.05780543014407158,
+              0.07818742096424103,
+              0.24228112399578094,
+              1.0
+            ],
+            "emissionStrength": 0.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "lightstone",
+            "baseColorLinear": [
+              0.1441284716129303,
+              0.11697066575288773,
+              0.19806931912899017,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.1441284716129303,
+              0.11697066575288773,
+              0.19806931912899017,
+              1.0
+            ],
+            "emissionStrength": 0.0,
+            "alpha": 1.0
+          }
+        ]
+      },
+      "fbx": {
+        "dimensions": [
+          2.6,
+          2.6,
+          4.8
+        ],
+        "groundZ": -0.0,
+        "vertices": 6507,
+        "triangles": 12242,
+        "meshes": [
+          {
+            "name": "Geometry",
+            "vertices": 6507,
+            "triangles": 12242,
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "materials": [
+              "dark",
+              "lightstone",
+              "gold",
+              "cyan",
+              "bright",
+              "indigo"
+            ]
+          }
+        ],
+        "normalWindingIssues": 0,
+        "rootScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rootOrigin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sha256": "e712ca9d039c5552d3cfe448c7d38159e48e77004e73ac3fb70286fc0bb5f83a",
+        "actualActions": [],
+        "blendSha256": "179b3efcdb5e9808b8a3743439c8cd61a5e6be577d645d0d19d28cc5eea59379"
+      }
+    },
+    {
+      "name": "SM_Portal_Santuario",
+      "target": [
+        4.6,
+        2.4,
+        4.4
+      ],
+      "blend": {
+        "name": "SM_Portal_Santuario",
+        "source": {
+          "dimensions": [
+            4.6,
+            2.4,
+            4.4
+          ],
+          "groundZ": 0.0,
+          "vertices": 19506,
+          "triangles": 37872,
+          "meshes": [
+            {
+              "name": "Geometry",
+              "vertices": 6406,
+              "triangles": 12604,
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "origin": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "materials": [
+                "indigo",
+                "gold",
+                "cyan",
+                "violet"
+              ]
+            },
+            {
+              "name": "Vortice_Portal",
+              "vertices": 13100,
+              "triangles": 25268,
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "origin": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "materials": [
+                "purple",
+                "violet",
+                "magenta",
+                "cyan",
+                "pinkGlow",
+                "bright"
+              ]
+            }
+          ]
+        },
+        "normalWindingIssues": 0,
+        "rootScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rootOrigin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "animations": [],
+        "fbxBytes": 789164,
+        "reopened": true,
+        "materials": [
+          {
+            "name": "bright",
+            "baseColorLinear": [
+              0.43415364623069763,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.43415364623069763,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "emissionStrength": 4.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "cyan",
+            "baseColorLinear": [
+              0.05780543014407158,
+              0.8148465752601624,
+              1.0,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.05780543014407158,
+              0.8148465752601624,
+              1.0,
+              1.0
+            ],
+            "emissionStrength": 2.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "gold",
+            "baseColorLinear": [
+              0.9046611785888672,
+              0.5088813304901123,
+              0.07421357184648514,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.9046611785888672,
+              0.5088813304901123,
+              0.07421357184648514,
+              1.0
+            ],
+            "emissionStrength": 0.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "indigo",
+            "baseColorLinear": [
+              0.05780543014407158,
+              0.07818742096424103,
+              0.24228112399578094,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.05780543014407158,
+              0.07818742096424103,
+              0.24228112399578094,
+              1.0
+            ],
+            "emissionStrength": 0.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "magenta",
+            "baseColorLinear": [
+              0.7011018991470337,
+              0.03560131415724754,
+              1.0,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.7011018991470337,
+              0.03560131415724754,
+              1.0,
+              1.0
+            ],
+            "emissionStrength": 2.5,
+            "alpha": 1.0
+          },
+          {
+            "name": "pinkGlow",
+            "baseColorLinear": [
+              1.0,
+              0.0802198201417923,
+              0.5840784311294556,
+              1.0
+            ],
+            "emissionColorLinear": [
+              1.0,
+              0.0802198201417923,
+              0.5840784311294556,
+              1.0
+            ],
+            "emissionStrength": 3.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "purple",
+            "baseColorLinear": [
+              0.12213877588510513,
+              0.024157632142305374,
+              0.28314873576164246,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.12213877588510513,
+              0.024157632142305374,
+              0.28314873576164246,
+              1.0
+            ],
+            "emissionStrength": 0.0,
+            "alpha": 1.0
+          },
+          {
+            "name": "violet",
+            "baseColorLinear": [
+              0.2541520893573761,
+              0.06847816705703735,
+              1.0,
+              1.0
+            ],
+            "emissionColorLinear": [
+              0.2541520893573761,
+              0.06847816705703735,
+              1.0,
+              1.0
+            ],
+            "emissionStrength": 2.0,
+            "alpha": 1.0
+          }
+        ]
+      },
+      "fbx": {
+        "dimensions": [
+          4.6,
+          2.4,
+          4.4
+        ],
+        "groundZ": -0.0,
+        "vertices": 19506,
+        "triangles": 37872,
+        "meshes": [
+          {
+            "name": "Geometry",
+            "vertices": 6406,
+            "triangles": 12604,
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "materials": [
+              "indigo",
+              "gold",
+              "cyan",
+              "violet"
+            ]
+          },
+          {
+            "name": "Vortice_Portal",
+            "vertices": 13100,
+            "triangles": 25268,
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "materials": [
+              "purple",
+              "violet",
+              "magenta",
+              "cyan",
+              "pinkGlow",
+              "bright"
+            ]
+          }
+        ],
+        "normalWindingIssues": 0,
+        "rootScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rootOrigin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sha256": "ccf867c143a8252044d287a0308f0f199daa4a6d4a63ee40e38c7e5760d507d1",
+        "actualActions": [],
+        "blendSha256": "35db9941ef242ef588b71a5a273031233aba29cb82ec2f3c5cd3d5c5491aed77"
+      }
+    }
+  ]
+}
