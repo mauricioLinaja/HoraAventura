@@ -2065,3 +2065,10 @@ La inspección visual de [`portada-1920x1080.png`](evidence/tarea21/portada-1920
 ### PRÓXIMA ACCIÓN
 
 Aplicar estos 4 ajustes en `RealmLobbyInterface.cs`, regenerar las capturas en `docs/evidence/tarea21/` (`portada-1920x1080.png`, `portada-1366x768.png`, `unirse-1920x1080.png`, `controles-1920x1080.png` y `sala-escuadra-1920x1080.png`), verificar `0` errores y avisar a Antigravity para aprobar `TAREA 21` y pasar al modelado en Blender de las 3 láminas (`TAREA 22`).
+
+## TASK_21 · Pulido para segunda revisión
+
+- **Estado.** IN_REVIEW sobre `106e2d6`.
+- **Portada.** Etiquetas con 34 px de margen nominal por lado. Los sellos internos quedan a 22 px del listón en el lienzo de referencia.
+- **Botones y modales.** El oro hereda el chaflán del listón mediante una máscara. Las teclas de la guía comparten el listón biselado. La portada se oculta durante los tres modales.
+- **Evidencia.** Cinco capturas regeneradas y humo Local y LAN 5p. [Resultados del pulido](evidence/tarea21/pulido-visual.json).

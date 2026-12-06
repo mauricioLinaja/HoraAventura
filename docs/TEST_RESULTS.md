@@ -280,3 +280,10 @@ La prueba de serialización escribió y leyó 384 registros consecutivos, conser
 La sonda de Unity abre los modales mediante los botones de la interfaz, verifica las cajas de los textos TMP en las capturas y comprueba la entrada a Mundo Ooo. El build final pasó Local, LAN 5p y Relay 2p con 0 errores de ejecución y 0 avisos TMP. En red usa los botones de crear/unirse y verifica alias, héroes únicos, confirmación de copia, estados de listo y lanzamiento exclusivo del Host.
 
 [Informes, pasos y dimensiones de capturas](evidence/tarea21/resultados.json). La portada de 1080p usa un guardado de QA con progreso para verificar «Continuar campaña».
+
+### Pulido visual de TAREA 21
+
+- **Build Windows x64 Development.** `Succeeded:0:1`. Aviso de Unity Services Core sobre la vinculación y sesión del Editor.
+- **Local.** Portada a 1920 × 1080 y 1366 × 768. La sonda comprobó que la portada se oculta en Crear, Guía y Unirse, validó el texto TMP de las capturas y verificó la entrada con BMO y el regreso a portada.
+- **LAN 5p.** Cinco héroes únicos y cinco jugadores listos. La corrida gráfica produjo la captura de escuadra y agotó la espera al cargar Mundo Ooo. La repetición sin gráficos comprobó la copia del código y la entrada de los cinco jugadores iniciada por el Host.
+- **Resultado.** Cero errores de ejecución y avisos TMP en las corridas del pulido. La prueba Relay 2p de la primera entrega conserva su aprobación. [Resultados y dimensiones](evidence/tarea21/pulido-visual.json).

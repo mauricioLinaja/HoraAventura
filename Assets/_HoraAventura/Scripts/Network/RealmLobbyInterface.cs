@@ -97,6 +97,7 @@ namespace HoraAventura
         {
             var button = ui.Button(parent, label, anchor, x, y, w, h, click, size);
             var text = Label(button);
+            text.rectTransform.sizeDelta = new Vector2(w - 68, h - 10);
             text.enableAutoSizing = true;
             text.fontSizeMin = size * .7f;
             text.fontSizeMax = size;
@@ -104,8 +105,11 @@ namespace HoraAventura
             if (primary)
             {
                 button.image.color = Gold;
-                var surface = ui.Art(button.transform, "Imperial gold", C, 0, 0, w - 26, h - 16, theme.solid, Gold);
-                surface.transform.SetSiblingIndex(0);
+                var shape = ui.Panel(button.transform, "Gold bevel", C, 0, 0, w - 18, h - 14, theme.ribbon);
+                shape.SetSiblingIndex(0);
+                shape.gameObject.AddComponent<Mask>().showMaskGraphic = false;
+                var surface = ui.Art(shape, "Imperial gold", C, 0, 0, w - 18, h - 14, theme.solid, Gold);
+                button.targetGraphic = surface;
                 text.color = Navy;
             }
             var colors = button.colors;
@@ -145,10 +149,10 @@ namespace HoraAventura
 
         private void BuildTitle()
         {
-            var emblem = Card(title, "GameEmblem", TL, 64, -76, 572, 241);
+            var emblem = Card(title, "GameEmblem", TL, 64, -76, 608, 241);
             for (int i = 0; i < 4; i++)
             {
-                float x = i < 2 ? -231 + i * 60 : 171 + (i - 2) * 60;
+                float x = i < 2 ? -256 + i * 62 : 194 + (i - 2) * 62;
                 var seal = ui.Place(emblem, Worlds[i], C, x, -53, 54, 54);
                 ui.Art(seal, theme.disc, Color.white);
                 ui.Art(seal, "Seal", C, 0, 0, 31, 31, theme.emblems[i], Color.white);
@@ -158,22 +162,22 @@ namespace HoraAventura
             var hora = Letter(emblem, "Hora de", TC, 0, -45, 480, 51, 45, "HORA DE", Cream, true);
             var aventura = Letter(emblem, "Aventura", TC, 0, -83, 510, 71, 68, "AVENTURA", Gold, true);
             hora.outlineWidth = aventura.outlineWidth = .15f;
-            var ribbon = ui.Panel(emblem, "Nameplate", TC, 0, -155, 332, 63, theme.ribbon);
-            var sub = Letter(ribbon, "Fractured Realms", C, 0, 0, 278, 42, 22, "FRACTURED REALMS", Cream, true);
-            sub.characterSpacing = 5;
-            var main = Card(title, "MainMenu", TL, 64, -333, 572, 630);
+            var ribbon = ui.Panel(emblem, "Nameplate", TC, 0, -155, 290, 63, theme.ribbon);
+            var sub = Letter(ribbon, "Fractured Realms", C, 0, 0, 252, 42, 22, "FRACTURED REALMS", Cream, true);
+            sub.characterSpacing = 3.5f;
+            var main = Card(title, "MainMenu", TL, 64, -333, 608, 630);
             Letter(main, "Alias label", TL, 36, -20, 480, 31, 19, "Alias del aventurero", Cream);
-            alias = Input(main, "Alias", "Escribe tu nombre", 35, -53, 502, 18);
+            alias = Input(main, "Alias", "Escribe tu nombre", 35, -53, 538, 18);
             alias.onEndEdit.AddListener(session.SetLobbyAlias);
-            solo = Action(main, "Jugar en solitario", TL, 35, -123, 502, 90, () => { preview = true; feedback = null; }, true, 28);
+            solo = Action(main, "Jugar en solitario", TL, 35, -123, 538, 90, () => { preview = true; feedback = null; }, true, 28);
             soloLabel = Label(solo);
             soloLabel.rectTransform.anchoredPosition = new Vector2(0, 14);
-            soloLabel.rectTransform.sizeDelta = new Vector2(467, 37);
+            soloLabel.rectTransform.sizeDelta = new Vector2(470, 37);
             progress = Letter(solo.transform, "Campaign progress", C, 0, -19, 466, 28, 18, "", Blue, true);
-            Action(main, "Crear sala cooperativa (1–5 jugadores)", TL, 35, -226, 502, 66, () => ShowModal(createPane));
-            Action(main, "Unirse a una sala", TL, 35, -304, 502, 66, () => ShowModal(joinPane));
-            Action(main, "Guía de controles y reinos", TL, 35, -382, 502, 66, () => ShowModal(guidePane));
-            Action(main, "Salir del juego", TL, 35, -532, 502, 56, Application.Quit, false, 22);
+            Action(main, "Crear sala cooperativa (1–5 jugadores)", TL, 35, -226, 538, 66, () => ShowModal(createPane));
+            Action(main, "Unirse a una sala", TL, 35, -304, 538, 66, () => ShowModal(joinPane));
+            Action(main, "Guía de controles y reinos", TL, 35, -382, 538, 66, () => ShowModal(guidePane));
+            Action(main, "Salir del juego", TL, 35, -532, 538, 56, Application.Quit, false, 22);
             ui.Art(main, "Filigree", C, 0, -174, 345, 18, theme.ornament, Gold);
         }
 
@@ -265,7 +269,7 @@ namespace HoraAventura
                 float y = -174 - i * 48;
                 ui.Art(guidePane, "Control icon", TL, 49, y - 3, 27, 27, theme.abilities[icons[i]], i == 3 ? Gold : theme.cyan);
                 Letter(guidePane, "Action", TL, 90, y, 214, 42, 22, bindingNames[i]);
-                var key = ui.Panel(guidePane, "Binding", TL, 330, y - 2, 192, 38, theme.bar);
+                var key = ui.Panel(guidePane, "Binding", TL, 330, y - 2, 192, 38, theme.ribbon);
                 guideKeys[i] = Letter(key, "Key", C, 0, 0, 167, 33, 19, "", Cream, true);
             }
             var map = controls.FindActionMap("Personaje", true);
@@ -309,6 +313,8 @@ namespace HoraAventura
             modal.gameObject.SetActive(false);
             titleGroup.interactable = true;
             squadGroup.interactable = true;
+            if (!session.IsConnectedToRoom && !preview && !leaving)
+                title.gameObject.SetActive(true);
             SetFocus(previousFocus);
         }
 
@@ -400,7 +406,7 @@ namespace HoraAventura
                 squad.gameObject.SetActive(showSquad);
                 if (showSquad) SetFocus(heroButtons[selected].gameObject);
             }
-            title.gameObject.SetActive(!onStage && !launching);
+            title.gameObject.SetActive(!onStage && !launching && !modalOpen);
             if (!onStage && wasOnStage) SetFocus(solo.gameObject);
             wasOnStage = onStage;
             titleGroup.interactable = !modalOpen;
@@ -440,7 +446,7 @@ namespace HoraAventura
             Set(readyLabel, own?.ready == true ? "Listo" : "En espera · Marcar listo");
             launch.gameObject.SetActive(!inRoom || session.IsHost);
             launch.interactable = !leaving && (!inRoom || session.CanLaunch);
-            launch.transform.GetChild(0).GetComponent<Image>().color = launch.interactable ? Gold : theme.muted;
+            launch.targetGraphic.color = launch.interactable ? Gold : theme.muted;
             for (int i = 0; i < 5; i++)
             {
                 var occupier = state.players.FirstOrDefault(p => p.slot == i);

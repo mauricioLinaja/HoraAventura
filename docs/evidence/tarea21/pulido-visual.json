@@ -1,0 +1,124 @@
+{
+  "revisionReview": "106e2d6",
+  "build": "Succeeded:0:1",
+  "runs": {
+    "local-1-1920x1080": [
+      {
+        "mode": "local",
+        "seat": 0,
+        "total": 1,
+        "failure": null,
+        "errors": [],
+        "steps": [
+          "Captura portada",
+          "Captura controles",
+          "Captura unirse",
+          "Captura selector-solo",
+          "BMO en MundoOoo",
+          "Regreso a portada"
+        ],
+        "resolution": "1920x1080",
+        "graphics": "NVIDIA GeForce GTX 1650"
+      }
+    ],
+    "local-1-1366x768": [
+      {
+        "mode": "local",
+        "seat": 0,
+        "total": 1,
+        "failure": null,
+        "errors": [],
+        "steps": [
+          "Captura portada",
+          "Captura controles",
+          "Captura unirse",
+          "Captura selector-solo",
+          "BMO en MundoOoo",
+          "Regreso a portada"
+        ],
+        "resolution": "1366x768",
+        "graphics": "NVIDIA GeForce GTX 1650"
+      }
+    ],
+    "lan-5-1920x1080": [
+      {
+        "mode": "lan",
+        "seat": 0,
+        "total": 5,
+        "failure": null,
+        "errors": [],
+        "steps": [
+          "start",
+          "Listo",
+          "EnMundoOoo"
+        ],
+        "resolution": "1422x693",
+        "graphics": "Null Device"
+      },
+      {
+        "mode": "lan",
+        "seat": 1,
+        "total": 5,
+        "failure": null,
+        "errors": [],
+        "steps": [
+          "start",
+          "Listo",
+          "EnMundoOoo"
+        ],
+        "resolution": "1422x693",
+        "graphics": "Null Device"
+      },
+      {
+        "mode": "lan",
+        "seat": 2,
+        "total": 5,
+        "failure": null,
+        "errors": [],
+        "steps": [
+          "start",
+          "Listo",
+          "EnMundoOoo"
+        ],
+        "resolution": "1422x693",
+        "graphics": "Null Device"
+      },
+      {
+        "mode": "lan",
+        "seat": 3,
+        "total": 5,
+        "failure": null,
+        "errors": [],
+        "steps": [
+          "start",
+          "Listo",
+          "EnMundoOoo"
+        ],
+        "resolution": "1422x693",
+        "graphics": "Null Device"
+      },
+      {
+        "mode": "lan",
+        "seat": 4,
+        "total": 5,
+        "failure": null,
+        "errors": [],
+        "steps": [
+          "start",
+          "Listo",
+          "EnMundoOoo"
+        ],
+        "resolution": "1422x693",
+        "graphics": "Null Device"
+      }
+    ]
+  },
+  "captures": {
+    "portada-1920x1080.png": "1920x1080",
+    "unirse-1920x1080.png": "1920x1080",
+    "controles-1920x1080.png": "1920x1080",
+    "portada-1366x768.png": "1366x768",
+    "sala-escuadra-1920x1080.png": "1920x1080"
+  },
+  "buildWarning": "Aviso de Unity Services Core sobre la vinculación y sesión del Editor."
+}
