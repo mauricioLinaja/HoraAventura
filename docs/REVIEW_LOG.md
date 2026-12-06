@@ -2110,3 +2110,33 @@ APPROVED
 - **Revisión de arte.** Comparación de las tres láminas y segunda pasada para corregir contraste, glifo de hielo, relieves de la grieta y lectura de los materiales emisivos.
 - **Revisión técnica.** Se abrieron todos los archivos de Blender y se reimportaron todos los FBX. La importación y configuración URP forman parte de la TAREA 23.
 - [Láminas, vistas individuales y QA](evidence/tarea22/README.md).
+
+---
+
+## TAREA 22 · Informe de Dirección de Arte 3D, Geometría Blender 5.2 y Aprobación (Antigravity)
+
+**Fecha de revisión:** 5 de diciembre de 2026
+**Supervisor:** Antigravity (Senior 3D Art Director, Blender Technical Artist & QA Lead)
+**Desarrollador Principal:** Codex
+**Commit auditado:** `cc86fde` (`feature/tarea-22-modelos-blender-props`) frente a `d37e9c8`
+
+### IDENTIFICADOR
+
+TASK_22
+
+### ESTADO
+
+APPROVED
+
+### VERIFICACIÓN VISUAL FRENTE A LAS 3 LÁMINAS Y QA GEOMÉTRICO (`16 / 16` ASSETS)
+
+1. **Fidelidad Artística 1:1 frente a las Referencias Oficiales (`PASS`):**
+   - **Lámina 1 ([`render_lamina1.png`](evidence/tarea22/render_lamina1.png) vs. [`lamina1_props_mundo.jpg`](evidence/props/lamina1_props_mundo.jpg)):** Reconstrucción sobresaliente de `SM_Grieta_Fractura` (monolitos asimétricos con luna, estrellas, venas magenta y `Cristales_Flotantes` separados), `SM_Cofre_Tesoro` (tablones biselados, remaches, corona, gema rubí y `Lid` articulada con `Chest_Open` `102°`), `SM_Fragmento_Enchiridion` (tablilla mellada, esquineros dorados, relieve de escudo+espada+luna y `Halo`), `SM_Baliza_Viaje` (fuste azul-índigo, cuernos dorados, cristal cian y aro flotante), `SM_Pedestal_Reliquia` (estandarte de luna/estrella y círculo rúnico superior) y `SM_Aro_Contrarreloj` (alas blancas esculpidas, reloj con manecillas y aro interior cian).
+   - **Lámina 2 ([`render_lamina2.png`](evidence/tarea22/render_lamina2.png) vs. [`lamina2_totems_puzles.jpg`](evidence/props/lamina2_totems_puzles.jpg)):** `SM_Puzle_PilarAzucar` (espiral rosa/blanca, crema con chispas de colores y gema), `SM_Puzle_RunaHielo` (hielo facetado, nieve y glifo de copo neón), `SM_Puzle_BraseroFuego` (roca con venas de lava, aros remachados y llamas multicapa), `SM_Puzle_CampanaAlmas` (columnas rúnicas verdes, cuernos, calavera y campana con pátina) y `SM_Hito_Pista` (banderines turquesa, disco rúnico y `Rombo_Flotante`).
+   - **Lámina 3 ([`render_lamina3.png`](evidence/tarea22/render_lamina3.png) vs. [`lamina3_arquitectura_epica.jpg`](evidence/props/lamina3_arquitectura_epica.jpg)):** `SM_Porton_Frontera` (`12.33 m` de paso libre para puentes de `12 m`, torres almenadas con estandartes de corona, dintel arqueado con escudo y sub-malla `Sello_Energia` con círculo rúnico de corona), `SM_Columna_Santuario`, `SM_Nucleo_EcoFractura` + `SM_Sello_Restaurado` (estados corrupto y purificado) y `SM_Portal_Santuario` (3 peldaños curvos, pedestales rúnicos, arco segmentado y `Vortice_Portal` espiral).
+2. **Integridad Geométrica y Presupuesto de Polígonos (`qa_geometria.json` — `PASS`):**
+   - Verificados independientemente los `16` `.blend` y `16` `.fbx` en `PfinalBlender/Props_FracturedRealms/`: **`0` problemas de orientación de normales (`normalWindingIssues = 0` en los 16/16)**, base exacta en **`groundZ = 0.0`**, escala unitaria `(1, 1, 1)` aplicada, dimensiones clavadas al milímetro respecto a la tabla objetivo y conteo limpio entre `4,932` y `39,832` triángulos.
+
+### RESULTADO FINAL
+
+**APPROVED.** Los 16 modelos 3D en Blender 5.2 capturan con altísima fidelidad el diseño de las 3 láminas oficiales y están técnicamente listos para motor. **Queda oficialmente autorizada la `TAREA 23` (Importación a Unity, Materiales URP Emisivos y Reemplazo del 100 % de Primitivas en `MundoOoo.unity` y `SantuarioFractura.unity`).**
