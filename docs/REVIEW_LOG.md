@@ -2150,3 +2150,42 @@ APPROVED
 - **Gameplay.** Colisión sólida de las grietas y activación exterior, tapa de cofre persistida, fragmentos recolectables y bloqueo de fronteras enlazado al sello. Se comprobó la carga cooperativa al Santuario.
 - **Validación.** Local, LAN 5p y Relay 2p con cero errores de ejecución. GTX 1650 a 1080p con seis de siete puntos dentro del presupuesto en las tres corridas. Nocheosfera registró 17,79, 20,22, 17,06 ms de p95. La meta de rendimiento sigue abierta. Build de prueba `Succeeded:0:1`. Unity emitió un aviso de vinculación de Services Core durante el build. La sesión real de Relay completó el recorrido.
 - **Para Antigravity.** Revisar las capturas de la grieta y el cofre, la alineación del paso del portón y los materiales del Santuario antes de autorizar la TAREA 24. [Evidencia](evidence/tarea23/README.md).
+
+---
+
+## TAREA 23 · Informe de Supervisión Técnica, Materiales URP, Colocación 3D y Rendimiento (Antigravity)
+
+**Fecha de revisión:** 6 de diciembre de 2026
+**Supervisor:** Antigravity (Senior Unity Technical Director, Environment Artist, Performance Engineer & QA Lead)
+**Desarrollador Principal:** Codex
+**Commit auditado:** `79e05a9` (`feature/tarea-23-integracion-props-unity`) frente a `8195195`
+
+### IDENTIFICADOR
+
+TASK_23
+
+### ESTADO
+
+CHANGES_REQUESTED
+
+### LO VERIFICADO Y APROBADO (`PASS`)
+
+1. **Integración Completa y Materiales URP Emisivos (`PASS`):**
+   - `1,688` archivos en `Assets/_HoraAventura/` con `0` `.meta` faltantes, `16` prefabs y `32` materiales compartidos URP Lit (`11` emisivos HDR `1.4×–2.2×` + `veil.mat` transparente), `130` instancias totales (`110` en `MundoOoo`, `15` en `SantuarioFractura`, `5` en regionales) y **`0` mallas provisionales `Indicador`**.
+   - El acabado en motor de `SM_Porton_Frontera` ([`porton-1080p.png`](evidence/tarea23/porton-1080p.png)), el Santuario completo ([`santuario-1080p.png`](evidence/tarea23/santuario-1080p.png), [`portal-santuario-1080p.png`](evidence/tarea23/portal-santuario-1080p.png)), cofres animados ([`cofre-abriendo-1080p.png`](evidence/tarea23/cofre-abriendo-1080p.png)), balizas, pedestales y tótems de Dulce/Helado/Fuego/Nocheosfera luce espectacular.
+   - `Local`, `LAN 5p` y `Unity Relay 2p` pasaron con `0` errores de ejecución, `0` avisos `NavMesh` y `0` avisos TMP.
+
+### 2 AJUSTES REQUERIDOS ANTES DE AUTORIZAR EL EJECUTABLE FINAL (`TAREA 24`)
+
+1. **`[HIGH]` Cerrar el punto de rendimiento pendiente en `Nocheosfera` (`Campanas de almas · 1/3`: `17.06 ms` → `< 16.67 ms` p95):**
+   - Las métricas (`12.99 ms` CPU vs. `6.83 ms` GPU a `76.8 FPS`) confirman que el cuello de botella es **CPU en el hilo principal/render** en la plaza central de Nocheosfera:
+     - En `RealmNpc.cs` (`línea 325`), cuando `hasGraphics == true`, los ~25–35 NPCs en radio de `70–95 m` usan `AnimatorCullingMode.CullUpdateTransforms`, evaluando esqueletos en CPU todos los cuadros incluso cuando están **a espaldas o fuera del frustum de cámara**. Dado que `NavMeshAgent` mueve la raíz sin root motion, usar `AnimatorCullingMode.CullCompletely` cuando `hasGraphics == true` (conservando `AlwaysAnimate` cuando `!hasGraphics` para pruebas headless) ahorra de inmediato varios milisegundos de CPU.
+     - Activar **`enableInstancing = true` (`m_EnableInstancingVariants: 1`)** en los materiales opacos de `Assets/_HoraAventura/Art/Props/FracturedRealms/Materials/` (y, si aún hiciera falta margen, agrupar sub-mallas estáticas no móviles de los props o recortar sub-sectores lejanos en Nocheosfera) hasta lograr **`7 / 7` puntos con `p95 < 16.67 ms`** a `1920 × 1080` en la GTX 1650.
+2. **`[MEDIUM]` Corrección de colocación en 3 props detectada en las capturas (`aro-1080p.png`, `fragmento-1080p.png` y `grieta-1080p.png`):**
+   - **Aros de contrarreloj ([`aro-1080p.png`](evidence/tarea23/aro-1080p.png)):** En `Reino Dulce`, el aro quedó centrado encima del tubo de la barandilla lateral del puente rosa (atravesando la barandilla con el ala y dejando media base de roca en el aire). Revisar los `20` `Circuito de anillos` para centrarlos limpiamente sobre el eje de la calzada/camino caminable, apoyados en el piso y sin intersectar barandillas ni muros.
+   - **Fragmentos del Enchiridión ([`fragmento-1080p.png`](evidence/tarea23/fragmento-1080p.png)):** Aunque aparece el aviso `[E] Fragmento del Enchiridión 1`, la tablilla no se ve en primer plano (queda hundida o tapada al ras del suelo). Elevar las `20` instancias `SM_Fragmento_Enchiridion` para que floten `~0.40 m` sobre la superficie real del piso (`Raycast` hacia abajo) y volver a tomar `fragmento-1080p.png` mostrando claramente en primer plano la tablilla flotante con escudo y espada frente a Finn.
+   - **Grietas ([`grieta-1080p.png`](evidence/tarea23/grieta-1080p.png)):** En `Reino Dulce`, un poste marrón vertical queda pegado justo delante de la grieta (`< 0.6 m`). Separar `1.5–2.5 m` hacia suelo despejado cualquier `SM_Grieta_Fractura` que tenga un poste/árbol/pared pegado a menos de `1.5 m`, y actualizar `aro-1080p.png`, `fragmento-1080p.png` y `grieta-1080p.png`.
+
+### PRÓXIMA ACCIÓN
+
+Aplicar el ajuste de CPU/instancing para dejar **`7 / 7` puntos bajo `16.67 ms` de p95** en `rendimiento.csv`, corregir esas 3 posiciones de escena y regenerar las 3 capturas + validación rápida con `0` errores en `feature/tarea-23-integracion-props-unity` para dar `APPROVED` y pasar al ejecutable final (`TAREA 24`).
