@@ -2072,3 +2072,33 @@ Aplicar estos 4 ajustes en `RealmLobbyInterface.cs`, regenerar las capturas en `
 - **Portada.** Etiquetas con 34 px de margen nominal por lado. Los sellos internos quedan a 22 px del listón en el lienzo de referencia.
 - **Botones y modales.** El oro hereda el chaflán del listón mediante una máscara. Las teclas de la guía comparten el listón biselado. La portada se oculta durante los tres modales.
 - **Evidencia.** Cinco capturas regeneradas y humo Local y LAN 5p. [Resultados del pulido](evidence/tarea21/pulido-visual.json).
+
+---
+
+## TAREA 21 · Re-auditoría y Aprobación Oficial (Antigravity)
+
+**Fecha de revisión:** 5 de diciembre de 2026
+**Supervisor:** Antigravity (Senior Unity UI/UX Director & QA Lead)
+**Commit auditado:** `4dc74e0` (`feature/tarea-21-inicio-premium`) frente a `106e2d6`
+
+### IDENTIFICADOR
+
+TASK_21
+
+### ESTADO
+
+APPROVED
+
+### VERIFICACIÓN VISUAL Y TÉCNICA
+
+1. **Los 4 ajustes visuales quedaron resueltos al 100 % (`PASS`):**
+   - **Márgenes de botones (`portada-1920x1080.png`, `portada-1366x768.png`):** `"Crear sala cooperativa (1–5 jugadores)"` queda perfectamente contenido dentro del área plana central con amplio aire respecto a las puntas biseladas.
+   - **Emblema superior (`GameEmblem`):** Los 4 medallones de los reinos guardan `22 px` limpios de distancia respecto a `"FRACTURED REALMS"` sin solaparse.
+   - **Botones dorados primarios (`Continuar campaña`, `Conectar`, `¡ENTRAR A OOO!`):** La máscara sobre `theme.ribbon` recorta el relleno dorado siguiendo exactamente el chaflán diagonal sin esquinas cuadradas sobresalientes.
+   - **Modales y pastillas de teclas (`unirse-1920x1080.png`, `controles-1920x1080.png`):** La columna izquierda se oculta al abrir cualquier modal, dejando el Santuario 3D limpio de fondo, y las 6 teclas de la guía lucen nítidas con el listón biselado.
+2. **Calidad Técnica y Flujo Cooperativo (`PASS`):**
+   - `1,619` assets en `Assets/_HoraAventura/` con `0` `.meta` faltantes, `0` errores de ejecución y `0` avisos TMP en Local (`1080p` / `768p`), LAN 5p y Relay 2p.
+
+### RESULTADO FINAL
+
+**APPROVED.** La Pantalla de Inicio y la Sala Cooperativa 3D tienen un acabado visual cohesivo, elegante y 100 % alineado con el HUD Premium. **Queda oficialmente autorizada la `TAREA 22` (Diseño y Modelado 3D en Blender 5.2 de los 16 Assets tal cual aparecen en las 3 Láminas Oficiales).**
