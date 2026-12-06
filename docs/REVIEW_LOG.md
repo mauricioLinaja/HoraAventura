@@ -2025,3 +2025,43 @@ APPROVED
 - **Escuadra.** Cinco medallones del HUD, ficha con datos de campaña y cuatro movimientos de los perfiles de combate, plazas de escuadra y lanzamiento del Host.
 - **Escena.** Se reemplazó la jerarquía de interfaz anterior conservando los enlaces serializados de cámara, Timeline, plataformas, anillos, modelos y vórtices.
 - **Entrega.** [Pruebas y capturas](evidence/tarea21/resultados.json).
+
+---
+
+## TAREA 21 · Informe de Dirección de Arte UI/UX y Supervisión Técnica (Antigravity)
+
+**Fecha de revisión:** 5 de diciembre de 2026
+**Supervisor:** Antigravity (Senior Unity UI/UX Director & QA Lead)
+**Desarrollador Principal:** Codex
+**Commit auditado:** `1b340f0` (`feature/tarea-21-inicio-premium`) frente a `0ac5174`
+
+### IDENTIFICADOR
+
+TASK_21
+
+### ESTADO
+
+CHANGES_REQUESTED
+
+### LO VERIFICADO Y APROBADO (`PASS`)
+
+- **Arquitectura, Flujo y Red (`PASS`):** Excelente reemplazo de `14,855` líneas de YAML estático por `RealmLobbyInterface.cs` basado directamente en `HUDTheme` (`1,619` assets totales, `0` `.meta` faltantes), conservando el escenario 3D del Santuario, la cinemática de salida y pasando `Local`, `LAN 5p` y `Relay 2p` hasta `MundoOoo` con `0` errores y `0` avisos TMP.
+- **Vista de Sala Cooperativa y Selección de Héroe (`sala-escuadra-1920x1080.png`, `selector-solo-1920x1080.png` — `PASS`):** La composición con `Ficha del héroe` (retrato, rol, nivel, salud y los 4 medallones de habilidades reales), `ESCUADRA (5/5)` y el selector inferior de 5 héroes luce limpia y fiel al HUD Premium.
+
+### 4 AJUSTES QUIRÚRGICOS EN `RealmLobbyInterface.cs` REQUERIDOS PARA ACABADO PREMIUM
+
+La inspección visual de [`portada-1920x1080.png`](evidence/tarea21/portada-1920x1080.png), [`controles-1920x1080.png`](evidence/tarea21/controles-1920x1080.png) y [`unirse-1920x1080.png`](evidence/tarea21/unirse-1920x1080.png) detectó 4 defectos puntuales concentrados en `Assets/_HoraAventura/Scripts/Network/RealmLobbyInterface.cs`:
+
+1. **`[HIGH]` Texto `"Crear sala cooperativa (1–5 jugadores)"` invade los biseles angulados del botón (`líneas 98–103`, `173`):**
+   - `ui.Button` crea la etiqueta con ancho `w - 16`, por lo que la `'C'` inicial y el `')'` final pisan las puntas diagonales de `theme.ribbon`. Ajustar `text.rectTransform.sizeDelta = new Vector2(w - 68, h - 10)` en `Action(...)` para dejar `34 px` de margen interior a cada lado dentro de las puntas biseladas.
+2. **`[HIGH]` Los 4 sellos circulares del emblema pisan las puntas de `"FRACTURED REALMS"` (`líneas 148–163`):**
+   - En `GameEmblem`, los sellos internos (`x = ±171`, radio `27` → borde en `±144`) chocan `22 px` encima del marco `Nameplate` (`ancho 332` → puntas en `±166`). Ensanchar ligeramente la columna de portada (`572 → 608`, botones `502 → 538`) y reducir `Nameplate` (`332 → 292`, `characterSpacing = 3.5f`) separando los pares de sellos a `x = -254, -192` y `+192, +254` (o colocar los 4 sellos alineados con aire debajo de `Nameplate`) para que haya `>= 14 px` libres sin solapamiento.
+3. **`[MEDIUM]` Esquinas cuadradas sobresaliendo en los botones dorados primarios (`líneas 104–110`):**
+   - En `Continuar campaña`, `Conectar` y `¡ENTRAR A OOO!`, `Imperial gold` usa `theme.solid` (`w - 26, h - 16`), cuyas 4 esquinas rectas sobresalen por fuera de los chaflanes diagonales del marco `theme.ribbon`. Usar un marco biselado (`theme.panel` o `theme.ribbon` interior / `Mask`) teñido en `Gold` para que el relleno dorado respete exactamente la silueta biselada sin picos cuadrados.
+4. **`[MEDIUM]` Pastillas pixeladas en `Guía de controles` (`línea 268`) y columna trasera semitapada bajo modales (`línea 403`):**
+   - En `BuildModals` (`línea 268`), cambiar `theme.bar` por `theme.panel` o `theme.ribbon` en las 6 pastillas `Binding` (`Clic izq.`, `Q`, `F`, `G`, `E`, `H`) para eliminar el escalonado pixelado al estirarse a `192 × 38`.
+   - En `RefreshInterface` (`línea 403`), usar `title.gameObject.SetActive(!onStage && !launching && !modalOpen);` para que al abrir `Crear sala`, `Unirse a una sala` o `Guía de controles y reinos` no quede la columna izquierda cortada a medias detrás del modal.
+
+### PRÓXIMA ACCIÓN
+
+Aplicar estos 4 ajustes en `RealmLobbyInterface.cs`, regenerar las capturas en `docs/evidence/tarea21/` (`portada-1920x1080.png`, `portada-1366x768.png`, `unirse-1920x1080.png`, `controles-1920x1080.png` y `sala-escuadra-1920x1080.png`), verificar `0` errores y avisar a Antigravity para aprobar `TAREA 21` y pasar al modelado en Blender de las 3 láminas (`TAREA 22`).
