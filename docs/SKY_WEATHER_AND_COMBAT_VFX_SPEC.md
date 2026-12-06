@@ -6,23 +6,22 @@
 
 ---
 
-## 1. Sistema de Cielo Estilizado con Nubes Reales (`FracturedSky`)
+## 1. Sistema de Cielo Panorámico Ilustrado `360°` con Transición entre Reinos (`FracturedSky`)
 
-### 1.1 Problema Actual
-Las escenas usan un fondo de cielo plano sin nubes, astro celeste ni movimiento atmosférico, haciendo que el horizonte se perciba vacío.
+### 1.1 Texturas Panorámicas Oficiales Listas para Importar (`docs/evidence/vfx/skies/`)
+Para garantizar que el cielo en el juego se vea **idéntico** al arte ilustrado estilo *Hora de Aventura* aprobado por el usuario, ya están generadas y listas las **4 texturas panorámicas de cúpula celeste** (sin montañas ni lluvia fija, con la misma arquitectura de nubes y altura de horizonte para fundirse sin saltos al cruzar puentes):
+1. `docs/evidence/vfx/skies/sky_dulce.jpg` — Reino Dulce (cielo celeste/durazno, nubes rosadas/blancas iluminadas y sol radiante).
+2. `docs/evidence/vfx/skies/sky_helado.jpg` — Reino Helado (cielo ártico azul/turquesa, nubes cian, estrellas tenues y aurora boreal).
+3. `docs/evidence/vfx/skies/sky_fuego.jpg` — Reino de Fuego (cielo carmesí/ámbar y nubes de humo volcánico iluminadas desde abajo en naranja incandescente).
+4. `docs/evidence/vfx/skies/sky_nocheosfera.jpg` — Nocheosfera (nebulosa estelar púrpura, luna creciente magenta con venas de rayo y nubes oscuras).
 
-### 1.2 Solución Técnica en Unity URP (`< 0.4 ms` GPU, `0 B` GC)
-1. **Shader de Skybox Procedural Estilizado (`Assets/_HoraAventura/Shaders/FracturedSky.shader`):**
-   - **Cúpula atmosférica multicapa** evaluada en fragment shader (cero geometría extra):
-     - Gradiente cenit → horizonte → nadir con dispersión cálida alrededor del disco solar/lunar.
-     - **Dos capas de nubes cartoon volumétricas estilizadas** (cúmulos esponjosos grandes con borde iluminado *silver-lining* + cirros altos suaves) animadas con desplazamiento lento de viento (`_Time.y`).
-     - **Disco celeste** (sol radiante en reinos diurnos / luna mística con halo y estrellas tenues o aurora en Helado y Nocheosfera).
-2. **Transición Suave por Reino desde `RegionalStreamer`:**
-   - Al caminar entre reinos en `MundoOoo` (y en `SalaMultijugador` / `SantuarioFractura`), interpolar suavemente (`Color.Lerp` / `Mathf.Lerp`) los parámetros del cielo:
-     - **Reino Dulce:** cielo azul celeste luminoso, grandes nubes blancas/rosadas tipo algodón de azúcar con bordes dorados cálidos.
-     - **Reino Helado:** cielo ártico cian/azul pálido, nubes invernales densas y bandas suaves de **aurora boreal** turquesa/violeta en lo alto.
-     - **Reino de Fuego:** cielo volcánico dramático carmesí/ámbar oscuro, nubes de humo iluminadas desde abajo en naranja incandescente.
-     - **Nocheosfera:** cielo abisal púrpura/índigo profundo, nubes desgarradas magenta, nebulosa/estrellas y luna carmesí.
+### 1.2 Implementación en Unity URP (`Assets/_HoraAventura/Art/Sky/` + `FracturedSky.shader`)
+1. Importar las 4 texturas en `Assets/_HoraAventura/Art/Sky/` (`2048` / `MaxSize 2048` o `4096`, `sRGB = true`, `WrapMode = Repeat` en U y `Clamp` en V; pre-suavizar o mezclar una banda de `~6 %` en el borde horizontal `u = 0 / 1` al importar o dentro del shader para garantizar **cero costura vertical visible en `360°`**).
+2. Crear **`FracturedSky.shader`** (Skybox panorámico cilíndrico/esférico ligero en URP, `< 0.25 ms` GPU):
+   - Proyecta la dirección de vista `dir` a coordenadas panorámicas sobre la banda superior del horizonte (`dir.y` desde `-0.08` hasta `+0.88`), fundiendo suavemente el cenit extremo (`dir.y > 0.82`) al color cenital del reino y el nadir/horizonte bajo (`dir.y < 0.02`) a la bruma del horizonte (`RenderSettings.fogColor`) para evitar pellizcos polares.
+   - Añade rotación acimutal lenta con el viento (`_Time.y * 0.0035`) y pulso sutil de brillo en sol/aurora/lava/luna.
+   - Soporta interpolación suave entre dos texturas/pesos (`_SkyTexA`, `_SkyTexB`, `_Blend` o pesos de los 4 reinos actualizados desde `RegionalStreamer`) para que al cruzar cualquiera de los 8 puentes en `MundoOoo` el cielo cambie progresivamente de un reino a otro sin cortes bruscos.
+   - Aplicar también en las escenas regionales, `SalaMultijugador` (usando cielo astral/Nocheosfera o transición suave) y `SantuarioFractura`.
 
 ---
 
