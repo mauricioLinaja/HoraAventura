@@ -1,7 +1,8 @@
 # Especificación Técnica y Artística — TAREA 24: Cielo Vivo con Nubes, Clima Dinámico Regional y VFX de Combate Anime/Estilizados
 
-**Referencia visual oficial de combate adjuntada por el usuario:**
-- [`docs/evidence/vfx/combat_vfx_reference.jpg`](evidence/vfx/combat_vfx_reference.jpg) *(Arcos curvos de corte en medialuna con núcleo blanco e irradiación cian/violeta, destello estrellado de impacto, haz diagonal luminoso de punta a punta, chispas radiales estiradas y contador de combo).*
+**Referencias visuales oficiales para fidelidad 1:1 en `TAREA 24`:**
+- **Cielos y Climas de los 4 Reinos:** [`docs/evidence/vfx/sky_weather_reference.jpg`](evidence/vfx/sky_weather_reference.jpg) *(Cuadrícula 2×2: arriba-izq. Reino Dulce con nubes algodón rosadas/doradas, sol y lluvia cristalina; arriba-der. Reino Helado con nubes cian, aurora boreal y copos de nieve; abajo-izq. Reino de Fuego con nubes volcánicas iluminadas desde abajo y gotas de fuego cayendo; abajo-der. Nocheosfera con nebulosa estelar, luna creciente magenta con rayos, nubes púrpura, lluvia espectral y fuegos fatuos).*
+- **Efectos de Combate Anime/Slash:** [`docs/evidence/vfx/combat_vfx_reference.jpg`](evidence/vfx/combat_vfx_reference.jpg) *(Arcos curvos de corte en medialuna con núcleo blanco e irradiación cian/violeta, destello estrellado de impacto, haz diagonal luminoso de punta a punta, chispas radiales estiradas y contador de combo).*
 
 ---
 
