@@ -1,0 +1,373 @@
+{
+  "editor": "6000.5.6f1",
+  "build": "Succeeded:0:1",
+  "executions": {
+    "perf": [
+      {
+        "mode": "perf",
+        "seat": 0,
+        "total": 1,
+        "failure": null,
+        "steps": [
+          "Escena y materiales",
+          "Cofre animado y persistido",
+          "Cofre fragmento y portón",
+          "Santuario"
+        ],
+        "errors": [],
+        "metrics": [
+          {
+            "location": "Grieta",
+            "frames": 240,
+            "fps": 117.48905317217057,
+            "p95": 10.10739803314209,
+            "cpu": 8.496043333333336,
+            "gpu": 3.8553834666666678
+          },
+          {
+            "location": "Pilares de azúcar · 1/3",
+            "frames": 240,
+            "fps": 106.21655857681804,
+            "p95": 11.68159767985344,
+            "cpu": 9.354417916666675,
+            "gpu": 4.4946912
+          },
+          {
+            "location": "Runas de hielo · 1/3",
+            "frames": 240,
+            "fps": 116.57125517690915,
+            "p95": 10.772895067930222,
+            "cpu": 8.55710208333333,
+            "gpu": 4.53645226666667
+          },
+          {
+            "location": "Braseros de fuego · 1/3",
+            "frames": 240,
+            "fps": 99.99622054868233,
+            "p95": 12.126998044550419,
+            "cpu": 9.928748333333333,
+            "gpu": 5.746414933333333
+          },
+          {
+            "location": "Campanas de almas · 1/3",
+            "frames": 240,
+            "fps": 76.82755441524326,
+            "p95": 17.05949567258358,
+            "cpu": 12.991103333333337,
+            "gpu": 6.826982400000001
+          },
+          {
+            "location": "Puente",
+            "frames": 240,
+            "fps": 96.56626475133999,
+            "p95": 14.21629823744297,
+            "cpu": 10.379532083333329,
+            "gpu": 3.188261333333334
+          },
+          {
+            "location": "Santuario",
+            "frames": 240,
+            "fps": 160.1344916266845,
+            "p95": 8.94829910248518,
+            "cpu": 4.69095375,
+            "gpu": 5.0326946178010425
+          }
+        ],
+        "gpu": "NVIDIA GeForce GTX 1650",
+        "resolution": "1920x1080"
+      }
+    ],
+    "lan": [
+      {
+        "mode": "lan",
+        "seat": 0,
+        "total": 5,
+        "failure": null,
+        "steps": [
+          "Escena y materiales",
+          "Preparado",
+          "Cofre fragmento y portón",
+          "Santuario"
+        ],
+        "errors": [],
+        "metrics": [],
+        "gpu": "Null Device",
+        "resolution": "1422x693"
+      },
+      {
+        "mode": "lan",
+        "seat": 1,
+        "total": 5,
+        "failure": null,
+        "steps": [
+          "Escena y materiales",
+          "Preparado",
+          "Cofre fragmento y portón",
+          "Santuario"
+        ],
+        "errors": [],
+        "metrics": [],
+        "gpu": "Null Device",
+        "resolution": "1422x693"
+      },
+      {
+        "mode": "lan",
+        "seat": 2,
+        "total": 5,
+        "failure": null,
+        "steps": [
+          "Escena y materiales",
+          "Preparado",
+          "Cofre fragmento y portón",
+          "Santuario"
+        ],
+        "errors": [],
+        "metrics": [],
+        "gpu": "Null Device",
+        "resolution": "1422x693"
+      },
+      {
+        "mode": "lan",
+        "seat": 3,
+        "total": 5,
+        "failure": null,
+        "steps": [
+          "Escena y materiales",
+          "Preparado",
+          "Cofre fragmento y portón",
+          "Santuario"
+        ],
+        "errors": [],
+        "metrics": [],
+        "gpu": "Null Device",
+        "resolution": "1422x693"
+      },
+      {
+        "mode": "lan",
+        "seat": 4,
+        "total": 5,
+        "failure": null,
+        "steps": [
+          "Escena y materiales",
+          "Preparado",
+          "Cofre fragmento y portón",
+          "Santuario"
+        ],
+        "errors": [],
+        "metrics": [],
+        "gpu": "Null Device",
+        "resolution": "1422x693"
+      }
+    ],
+    "relay": [
+      {
+        "mode": "relay",
+        "seat": 0,
+        "total": 2,
+        "failure": null,
+        "steps": [
+          "Escena y materiales",
+          "Preparado",
+          "Cofre fragmento y portón",
+          "Santuario"
+        ],
+        "errors": [],
+        "metrics": [],
+        "gpu": "Null Device",
+        "resolution": "1422x693"
+      },
+      {
+        "mode": "relay",
+        "seat": 1,
+        "total": 2,
+        "failure": null,
+        "steps": [
+          "Escena y materiales",
+          "Preparado",
+          "Cofre fragmento y portón",
+          "Santuario"
+        ],
+        "errors": [],
+        "metrics": [],
+        "gpu": "Null Device",
+        "resolution": "1422x693"
+      }
+    ]
+  },
+  "performanceRuns": [
+    [
+      {
+        "location": "Grieta",
+        "frames": 240,
+        "fps": 126.16602378847648,
+        "p95": 9.470599703490734,
+        "cpu": 7.904468333333329,
+        "gpu": 3.7083872
+      },
+      {
+        "location": "Pilares de azúcar · 1/3",
+        "frames": 240,
+        "fps": 104.94721587356247,
+        "p95": 11.951997876167297,
+        "cpu": 9.510221666666673,
+        "gpu": 4.110450133333332
+      },
+      {
+        "location": "Runas de hielo · 1/3",
+        "frames": 240,
+        "fps": 124.13665595579232,
+        "p95": 10.283800773322582,
+        "cpu": 8.014624166666664,
+        "gpu": 4.4450698666666675
+      },
+      {
+        "location": "Braseros de fuego · 1/3",
+        "frames": 240,
+        "fps": 96.4789716802489,
+        "p95": 13.035104610025883,
+        "cpu": 10.283388749999999,
+        "gpu": 5.149063466666669
+      },
+      {
+        "location": "Campanas de almas · 1/3",
+        "frames": 240,
+        "fps": 69.6381133681237,
+        "p95": 17.791304737329483,
+        "cpu": 14.289283333333335,
+        "gpu": 5.969073066666667
+      },
+      {
+        "location": "Puente",
+        "frames": 240,
+        "fps": 95.60793848738,
+        "p95": 14.721293933689594,
+        "cpu": 10.396857916666674,
+        "gpu": 3.0402879999999994
+      },
+      {
+        "location": "Santuario",
+        "frames": 240,
+        "fps": 169.3709441116313,
+        "p95": 8.501098491251469,
+        "cpu": 4.683875000000003,
+        "gpu": 4.7266604137931045
+      }
+    ],
+    [
+      {
+        "location": "Grieta",
+        "frames": 240,
+        "fps": 108.43790563934651,
+        "p95": 11.873002164065838,
+        "cpu": 9.168218333333336,
+        "gpu": 3.5923690666666683
+      },
+      {
+        "location": "Pilares de azúcar · 1/3",
+        "frames": 240,
+        "fps": 102.5930568111678,
+        "p95": 12.380803935229778,
+        "cpu": 9.705310416666673,
+        "gpu": 4.188427733333333
+      },
+      {
+        "location": "Runas de hielo · 1/3",
+        "frames": 240,
+        "fps": 115.13618106707658,
+        "p95": 11.622697114944458,
+        "cpu": 8.643296249999995,
+        "gpu": 4.287415466666666
+      },
+      {
+        "location": "Braseros de fuego · 1/3",
+        "frames": 240,
+        "fps": 98.27384867570474,
+        "p95": 12.58120033890009,
+        "cpu": 10.133825833333326,
+        "gpu": 5.295718400000002
+      },
+      {
+        "location": "Campanas de almas · 1/3",
+        "frames": 240,
+        "fps": 63.39634668122055,
+        "p95": 20.22409997880459,
+        "cpu": 15.704725416666667,
+        "gpu": 6.133004799999998
+      },
+      {
+        "location": "Puente",
+        "frames": 240,
+        "fps": 97.90629068941816,
+        "p95": 14.285997487604618,
+        "cpu": 10.160082083333332,
+        "gpu": 3.0867829333333345
+      },
+      {
+        "location": "Santuario",
+        "frames": 240,
+        "fps": 168.66362163461216,
+        "p95": 8.836599998176098,
+        "cpu": 4.512701250000001,
+        "gpu": 4.755407494736842
+      }
+    ],
+    [
+      {
+        "location": "Grieta",
+        "frames": 240,
+        "fps": 117.48905317217057,
+        "p95": 10.10739803314209,
+        "cpu": 8.496043333333336,
+        "gpu": 3.8553834666666678
+      },
+      {
+        "location": "Pilares de azúcar · 1/3",
+        "frames": 240,
+        "fps": 106.21655857681804,
+        "p95": 11.68159767985344,
+        "cpu": 9.354417916666675,
+        "gpu": 4.4946912
+      },
+      {
+        "location": "Runas de hielo · 1/3",
+        "frames": 240,
+        "fps": 116.57125517690915,
+        "p95": 10.772895067930222,
+        "cpu": 8.55710208333333,
+        "gpu": 4.53645226666667
+      },
+      {
+        "location": "Braseros de fuego · 1/3",
+        "frames": 240,
+        "fps": 99.99622054868233,
+        "p95": 12.126998044550419,
+        "cpu": 9.928748333333333,
+        "gpu": 5.746414933333333
+      },
+      {
+        "location": "Campanas de almas · 1/3",
+        "frames": 240,
+        "fps": 76.82755441524326,
+        "p95": 17.05949567258358,
+        "cpu": 12.991103333333337,
+        "gpu": 6.826982400000001
+      },
+      {
+        "location": "Puente",
+        "frames": 240,
+        "fps": 96.56626475133999,
+        "p95": 14.21629823744297,
+        "cpu": 10.379532083333329,
+        "gpu": 3.188261333333334
+      },
+      {
+        "location": "Santuario",
+        "frames": 240,
+        "fps": 160.1344916266845,
+        "p95": 8.94829910248518,
+        "cpu": 4.69095375,
+        "gpu": 5.0326946178010425
+      }
+    ]
+  ]
+}

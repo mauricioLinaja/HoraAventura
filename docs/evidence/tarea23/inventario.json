@@ -1,0 +1,71 @@
+{
+  "models": 16,
+  "prefabs": 16,
+  "materials": 32,
+  "emissiveMaterials": 11,
+  "transparentMaterials": 1,
+  "instancesByScene": {
+    "SantuarioFractura": {
+      "SM_Columna_Santuario": 12,
+      "SM_Nucleo_EcoFractura": 1,
+      "SM_Portal_Santuario": 1,
+      "SM_Sello_Restaurado": 1
+    },
+    "Nocheosfera": {
+      "SM_Hito_Pista": 1,
+      "SM_Portal_Santuario": 1
+    },
+    "ReinoDulce": {
+      "SM_Hito_Pista": 1
+    },
+    "ReinoFuego": {
+      "SM_Hito_Pista": 1
+    },
+    "ReinoHelado": {
+      "SM_Hito_Pista": 1
+    },
+    "MundoOoo": {
+      "SM_Aro_Contrarreloj": 20,
+      "SM_Baliza_Viaje": 4,
+      "SM_Cofre_Tesoro": 16,
+      "SM_Fragmento_Enchiridion": 20,
+      "SM_Grieta_Fractura": 12,
+      "SM_Hito_Pista": 4,
+      "SM_Pedestal_Reliquia": 12,
+      "SM_Portal_Santuario": 1,
+      "SM_Porton_Frontera": 9,
+      "SM_Puzle_BraseroFuego": 3,
+      "SM_Puzle_CampanaAlmas": 3,
+      "SM_Puzle_PilarAzucar": 3,
+      "SM_Puzle_RunaHielo": 3
+    }
+  },
+  "primitiveIndicatorObjects": {
+    "CharacterShowcase": 0,
+    "SantuarioFractura": 0,
+    "SalaMultijugador": 0,
+    "Nocheosfera": 0,
+    "ReinoDulce": 0,
+    "ReinoFuego": 0,
+    "ReinoHelado": 0,
+    "MundoOoo": 0
+  },
+  "hashes": {
+    "SM_Aro_Contrarreloj.fbx": "b7a96d5dc3b1b593854f6a13dbbd3e7834025c43d2625d677aaa7f5024716349",
+    "SM_Baliza_Viaje.fbx": "ebe8b33c84834a5fdedf72573337b5963d43f65c77514b977c54aa8fa29e7d97",
+    "SM_Cofre_Tesoro.fbx": "c471b6841eb03c52ebfec19a44efc9d8be2886c6dd1ff2d1e5800b298deacae7",
+    "SM_Columna_Santuario.fbx": "3cfc3dc7ac55559e1d2e9da841211aeabd1fb3c779b7cf8c9f7a2ebad8216307",
+    "SM_Fragmento_Enchiridion.fbx": "7d9790958ee8625192047da73c81bccf3908cffe7a674104b46f4920a96fb5f4",
+    "SM_Grieta_Fractura.fbx": "74f4f78a3b9d81bb416a4516a3cb51f0751d608c4ad9050386fe75495954a594",
+    "SM_Hito_Pista.fbx": "f97d9e6ccf18b7b661864a49f48b41da625889232133d6c328e6de45b9763ae1",
+    "SM_Nucleo_EcoFractura.fbx": "31d7d1338fcdbab74608c1b71e499d054d3d4dab1def3c7a81c6f1b38614c952",
+    "SM_Pedestal_Reliquia.fbx": "72626e067d26dd2cb31cf8a530eb4a14e819d4c73246d4a475c66ad8b21b07bd",
+    "SM_Portal_Santuario.fbx": "ccf867c143a8252044d287a0308f0f199daa4a6d4a63ee40e38c7e5760d507d1",
+    "SM_Porton_Frontera.fbx": "4d01ae52f293665865c57456751738578424a72ce9c0bacf40cfd19c24a0eba9",
+    "SM_Puzle_BraseroFuego.fbx": "7faeff6e9342237515f08e0082de30d6aa5242fe91dd92169f2ff1d8afd2d9e8",
+    "SM_Puzle_CampanaAlmas.fbx": "1cd79d7a0282459d497ea58064fcd3f9ebf130e52b14c9f445b061ffeff5c32e",
+    "SM_Puzle_PilarAzucar.fbx": "ed6a0182270e627a80926dc4be5dd6b540738f1d1021c1cf3264bd392bc3c004",
+    "SM_Puzle_RunaHielo.fbx": "b85d8b77cbc43b542e1e7e0cad5292d921b6625626c51991b12d52191005d412",
+    "SM_Sello_Restaurado.fbx": "e712ca9d039c5552d3cfe448c7d38159e48e77004e73ac3fb70286fc0bb5f83a"
+  }
+}

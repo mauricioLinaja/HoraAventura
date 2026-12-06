@@ -37,8 +37,8 @@ namespace HoraAventura
         private UniversalRenderPipelineAsset worldPipeline;
         private float originalShadowDistance;
         private int originalShadowCascades;
-        private const float FarClip = 520f;
-        private const float DetailRange = 145f;
+        private const float FarClip = 390f;
+        private const float DetailRange = 85f;
         private Cell[] cells;
         private float nextCull;
         private Color originalFog, originalAmbient;
@@ -77,8 +77,8 @@ namespace HoraAventura
                 {
                     originalShadowDistance = worldPipeline.shadowDistance;
                     originalShadowCascades = worldPipeline.shadowCascadeCount;
-                    worldPipeline.shadowDistance = Mathf.Min(originalShadowDistance, 36f);
-                    worldPipeline.shadowCascadeCount = Mathf.Min(originalShadowCascades, 2);
+                    worldPipeline.shadowDistance = Mathf.Min(originalShadowDistance, 28f);
+                    worldPipeline.shadowCascadeCount = 1;
                 }
                 cells ??= FindDetails();
                 nextCull = 0f;
@@ -144,7 +144,7 @@ namespace HoraAventura
                     bool batch = renderer.transform.parent && renderer.transform.parent.name == "Lotes opacos";
                     bool detail = (detailLayers.value & (1 << renderer.gameObject.layer)) != 0;
                     if (!batch && !detail && Mathf.Max(size.x,size.y,size.z) >= 32f) continue;
-                    var key = new Vector2Int(Mathf.FloorToInt(bounds.center.x / 48f), Mathf.FloorToInt(bounds.center.z / 48f));
+                    var key = new Vector2Int(Mathf.FloorToInt(bounds.center.x / 24f), Mathf.FloorToInt(bounds.center.z / 24f));
                     if (!groups.TryGetValue(key, out var cell))
                     {
                         cell = new Cell { Bounds = bounds };

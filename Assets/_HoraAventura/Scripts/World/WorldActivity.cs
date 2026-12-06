@@ -11,6 +11,7 @@ namespace HoraAventura
         [SerializeField] private string title;
         [SerializeField] private WorldActivity first;
         [SerializeField] private Renderer indicator;
+        [SerializeField] private FracturedPropVisual prop;
         private int nextStep;
         private PlayerCombat runner;
         private float deadline, started;
@@ -42,7 +43,12 @@ namespace HoraAventura
         }
         private void Refresh()
         {
-            if (indicator) indicator.enabled = CanInteract;
+            if (prop)
+            {
+                if (kind == Kind.Chest) prop.SetOpened(!CanInteract);
+                else prop.gameObject.SetActive(CanInteract);
+            }
+            else if (indicator) indicator.enabled = CanInteract;
         }
 
         public override void Interact(GameObject actor)

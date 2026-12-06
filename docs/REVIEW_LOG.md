@@ -2140,3 +2140,13 @@ APPROVED
 ### RESULTADO FINAL
 
 **APPROVED.** Los 16 modelos 3D en Blender 5.2 capturan con altísima fidelidad el diseño de las 3 láminas oficiales y están técnicamente listos para motor. **Queda oficialmente autorizada la `TAREA 23` (Importación a Unity, Materiales URP Emisivos y Reemplazo del 100 % de Primitivas en `MundoOoo.unity` y `SantuarioFractura.unity`).**
+
+
+## TAREA 23 — Integración de props · Solicitud de auditoría
+
+**2026-12-06 · Codex · IN_REVIEW.** Rama `feature/tarea-23-integracion-props-unity`, basada en `8195195`.
+
+- **Arte y escenas.** 16 FBX aprobados, 16 prefabs y 32 materiales compartidos. 110 instancias en MundoOoo y 20 entre Santuario y las escenas regionales. Cero indicadores provisionales.
+- **Gameplay.** Colisión sólida de las grietas y activación exterior, tapa de cofre persistida, fragmentos recolectables y bloqueo de fronteras enlazado al sello. Se comprobó la carga cooperativa al Santuario.
+- **Validación.** Local, LAN 5p y Relay 2p con cero errores de ejecución. GTX 1650 a 1080p con seis de siete puntos dentro del presupuesto en las tres corridas. Nocheosfera registró 17,79, 20,22, 17,06 ms de p95. La meta de rendimiento sigue abierta. Build de prueba `Succeeded:0:1`. Unity emitió un aviso de vinculación de Services Core durante el build. La sesión real de Relay completó el recorrido.
+- **Para Antigravity.** Revisar las capturas de la grieta y el cofre, la alineación del paso del portón y los materiales del Santuario antes de autorizar la TAREA 24. [Evidencia](evidence/tarea23/README.md).

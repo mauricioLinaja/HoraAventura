@@ -8,6 +8,7 @@ namespace HoraAventura
         [SerializeField] private string markerId;
         [SerializeField] private string prompt;
         [SerializeField] private Renderer indicator;
+        [SerializeField] private GameObject prop;
         public string MarkerId => markerId;
         public override bool CanInteract => QuestCampaign.Current.CanExplore(markerId);
         public override string InteractionLabel => prompt;
@@ -19,7 +20,11 @@ namespace HoraAventura
         }
 
         private void OnDisable() => QuestCampaign.Current.Changed -= Refresh;
-        private void Refresh() => indicator.enabled = CanInteract;
+        private void Refresh()
+        {
+            if (prop) prop.SetActive(CanInteract);
+            else if (indicator) indicator.enabled = CanInteract;
+        }
 
         public override void Interact(GameObject actor)
         {

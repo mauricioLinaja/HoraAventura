@@ -36,11 +36,12 @@ namespace HoraAventura
         [SerializeField] private bool exteriorResident;
         [SerializeField] private RealmNpc conversationPartner;
         private const float SimulationRadius = 95f;
-        private const float RenderRadius = 145f;
-        private const float ShadowRadius = 35f;
+        private const float RenderRadius = 70f;
+        private const float ShadowRadius = 18f;
         private Renderer[] renderers;
         private ShadowCastingMode[] authoredShadows;
         private Animator[] visualAnimators;
+        private float nextRenderCheck;
         private bool rendered = true, castsShadows = true, hasGraphics;
         private AnimatorCullingMode? cullingMode;
 
@@ -265,6 +266,7 @@ namespace HoraAventura
             for (int i = 0; i < renderers.Length; i++) authoredShadows[i] = renderers[i].shadowCastingMode;
             visualAnimators = visual.GetComponentsInChildren<Animator>(true);
             RefreshRendering();
+            nextRenderCheck = Time.unscaledTime + Mathf.Repeat(thinkOffset, .16f);
             if (riftFighter) ShowRiftFighter(false);
             home = transform.position;
             if (!RealmSession.HasAuthority)
@@ -314,7 +316,11 @@ namespace HoraAventura
         private void Update()
         {
             if (riftFighter && !RiftActive) return;
-            RefreshRendering();
+            if (Time.unscaledTime >= nextRenderCheck)
+            {
+                nextRenderCheck = Time.unscaledTime + .16f;
+                RefreshRendering();
+            }
             bool authoritative = RealmSession.HasAuthority;
             bool nearPlayer = authoritative && FindNearest(SimulationRadius, false);
             var culling = nearPlayer && !hasGraphics ? AnimatorCullingMode.AlwaysAnimate :

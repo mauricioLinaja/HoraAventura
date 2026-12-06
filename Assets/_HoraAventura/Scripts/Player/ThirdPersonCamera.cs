@@ -19,6 +19,7 @@ namespace HoraAventura
         private float extentVelocity;
         private float pivotY;
         private float pivotVelocity;
+        private float propDistanceRefresh;
 
         public float Yaw { get; private set; }
         public void Follow(Transform actor) => target = actor;
@@ -41,7 +42,14 @@ namespace HoraAventura
             pitch = Mathf.SmoothDamp(pitch, requestedPitch, ref pitchVelocity, .07f, Mathf.Infinity, dt);
         }
 
-        private void LateUpdate() => PlaceCamera(Time.deltaTime);
+        private void LateUpdate()
+        {
+            PlaceCamera(Time.deltaTime);
+            if (!target) return;
+            bool refreshProps = Time.unscaledTime >= propDistanceRefresh;
+            if (refreshProps) propDistanceRefresh = Time.unscaledTime + .23f;
+            FracturedPropVisual.Tick(target.position, refreshProps);
+        }
 
         private void PlaceCamera(float dt)
         {

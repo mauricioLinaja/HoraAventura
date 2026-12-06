@@ -1,0 +1,242 @@
+[
+  {
+    "name": "SM_Grieta_Fractura",
+    "approvedMetres": [
+      1.5,
+      2.75,
+      1.35
+    ],
+    "unityMetres": [
+      1.49999988,
+      2.749999,
+      1.3499999
+    ],
+    "groundY": -1.1920929E-07,
+    "unitRootScale": true
+  },
+  {
+    "name": "SM_Cofre_Tesoro",
+    "approvedMetres": [
+      1.2,
+      0.88,
+      0.82
+    ],
+    "unityMetres": [
+      1.19999993,
+      0.880000055,
+      0.8199998
+    ],
+    "groundY": -5.96046448E-08,
+    "unitRootScale": true
+  },
+  {
+    "name": "SM_Fragmento_Enchiridion",
+    "approvedMetres": [
+      0.65,
+      0.75,
+      0.16
+    ],
+    "unityMetres": [
+      0.650000036,
+      0.7499998,
+      0.160000026
+    ],
+    "groundY": 0.0,
+    "unitRootScale": true
+  },
+  {
+    "name": "SM_Baliza_Viaje",
+    "approvedMetres": [
+      1.3,
+      2.7,
+      1.3
+    ],
+    "unityMetres": [
+      1.3,
+      2.69999981,
+      1.3
+    ],
+    "groundY": -1.1920929E-07,
+    "unitRootScale": true
+  },
+  {
+    "name": "SM_Pedestal_Reliquia",
+    "approvedMetres": [
+      1.05,
+      1.05,
+      1.05
+    ],
+    "unityMetres": [
+      1.05,
+      1.04999971,
+      1.04999971
+    ],
+    "groundY": -5.96046448E-08,
+    "unitRootScale": true
+  },
+  {
+    "name": "SM_Aro_Contrarreloj",
+    "approvedMetres": [
+      2.4,
+      2.35,
+      0.55
+    ],
+    "unityMetres": [
+      2.4,
+      2.34999943,
+      0.5500002
+    ],
+    "groundY": 0.0,
+    "unitRootScale": true
+  },
+  {
+    "name": "SM_Puzle_PilarAzucar",
+    "approvedMetres": [
+      0.72,
+      1.75,
+      0.72
+    ],
+    "unityMetres": [
+      0.719999969,
+      1.74999976,
+      0.72
+    ],
+    "groundY": -5.96046448E-08,
+    "unitRootScale": true
+  },
+  {
+    "name": "SM_Puzle_RunaHielo",
+    "approvedMetres": [
+      0.85,
+      1.65,
+      0.75
+    ],
+    "unityMetres": [
+      0.85,
+      1.64999974,
+      0.75
+    ],
+    "groundY": -5.96046448E-08,
+    "unitRootScale": true
+  },
+  {
+    "name": "SM_Puzle_BraseroFuego",
+    "approvedMetres": [
+      0.85,
+      1.7,
+      0.85
+    ],
+    "unityMetres": [
+      0.85,
+      1.69999969,
+      0.85
+    ],
+    "groundY": -5.96046448E-08,
+    "unitRootScale": true
+  },
+  {
+    "name": "SM_Puzle_CampanaAlmas",
+    "approvedMetres": [
+      1.05,
+      1.7,
+      0.55
+    ],
+    "unityMetres": [
+      1.05000007,
+      1.69999969,
+      0.5500001
+    ],
+    "groundY": -5.96046448E-08,
+    "unitRootScale": true
+  },
+  {
+    "name": "SM_Hito_Pista",
+    "approvedMetres": [
+      0.8,
+      1.35,
+      0.8
+    ],
+    "unityMetres": [
+      0.8,
+      1.34999967,
+      0.799999952
+    ],
+    "groundY": -5.96046448E-08,
+    "unitRootScale": true
+  },
+  {
+    "name": "SM_Porton_Frontera",
+    "approvedMetres": [
+      17.81,
+      9.04804,
+      2.78326
+    ],
+    "unityMetres": [
+      17.81,
+      9.048035,
+      2.78325725
+    ],
+    "groundY": 0.0,
+    "unitRootScale": true
+  },
+  {
+    "name": "SM_Columna_Santuario",
+    "approvedMetres": [
+      1.5,
+      6.8,
+      1.5
+    ],
+    "unityMetres": [
+      1.5,
+      6.79999828,
+      1.5000006
+    ],
+    "groundY": 0.0,
+    "unitRootScale": true
+  },
+  {
+    "name": "SM_Nucleo_EcoFractura",
+    "approvedMetres": [
+      2.6,
+      4.8,
+      2.6
+    ],
+    "unityMetres": [
+      2.60000014,
+      4.799999,
+      2.59999967
+    ],
+    "groundY": -2.38418579E-07,
+    "unitRootScale": true
+  },
+  {
+    "name": "SM_Sello_Restaurado",
+    "approvedMetres": [
+      2.6,
+      4.8,
+      2.6
+    ],
+    "unityMetres": [
+      2.60000014,
+      4.799999,
+      2.59999967
+    ],
+    "groundY": -2.38418579E-07,
+    "unitRootScale": true
+  },
+  {
+    "name": "SM_Portal_Santuario",
+    "approvedMetres": [
+      4.6,
+      4.4,
+      2.4
+    ],
+    "unityMetres": [
+      4.60000038,
+      4.39999962,
+      2.39999986
+    ],
+    "groundY": -2.38418579E-07,
+    "unitRootScale": true
+  }
+]
