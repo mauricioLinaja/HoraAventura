@@ -142,31 +142,35 @@ namespace HoraAventura
             PlayBossPose(clip);
         }
 
-        internal void ShowBossImpact(Vector3 center, Color tint) => effects.Burst(center + Vector3.up * .4f, tint, 16);
+        internal void ShowBossImpact(Vector3 center, Color tint) =>
+            RealmSession.CombatEffect(CombatVisual.HeavyHit, center + Vector3.up * .55f, transform.eulerAngles.y, tint);
 
-        public void TakeStrike(int damage, Color tint)
+        public int TakeStrike(int damage, Color tint, bool authoredVisual = false)
         {
-            if (!RealmSession.HasAuthority || State != CorruptionState.Corrupted || damage <= 0) return;
+            if (!RealmSession.HasAuthority || State != CorruptionState.Corrupted || damage <= 0) return 0;
             if (Boss)
             {
-                if (FinalBattle.BlocksBoss(GetComponent<RealmNpc>().NpcId)) return;
+                if (FinalBattle.BlocksBoss(GetComponent<RealmNpc>().NpcId)) return 0;
                 Boss.Begin();
                 damage = Boss.LimitPhaseDamage(damage);
             }
-            if (!Health.Damage(damage)) return;
+            int oldHealth = Health.Current;
+            if (!Health.Damage(damage)) return 0;
+            int dealt = oldHealth - Health.Current;
             if (Boss) Boss.OnDamage();
             else CancelAttack();
             readyAt = Time.time + 1.25f;
-            effects.Burst(AimPoint, tint, 8);
+            if (!authoredVisual) RealmSession.CombatEffect(CombatVisual.Hit, AimPoint, transform.eulerAngles.y, tint);
             if (Health.Depleted)
             {
                 State = CorruptionState.Weakened;
                 poseUntil = 0f;
-                return;
+                return dealt;
             }
 
             if (Time.time >= stageUntil) Play(hurtClip, .06f);
             if (!Boss || !Boss.TelegraphActive) poseUntil = Mathf.Max(poseUntil, Time.time + .32f);
+            return dealt;
         }
 
         public void Purify(bool showEffects = true)

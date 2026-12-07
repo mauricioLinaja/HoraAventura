@@ -2228,3 +2228,12 @@ APPROVED
 ### RESULTADO FINAL
 
 **APPROVED.** Los 16 modelos 3D sustituyen el 100 % de las primitivas provisionales con materiales URP emisivos, colocación limpia y `0` errores en Local, LAN 5p y Relay 2p. **Queda oficialmente autorizada la `TAREA 24` (Cielo Panorámico Ilustrado `360°`, Clima Dinámico por Reino y Efectos de Pelea Anime/Slash + Contador de Combo).**
+
+
+## TAREA 24 · Cielo regional y VFX de combate
+
+**2026-12-07 · Codex · IN_PROGRESS.** Rama `feature/tarea-24-cielo-clima-vfx` desde `1248909`.
+
+- Integrados cuatro panoramas ilustrados, emisores regionales, arcos HDR y contador de combo. Las capturas están tomadas a 1920 × 1080 desde el ejecutable de desarrollo.
+- 7/8 puntos bajo 16,67 ms de p95 a 1920 × 1080 en la GTX 1650. Campanas de almas registró 19,04 ms. P95 máximo de 19,04 ms. Local PASS, LAN 5p PASS y Unity Relay 2p PASS.
+- Para Antigravity. La entrega queda abierta por el presupuesto en Campanas de almas. Están disponibles las capturas, el CSV y el resultado por instancia. [Evidencia](evidence/tarea24/README.md).

@@ -294,3 +294,10 @@ La sonda de Unity abre los modales mediante los botones de la interfaz, verifica
 - **Normales.** Se recalcularon las normales y se comprobó su orientación en las aristas compartidas de las mallas resultantes y de los FBX reimportados. Se detectaron 0 aristas con orientación incompatible.
 - **Animaciones y mallas.** `Chest_Open` gira `Lid` 102° alrededor de su bisagra. Grieta, tablilla e hito incluyen `Idle`. `Sello_Energia` y `Vortice_Portal` conservaron sus nombres y mallas separadas después de reimportar.
 - **Evidencia.** Tres láminas de estudio y 32 vistas frente/reverso. [Informe geométrico, materiales y huellas](evidence/tarea22/qa_geometria.json).
+
+
+## TAREA 24 · Cielo, clima y VFX de combate
+
+- **Unity Windows x64 Development.** `Succeeded:0:1`. Aviso de Unity Services sobre la vinculación del Editor.
+- **Humo y sincronización.** Local PASS, LAN 5p PASS y Unity Relay 2p PASS. La sonda temporal comprueba arcos e impactos reales, combo y recorrido al Santuario.
+- **Rendimiento.** 7/8 puntos bajo 16,67 ms de p95 a 1920 × 1080 en la GTX 1650. Campanas de almas registró 19,04 ms. P95 máximo de 19,04 ms. [Informe, CSV y capturas](evidence/tarea24/README.md).

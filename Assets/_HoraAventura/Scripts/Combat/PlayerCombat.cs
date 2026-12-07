@@ -54,6 +54,23 @@ namespace HoraAventura
             };
             return Mathf.Max(.01f, strike.cooldown * (GetComponent<RealmPlayer>().Progress.Has(OooRelic.TurboBattery) ? .75f : 1f));
         }
+        internal int ComboHits { get; private set; }
+        internal int ComboDamage { get; private set; }
+        internal float LastImpact { get; private set; }
+        private CombatVisual strikeVisual;
+
+        internal void RegisterImpact(int damage)
+        {
+            if (Time.time - LastImpact >= 3)
+            {
+                ComboHits = 0;
+                ComboDamage = 0;
+            }
+            ComboHits++;
+            ComboDamage += damage;
+            LastImpact = Time.time;
+        }
+
         private CombatProfile profile;
         private CombatProfile.Strike active;
         private bool striking, impacted, chainFirst, buffered;
@@ -78,6 +95,7 @@ namespace HoraAventura
             stun = downedUntil = downedLoopAt = shieldUntil = 0f;
             gesture = "";
             replicaDowned = false;
+            ComboHits = ComboDamage = 0;
             motor.ReleaseCombatPose();
         }
 
@@ -109,7 +127,7 @@ namespace HoraAventura
             }
             if (buffered && elapsed >= active.duration * .8f)
             {
-                Begin(profile.combo, false);
+                Begin(profile.combo, CombatVisual.Combo, false);
                 return;
             }
             if (elapsed >= active.duration)
@@ -139,7 +157,13 @@ namespace HoraAventura
                 _ => profile.basic
             };
             readyAt[(int)command] = Time.time + strike.cooldown * (hero.Progress.Has(OooRelic.TurboBattery) ? .75f : 1f);
-            Begin(strike, command == CombatCommand.Basic);
+            Begin(strike, command switch
+            {
+                CombatCommand.Special => CombatVisual.Special,
+                CombatCommand.Ability => CombatVisual.Ability,
+                CombatCommand.Ultimate => CombatVisual.Ultimate,
+                _ => CombatVisual.Basic
+            }, command == CombatCommand.Basic);
             return true;
         }
 
@@ -160,7 +184,7 @@ namespace HoraAventura
                 else motor.PlayCombatPose(Down);
             }
             else motor.PlayCombatPose(Health.Depleted ? Down : Hit);
-            effects.Burst(transform.position + Vector3.up * .75f, new Color(1f, .5f, .32f), 7);
+            RealmSession.CombatEffect(CombatVisual.Hit, transform.position + Vector3.up * .75f, transform.eulerAngles.y, new Color(1f,.5f,.32f));
             return true;
         }
 
@@ -197,9 +221,10 @@ namespace HoraAventura
             if (motor.SupportsPose(state)) motor.PlayCombatPose(state);
         }
 
-        private void Begin(CombatProfile.Strike strike, bool canChain)
+        private void Begin(CombatProfile.Strike strike, CombatVisual visual, bool canChain)
         {
             active = strike;
+            strikeVisual = visual;
             elapsed = 0f;
             striking = true;
             impacted = buffered = false;
@@ -210,6 +235,8 @@ namespace HoraAventura
         private void ResolveStrike()
         {
             var origin = transform.position + Vector3.up * .8f;
+            var tint = StylizedCombatVFX.HeroTint(identity, strikeVisual);
+            RealmSession.CombatEffect(strikeVisual, origin + Vector3.up * .12f, transform.eulerAngles.y, tint, identity);
             if (active.label == "Escudo de hielo")
             {
                 shieldUntil = Time.time + 2.5f;
@@ -241,13 +268,16 @@ namespace HoraAventura
                 if (enemy.State != CorruptionState.Corrupted) continue;
                 var load = hero.Progress;
                 int damage = active.damage + load.Level - 1 + (load.Has(OooRelic.GrassSword) ? 4 : 0);
-                enemy.TakeStrike(damage, profile.tint);
+                int dealt = enemy.TakeStrike(damage, tint, true);
+                if (dealt <= 0) continue;
+                bool strong = strikeVisual != CombatVisual.Basic;
+                RealmSession.CombatEffect(strong ? CombatVisual.HeavyHit : CombatVisual.Hit, aim,
+                    transform.eulerAngles.y, tint, identity, dealt, strong);
                 if (load.Has(OooRelic.FireFang)) Health.Recover(3);
                 if (load.Has(OooRelic.FrostCrown)) enemy.Slow();
                 if (load.Has(OooRelic.LavaCore)) enemy.Burn(profile.tint);
                 if (load.Has(OooRelic.BassAxe) && active.halfAngle > 90) enemy.TakeStrike(4,profile.tint);
             }
-            effects.Burst(origin + forward * Mathf.Min(active.range * .44f, 1.65f), profile.tint, 11);
         }
     }
 }

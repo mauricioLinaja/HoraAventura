@@ -1,0 +1,353 @@
+{
+  "unity": "6000.5.6f1",
+  "build": "Succeeded:0:1",
+  "batteryStatus": 2,
+  "modes": {
+    "perf": {
+      "status": "PASS",
+      "peers": [
+        {
+          "mode": "perf",
+          "seat": 0,
+          "total": 1,
+          "failure": null,
+          "steps": [
+            "Escena y materiales",
+            "Cofre animado y persistido",
+            "Combate y combo",
+            "Cofre fragmento y portón",
+            "Santuario"
+          ],
+          "errors": [],
+          "metrics": [
+            {
+              "location": "Grieta",
+              "frames": 240,
+              "fps": 109.47894227532183,
+              "p95": 11.693395674228668,
+              "weatherMs": 0.0038504166666666665,
+              "cpu": 9.104148333333336,
+              "gpu": 3.317087999999999
+            },
+            {
+              "location": "Pilares de azúcar · 1/3",
+              "frames": 240,
+              "fps": 90.70590290320538,
+              "p95": 14.34679701924324,
+              "weatherMs": 0.004472083333333333,
+              "cpu": 10.972776666666666,
+              "gpu": 3.689574399999998
+            },
+            {
+              "location": "Runas de hielo · 1/3",
+              "frames": 240,
+              "fps": 112.05549483278436,
+              "p95": 11.346095241606236,
+              "weatherMs": 0.0037170833333333335,
+              "cpu": 8.869880833333331,
+              "gpu": 3.7776138666666665
+            },
+            {
+              "location": "Braseros de fuego · 1/3",
+              "frames": 240,
+              "fps": 90.76072809827626,
+              "p95": 15.257596038281918,
+              "weatherMs": 0.0038854166666666664,
+              "cpu": 10.968106250000007,
+              "gpu": 4.804430933333337
+            },
+            {
+              "location": "Campanas de almas · 1/3",
+              "frames": 240,
+              "fps": 66.66331677111964,
+              "p95": 19.044797867536545,
+              "weatherMs": 0.004310833333333333,
+              "cpu": 14.93599125,
+              "gpu": 5.763000234309621
+            },
+            {
+              "location": "Puente",
+              "frames": 240,
+              "fps": 89.9504069890908,
+              "p95": 15.584700740873814,
+              "weatherMs": 0.004047916666666667,
+              "cpu": 11.038051666666664,
+              "gpu": 3.005502933333332
+            },
+            {
+              "location": "Combate activo",
+              "frames": 240,
+              "fps": 96.35416703554571,
+              "p95": 16.14709384739399,
+              "weatherMs": 0.00453,
+              "cpu": 10.417160416666661,
+              "gpu": 4.562309378151263
+            },
+            {
+              "location": "Santuario",
+              "frames": 240,
+              "fps": 167.74108418954933,
+              "p95": 9.509197436273098,
+              "weatherMs": 0.0033445833333333335,
+              "cpu": 5.135666250000001,
+              "gpu": 4.049246391061449
+            }
+          ],
+          "observedSlashes": 14,
+          "observedImpacts": 16,
+          "managedVfxBytes": 0,
+          "gpu": "NVIDIA GeForce GTX 1650",
+          "resolution": "1920x1080"
+        }
+      ]
+    },
+    "lan": {
+      "status": "PASS",
+      "peers": [
+        {
+          "mode": "lan",
+          "seat": 0,
+          "total": 5,
+          "failure": null,
+          "steps": [
+            "Escena y materiales",
+            "Preparado",
+            "Combate listo",
+            "Combate y combo",
+            "Cofre fragmento y portón",
+            "Santuario"
+          ],
+          "errors": [],
+          "metrics": [],
+          "observedSlashes": 2,
+          "observedImpacts": 2,
+          "managedVfxBytes": -1,
+          "gpu": "Null Device",
+          "resolution": "1422x693"
+        },
+        {
+          "mode": "lan",
+          "seat": 1,
+          "total": 5,
+          "failure": null,
+          "steps": [
+            "Escena y materiales",
+            "Preparado",
+            "Combate listo",
+            "VFX recibidos",
+            "Cofre fragmento y portón",
+            "Santuario"
+          ],
+          "errors": [],
+          "metrics": [],
+          "observedSlashes": 2,
+          "observedImpacts": 2,
+          "managedVfxBytes": -1,
+          "gpu": "Null Device",
+          "resolution": "1422x693"
+        },
+        {
+          "mode": "lan",
+          "seat": 2,
+          "total": 5,
+          "failure": null,
+          "steps": [
+            "Escena y materiales",
+            "Preparado",
+            "Combate listo",
+            "VFX recibidos",
+            "Cofre fragmento y portón",
+            "Santuario"
+          ],
+          "errors": [],
+          "metrics": [],
+          "observedSlashes": 2,
+          "observedImpacts": 2,
+          "managedVfxBytes": -1,
+          "gpu": "Null Device",
+          "resolution": "1422x693"
+        },
+        {
+          "mode": "lan",
+          "seat": 3,
+          "total": 5,
+          "failure": null,
+          "steps": [
+            "Escena y materiales",
+            "Preparado",
+            "Combate listo",
+            "VFX recibidos",
+            "Cofre fragmento y portón",
+            "Santuario"
+          ],
+          "errors": [],
+          "metrics": [],
+          "observedSlashes": 2,
+          "observedImpacts": 2,
+          "managedVfxBytes": -1,
+          "gpu": "Null Device",
+          "resolution": "1422x693"
+        },
+        {
+          "mode": "lan",
+          "seat": 4,
+          "total": 5,
+          "failure": null,
+          "steps": [
+            "Escena y materiales",
+            "Preparado",
+            "Combate listo",
+            "VFX recibidos",
+            "Cofre fragmento y portón",
+            "Santuario"
+          ],
+          "errors": [],
+          "metrics": [],
+          "observedSlashes": 2,
+          "observedImpacts": 2,
+          "managedVfxBytes": -1,
+          "gpu": "Null Device",
+          "resolution": "1422x693"
+        }
+      ]
+    },
+    "relay": {
+      "status": "PASS",
+      "peers": [
+        {
+          "mode": "relay",
+          "seat": 0,
+          "total": 2,
+          "failure": null,
+          "steps": [
+            "Escena y materiales",
+            "Preparado",
+            "Combate listo",
+            "Combate y combo",
+            "Cofre fragmento y portón",
+            "Santuario"
+          ],
+          "errors": [],
+          "metrics": [],
+          "observedSlashes": 2,
+          "observedImpacts": 2,
+          "managedVfxBytes": -1,
+          "gpu": "Null Device",
+          "resolution": "1422x693"
+        },
+        {
+          "mode": "relay",
+          "seat": 1,
+          "total": 2,
+          "failure": null,
+          "steps": [
+            "Escena y materiales",
+            "Preparado",
+            "Combate listo",
+            "VFX recibidos",
+            "Cofre fragmento y portón",
+            "Santuario"
+          ],
+          "errors": [],
+          "metrics": [],
+          "observedSlashes": 2,
+          "observedImpacts": 2,
+          "managedVfxBytes": -1,
+          "gpu": "Null Device",
+          "resolution": "1422x693"
+        }
+      ]
+    }
+  },
+  "performanceRuns": [
+    {
+      "failure": null,
+      "errors": [],
+      "metrics": [
+        {
+          "location": "Grieta",
+          "frames": 240,
+          "fps": 109.47894227532183,
+          "p95": 11.693395674228668,
+          "weatherMs": 0.0038504166666666665,
+          "cpu": 9.104148333333336,
+          "gpu": 3.317087999999999
+        },
+        {
+          "location": "Pilares de azúcar · 1/3",
+          "frames": 240,
+          "fps": 90.70590290320538,
+          "p95": 14.34679701924324,
+          "weatherMs": 0.004472083333333333,
+          "cpu": 10.972776666666666,
+          "gpu": 3.689574399999998
+        },
+        {
+          "location": "Runas de hielo · 1/3",
+          "frames": 240,
+          "fps": 112.05549483278436,
+          "p95": 11.346095241606236,
+          "weatherMs": 0.0037170833333333335,
+          "cpu": 8.869880833333331,
+          "gpu": 3.7776138666666665
+        },
+        {
+          "location": "Braseros de fuego · 1/3",
+          "frames": 240,
+          "fps": 90.76072809827626,
+          "p95": 15.257596038281918,
+          "weatherMs": 0.0038854166666666664,
+          "cpu": 10.968106250000007,
+          "gpu": 4.804430933333337
+        },
+        {
+          "location": "Campanas de almas · 1/3",
+          "frames": 240,
+          "fps": 66.66331677111964,
+          "p95": 19.044797867536545,
+          "weatherMs": 0.004310833333333333,
+          "cpu": 14.93599125,
+          "gpu": 5.763000234309621
+        },
+        {
+          "location": "Puente",
+          "frames": 240,
+          "fps": 89.9504069890908,
+          "p95": 15.584700740873814,
+          "weatherMs": 0.004047916666666667,
+          "cpu": 11.038051666666664,
+          "gpu": 3.005502933333332
+        },
+        {
+          "location": "Combate activo",
+          "frames": 240,
+          "fps": 96.35416703554571,
+          "p95": 16.14709384739399,
+          "weatherMs": 0.00453,
+          "cpu": 10.417160416666661,
+          "gpu": 4.562309378151263
+        },
+        {
+          "location": "Santuario",
+          "frames": 240,
+          "fps": 167.74108418954933,
+          "p95": 9.509197436273098,
+          "weatherMs": 0.0033445833333333335,
+          "cpu": 5.135666250000001,
+          "gpu": 4.049246391061449
+        }
+      ],
+      "pointsUnderBudget": 7
+    }
+  ],
+  "captures": [
+    "cielo-dulce-1080p.png",
+    "cielo-helado-1080p.png",
+    "cielo-fuego-1080p.png",
+    "cielo-nocheosfera-1080p.png",
+    "combate-1080p.png",
+    "santuario-1080p.png"
+  ],
+  "underBudget": 7,
+  "totalPoints": 8
+}

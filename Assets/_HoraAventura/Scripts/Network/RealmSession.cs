@@ -107,7 +107,7 @@ namespace HoraAventura
                 EnableSceneManagement = true,
                 TickRate = 30,
                 PlayerPrefab = null,
-                ProtocolVersion = 10
+                ProtocolVersion = 11
             };
             manager.ConnectionApprovalCallback += Approve;
             manager.OnServerStarted += RegisterServer;
@@ -269,6 +269,7 @@ namespace HoraAventura
             manager.CustomMessagingManager.RegisterNamedMessageHandler(FrameMessage, ReceiveWorld);
             manager.CustomMessagingManager.RegisterNamedMessageHandler(CampaignMessage, ReceiveCampaign);
             manager.CustomMessagingManager.RegisterNamedMessageHandler(DialogueMessage, ReceiveDialogue);
+            manager.CustomMessagingManager.RegisterNamedMessageHandler(VisualMessage, ReceiveEffect);
         }
 
         private async void Disconnected(ulong id)

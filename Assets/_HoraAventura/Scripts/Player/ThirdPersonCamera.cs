@@ -10,6 +10,9 @@ namespace HoraAventura
         [SerializeField] private float distance = 4.5f;
         [SerializeField] private float collisionRadius = .25f;
 
+        private float impactUntil;
+        internal void ImpactShake() => impactUntil = Time.unscaledTime + .07f;
+
         private float requestedYaw;
         private float requestedPitch;
         private float pitch;
@@ -75,7 +78,9 @@ namespace HoraAventura
                 extent = Mathf.Min(limit, Mathf.SmoothDamp(extent, limit, ref extentVelocity, .20f, Mathf.Infinity, dt));
             }
 
-            transform.SetPositionAndRotation(pivot + back * extent, rotation);
+            float impulse = Mathf.Clamp01((impactUntil - Time.unscaledTime) / .07f);
+            Vector3 shake = rotation * Vector3.right * (Mathf.Sin(impulse * 11f) * impulse * .095f);
+            transform.SetPositionAndRotation(pivot + back * extent + shake, rotation);
         }
     }
 }

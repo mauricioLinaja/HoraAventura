@@ -61,6 +61,30 @@ namespace HoraAventura
             return Crossing;
         }
 
+        internal Vector4 SkyWeights(Vector3 point)
+        {
+            Vector4 weights = Vector4.zero;
+            foreach (var sector in sectors)
+            {
+                int index = sector.title switch
+                {
+                    "Reino Dulce" => 0, "Reino Helado" => 1,
+                    "Reino de Fuego" => 2, "Nocheosfera" => 3, _ => -1
+                };
+                if (index < 0) continue;
+                var box = sector.area;
+                Vector3 local = box.transform.InverseTransformPoint(point) - box.center;
+                var half = box.size * .5f;
+                float x = Mathf.Max(0, Mathf.Abs(local.x) - half.x);
+                float z = Mathf.Max(0, Mathf.Abs(local.z) - half.z);
+                var delta = box.transform.TransformVector(new Vector3(x,0,z));
+                float proximity = 1f / (1f + delta.sqrMagnitude / (44f*44f));
+                weights[index] = proximity*proximity;
+            }
+            float total = weights.x+weights.y+weights.z+weights.w;
+            return total > 0 ? weights / total : new Vector4(1,0,0,0);
+        }
+
         private void OnEnable()
         {
             view = GetComponent<Camera>();
@@ -97,13 +121,19 @@ namespace HoraAventura
         {
             var position = transform.position;
             CurrentRealm = RealmAt(position);
+            // Fog and the illustrated sky cover the far field in Nocheosfera.
+            float limit = CurrentRealm == "Nocheosfera" ? 175f : FarClip;
+            float clip = Mathf.MoveTowards(view.farClipPlane, Mathf.Min(originalFarClip, limit),
+                150f * Time.unscaledDeltaTime);
+            if (clip != view.farClipPlane) view.farClipPlane = clip;
             if (cells != null && Time.unscaledTime >= nextCull)
             {
                 nextCull = Time.unscaledTime + .25f;
+                float regionRange = CurrentRealm == "Nocheosfera" ? 39f : DetailRange;
+                float visibleDistance = Mathf.Min(detailDistance, regionRange);
                 foreach (var cell in cells)
                 {
-                    float regionRange = CurrentRealm == "Nocheosfera" ? 62f : DetailRange;
-                    float radius = Mathf.Min(detailDistance, regionRange) + (cell.Hidden ? 0f : 8f);
+                    float radius = visibleDistance + (cell.Hidden ? 0f : 8f);
                     bool hide = cell.Bounds.SqrDistance(position) > radius * radius;
                     if (hide == cell.Hidden) continue;
                     cell.Hidden = hide;

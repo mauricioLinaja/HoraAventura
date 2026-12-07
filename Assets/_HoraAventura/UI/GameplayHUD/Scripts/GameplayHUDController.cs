@@ -21,6 +21,7 @@ namespace HoraAventura
         private MissionTrackerHUD mission;
         private PartyHealthHUD party;
         private AbilityBarHUD abilities;
+        private ComboHUD combo;
         private ControlsHintHUD hints;
         private InteractionPromptHUD prompt;
         private readonly HudBindings bindings = new();
@@ -55,6 +56,7 @@ namespace HoraAventura
             mission = new MissionTrackerHUD(ui, transform);
             party = new PartyHealthHUD(ui, transform);
             abilities = new AbilityBarHUD(ui, transform);
+            combo = new ComboHUD(ui, transform);
             hints = new ControlsHintHUD(ui, transform);
             prompt = new InteractionPromptHUD(ui, transform, layer, ToggleMenu, hints.Toggle);
             layer.SetAsLastSibling();
@@ -148,6 +150,7 @@ namespace HoraAventura
             map.Refresh(local, currentMap, FinalBattle.Current ? currentMap : worldMap, markers);
             party.Refresh(local);
             abilities.Refresh(local);
+            combo.Refresh(local.Combat, !mapOpen && !prompt.MenuOpen);
             prompt.Refresh(local, RealmSession.InRoom ? RealmSession.Current.GameplayDialogue : dialogue, trackedBoss, mapOpen);
         }
 

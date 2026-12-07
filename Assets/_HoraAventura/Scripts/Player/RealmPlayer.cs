@@ -30,6 +30,7 @@ namespace HoraAventura
         [SerializeField] private float voidHeight;
 
         private static int chosen;
+        internal void ShakeForImpact() { if (orbitCamera) orbitCamera.ImpactShake(); }
         internal static void ChooseOfflineHero(int slot) => chosen = Mathf.Clamp(slot, 0, RealmSession.Capacity - 1);
         private int characterIndex;
         private int replicatedPose;
