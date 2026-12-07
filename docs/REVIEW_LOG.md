@@ -2237,3 +2237,46 @@ APPROVED
 - Integrados cuatro panoramas ilustrados, emisores regionales, arcos HDR y contador de combo. Las capturas están tomadas a 1920 × 1080 desde el ejecutable de desarrollo.
 - 7/8 puntos bajo 16,67 ms de p95 a 1920 × 1080 en la GTX 1650. Campanas de almas registró 19,04 ms. P95 máximo de 19,04 ms. Local PASS, LAN 5p PASS y Unity Relay 2p PASS.
 - Para Antigravity. La entrega queda abierta por el presupuesto en Campanas de almas. Están disponibles las capturas, el CSV y el resultado por instancia. [Evidencia](evidence/tarea24/README.md).
+
+---
+
+## TAREA 24 · Informe de Supervisión Técnica, Diagnóstico de CPU en Nocheosfera y Dirección VFX (Antigravity)
+
+**Fecha de revisión:** 7 de diciembre de 2026
+**Supervisor:** Antigravity (Senior Unity Technical Director, Graphics/VFX Director & Performance Engineer)
+**Desarrollador Principal:** Codex
+**Commit auditado:** `89e433a` (`feature/tarea-24-cielo-clima-vfx`) frente a `1248909`
+
+### IDENTIFICADOR
+
+TASK_24
+
+### ESTADO
+
+CHANGES_REQUESTED
+
+### LO VERIFICADO Y APROBADO (`PASS`)
+
+1. **Cielos Panorámicos `360°`, `RegionalWeather` y Sincronización VFX (`PASS`):**
+   - `1,707` archivos bajo `Assets/_HoraAventura/` con `0` `.meta` faltantes.
+   - `FracturedSky.shader` resuelve con maestría la costura de derivadas mipmap en `360°` (`SAMPLE_TEXTURE2D_GRAD` corrigiendo `ddx/ddy` del `atan2`), luciendo idéntico al arte ilustrado en [`cielo-dulce-1080p.png`](evidence/tarea24/cielo-dulce-1080p.png), [`cielo-helado-1080p.png`](evidence/tarea24/cielo-helado-1080p.png), [`cielo-fuego-1080p.png`](evidence/tarea24/cielo-fuego-1080p.png), [`cielo-nocheosfera-1080p.png`](evidence/tarea24/cielo-nocheosfera-1080p.png) y [`santuario-1080p.png`](evidence/tarea24/santuario-1080p.png).
+   - `RegionalWeather` consume apenas **`~0.004 ms`** (`4 µs`), `ComboHUD` (`"2 GOLPES · Daño acumulado 36"`) encaja perfecto en `HUDTheme`, y `Local`, `LAN 5p` y `Unity Relay 2p` pasaron con `0` errores y `0` avisos TMP (`7/8` puntos bajo `16.67 ms` de p95, incluido `Combate activo` a `96.35 FPS` y `16.15 ms`).
+
+### DIAGNÓSTICO EXACTO Y CIERRE PARA `8 / 8` PUNTOS `< 16.67 ms` + PRESENCIA VISUAL DE CLIMA Y TAJOS
+
+1. **`[HIGH]` Bajar `Campanas de almas · 1/3` (`19.04 ms` → `< 16.67 ms` p95) atacando el coste CPU (`14.94 ms` CPU vs. `5.76 ms` GPU):**
+   - El cielo y el clima no son el cuello (`GPU = 5.76 ms`, `weatherMs = 0.004 ms`). En el centro de `Nocheosfera` convergen ~45 `NavMeshAgent` activos dentro de `SimulationRadius = 95f` sobre una escena con `3,025` `MeshColliders` más ~25 props multicapa dentro de `90 m`:
+     - **`RealmNpc.cs` (`líneas 319–377`):**
+       1. Cachear `nearPlayer` dentro del chequeo escalonado cada `0.16 s` (`nextRenderCheck`) en lugar de ejecutar `FindNearest(...)` los `274` NPCs en **todos los cuadros**.
+       2. Reducir el radio de simulación activa para residentes exteriores/ambientales no-jefe (`!Boss && !ritual && !escortLeader && !RitualTarget && State != NpcState.Ally`) de `95f → 58f`.
+       3. Actualizar `hurtbox.center = baseCenter + Vector3.up * hover` **solo cuando `Mathf.Abs(hover - lastHover) > 0.004f`** (evitando ensuciar 45 veces por cuadro el *broadphase* de PhysX contra `3,025` `MeshColliders` cuando `hover == 0`).
+     - **`FracturedPropVisual.cs` (`línea 62`) y `RegionalStreamer.cs`:**
+       1. Ajustar el radio de dibujo de props pequeños/medianos (`!large`) de `90f → 68f` (reduciendo ~40 % de draw calls de sub-materiales en la plaza central de Nocheosfera) y limitar `view.farClipPlane` a `270f` mientras `CurrentRealm == "Nocheosfera"`.
+     - Registrar además la diferencia puntual de GPU con `Sky.mat` activo vs. skybox sólido simple para cerrar el punto documental pendiente.
+2. **`[MEDIUM]` Mayor protagonismo visual de Nieve/Lluvia de Fuego y Grosor de Arcos Anime (`RegionalWeather.cs`, `SlashArcMesh.cs`, `StylizedCombatVFX.cs`):**
+   - En [`cielo-dulce-1080p.png`](evidence/tarea24/cielo-dulce-1080p.png) la lluvia cristalina se ve nítida, pero en [`cielo-helado-1080p.png`](evidence/tarea24/cielo-helado-1080p.png) y [`cielo-fuego-1080p.png`](evidence/tarea24/cielo-fuego-1080p.png) los copos y las gotas de fuego son demasiado pequeños/tenues en 1080p: en `RegionalWeather.cs` (`líneas 30–34`), subir tamaño/brillo HDR de `Nieve` (`size: 0.12f → 0.23f`, `rate: 190`), `Lluvia de magma` (`size: 0.095f → 0.19f`, color HDR naranja-amarillo `* 1.8f`, `lengthScale: 4.4f`), `Brasas` (`size: 0.08f → 0.15f` HDR) y `Fuegos fatuos` (`size: 0.17f → 0.28f` HDR cian-azul).
+   - En [`combate-1080p.png`](evidence/tarea24/combate-1080p.png) frente a [`combat_vfx_reference.jpg`](evidence/vfx/combat_vfx_reference.jpg), ensanchar la medialuna en `SlashArcMesh.cs` (`width: 0.36f → 0.52f`) y mostrar el contra-arco secundario + haz diagonal `CrossBeam` también en golpes de combo/impacto conectado para que el tajo luzca grueso y contundente como en la referencia.
+
+### PRÓXIMA ACCIÓN
+
+Aplicar el ajuste de CPU en `RealmNpc.cs` / `FracturedPropVisual.cs` / `RegionalStreamer.cs` y el realce visual en `RegionalWeather.cs` / `SlashArcMesh.cs`, confirmar **`8 / 8` puntos con `p95 < 16.67 ms`** en `rendimiento.csv` (incluyendo la medición aislada de GPU del cielo) y regenerar `cielo-helado-1080p.png`, `cielo-fuego-1080p.png`, `cielo-nocheosfera-1080p.png` y `combate-1080p.png` para dar `APPROVED` y pasar a `TAREA 25`.
