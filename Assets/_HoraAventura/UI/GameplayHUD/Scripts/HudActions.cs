@@ -58,7 +58,7 @@ namespace HoraAventura
         internal AbilityBarHUD(HudUI ui, Transform parent)
         {
             this.ui = ui;
-            root = ui.Place(parent, "AbilityBarHUD", BR, -28, 27, 437, 137);
+            root = ui.Place(parent, "AbilityBarHUD", BR, -28, 45, 437, 137);
             ui.Art(root, "Gold filigree", BL, -38, 13, 22, 94, ui.Theme.ornament, ui.Theme.gold);
             for (int i = 0; i < keys.Length; ++i)
             {

@@ -176,7 +176,7 @@ namespace HoraAventura
                 float distance = (position - place).sqrMagnitude;
                 if (state == QuestStatus.Available)
                 {
-                    if (distance < 260 * 260) AddWorld(place, 2);
+                    AddWorld(place, 2);
                     continue;
                 }
                 float priority = distance + (definition.secondary ? 6400 : 0);

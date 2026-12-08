@@ -88,15 +88,15 @@ namespace HoraAventura
             if (Time.time > deadline || !runner || runner.Health.Depleted) nextStep = 0;
             if (node == 0)
             {
-                if (nextStep != 0 && runner != actor) return;
+                if (nextStep != 0) return;
                 runner = actor;
                 started = Time.time;
-                deadline = started + (kind == Kind.Trial ? 42f : index == 2 ? 12f : 32f);
+                deadline = started + (kind == Kind.Trial ? 60f : index == 2 ? 12f : 32f);
                 nextStep = 1;
                 return;
             }
             if (actor != runner) return;
-            if (node != nextStep) { if (kind == Kind.Puzzle) nextStep = 0; return; }
+            if (node != nextStep) return;
             if (++nextStep < (kind == Kind.Trial ? 5 : 3)) return;
             float time = Time.time - started;
             QuestCampaign.Current.CompleteActivity(kind, index, time < 16 ? 3 : time < 27 ? 2 : 1);
@@ -109,13 +109,12 @@ namespace HoraAventura
             bool hasVisited = progress.BeaconKnown(index);
             if (!hasVisited) progress.CompleteActivity(kind, index);
             player.RefillSupplies();
-            if (!hasVisited || !progress.HasRegionalSeal((RegionalSeal)(1 << index), true)) return;
+            if (!hasVisited) return;
             WorldActivity destination = null;
             int best = 4;
             foreach (var node in FindObjectsByType<WorldActivity>())
             {
-                if (node.kind != Kind.Beacon || node.index == index || !progress.BeaconKnown(node.index) ||
-                    !progress.HasRegionalSeal((RegionalSeal)(1 << node.index), true)) continue;
+                if (node.kind != Kind.Beacon || node.index == index || !progress.BeaconKnown(node.index)) continue;
                 int next = (node.index - index + 4) % 4;
                 if (next >= best) continue;
                 best = next;

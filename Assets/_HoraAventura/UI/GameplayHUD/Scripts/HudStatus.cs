@@ -26,6 +26,9 @@ namespace HoraAventura
             var stats = ui.Place(parent, "PlayerStatusHUD", TL, 24, -105, 525, 127);
             ui.Panel(stats, "Identity", TL, 111, -8, 411, 38);
             hero = ui.Text(stats, "Name", TL, 145, -10, 165, 34, 25, bold: true);
+            hero.enableAutoSizing = true;
+            hero.fontSizeMin = 16;
+            hero.fontSizeMax = 25;
             ui.Art(stats, "Role", TL, 122, -16, 19, 19, ui.Theme.abilities[0], ui.Theme.gold);
             level = ui.Text(stats, "Level", TL, 299, -10, 67, 34, 19, tint: ui.Theme.gold, bold: true);
             health = ui.Text(stats, "Health", TR, -18, -10, 116, 34, 21, bold: true, align: TextAlignmentOptions.MidlineRight);

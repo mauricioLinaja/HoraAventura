@@ -334,8 +334,8 @@ namespace HoraAventura
             target = null;
             var origin = transform.position + Vector3.up * .9f;
             const float range = 2.75f;
-            float best = range * range;
-            int count = Physics.OverlapSphereNonAlloc(origin, range, nearby, interactionMask, QueryTriggerInteraction.Collide);
+            float best = 4.6f * 4.6f;
+            int count = Physics.OverlapSphereNonAlloc(origin, 4.6f, nearby, interactionMask, QueryTriggerInteraction.Collide);
             for (int i = 0; i < count; i++)
             {
                 var collider = nearby[i];
@@ -343,7 +343,13 @@ namespace HoraAventura
                 if (!candidate || !candidate.isActiveAndEnabled || !candidate.CanInteract) continue;
                 var point = collider.ClosestPoint(origin);
                 float distance = (point - origin).sqrMagnitude;
-                if (distance >= best || Physics.Linecast(origin, point, visibilityMask, QueryTriggerInteraction.Ignore)) continue;
+                if (distance >= best) continue;
+                if (candidate is QuestMarker)
+                {
+                    if ((candidate.transform.position - transform.position).sqrMagnitude > 4.6f * 4.6f) continue;
+                }
+                else if (distance >= range * range ||
+                    Physics.Linecast(origin, point, visibilityMask, QueryTriggerInteraction.Ignore)) continue;
                 best = distance;
                 target = candidate;
             }
