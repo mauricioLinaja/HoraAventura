@@ -27,6 +27,7 @@ namespace HoraAventura
         public string Id { get; }
         public string Title { get; }
         public string Summary { get; }
+        public string DeliveryHint { get; internal set; }
         public bool Secondary { get; }
         public QuestStatus Status { get; }
         public IReadOnlyList<QuestObjectiveProgress> Objectives { get; }
@@ -77,7 +78,7 @@ namespace HoraAventura
             {
                 var objective = quest.objectives[i];
                 objectives[i] = new QuestObjectiveProgress(objective.description,
-                    i < active ? objective.Required : ObjectiveCount(objective, state), objective.Required,
+                    i < active ? objective.Required : CountForQuest(quest, objective, state), objective.Required,
                     ResolvePosition(objective));
             }
             var position = status switch
@@ -87,7 +88,27 @@ namespace HoraAventura
                 _ => null
             };
             progress = new QuestProgress(quest, status, objectives, active, position);
+            if (status == QuestStatus.Ready && FindQuestNpc(quest.giverId) is RealmNpc giver)
+            {
+                string realm = quest.giverId.Split('.')[0] switch
+                {
+                    "dulce" => "Reino Dulce", "helado" => "Reino Helado",
+                    "fuego" => "Reino de Fuego", "noche" => "Nocheosfera", _ => "Ooo"
+                };
+                progress.DeliveryHint = $"Entrégala a {giver.HudName} ({realm})";
+            }
             return true;
+        }
+
+        internal int MajorSealCount
+        {
+            get
+            {
+                int result = 0;
+                for (int bit = 0; bit < 4; bit++)
+                    if (HasRegionalSeal((RegionalSeal)(1 << bit), true)) result++;
+                return result;
+            }
         }
 
         internal QuestDefinition[] HudDefinitions => definitions;
@@ -105,8 +126,7 @@ namespace HoraAventura
             {
                 if (entry.rewarded || !byId.TryGetValue(entry.id, out var quest) ||
                     entry.objectives >= quest.objectives.Length) continue;
-                var objective = quest.objectives[entry.objectives];
-                if (objective.eventType == type && objective.targetId == id) return true;
+                if (HasPendingEvent(quest, entry, state, type, id)) return true;
             }
             return false;
         }

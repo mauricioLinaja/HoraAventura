@@ -68,7 +68,7 @@ namespace HoraAventura
             {
                 int extra = quest.Status == QuestStatus.Ready ? 30 : 0;
                 root.sizeDelta = new Vector2(427, 234 + count * 43 + extra);
-                Set(objectives, extra > 0 ? "Vuelve a entregar la misión" : "Objetivos");
+                Set(objectives, extra > 0 ? (quest.DeliveryHint ?? "Entrega la misión") : "Objetivos");
             }
             for (int i = count; i < rows.Count; i++) rows[i].Root.gameObject.SetActive(false);
         }

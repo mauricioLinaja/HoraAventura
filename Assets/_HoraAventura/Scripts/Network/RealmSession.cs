@@ -257,6 +257,7 @@ namespace HoraAventura
             manager.SceneManager.SetClientSynchronizationMode(LoadSceneMode.Single);
             manager.SceneManager.OnLoadEventCompleted += (_, _, _, _) => changing = false;
             manager.CustomMessagingManager.RegisterNamedMessageHandler(InputMessage, ReceiveInput);
+            manager.CustomMessagingManager.RegisterNamedMessageHandler(MapTravelMessage, ReceiveMapTravel);
             manager.CustomMessagingManager.RegisterNamedMessageHandler(LobbyInput, ReceiveLobbyInput);
             StatusText = "Sala abierta";
         }
@@ -368,6 +369,12 @@ namespace HoraAventura
             actor.gameObject.name = $"Jugador · {CharacterLabels[slot]}";
             actor.gameObject.SetActive(true);
             actor.ConfigureOnline(slot, isLocal, authority);
+            if (authority && !isLocal && local && connectedWorld)
+            {
+                Vector3 origin = local.transform.position;
+                Vector3 spacing = Quaternion.Euler(0, slot * 72f, 0) * Vector3.forward * 2.2f;
+                actor.TravelToBeacon(origin + spacing);
+            }
             models.Add(slot, actor);
             if (isLocal) local = actor;
             return actor;
@@ -434,6 +441,58 @@ namespace HoraAventura
             writer.WriteValueSafe((ushort)input.Buttons);
             var delivery = (input.Buttons & ~PlayerButtons.Sprint) != 0 ? NetworkDelivery.ReliableSequenced : NetworkDelivery.UnreliableSequenced;
             manager.CustomMessagingManager.SendNamedMessage(InputMessage, NetworkManager.ServerClientId, writer, delivery);
+        }
+
+        private const string MapTravelMessage = "hora.map.travel.1";
+
+        internal static void RequestMapTravel(byte destination)
+        {
+            var session = Current;
+            if (!InRoom)
+            {
+                if (LocalActor && LocalActor.TryGetComponent<RealmPlayer>(out var localPlayer))
+                    TravelFromMap(localPlayer, destination);
+                else
+                    foreach (var actor in PlayerCombat.ActivePlayers)
+                        if (actor && actor.TryGetComponent<RealmPlayer>(out localPlayer) && localPlayer.IsLocal)
+                        { TravelFromMap(localPlayer, destination); break; }
+                return;
+            }
+            if (session.manager.IsServer) TravelFromMap(session.local, destination);
+            else
+            {
+                using var writer = new FastBufferWriter(1, Allocator.Temp);
+                writer.WriteValueSafe(destination);
+                session.manager.CustomMessagingManager.SendNamedMessage(MapTravelMessage,
+                    NetworkManager.ServerClientId, writer, NetworkDelivery.ReliableSequenced);
+            }
+        }
+
+        private void ReceiveMapTravel(ulong sender, FastBufferReader reader)
+        {
+            if (changing || !connectedWorld || !manager.IsServer || !peers.TryGetValue(sender, out var peer) ||
+                !models.TryGetValue(peer.slot, out var actor) || !reader.TryBeginRead(1)) return;
+            reader.ReadValue(out byte destination);
+            TravelFromMap(actor, destination);
+        }
+
+        private static void TravelFromMap(RealmPlayer player, byte destination)
+        {
+            if (!player || !player.Combat || player.Combat.Health.Depleted ||
+                SceneManager.GetActiveScene().name != FirstRealm) return;
+            if (destination >= 4)
+            {
+                int slot = destination - 4;
+                if (slot < Capacity && TryGetActor(slot, out var teammate) && teammate && teammate != player)
+                    player.TravelToBeacon(teammate.transform.position - teammate.transform.forward * 2);
+                return;
+            }
+            foreach (var node in FindObjectsByType<WorldActivity>())
+            {
+                if (node.ActivityKind != WorldActivity.Kind.Beacon || node.Index != destination) continue;
+                player.TravelToBeacon(node.transform.position + node.transform.forward * 1.65f);
+                return;
+            }
         }
 
         private void ReceiveInput(ulong sender, FastBufferReader reader)

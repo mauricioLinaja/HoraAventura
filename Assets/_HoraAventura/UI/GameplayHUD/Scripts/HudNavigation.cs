@@ -90,9 +90,18 @@ namespace HoraAventura
         private readonly RawImage image, overview;
         private readonly RectTransform cone, overviewPanel;
         private readonly UnityEngine.UI.Image hero;
-        private readonly UnityEngine.UI.Image[] dots = new UnityEngine.UI.Image[32], overviewDots = new UnityEngine.UI.Image[32];
+        private readonly UnityEngine.UI.Image[] dots = new UnityEngine.UI.Image[32], overviewDots = new UnityEngine.UI.Image[96];
         private readonly UnityEngine.UI.Image[] trail = new UnityEngine.UI.Image[8];
         private readonly UnityEngine.UI.Image overviewHero;
+        private readonly TMPro.TextMeshProUGUI sealText;
+        private readonly TMPro.TextMeshProUGUI[] questLabels = new TMPro.TextMeshProUGUI[9];
+        private readonly GameObject[] questRows = new GameObject[9];
+        private readonly List<string> questIds = new(32);
+        private int questPage;
+        private int teammateSlot = -1;
+        private TMPro.TextMeshProUGUI teammateTravel;
+        private int shownSeals = -1;
+        internal string TrackedQuest { get; private set; }
         private float range = 112;
         internal bool Open => overviewPanel.gameObject.activeSelf;
 
@@ -120,15 +129,92 @@ namespace HoraAventura
             ui.Button(map, "+", BL, -25, 62, 41, 38, () => range = Mathf.Max(45, range / 1.35f), 26);
             ui.Button(map, "-", BL, -25, 24, 41, 38, () => range = Mathf.Min(310, range * 1.35f), 26);
 
-            overviewPanel = ui.Panel(modalLayer, "Mapa de Ooo", C, 0, 0, 790, 872);
+            overviewPanel = ui.Panel(modalLayer, "Mapa de Ooo", C, 0, 0, 1190, 872);
             ui.Text(overviewPanel, "Title", TL, 33, -18, 600, 48, 32, "Mapa de Ooo", ui.Theme.gold, true);
-            var paper = ui.Place(overviewPanel, "World map", BC, 0, 31, 730, 730);
+            var paper = ui.Place(overviewPanel, "World map", BC, -193, 31, 730, 730);
             overview = paper.gameObject.AddComponent<RawImage>();
             overview.raycastTarget = false;
             SetupDots(paper, overviewDots);
             overviewHero = ui.Portrait(paper, C, 0, 0, 44);
             ui.Button(overviewPanel, "Cerrar · M", TR, -26, -23, 145, 41, Toggle);
+            sealText = ui.Text(overviewPanel, "Sellos", TR, -175, -20, 270, 46, 22, tint: ui.Theme.gold);
+            ui.Text(overviewPanel, "Reinos", TL, 32, -68, 750, 56, 16,
+                "Reino Dulce · Reino Helado · Reino de Fuego · Nocheosfera · Cruce Central");
+            ui.Text(overviewPanel, "Leyenda", TL, 785, -85, 360, 96, 17,
+                "Misiones: ! disponible · * objetivo · + entrega\nAzul: compañero · Cian: baliza\nDorado: paso o portal");
+            for (int i = 0; i < questLabels.Length; i++)
+            {
+                int row = i;
+                var button = ui.Button(overviewPanel, " ", TR, -28, -187-i*59, 355, 51, () =>
+                {
+                    int index = questPage * questRows.Length + row;
+                    if (index >= questIds.Count) return;
+                    TrackedQuest = questIds[index];
+                    Hide();
+                }, 16);
+                questRows[i] = button.gameObject;
+                questLabels[i] = button.GetComponentInChildren<TMPro.TextMeshProUGUI>();
+            }
+            ui.Button(overviewPanel, "Anterior", TR, -212, -740, 165, 44, () => questPage = Mathf.Max(0, questPage-1));
+            ui.Button(overviewPanel, "Siguiente", TR, -28, -740, 165, 44,
+                () => questPage = Mathf.Min(Mathf.Max(0, (questIds.Count-1)/questRows.Length), questPage+1));
+            string[] destinations = { "Dulce", "Helado", "Fuego", "Nocheosfera" };
+            for (byte i = 0; i < destinations.Length; i++)
+            {
+                byte destination = i;
+                ui.Button(overviewPanel, destinations[i], TL, 40 + i * 178, -120, 168, 40,
+                    () => { RealmSession.RequestMapTravel(destination); Hide(); }, 16);
+            }
+            teammateTravel = ui.Button(overviewPanel, "Viajar con compañero", TR, -28, -792, 355, 44, () =>
+            {
+                if (teammateSlot < 0) return;
+                RealmSession.RequestMapTravel((byte)(4 + teammateSlot));
+                Hide();
+            }, 16).GetComponentInChildren<TMPro.TextMeshProUGUI>();
             overviewPanel.gameObject.SetActive(false);
+        }
+
+        internal void RefreshQuestList(QuestCampaign campaign)
+        {
+            if (!Open) return;
+            teammateSlot = -1;
+            for (int slot = 0; slot < 5 && RealmSession.InRoom; slot++)
+                if (RealmSession.TryGetActor(slot, out var ally) && ally && !ally.IsLocal)
+                { teammateSlot = slot; break; }
+            var caption = teammateSlot < 0 ? "Sin compañeros conectados" :
+                "Viajar junto a " + RealmSession.HeroName(teammateSlot);
+            if (teammateTravel.text != caption) teammateTravel.text = caption;
+            int seals = campaign.MajorSealCount;
+            if (shownSeals != seals)
+            {
+                shownSeals = seals;
+                sealText.SetText("Sellos Reales: {0} / 4", seals);
+            }
+            questIds.Clear();
+            foreach (var quest in campaign.HudDefinitions)
+            {
+                var state = campaign.Status(quest.id);
+                if (state is QuestStatus.Available or QuestStatus.Active or QuestStatus.Ready)
+                    questIds.Add(quest.id);
+            }
+            questPage = Mathf.Min(questPage, Mathf.Max(0,(questIds.Count-1)/questRows.Length));
+            for (int row = 0; row < questRows.Length; row++)
+            {
+                int index = questPage * questRows.Length + row;
+                questRows[row].SetActive(index < questIds.Count);
+                if (index >= questIds.Count) continue;
+                foreach (var quest in campaign.HudDefinitions)
+                {
+                    if (quest.id != questIds[index]) continue;
+                    string sign = campaign.Status(quest.id) switch
+                    {
+                        QuestStatus.Available => "!", QuestStatus.Ready => "+", _ => "*"
+                    };
+                    string label = sign + "  " + quest.title;
+                    if (questLabels[row].text != label) questLabels[row].text = label;
+                    break;
+                }
+            }
         }
 
         private void SetupDots(Transform parent, UnityEngine.UI.Image[] images)

@@ -35,7 +35,7 @@ namespace HoraAventura
         {
             campaign = QuestCampaign.Current;
             campaign.Changed += Refresh;
-            Apply(campaign.HasRegionalSeal(required, requireAll), true);
+            Apply(true, true);
         }
 
         private void OnDestroy()
@@ -43,7 +43,7 @@ namespace HoraAventura
             if (campaign != null) campaign.Changed -= Refresh;
         }
 
-        private void Refresh() => Apply(campaign.HasRegionalSeal(required, requireAll), false);
+        private void Refresh() => Apply(true, false);
 
         private void Apply(bool open, bool first)
         {

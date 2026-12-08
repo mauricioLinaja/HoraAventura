@@ -6,3 +6,13 @@
 - Se elevó la barra de habilidades y se ajustó el tamaño del nombre del héroe.
 
 Pendientes de implementación y prueba integral: guía en el mundo, encadenado y orden flexible de misiones, lista y viajes desde el mapa, aparición cooperativa conjunta, barreras y ayuda rápida.
+
+## Segunda ronda
+
+- La campaña regional inicia el capítulo disponible al entrar. Entregar un capítulo encadena su sucesor del mismo reino. Los eventos de conversación e inspección se registran por misión y se pueden completar fuera de orden. Las entregas muestran NPC y reino.
+- El HUD proyecta el objetivo con distancia y dirección al borde. V alterna los chevrones sobre el NavMesh. H muestra la ayuda breve y conserva la curación.
+- M muestra la leyenda, sellos, nombres regionales y una lista paginada de misiones seleccionables. Incorpora viaje a balizas y reunión con un compañero mediante solicitudes al anfitrión.
+- En Mundo Ooo se abren los pasos físicos. El portal del Santuario conserva el requisito de los cuatro sellos. El cliente recién creado intenta aparecer en el NavMesh junto al anfitrión.
+- La secuencia de pedestales conserva su avance durante la escena y su aviso indica el paso pendiente.
+
+Pendientes de auditoría: indicadores individuales encima de NPC, haz vertical, aviso de sello y seguimiento hacia el portal al obtener el cuarto, selector de aparición por reino, elección de compañero entre varios y validación de los recorridos, resoluciones y transportes pedidos.

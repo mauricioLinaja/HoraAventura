@@ -17,7 +17,7 @@ namespace HoraAventura
 
         public string DestinationScene => destinationScene;
         public string DestinationName => destinationName;
-        public override string InteractionLabel => Locked && requiresRegionalSeals ? "Reúne los cuatro Sellos Mayores" : Locked
+        public override string InteractionLabel => Locked && requiresRegionalSeals ? $"Necesitas los 4 Sellos Reales ({QuestCampaign.Current.MajorSealCount}/4). Pulsa M para ver el mapa" : Locked
             ? "Completa El eco de los cuatro reinos para entrar"
             : $"Viajar a {destinationName}";
 

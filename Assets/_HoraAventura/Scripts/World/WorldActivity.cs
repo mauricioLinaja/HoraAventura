@@ -28,7 +28,11 @@ namespace HoraAventura
             Kind.Puzzle => !QuestCampaign.Current.PuzzleCleared(index),
             _ => true
         };
-        public override string InteractionLabel => kind == Kind.Beacon
+        public override string InteractionLabel => kind == Kind.Puzzle
+            ? (step == ActiveStep ? $"Activar pedestal ({step+1}/3)" : $"Pedestal {step+1}/3 · Sigue el {ActiveStep+1}")
+            : kind == Kind.Trial ? $"Aro {step+1}/5 · Siguiente {ActiveStep+1}"
+            : kind == Kind.Relic ? title + " · Altar de reliquia (equipamiento)"
+            : kind == Kind.Beacon
             ? title + (QuestCampaign.Current.BeaconKnown(index) ? " · Recargar y viajar" : " · Sintonizar")
             : kind == Kind.Relic && !QuestCampaign.Current.HasRelic((OooRelic)index) ? title + " · Completa su grieta" : title;
         private void Start()
@@ -85,7 +89,7 @@ namespace HoraAventura
 
         private void Advance(PlayerCombat actor, int node)
         {
-            if (Time.time > deadline || !runner || runner.Health.Depleted) nextStep = 0;
+            if (kind == Kind.Trial && (Time.time > deadline || !runner || runner.Health.Depleted)) nextStep = 0;
             if (node == 0)
             {
                 if (nextStep != 0) return;
@@ -95,7 +99,7 @@ namespace HoraAventura
                 nextStep = 1;
                 return;
             }
-            if (actor != runner) return;
+            if (kind == Kind.Trial && actor != runner) return;
             if (node != nextStep) return;
             if (++nextStep < (kind == Kind.Trial ? 5 : 3)) return;
             float time = Time.time - started;

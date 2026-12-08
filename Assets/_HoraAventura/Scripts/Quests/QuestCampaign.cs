@@ -126,8 +126,7 @@ namespace HoraAventura
         private bool NeedsTalk(QuestDefinition q, string npcId)
         {
             if (Status(q, state) != QuestStatus.Active) return false;
-            var objective = q.objectives[ObjectiveIndex(q.id)];
-            return objective.eventType == QuestEvent.Talk && objective.targetId == npcId;
+            return HasPendingEvent(q, Entry(state, q.id), state, QuestEvent.Talk, npcId);
         }
 
         public bool FinishDialogue(string npcId, QuestDialogue dialogue)
@@ -150,6 +149,12 @@ namespace HoraAventura
                     if (Status(q, updated) != QuestStatus.Ready) return false;
                     Entry(updated, q.id).rewarded = true;
                     if (q.connectedWorld) Reward(updated.rpg, q.secondary ? 60 : 95, q.secondary ? 3 : 6);
+                    if (q.id.StartsWith("hist.", StringComparison.Ordinal))
+                    {
+                        var next = definitions.FirstOrDefault(candidate => !candidate.secondary &&
+                            candidate.id.StartsWith("hist.", StringComparison.Ordinal) && candidate.prerequisiteId == q.id);
+                        if (next) StartChapter(next, updated);
+                    }
                 }
             }
 
@@ -194,11 +199,10 @@ namespace HoraAventura
             {
                 var entry = Entry(progress, q.id);
                 if (entry == null || entry.rewarded || entry.objectives >= q.objectives.Length) continue;
-                var objective = q.objectives[entry.objectives];
-                if (type == QuestEvent.Talk || type == QuestEvent.Explore)
+                if ((type == QuestEvent.Talk || type == QuestEvent.Explore) &&
+                    HasPendingEvent(q, entry, progress, type, id))
                 {
-                    if (objective.eventType != type || objective.targetId != id) continue;
-                    ++entry.objectives;
+                    progress.fieldOperations.Add(QuestEventKey(q.id, type, id));
                     changed = true;
                 }
                 int before = entry.objectives;
@@ -208,6 +212,51 @@ namespace HoraAventura
             return changed;
         }
 
+        private static string QuestEventKey(string quest, QuestEvent type, string subject) =>
+            $"{quest}:{type}:{subject}";
+
+        private static int CountForQuest(QuestDefinition quest, QuestDefinition.Objective objective, CampaignSave progress)
+        {
+            if (objective.eventType is QuestEvent.Talk or QuestEvent.Explore)
+                return progress.fieldOperations.Contains(QuestEventKey(quest.id, objective.eventType, objective.targetId)) ? 1 : 0;
+            return ObjectiveCount(objective, progress);
+        }
+
+        private static bool HasPendingEvent(QuestDefinition quest, CampaignSave.QuestEntry entry,
+            CampaignSave progress, QuestEvent type, string subject)
+        {
+            for (int i = entry.objectives; i < quest.objectives.Length; ++i)
+            {
+                var objective = quest.objectives[i];
+                if (objective.eventType == type && objective.targetId == subject &&
+                    CountForQuest(quest, objective, progress) < objective.Required) return true;
+            }
+            return false;
+        }
+
+        internal void StartRegionalCampaign(string realm)
+        {
+            if (!RealmSession.HasAuthority || !InConnectedWorld) return;
+            string code = realm switch
+            {
+                "Reino Dulce" => "dulce", "Reino Helado" => "helado",
+                "Reino de Fuego" => "fuego", "Nocheosfera" => "noche", _ => null
+            };
+            if (code == null || !byId.TryGetValue($"hist.{code}.1", out var quest) ||
+                Status(quest, state) != QuestStatus.Available) return;
+            var next = state.Clone();
+            StartChapter(quest, next);
+            Commit(next);
+        }
+
+        private void StartChapter(QuestDefinition quest, CampaignSave progress)
+        {
+            if (Status(quest, progress) != QuestStatus.Available) return;
+            var entry = new CampaignSave.QuestEntry { id = quest.id };
+            progress.quests.Add(entry);
+            AdvanceKnown(quest, entry, progress);
+        }
+
         private static void AdvanceKnown(QuestDefinition q, CampaignSave.QuestEntry entry, CampaignSave progress)
         {
             while (entry.objectives < q.objectives.Length)
@@ -215,7 +264,7 @@ namespace HoraAventura
                 var objective = q.objectives[entry.objectives];
                 if (objective.eventType == QuestEvent.UnlockGate && q.grantsSeal != RegionalSeal.None)
                     progress.regionalSeals |= q.grantsSeal;
-                if (ObjectiveCount(objective, progress) >= objective.Required)
+                if (CountForQuest(q, objective, progress) >= objective.Required)
                     ++entry.objectives;
                 else
                     return;
@@ -239,8 +288,7 @@ namespace HoraAventura
         {
             var entry = Entry(state, q.id);
             if (entry == null || entry.rewarded || entry.objectives >= q.objectives.Length) return false;
-            var objective = q.objectives[entry.objectives];
-            return objective.eventType == QuestEvent.Explore && objective.targetId == id;
+            return HasPendingEvent(q, entry, state, QuestEvent.Explore, id);
         });
 
         private bool Validate(CampaignSave data)
