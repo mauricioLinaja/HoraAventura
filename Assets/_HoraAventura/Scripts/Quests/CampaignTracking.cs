@@ -111,6 +111,9 @@ namespace HoraAventura
             }
         }
 
+        internal bool IsPendingQuestStep(QuestDefinition quest, int index) =>
+            CountForQuest(quest, quest.objectives[index], state) < quest.objectives[index].Required;
+
         internal QuestDefinition[] HudDefinitions => definitions;
 
         internal Vector3? HudAnchor(QuestDefinition definition, QuestStatus status)
